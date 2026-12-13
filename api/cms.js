@@ -12,11 +12,12 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
-  const slides=upgradeReaderJourneys(designed,template.slides);
+  const journeys=current.parlorCaseStudyVersion<5?upgradeReaderJourneys(designed,template.slides):designed;
+  const slides=upgradeArticleCTA(journeys,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -93,6 +94,11 @@ function upgradeReaderJourneys(slides,defaults){
   if(!blocks.some(b=>b.caption===end.caption)&&!blocks.some(b=>b.caption===old.blocks[3]?.caption)&&s.id==='reader-signup')blocks.push(end);
   return {...s,title:s.title===old.title?next.title:s.title,layout:s.layout==='split'?next.layout:s.layout,blocks};
  });
+}
+// Fill only the stock CTA placeholder; never overwrite a custom image.
+function upgradeArticleCTA(slides,defaults){
+ const evidence=defaults.find(s=>s.id==='reader-plans').blocks.find(b=>b.caption==='In-article CTA · become a paid subscriber');
+ return slides.map(s=>s.id==='reader-plans'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&!b.value&&b.caption===evidence.caption?evidence:b)}:s);
 }
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){

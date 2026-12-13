@@ -1,6 +1,7 @@
 (async()=>{
  const C=PortfolioCMS;
  const cards=[...document.querySelectorAll('.work-card')],separators=cards.map(c=>c.previousElementSibling),directions=cards.map(c=>getComputedStyle(c).direction);
+ const separatorTemplate=separators[0]?.cloneNode(true);
  const baseline=await C.seed().catch(()=>null);if(!baseline)return;
  let data;try{data=await C.get()}catch{for(let i=0;i<cards.length;i++){cards[i].hidden=true;if(separators[i])separators[i].hidden=true}document.getElementById('work').insertAdjacentHTML('afterend','<p style="padding:24px">Projects temporarily unavailable. Please refresh.</p>');return}
  const {projects,media}=data;
@@ -8,6 +9,20 @@
 .project .project-visual.cms-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;align-items:start;gap:16px;padding:24px;min-width:0;min-height:0;height:auto;background:#0c0c0c}
 .project .project-visual.cms-media-grid.cms-single,.project .project-visual.cms-media-grid.cms-stack{grid-template-columns:minmax(0,1fr)}
 .project .project-visual.cms-media-grid>.cms-media-item{margin:0;min-width:0;display:flex;flex-direction:column;gap:10px;align-self:center;width:100%}
+[data-separator].cms-wide-heading{padding:28px clamp(20px,3.5vw,48px)!important;gap:clamp(14px,2vw,28px)!important;align-items:flex-start!important;direction:ltr}
+.cms-wide-heading .cms-project-number{margin-top:4px;flex:none}
+.cms-wide-heading .cms-project-heading{min-width:0;flex:0 1 auto;display:flex;flex-direction:column;gap:12px}
+.cms-wide-heading .project-title{margin:0;font-size:clamp(34px,4.8vw,72px);line-height:1.04;overflow-wrap:anywhere}
+.cms-wide-heading .project-tags{margin:0;flex-wrap:wrap}
+.cms-wide-heading .cms-project-heading a{color:inherit;text-decoration:none}
+.cms-wide-heading .cms-project-heading a:focus-visible{outline:2px solid #e8c547;outline-offset:4px}
+.cms-wide-heading .cms-heading-rule{align-self:center;min-width:24px}
+.project.wide.cms-wide-layout .project-info{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:ltr;gap:24px;padding:clamp(28px,4vw,56px) clamp(24px,5vw,72px)}
+.project.wide.cms-wide-layout .project-desc{width:100%;max-width:880px;flex:none;margin:0;text-align:center}
+.project.wide.cms-wide-layout .project-footer{width:100%;max-width:880px;align-items:center;text-align:center;gap:22px}
+.project.wide.cms-wide-layout .project-tech{text-align:center}
+.project.wide.cms-wide-layout .project-cta{align-self:center!important;width:min(100%,360px);justify-content:center}
+@media(max-width:768px){[data-separator].cms-wide-heading{padding:24px 20px!important;gap:14px!important}.cms-wide-heading .cms-project-number{font-size:32px!important}.cms-wide-heading .cms-heading-rule{display:none}.cms-wide-heading .project-title{font-size:clamp(32px,7vw,48px)}.project.wide.cms-wide-layout .project-info{gap:18px!important}.project.wide.cms-wide-layout .project-footer{gap:16px}}
 .cms-media-frame{position:relative;width:100%;min-width:0;background:#101010;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .cms-media-frame>.cms-media{display:block;position:static;width:100%;height:100%;max-height:560px;border:0}
 .cms-media-frame.cms-natural>img{height:auto;max-height:560px;object-fit:contain}
@@ -43,6 +58,17 @@
   }
   visual.classList.toggle('cms-single',count<=1);
  }
+ function layoutWideCard(card,sep,p){
+  const info=card.querySelector('.project-info'),title=info?.querySelector('.project-title'),tags=info?.querySelector('.project-tags'),desc=info?.querySelector('.project-desc'),footer=info?.querySelector('.project-footer');
+  if(!info||!title||!tags||!desc||!footer||!sep)return;
+  const heading=C.node('div','cms-project-heading'),number=sep.firstElementChild,rule=sep.lastElementChild;
+  if(number)number.classList.add('cms-project-number');if(rule)rule.classList.add('cms-heading-rule');
+  // Keep the title navigable even though it is now outside the main card link.
+  const href=card.tagName==='A'?card.href:p.slides.length?C.projectLink(p):'';
+  if(href){const link=C.node('a','',title.textContent);link.href=href;title.replaceChildren(link);card.setAttribute('aria-label',p.title);}
+  heading.append(title,tags);sep.insertBefore(heading,rule);sep.classList.add('cms-wide-heading');
+  info.replaceChildren(desc,footer);card.classList.add('cms-wide-layout');
+ }
  function renderCard(p,base,card){
   if(!card){card=C.node('a','project work-card cms-new-card visible in-view');card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');ft.append(C.node('div','project-tech'),C.node('div','project-cta','Read More ↗'));inf.append(ft);card.append(v,inf)}
   card.classList.toggle('wide',p.layout==='wide');card.dataset.category=p.categories.join(' ');
@@ -60,8 +86,8 @@
  }
  const fragments=[];
  for(const p of projects){
-  const idx=baseline.findIndex(b=>b.id===p.id);const base=baseline[idx];const sep=idx>=0?separators[idx]:separators[0].cloneNode(true);
-  const card=renderCard(p,base,idx>=0?cards[idx]:null);if(idx>=0)card.style.direction=directions[idx];
+  const idx=baseline.findIndex(b=>b.id===p.id);const base=baseline[idx];const sep=idx>=0?separators[idx]:separatorTemplate.cloneNode(true);
+  const card=renderCard(p,base,idx>=0?cards[idx]:null);if(idx>=0)card.style.direction=directions[idx];if(p.layout==='wide')layoutWideCard(card,sep,p);
   if(Array.isArray(p.coverItems)){for(const b of base?.modalFields||[]){const modal=document.getElementById(b.modalId);if(modal){modal.hidden=true;const frame=modal.querySelector('iframe');if(frame)frame.src='about:blank';}}}
   else for(const f of p.modalFields||[]){const b=base?.modalFields?.find(x=>x.id===f.id);if(!b||b.value===f.value)continue;const frame=document.getElementById(b.modalId)?.querySelector('iframe');const src=C.url(f.value,media);if(f.value===''){disablePreview(document.getElementById(previewOverlays[b.modalId]));if(frame){frame.removeAttribute('src');frame.closest('[id$="Modal"]')?.setAttribute('hidden','');}continue;}if(!frame||!src)continue;if(frame.getAttribute('src'))frame.src=src;new MutationObserver(()=>{if(frame.getAttribute('src')&&frame.getAttribute('src')!==src)frame.src=src}).observe(frame,{attributes:true,attributeFilter:['src']});}
   live.set(p.id,{card,sep});fragments.push(sep,card);

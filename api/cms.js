@@ -6,6 +6,15 @@ const env = () => ({url:process.env.SUPABASE_URL?.trim().replace(/\/$/,''), anon
 const fail=(status,message)=>Object.assign(new Error(message),{status});
 const json=(res,status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(data));};
 async function getSeed(){return JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'))}
+async function applyParlorCaseStudy(data){
+ const current=data.projects.find(p=>p.id==='parlor-case-study');
+ if(!current||current.parlorCaseStudyVersion===1)return data;
+ const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
+ const {version,...replacement}=template;
+ const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
+ return {...data,projects:data.projects.map(p=>p===current?{...p,...replacement,parlorCaseStudyVersion:version,parlorCaseStudyBackup:previous}:p)};
+}
+function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){
  const r=await fetch(e.url+route,{method,headers:{apikey:token===e.key?e.key:e.anon,Authorization:'Bearer '+token,'Content-Type':'application/json',...headers},body:body===undefined?undefined:JSON.stringify(body)});
  let result;try{result=await r.json()}catch{result=null}
@@ -20,10 +29,10 @@ async function requireAdmin(req,e){
 }
 async function state(e){
  const rows=await request(e,'/rest/v1/portfolio_cms?id=eq.1&select=projects,revision');
- return rows[0]||{projects:await getSeed(),revision:0};
+ return applyParlorCaseStudy(rows[0]||{projects:await getSeed(),revision:0});
 }
 function sameOrigin(req){const origin=req.headers.origin; if(origin&&new URL(origin).host!==req.headers.host)throw fail(403,'Invalid origin.')}
-function mediaUrl(v){return typeof v==='string' && (v===''||/^https:\/\//i.test(v)||/^storage:[a-z0-9/_.-]+$/i.test(v))}
+function mediaUrl(v){return typeof v==='string' && (v===''||/^https:\/\//i.test(v)||/^storage:[a-z0-9/_.-]+$/i.test(v)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(v))}
 function validate(projects){
  if(!Array.isArray(projects)||projects.length>100)throw fail(400,'Invalid projects.');
  const ids=new Set();
@@ -33,6 +42,9 @@ function validate(projects){
   if(p.slides.length>100||p.cardFields.some(f=>!mediaUrl(f.value))||(p.modalFields||[]).some(f=>!mediaUrl(f.value)))throw fail(400,'Invalid media.');
   if(p.coverItems!==undefined&&(!Array.isArray(p.coverItems)||p.coverItems.length>24||!['grid','stack'].includes(p.coverArrangement)||p.coverItems.some(m=>!m||!['image','video','embed','desktop-mockup','mobile-mockup'].includes(m.type)||!mediaUrl(m.value)||typeof m.label!=='string'||m.label.length>500||!['contain','cover'].includes(m.fit)||!['auto','wide','square','portrait'].includes(m.ratio)||(m.previewUrl!==undefined&&!mediaUrl(m.previewUrl)))))throw fail(400,'Invalid cover media.');
   for(const s of p.slides){
+   if(s?.chapter!==undefined&&(typeof s.chapter!=='string'||s.chapter.length>80))throw fail(400,'Invalid case study chapter.');
+   if(s?.layout!==undefined&&!['stack','split','grid'].includes(s.layout))throw fail(400,'Invalid slide layout.');
+   if(s?.choices!==undefined&&(!Array.isArray(s.choices)||s.choices.length>12||s.choices.some(c=>!c||!mediaUrl(c.image)||typeof c.target!=='string'||typeof c.title!=='string'||typeof c.eyebrow!=='string'||typeof c.description!=='string'||c.title.length>200||c.description.length>1000||c.eyebrow.length>200)))throw fail(400,'Invalid case study choices.');
    if(!s||!Array.isArray(s.fields)||!Array.isArray(s.blocks)||s.blocks.length>50||s.fields.some(f=>typeof f.value!=='string'||(f.kind==='media'&&!mediaUrl(f.value)))||s.blocks.some(b=>!['text','image','video','embed'].includes(b.type)||typeof b.value!=='string'||(b.type!=='text'&&!mediaUrl(b.value))))throw fail(400,'Invalid slide.');
   }
  }
@@ -53,8 +65,8 @@ module.exports=async(req,res)=>{
   const missing=Object.entries({SUPABASE_URL:e.url,SUPABASE_ANON_KEY:e.anon,SUPABASE_SERVICE_ROLE_KEY:e.key,CMS_ADMIN_EMAIL:e.email}).filter(([,value])=>!value).map(([name])=>name);
   const configured=missing.length===0;
   if(action==='public'&&req.method==='GET'){
-   const data=configured?await state(e):{projects:await getSeed(),revision:0};
-   const projects=data.projects.filter(p=>p.status==='visible');
+   const data=configured?await state(e):await applyParlorCaseStudy({projects:await getSeed(),revision:0});
+   const projects=data.projects.filter(p=>p.status==='visible').map(publicProject);
    return json(res,200,{projects,media:configured?await signedAssets(e,projects):{},configured});
   }
   if(!configured)throw fail(503,'CMS setup required. Missing Vercel environment variables: '+missing.join(', ')+'.');

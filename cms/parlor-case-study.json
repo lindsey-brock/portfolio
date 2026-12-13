@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "description": "An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.",
+  "tech": "Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify",
+  "tags": [
+    "Product Engineering",
+    "Product Design",
+    "Platform Architecture",
+    "UX Engineering",
+    "Service Design",
+    "Full-Stack Development"
+  ],
+  "categories": [
+    "platform",
+    "editorial",
+    "civic"
+  ],
+  "slides": [
+    {
+      "id": "parlor-hub",
+      "chapter": "",
+      "label": "Featured project · 2025–present",
+      "title": "ONE PLATFORM. TWO CONNECTED EXPERIENCES.",
+      "layout": "stack",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "I founded The Parlor and designed and engineered a connected digital publishing, membership and operations ecosystem. The platform serves two distinct audiences: readers and the team that manages the publication.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "ROLE: Founder · Product Designer & Engineer   |   STATUS: Live product · ongoing development",
+          "caption": ""
+        }
+      ],
+      "choices": [
+        {
+          "title": "Reader Experience & Membership",
+          "eyebrow": "01 · Reader-facing product",
+          "description": "Website · Accounts · Subscription · Community · Events",
+          "image": "/cms/assets/parlor/home.webp",
+          "target": "reader-overview"
+        },
+        {
+          "title": "Publishing & Operations",
+          "eyebrow": "02 · Administrative product",
+          "description": "Custom CMS · Members · Events · Email automation",
+          "image": "/cms/assets/parlor/publishing.png",
+          "target": "admin-overview"
+        }
+      ]
+    },
+    {
+      "id": "reader-overview",
+      "chapter": "reader",
+      "label": "01 · Product overview",
+      "title": "FROM READER TO PARTICIPANT",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The challenge\nIndependent publications often fragment reading, registration, payment and community participation across services. I designed a unified reader journey that starts with editorial discovery and extends into membership and active participation.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Design priorities\nContinuity across public and authenticated experiences; a clear path to membership; accessible navigation; transparent account and payment states.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/home.webp",
+          "caption": "Live public homepage · captured December 2026"
+        }
+      ]
+    },
+    {
+      "id": "reader-membership",
+      "chapter": "reader",
+      "label": "02 · Membership journey",
+      "title": "A CONNECTED READER LIFECYCLE",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "A single account connects authentication, newsletter consent, a member profile and content access. Stripe subscription events can update membership entitlements, rather than requiring readers to manage independent accounts across services.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Interaction states: existing accounts, email confirmation, duplicate identities, failed payment and cancellation. These are design considerations, not claimed measured outcomes.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/membership.png",
+          "caption": "Conceptual membership journey · account, subscription and entitlement states"
+        }
+      ]
+    },
+    {
+      "id": "reader-signup",
+      "chapter": "reader",
+      "label": "03 · Identity & consent",
+      "title": "MAKE THE FIRST STEP CLEAR",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The sign-up interface supports email/password and Google authentication. The explanatory notice sets expectations about free membership and newsletter enrollment, with an explicit choice to unsubscribe without losing membership.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Design decision: preserve the return destination when an authentication step is triggered by another task, such as event registration.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/signup.webp",
+          "caption": "Actual account registration screen"
+        }
+      ]
+    },
+    {
+      "id": "reader-plans",
+      "chapter": "reader",
+      "label": "04 · Conversion",
+      "title": "A CLEAR MEMBERSHIP OFFER",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The Reader’s Circle plan communicates full digital access and benefits before payment. The design separates free account creation from paid membership, so users understand what they are choosing.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "System considerations: subscription plan selection, checkout, payment webhooks, access entitlements and account-level recovery.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/plans.webp",
+          "caption": "Actual membership plan page"
+        },
+        {
+          "type": "image",
+          "value": "",
+          "caption": "Checkout and post-payment confirmation",
+          "placeholder": "Authorized test-mode checkout and confirmation screenshot needed; no payment should be made for this case study."
+        }
+      ]
+    },
+    {
+      "id": "reader-community",
+      "chapter": "reader",
+      "label": "05 · Member portal",
+      "title": "BEYOND THE ARTICLE",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The authenticated portal brings together the member’s library, reading room, events, discussions and account settings. The goal is to make participation a continuation of the reading experience rather than a separate product.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Design considerations: navigation hierarchy, role and membership-dependent access, empty and loading states, and continuity between content and discussion.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "",
+          "caption": "Member dashboard",
+          "placeholder": "Signed-in member dashboard screenshot needed."
+        },
+        {
+          "type": "image",
+          "value": "",
+          "caption": "Forum / thread view",
+          "placeholder": "Signed-in community thread or forum screenshot needed."
+        }
+      ]
+    },
+    {
+      "id": "reader-events",
+      "chapter": "reader",
+      "label": "06 · Service design",
+      "title": "EVENTS ARE A SERVICE, NOT A SCREEN",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The event journey starts with discovery and eligibility. The public registration page explicitly separates existing members from new users, and requires email confirmation for new-account registration. Ticketed screenings add a separate purchase and fulfillment pathway.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/events.png",
+          "caption": "Conceptual service journey · varies by event"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/event.webp",
+          "caption": "Actual public event detail"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/registration.webp",
+          "caption": "Actual registration entry point; no submission was made"
+        }
+      ]
+    },
+    {
+      "id": "reader-wrap",
+      "chapter": "reader",
+      "label": "07 · Design decisions",
+      "title": "ONE IDENTITY. MANY EXPERIENCES.",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The product ties together editorial discovery, registration, memberships, events and community participation through shared identity and consistent navigation.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "What I would evaluate next: completion of registration and upgrade journeys, support requests, event participation and member retention. No measured conversion lift is asserted.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/architecture.png",
+          "caption": "Shared architecture · simplified overview"
+        }
+      ]
+    },
+    {
+      "id": "admin-overview",
+      "chapter": "admin",
+      "label": "01 · Product overview",
+      "title": "THE OPERATIONS BEHIND THE EXPERIENCE",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Independent publishing requires more than an article editor. Editors and administrators need connected workflows for content, membership, communications, community and events. I built a custom administration system to consolidate these responsibilities.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Users: master admins, editors and contributors. The experience distinguishes their operational needs and permissions from the public reader experience.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/architecture.png",
+          "caption": "Conceptual shared platform architecture"
+        },
+        {
+          "type": "image",
+          "value": "",
+          "caption": "Administration overview",
+          "placeholder": "Signed-in administrative dashboard screenshot needed."
+        }
+      ]
+    },
+    {
+      "id": "admin-publishing",
+      "chapter": "admin",
+      "label": "02 · Editorial workflow",
+      "title": "FROM DRAFT TO PUBLICATION",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "A custom CMS supports structured content production: drafts, rich-text editing, media, metadata, review, preview, scheduling and publication. The workflow connects editorial management to the public article experience.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Key states to showcase: incomplete draft, missing required information, review, scheduled and published content.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/publishing.png",
+          "caption": "Conceptual editorial workflow · six stages"
+        }
+      ]
+    },
+    {
+      "id": "admin-editor",
+      "chapter": "admin",
+      "label": "03 · Custom CMS",
+      "title": "DESIGNING FOR EDITORS",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The editor brings writing and page composition into one environment. Rich-text editing, media handling and publication settings are tools for producing consistent content, while leaving editorial decisions with the people who publish it.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "The repository uses TipTap for rich-text editing and Cloudinary for media; screenshot slots below are reserved for the authentic working interface.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "",
+          "caption": "Article editor",
+          "placeholder": "Signed-in article editor screen (prefer a demo or published article)."
+        },
+        {
+          "type": "image",
+          "value": "",
+          "caption": "Media and publication settings",
+          "placeholder": "Media library or cover controls, and publishing / scheduling form."
+        }
+      ]
+    },
+    {
+      "id": "admin-members",
+      "chapter": "admin",
+      "label": "04 · Membership operations",
+      "title": "MANAGING THE MEMBER LIFECYCLE",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The member model connects identity, profile, subscription status, newsletter preferences and permissions. Administrators need clear operational states to understand access and resolve discrepancies without treating the subscriber list as an isolated spreadsheet.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/member-admin.png",
+          "caption": "Conceptual member lifecycle and administrative exception handling"
+        },
+        {
+          "type": "image",
+          "value": "",
+          "caption": "Members / subscribers dashboard",
+          "placeholder": "Signed-in member management screen with personal data obscured."
+        }
+      ]
+    },
+    {
+      "id": "admin-event-ops",
+      "chapter": "admin",
+      "label": "05 · Event operations",
+      "title": "CONNECT PROGRAMMING TO PARTICIPATION",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Event administration brings together scheduling, eligibility, registrations, member communications and related discussions. Film Club adds external screening ticketing and member-benefit workflows; implementation status varies by flow.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/events.png",
+          "caption": "Conceptual event service blueprint"
+        },
+        {
+          "type": "image",
+          "value": "",
+          "caption": "Events or Film Club admin",
+          "placeholder": "Signed-in event list / screening management screen with attendee information obscured."
+        }
+      ]
+    },
+    {
+      "id": "admin-comms",
+      "chapter": "admin",
+      "label": "06 · Integrations",
+      "title": "EMAIL AS PART OF THE PRODUCT",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Resend and backend automation support transactional and editorial communications, including account confirmation, welcome messages, event reminders and scheduled newsletter or digest workflows. Email is an extension of the product journey, not just an external marketing channel.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "The technical challenge is coordinating event triggers, recipient preferences and delivery states without creating duplicate or inconsistent communications.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "",
+          "caption": "Campaign and email automation interface",
+          "placeholder": "Signed-in campaign or template editor, without recipients or private email content."
+        }
+      ]
+    },
+    {
+      "id": "admin-architecture",
+      "chapter": "admin",
+      "label": "07 · Technical architecture",
+      "title": "BUILT FROM CONCEPT TO SYSTEM",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Next.js and React provide the public and administrative experiences on a Node.js application deployed to Netlify. Supabase/PostgreSQL provide data and authentication; Stripe supports commerce and subscription events; Resend supports automated email; Cloudinary and TipTap support content creation.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Approach: connect product strategy, interaction design, data modeling and software implementation. This is an ongoing platform, not a claim of completed or measured outcomes for every feature.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/architecture.png",
+          "caption": "Simplified architecture — hosted on Netlify"
+        }
+      ]
+    }
+  ]
+}

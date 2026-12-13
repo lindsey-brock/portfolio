@@ -72,11 +72,26 @@
  general.append(coverEditor(p));
  if(p.status==='visible') {const link=n('a','', 'Open current published project');link.href=C.projectLink(p);link.target='_blank';link.rel='noopener';general.append(link)}
  editor.append(general);
- const slides=section('Case study slides');slides.append(n('small','','Existing slide layouts are preserved. Edit individual content fields or add new text and media blocks. Changes take effect after saving.'));
+ const slides=section('Case study slides');slides.append(n('small','','Edit existing slides or create a chooser slide linking to independent chapters. Changes take effect after saving.'));
+ if(p.parlorCaseStudyBackup)slides.append(button('Restore previous Parlor case study',()=>{if(!confirm('Restore the previous Parlor description, tags, technology and slides? Current cover media will stay unchanged.'))return;Object.assign(p,p.parlorCaseStudyBackup);delete p.parlorCaseStudyBackup;change();render()},'danger'));
+ const reopen=i=>{render();const target=document.querySelectorAll('.slide-editor')[i];if(target)target.open=true};
  p.slides.forEach((s,i)=>{let d=n('details','slide-editor');let title=n('summary','',String(i+1).padStart(2,'0')+' — '+(s.label||'Slide'));d.append(title);let fields=n('div','fields');let controls=n('div','controls');controls.append(button('Move up',()=>move(p.slides,i,-1)),button('Move down',()=>move(p.slides,i,1)),button('Delete slide',()=>{if(confirm('Remove this slide?')){p.slides.splice(i,1);change();render()}},'danger'));fields.append(controls);
- fields.append(field('Editor label',s.label,v=>{s.label=v;title.textContent=String(i+1).padStart(2,'0')+' — '+v}));if(!Number.isInteger(s.legacyIndex))fields.append(field('Slide heading',s.title,v=>s.title=v));
+ fields.append(field('Editor label',s.label,v=>{s.label=v;title.textContent=String(i+1).padStart(2,'0')+' — '+v}));if(!Number.isInteger(s.legacyIndex)){
+  fields.append(field('Slide heading',s.title,v=>s.title=v));
+  fields.append(field('Case study chapter (optional; same name groups slides)',s.chapter||'',v=>s.chapter=v));
+  fields.append(select('Slide layout',s.layout||'stack',[['stack','Stacked content'],['split','Text left / visuals right'],['grid','Media gallery']],v=>{s.layout=v}));
+  fields.append(select('Slide type',Array.isArray(s.choices)?'chooser':'content',[['content','Content slide'],['chooser','Case study chooser']],v=>{if(v==='chooser')s.choices=s.choices||[];else delete s.choices;change();reopen(i)}));
+  if(Array.isArray(s.choices)){
+   fields.append(n('small','','Choice cards link to a target slide. Slides with the same chapter name become an independent case study.'));
+   s.choices.forEach((choice,j)=>{const card=n('div','block');card.append(n('small','','CASE STUDY CARD '+(j+1)),field('Eyebrow',choice.eyebrow,v=>choice.eyebrow=v),field('Title',choice.title,v=>choice.title=v),field('Description',choice.description,v=>choice.description=v,'textarea'));
+    card.append(select('Target slide',choice.target,[['','Choose target slide'],...p.slides.filter(other=>other.id!==s.id).map(other=>[other.id,(other.chapter?other.chapter+' · ':'')+(other.label||other.title||other.id)])],v=>choice.target=v));
+    card.append(mediaField('Card image',choice,'image','image'));
+    card.append(button('Remove case study card',()=>{s.choices.splice(j,1);change();reopen(i)},'danger'));fields.append(card);
+   });const add=button('+ Add case study card',()=>{s.choices.push({title:'New case study',eyebrow:'',description:'',image:'',target:''});change();reopen(i)},'primary');add.disabled=s.choices.length>=12;fields.append(add);
+  }
+ }
  for(const f of s.fields){if(f.kind==='media')fields.append(mediaField(f.label||'Media URL',f,'value',f.tag==='iframe'?'embed':f.tag==='video'||f.tag==='source'?'video':'image'));else fields.append(field(f.label||'Text',f.value,v=>f.value=v,f.value.length>70?'textarea':'text'))}
- s.blocks.forEach((b,j)=>{let block=n('div','block'),c=n('div','controls');c.append(button('↑',()=>move(s.blocks,j,-1)),button('↓',()=>move(s.blocks,j,1)),button('Remove block',()=>{s.blocks.splice(j,1);change();render()},'danger'));block.append(n('small','',b.type.toUpperCase()),c);if(b.type==='text')block.append(field('Text',b.value,v=>b.value=v,'textarea'));else block.append(mediaField('Media URL',b,'value',b.type),field('Caption',b.caption,v=>b.caption=v));fields.append(block)});
+ s.blocks.forEach((b,j)=>{let block=n('div','block'),c=n('div','controls');c.append(button('↑',()=>move(s.blocks,j,-1)),button('↓',()=>move(s.blocks,j,1)),button('Remove block',()=>{s.blocks.splice(j,1);change();render()},'danger'));block.append(n('small','',b.type.toUpperCase()),c);if(b.type==='text')block.append(field('Text',b.value,v=>b.value=v,'textarea'));else block.append(mediaField('Media URL',b,'value',b.type),field('Caption',b.caption,v=>b.caption=v),field('Placeholder note (optional; shown when media URL is empty)',b.placeholder||'',v=>b.placeholder=v));fields.append(block)});
  const add=n('div','controls');for(const type of ['text','image','video','embed'])add.append(button('+ '+type,()=>{s.blocks.push({type,value:'',caption:''});change();render();document.querySelectorAll('.slide-editor')[i].open=true}));fields.append(add);d.append(fields);slides.append(d)});
  slides.append(button('Add slide',()=>{p.slides.push(blankSlide());change();render();document.querySelectorAll('.slide-editor')[p.slides.length-1].open=true},'primary'));editor.append(slides);
  if(!p.legacy)editor.append(button('Delete project',()=>{if(confirm('Delete this project from the CMS?')){projects.splice(projects.indexOf(p),1);selected=projects[0]?.id;change();render()}},'danger'));

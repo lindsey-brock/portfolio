@@ -4,8 +4,8 @@ window.PortfolioCMS=(()=>{
  const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
  const get=async()=>{if(!payload){const r=await fetch('/api/cms?action=public',{cache:'no-store'});if(!r.ok)throw Error('Portfolio content unavailable');payload=await r.json()}return payload};
  const seed=async()=>{const r=await fetch('/cms/seed.json');if(!r.ok)throw Error('Templates unavailable');return r.json()};
- const url=(value,media)=>{let s=media?.[value]||value||'';return /^(https:\/\/|blob:)/i.test(s)?s:''};
- const projectLink=p=>p.legacy&&p.slides.some(s=>Number.isInteger(s.legacyIndex))?'/'+p.id+'/':'/project/?id='+encodeURIComponent(p.id);
+ const url=(value,media)=>{let s=media?.[value]||value||'';return /^(https:\/\/|blob:)/i.test(s)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(s)?s:''};
+ const projectLink=p=>p.legacy&&(p.id==='parlor-case-study'||p.slides.some(s=>Number.isInteger(s.legacyIndex)))?'/'+p.id+'/':'/project/?id='+encodeURIComponent(p.id);
  function setMedia(el,field,media){
   const src=url(field.value,media);if(!src){el.removeAttribute(field.attr||'src');return}
   el.setAttribute(field.attr||'src',src);
@@ -117,8 +117,34 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   return el;
  }
  function blocks(container,arr,media){
-  for(const b of arr||[]){if(b.type==='text'){const p=node('p','body-text',b.value);p.style.whiteSpace='pre-line';container.append(p)}else{const el=mediaElement(b.type,b.value,media,b.caption);if(!el)continue;const f=node('figure','cms-figure');f.append(el);if(b.caption)f.append(node('figcaption','body-text',b.caption));container.append(f)}}
+  for(const b of arr||[]){
+   if(b.type==='text'){const p=node('p','body-text',b.value);p.style.whiteSpace='pre-line';container.append(p);}
+   else{const el=mediaElement(b.type,b.value,media,b.caption),f=node('figure','cms-figure');
+    if(!el&&!b.placeholder)continue;
+    if(el)f.append(el);else{const holder=node('div','cms-screenshot-pending');holder.append(node('span','cms-pending-label','SCREENSHOT PENDING'),node('p','',b.placeholder));f.append(holder);}
+    if(b.caption)f.append(node('figcaption','body-text',b.caption));container.append(f);
+   }
+  }
  }
- function slide(project,s,media,i){let el=node('div','slide'+(i===0?' slide-hero':''));el.append(node('div','slide-rule'));if(i===0){let back=node('a','back-link','← Back to work');back.href='/#work';el.append(back);let tags=node('div','case-tags');project.tags.forEach(t=>tags.append(node('span','case-tag',t)));el.append(tags)}el.append(node('span','slide-label',s.label||('Slide '+(i+1))));el.append(node(i===0?'h1':'h2',i===0?'case-title':'slide-heading',s.title||project.title));let content=node('div','cms-blocks');blocks(content,s.blocks,media);el.append(content);return el}
+ function slide(project,s,media,i,nav={}){
+  let el=node('div','slide'+(i===0?' slide-hero':''));
+  el.append(node('div','slide-rule'));
+  if(i===0){let back=node('a','back-link','← Back to work');back.href='/#work';el.append(back);let tags=node('div','case-tags');project.tags.forEach(t=>tags.append(node('span','case-tag',t)));el.append(tags)}
+  if(s.chapter&&nav.back){const back=node('button','cms-chapter-back','← All case studies');back.type='button';back.addEventListener('click',nav.back);el.append(back);}
+  el.append(node('span','slide-label',s.label||('Slide '+(i+1))));
+  el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+(s.layout?' cms-study-heading':''),s.title||project.title));
+  let content=node('div','cms-blocks'+(s.layout?' cms-study-content cms-study-'+s.layout:''));
+  if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
+   const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media);content.append(copy,visual);
+  }else blocks(content,s.blocks,media);
+  el.append(content);
+  if(Array.isArray(s.choices)&&s.choices.length){const grid=node('div','cms-choice-grid');for(const choice of s.choices){
+   const btn=node('button','cms-choice-card');btn.type='button';const thumbnail=mediaElement('image',choice.image,media,choice.title);
+   if(thumbnail)btn.append(thumbnail);else btn.append(node('div','cms-choice-placeholder','Case study'));
+   btn.append(node('span','cms-choice-eyebrow',choice.eyebrow),node('strong','cms-choice-title',choice.title),node('span','cms-choice-description',choice.description),node('span','cms-choice-link','Explore case study ↗'));
+   btn.disabled=!nav.hasTarget?.(choice.target);btn.addEventListener('click',()=>nav.open?.(choice.target));grid.append(btn);
+  }el.append(grid);}
+  return el;
+ }
  return {get,seed,node,url,projectLink,applyFields,coverItems,isMockup,deviceMockup,openDevicePreview,mediaElement,blocks,slide};
 })();

@@ -91,6 +91,17 @@ video{
   background:transparent;
 }
 
+.intro-skip{
+  position:absolute;right:clamp(24px,4vw,56px);bottom:clamp(24px,5vh,52px);z-index:11;
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  padding:14px 24px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);
+  font:600 11px/1.5 var(--sans);letter-spacing:.15em;text-transform:uppercase;cursor:pointer;
+  box-shadow:0 6px 24px rgba(0,0,0,.35);transition:background .2s,color .2s;
+}
+.intro-skip:hover{background:var(--bg);color:var(--accent)}
+.intro-skip:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.intro-skip[hidden]{display:none!important}
+
 /* LAYER 2 — Particle canvas, fades in after video ends */
 canvas#bg{
   position:absolute;inset:0;
@@ -233,7 +244,7 @@ canvas#bg.show{opacity:1;}
 .replay-btn.show{opacity:1;}
 
 @media(max-width:768px){
-  video, .click-layer{display:none !important;}
+  video, .click-layer, .intro-skip{display:none !important;}
   canvas#bg{opacity:1 !important;}
   .hero-overlay{opacity:1 !important;}
   .hero-bottom-strip{opacity:1 !important;height:180px;}
@@ -727,6 +738,7 @@ footer{
 
   <!-- Click capture layer -->
   <div class="click-layer" id="clickLayer"></div>
+  <button type="button" class="intro-skip" id="introSkip" aria-label="Go to portfolio — skip video intro">Go to portfolio <span aria-hidden="true">↗</span></button>
 
   <!-- LAYER 2: Particles -->
   <canvas id="bg"></canvas>
@@ -1571,17 +1583,25 @@ if(aboutPhoto){
 
 const video=document.getElementById('heroVideo');
 const clickLayer=document.getElementById('clickLayer');
+const introSkip=document.getElementById('introSkip');
 const hasPlayed=sessionStorage.getItem('heroPlayed');
 
-if(hasPlayed){
+function showIntroStill(){
+  video.pause();
   video.style.display='none';
-  clickLayer.style.display='none';
-  document.body.style.overflow='';
+  if(document.getElementById('introStill'))return;
   const lastFrame=document.createElement('img');
+  lastFrame.id='introStill';lastFrame.alt='';
   lastFrame.src='https://res.cloudinary.com/dmegrbq5k/image/upload/v1778678176/Copy_of_Summer_Video_em5xjw.png';
   lastFrame.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 1.2s ease;';
   document.querySelector('.hero').prepend(lastFrame);
   setTimeout(()=>lastFrame.style.opacity='1',100);
+}
+if(hasPlayed){
+  showIntroStill();
+  introSkip.hidden=true;
+  clickLayer.style.display='none';
+  document.body.style.overflow='';
   document.getElementById('bg').classList.add('show');
   document.getElementById('heroOverlay').classList.add('show');
   document.getElementById('heroStrip').classList.add('show');
@@ -1595,13 +1615,17 @@ if(hasPlayed){
   document.querySelector('nav').classList.add('visible');
 } else {
   document.body.style.overflow='hidden';
+  let introRevealed=false;
   const scrollFallback=setTimeout(()=>{
     document.body.style.overflow='';
     revealHero();
   },15000);
 
-  function revealHero(){
+  function revealHero(immediate=false){
+    if(introRevealed)return;introRevealed=true;
     clearTimeout(scrollFallback);
+    introSkip.hidden=true;
+    const after=(fn,ms)=>immediate===true?fn():setTimeout(fn,ms);
     sessionStorage.setItem('heroPlayed','true');
     clickLayer.style.display='none';
     document.body.style.overflow='';
@@ -1610,17 +1634,17 @@ if(hasPlayed){
     document.getElementById('heroOverlay').classList.add('show');
     document.getElementById('heroStrip').classList.add('show');
     document.getElementById('heroLine').classList.add('show');
-    setTimeout(()=>document.getElementById('heroContent').classList.add('reveal'),800);
-    setTimeout(()=>document.getElementById('heroEdition').classList.add('show'),900);
-    setTimeout(()=>document.getElementById('ht1').classList.add('show'),1100);
-    setTimeout(()=>document.getElementById('ht2').classList.add('show'),1250);
-    setTimeout(()=>document.getElementById('ht3').classList.add('show'),1400);
-    setTimeout(()=>{
+    after(()=>document.getElementById('heroContent').classList.add('reveal'),800);
+    after(()=>document.getElementById('heroEdition').classList.add('show'),900);
+    after(()=>document.getElementById('ht1').classList.add('show'),1100);
+    after(()=>document.getElementById('ht2').classList.add('show'),1250);
+    after(()=>document.getElementById('ht3').classList.add('show'),1400);
+    after(()=>{
       document.getElementById('heroMeta').classList.add('show');
       document.querySelector('nav').classList.add('visible');
     },1700);
     // Re-enable smooth scroll after hero completes
-setTimeout(() => {
+after(() => {
   document.documentElement.style.scrollBehavior = 'smooth';
 }, 2000);
   }
@@ -1628,11 +1652,15 @@ setTimeout(() => {
   video.addEventListener('ended',revealHero);
   video.addEventListener('error',revealHero);
 
-  clickLayer.addEventListener('click',()=>{
-    if(video.currentTime>=3&&video.currentTime<9){
-      video.currentTime=9;
-    }
-  });
+  function skipIntro(){
+    if(introRevealed)return;
+    showIntroStill();
+    revealHero(true);
+    const title=document.querySelector('.hero-title');
+    if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
+  }
+  introSkip.addEventListener('click',skipIntro);
+  clickLayer.addEventListener('click',skipIntro);
 
   if(window.innerWidth<=768){
     video.removeEventListener('ended',revealHero);

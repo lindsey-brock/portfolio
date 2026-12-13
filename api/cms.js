@@ -12,7 +12,7 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4,5,6,7,8,9].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5,6,7,8,9,10].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
@@ -21,7 +21,8 @@ async function applyParlorCaseStudy(data){
   const architecture=current.parlorCaseStudyVersion<7?removeRedundantAdminArchitecture(cta,template.slides):cta;
   const states=current.parlorCaseStudyVersion<8?updateMembershipStates(architecture,template.slides):architecture;
   const article=current.parlorCaseStudyVersion<9?upgradeArticleReturn(states,template.slides):states;
-  const slides=cleanMembershipDiagram(article);
+  const diagram=current.parlorCaseStudyVersion<10?cleanMembershipDiagram(article):article;
+  const slides=upgradeCheckoutEvidence(diagram,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -132,6 +133,11 @@ function upgradeArticleReturn(slides,defaults){
 function cleanMembershipDiagram(slides){
  const oldCaption='Conceptual membership journey · account, subscription and entitlement states';
  return slides.map(s=>s.id==='reader-membership'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&b.value==='/cms/assets/parlor/membership.png'?{...b,value:'/cms/assets/parlor/membership-journey.png',caption:b.caption===oldCaption?'':b.caption}:b)}:s);
+}
+// Replace the empty checkout placeholder with the redacted payment screenshot.
+function upgradeCheckoutEvidence(slides,defaults){
+ const evidence=defaults.find(s=>s.id==='reader-plans').blocks.find(b=>b.value==='/cms/assets/parlor/stripe-checkout-redacted.webp');
+ return slides.map(s=>s.id==='reader-plans'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&!b.value&&['Checkout & confirmation','Checkout and post-payment confirmation'].includes(b.caption)?evidence:b)}:s);
 }
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){

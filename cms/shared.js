@@ -177,6 +177,14 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
     }));
    }
   }
+  if(project.id==='parlor-case-study'&&s.id==='reader-overview'){
+   for(const p of content.querySelectorAll('p.body-text')){
+    const match=p.textContent.match(/^(The challenge|Design priorities)(\r?\n)([\s\S]*)$/i);
+    if(!match)continue;
+    const label=node('span','cms-section-accent',match[1]);label.style.color='var(--accent,#e8c547)';
+    p.replaceChildren(label,document.createTextNode(match[2]+match[3]));
+   }
+  }
   el.append(content);
   if(Array.isArray(s.choices)&&s.choices.length){const grid=node('div','cms-choice-grid');for(const choice of s.choices){
    const resource=project.id==='parlor-case-study'&&choice.target==='parlor-design-system';

@@ -12,14 +12,14 @@ window.PortfolioCMS=(()=>{
   if(field.attr==='data-src'&&el.tagName==='IFRAME')el.src=src;
   if(el.tagName==='SOURCE')el.parentElement?.load();
  }
- function applyFields(root,base,fields,media){
+ function applyFields(root,base,fields,media,onRemove){
   const used=new Set();
   for(const f of base){
    const candidates=[...root.querySelectorAll(f.tag)];
    const el=candidates.find(el=>!used.has(el)&&(f.kind==='media'?el.getAttribute(f.attr)===f.value:clean(el.textContent)===clean(f.value)));
    if(!el)continue;used.add(el);
    const edit=fields.find(x=>x.id===f.id);if(!edit||edit.value===f.value)continue;
-   if(f.kind==='media')setMedia(el,edit,media);
+   if(f.kind==='media'){if(edit.value===''&&onRemove)onRemove(el,f);else setMedia(el,edit,media);}
    else{el.textContent=edit.value;el.style.whiteSpace='pre-line';}
   }
  }

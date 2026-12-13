@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="645" viewBox="0 0 1280 645" role="img" aria-labelledby="title description">
+  <title id="title">From discovery to membership</title>
+  <desc id="description">Discover content, create an account, verify identity, explore membership, choose a paid plan, and enable entitlements.</desc>
+  <style>
+    text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#f5f0e8}
+    .eyebrow{font-size:19px;font-weight:700;fill:#e6c64d}
+    .heading{font-size:39px;font-weight:700}
+    .subtitle{font-size:20px;fill:#bdb6aa}
+    .number{font-size:16px;font-weight:700;fill:#e6c64d}
+    .step{font-size:25px;font-weight:700;text-anchor:middle}
+    .detail{font-size:19px;fill:#bdb6aa;text-anchor:middle}
+    .card{fill:#1b1a17;stroke:#625735;stroke-width:2}
+    .last{fill:#282518;stroke:#e6c64d;stroke-width:2}
+    .arrow{fill:none;stroke:#e6c64d;stroke-width:3;marker-end:url(#arrowhead)}
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#e6c64d"/></marker>
+  </defs>
+  <rect width="1280" height="645" fill="#141414"/>
+  <rect width="1280" height="6" fill="#e6c64d"/>
+  <text class="eyebrow" x="48" y="49">READER EXPERIENCE / 01</text>
+  <text class="heading" x="48" y="101">From discovery to membership</text>
+  <text class="subtitle" x="48" y="136">Account identity, consent and content access are connected.</text>
+  <g>
+    <rect class="card" x="49" y="195" width="371" height="157" rx="11"/>
+    <text class="number" x="63" y="221">01</text>
+    <text class="step" x="235" y="258">Discover content</text>
+    <text class="detail" x="235" y="291">Article, issue or event</text>
+    <rect class="card" x="455" y="195" width="371" height="157" rx="11"/>
+    <text class="number" x="470" y="221">02</text>
+    <text class="step" x="641" y="258">Create account</text>
+    <text class="detail" x="641" y="291">Email or Google sign-in</text>
+    <rect class="card" x="861" y="195" width="371" height="157" rx="11"/>
+    <text class="number" x="876" y="221">03</text>
+    <text class="step" x="1047" y="258">Verify identity</text>
+    <text class="detail" x="1047" y="291">Email confirmation when required</text>
+    <rect class="card" x="861" y="439" width="371" height="158" rx="11"/>
+    <text class="number" x="876" y="465">04</text>
+    <text class="step" x="1047" y="502">Explore membership</text>
+    <text class="detail" x="1047" y="535">Free account and portal access</text>
+    <rect class="card" x="455" y="439" width="371" height="158" rx="11"/>
+    <text class="number" x="470" y="465">05</text>
+    <text class="step" x="641" y="502">Choose paid plan</text>
+    <text class="detail" x="641" y="535">Reader’s Circle and checkout</text>
+    <rect class="last" x="49" y="439" width="371" height="158" rx="11"/>
+    <text class="number" x="63" y="465">06</text>
+    <text class="step" x="235" y="502">Enable entitlements</text>
+    <text class="detail" x="235" y="535">Payment event and access status</text>
+  </g>
+  <path class="arrow" d="M420 274H446"/>
+  <path class="arrow" d="M826 274H852"/>
+  <path class="arrow" d="M1047 352V429"/>
+  <path class="arrow" d="M861 518H835"/>
+  <path class="arrow" d="M455 518H429"/>
+</svg>

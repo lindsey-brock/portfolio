@@ -84,7 +84,7 @@
   if(Array.isArray(s.choices)){
    fields.append(n('small','','Choice cards link to a target slide. Slides with the same chapter name become an independent case study.'));
    s.choices.forEach((choice,j)=>{const card=n('div','block');card.append(n('small','','CASE STUDY CARD '+(j+1)),field('Eyebrow',choice.eyebrow,v=>choice.eyebrow=v),field('Title',choice.title,v=>choice.title=v),field('Description',choice.description,v=>choice.description=v,'textarea'));
-    card.append(select('Target slide',choice.target,[['','Choose target slide'],...p.slides.filter(other=>other.id!==s.id).map(other=>[other.id,(other.chapter?other.chapter+' · ':'')+(other.label||other.title||other.id)])],v=>choice.target=v));
+    card.append(select('Target slide',choice.target,[['','Choose target slide'],...(p.id==='parlor-case-study'?[['parlor-design-system','Design system explorer (full-screen modal)']]:[]),...p.slides.filter(other=>other.id!==s.id).map(other=>[other.id,(other.chapter?other.chapter+' · ':'')+(other.label||other.title||other.id)])],v=>choice.target=v));
     card.append(mediaField('Card image',choice,'image','image'));
     card.append(button('Remove case study card',()=>{s.choices.splice(j,1);change();reopen(i)},'danger'));fields.append(card);
    });const add=button('+ Add case study card',()=>{s.choices.push({title:'New case study',eyebrow:'',description:'',image:'',target:''});change();reopen(i)},'primary');add.disabled=s.choices.length>=12;fields.append(add);
@@ -106,3 +106,4 @@
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
  load().catch(err=>{if(!err.message.includes('Sign in first'))notice(err.message,true)});
 })();
+

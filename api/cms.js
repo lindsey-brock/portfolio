@@ -12,9 +12,10 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
-  const slides=upgradeParlorMembers(evidence,template.slides);
+  const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
+  const slides=upgradeParlorDesignSystem(members,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -69,6 +70,10 @@ function upgradeParlorMembers(slides,defaults){
   }else result.push(s);
  }
  return result;
+}
+function upgradeParlorDesignSystem(slides,defaults){
+ const choice=defaults.find(s=>s.id==='parlor-hub').choices.find(c=>c.target==='parlor-design-system');
+ return slides.map(s=>s.id==='parlor-hub'&&Array.isArray(s.choices)&&!s.choices.some(c=>c.target===choice.target)?{...s,choices:[...s.choices,choice]}:s);
 }
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){
@@ -157,3 +162,4 @@ module.exports=async(req,res)=>{
   return json(res,404,{error:'Not found.'});
  }catch(error){return json(res,error.status||500,{error:error.status?error.message:'CMS request failed.'});}
 };
+

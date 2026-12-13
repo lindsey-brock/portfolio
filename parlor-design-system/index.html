@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The Parlor Magazine design system — production-informed component documentation and interactive examples.">
+<title>The Parlor · Design System — Lindsey Brock Morales</title>
+<link rel="stylesheet" href="./explorer.css">
+<script defer src="./explorer.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to component</a>
+<header class="top"><a class="identity" href="/parlor-case-study/"><span>LBM<span class="gold">.</span></span><span class="identity-divider"></span><span>The Parlor <small>DESIGN SYSTEM</small></span></a><div class="top-actions"><span class="status-dot">Production-informed</span><a class="back" href="/parlor-case-study/">← Case study</a></div></header>
+<div class="workspace">
+<aside class="sidebar" aria-label="Design system navigation">
+<div class="side-intro"><p class="eyebrow">SYSTEM DOCUMENTATION</p><h1>The Parlor</h1><p>Reader experience & publishing operations</p></div>
+<label class="search-label" for="search">Find a pattern</label><input id="search" type="search" placeholder="Search components…">
+<nav id="nav"></nav><p class="side-footer">PORTFOLIO EDITION<br>Interactive demonstrations use fictional content and do not connect to production services.</p>
+</aside>
+<main id="content" tabindex="-1">
+<div class="crumb" id="crumb"></div>
+<div class="page-title"><div><p class="eyebrow" id="eyebrow"></p><h2 id="title"></h2><p id="intro"></p></div><span class="pill documented" id="evidence-label">SOURCE-OBSERVED</span></div>
+<section class="explorer" aria-label="Interactive demonstration">
+<div class="explorer-bar"><div class="tabs" aria-label="Display context"><button data-theme="reader" aria-pressed="true">Reader / portal</button><button data-theme="admin" aria-pressed="false">Admin / CMS</button></div><div class="viewport" aria-label="Preview width"><button data-width="desktop" title="Desktop preview" aria-pressed="true">▱ <span>Desktop</span></button><button data-width="mobile" title="Mobile preview" aria-pressed="false">▯ <span>Mobile</span></button></div></div>
+<div class="canvas"><div class="preview" id="preview"></div></div>
+<div class="statebar"><div><p class="eyebrow">INTERACTIVE STATES</p><p id="state-help">Select a state to inspect the component.</p></div><div id="states" class="state-list" aria-label="Available states"></div><button id="reset" class="reset">Reset ↺</button></div>
+</section>
+<section class="guidance"><div><p class="eyebrow">DESIGN INTENT</p><h3 id="intent-title"></h3><p id="intent"></p></div><div><p class="eyebrow">IMPLEMENTATION & ACCESSIBILITY</p><div id="notes"></div></div></section>
+<section class="source-card"><div><p class="eyebrow">EVIDENCE & OWNERSHIP</p><h3 id="source-title"></h3><p id="source"></p></div><div id="source-meta"></div></section>
+<section class="gov-note"><p class="eyebrow">DESIGN SYSTEM MATURITY</p><p>Documented from the live product's implementation. This explorer is a portfolio-safe interactive reconstruction, not an exported production component package. Proposed standardization is identified separately from observed behaviors.</p></section>
+</main>
+</div>
+<div id="demo-layer"></div>
+<footer>THE PARLOR MAGAZINE · PRODUCT ENGINEERING & CREATIVE DIRECTION <span>Concept → implementation → iteration</span></footer>
+</body>
+</html>

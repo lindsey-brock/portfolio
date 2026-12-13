@@ -1,0 +1,17 @@
+// DOM contract test for the static design-system explorer. No production requests.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+function el(tag='div'){return{tagName:tag.toUpperCase(),children:[],dataset:{},attributes:{},innerHTML:'',textContent:'',value:'',className:'',classList:{toggle(){},add(){}},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,v){this[k]=v},focus(){this.focused=true},querySelector(){return null},closest(){return this}}}
+const ids=['search','nav','content','crumb','eyebrow','title','intro','evidence-label','intent-title','intent','notes','source-title','source','source-meta','preview','states','state-help','reset','demo-layer'];const map=Object.fromEntries(ids.map(id=>[id,el()]));const listeners={};
+const themes=['reader','admin'].map(t=>Object.assign(el('button'),{dataset:{theme:t}})),widths=['desktop','mobile'].map(t=>Object.assign(el('button'),{dataset:{width:t}}));
+const doc={getElementById:id=>map[id]||null,createElement:el,querySelectorAll:s=>s==='[data-theme]'?themes:widths,querySelector:()=>null,addEventListener:(k,v)=>listeners[k]=v,body:el()};const context={document:doc,window:{parent:null},location:{search:'',origin:'http://test'},URLSearchParams,clearTimeout(){},setTimeout:fn=>{fn();return 1},console};context.window.parent=context.window;
+vm.runInNewContext(fs.readFileSync('parlor-design-system/explorer.js','utf8'),context);
+const click=dataset=>listeners.click({target:Object.assign(el('button'),{dataset})});
+const all=map.nav.children.flatMap(g=>g.children.filter(x=>x.dataset.id).map(x=>x.dataset.id));assert.equal(all.length,16);
+for(const id of all){click({id});assert.ok(map.title.textContent);assert.ok(map.preview.innerHTML.length>25,id);for(const st of map.states.children.map(x=>x.dataset.state)){click({state:st});assert.ok(map.preview.innerHTML.length>25,id+' '+st)}}
+click({id:'buttons'});click({state:'Error'});assert.match(map.preview.innerHTML,/role="alert"/);click({state:'Loading'});assert.match(map.preview.innerHTML,/disabled/);click({action:'save'});assert.match(map.preview.innerHTML,/Saved/);
+click({id:'events'});click({action:'event-register'});assert.match(map.preview.innerHTML,/registered to attend/);click({state:'Waitlist'});assert.match(map.preview.innerHTML,/waitlist/);
+click({id:'media'});click({action:'asset',asset:'4'});assert.match(map.preview.innerHTML,/data-asset="4"[^>]*aria-pressed="true"/);click({action:'folder',folder:'Authors'});assert.match(map.preview.innerHTML,/data-folder="Authors" aria-pressed="true"/);
+click({id:'colors'});click({theme:'admin'});assert.match(map.preview.innerHTML,/#f2b8c6/);click({width:'mobile'});assert.match(map.preview.className,/mobile/);click({id:'governance'});assert.equal(map['evidence-label'].textContent,'PROPOSED GOVERNANCE');
+map.search.value='authentication';map.search.input();assert.ok(map.nav.children.length);assert.ok(map.nav.children.flatMap(x=>x.children).some(x=>x.dataset.id==='auth'));
+assert.match(fs.readFileSync('cms/shared.js','utf8'),/dialog.showModal\(\)/);assert.match(fs.readFileSync('cms/admin.js','utf8'),/Design system explorer \(full-screen modal\)/);
+console.log('PASS: 16 design-system sections, state previews, simulated action transitions, media selection, context and width switching, search, and modal integration');

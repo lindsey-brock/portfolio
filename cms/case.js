@@ -46,7 +46,19 @@
 .cms-choice-title{font:500 clamp(20px,2vw,30px)/1.2 'DM Sans',sans-serif}
 .cms-choice-description{font:14px/1.5 'DM Sans',sans-serif;color:#b5aea0}
 .cms-choice-link{font:600 13px/1.4 'DM Sans',sans-serif;color:#e8c547;margin-top:auto}
+.cms-design-choice{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;text-decoration:none;border-color:#9c8240;gap:clamp(18px,3vw,40px)}
+.cms-design-choice .cms-media{max-height:210px;object-fit:contain}
+.cms-design-choice-copy{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cms-design-dialog{padding:0;border:1px solid #61533a;border-radius:10px;background:#101010;color:#f5f0e8;width:min(97vw,1700px);height:94vh;max-width:none;max-height:none;overflow:hidden}
+.cms-design-dialog[open]{display:flex;flex-direction:column}
+.cms-design-dialog::backdrop{background:rgba(0,0,0,.86)}
+.cms-design-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#191919;border-bottom:1px solid #494239;font:600 14px/1.4 'DM Sans',sans-serif}
+.cms-design-actions{display:flex;gap:10px;align-items:center}
+.cms-design-actions a,.cms-design-actions button{background:transparent;color:#e8c547;text-decoration:none;border:1px solid #67583d;padding:7px 12px;font:500 12px/1.4 'DM Sans',sans-serif;cursor:pointer;border-radius:3px;white-space:nowrap}
+.cms-design-frame{width:100%;flex:1;min-height:0;border:0;background:#101010}
+@media(max-width:760px){.cms-design-choice{grid-template-columns:1fr}.cms-design-dialog{width:100vw;height:100dvh;border-radius:0}.cms-design-header{padding:10px 8px;font-size:12px}.cms-design-actions{gap:5px}.cms-design-actions a,.cms-design-actions button{font-size:10px;padding:6px}}
 .cms-chapter-back{align-self:flex-start;background:transparent;border:1px solid #665638;color:#e8c547;font:500 12px/1.4 'DM Sans',sans-serif;padding:8px 12px;margin-bottom:16px;cursor:pointer}
 @media(max-width:760px){.cms-study-split,.cms-study-grid,.cms-choice-grid{grid-template-columns:minmax(0,1fr)}.cms-choice-card{padding:12px}.cms-study-heading{font-size:clamp(30px,8vw,50px)!important}}
 `;document.head.append(style);
 })().catch(console.error);
+

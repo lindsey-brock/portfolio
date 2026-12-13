@@ -12,13 +12,14 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4,5,6].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5,6,7].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
   const journeys=current.parlorCaseStudyVersion<5?upgradeReaderJourneys(designed,template.slides):designed;
   const cta=current.parlorCaseStudyVersion<6?upgradeArticleCTA(journeys,template.slides):journeys;
-  const slides=removeRedundantAdminArchitecture(cta,template.slides);
+  const architecture=current.parlorCaseStudyVersion<7?removeRedundantAdminArchitecture(cta,template.slides):cta;
+  const slides=updateMembershipStates(architecture,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -114,6 +115,11 @@ function removeRedundantAdminArchitecture(slides,defaults){
   if(s.id==='admin-architecture'&&!s.blocks.some(b=>b.type==='image'&&b.value===diagram))return {...s,blocks:[...s.blocks,evidence]};
   return s;
  });
+}
+function updateMembershipStates(slides,defaults){
+ const previous="Interaction states: existing accounts, email confirmation, duplicate identities, failed payment and cancellation. These are design considerations, not claimed measured outcomes.";
+ const replacement=defaults.find(s=>s.id==='reader-membership').blocks.find(b=>b.type==='text'&&b.value.startsWith('The membership journey accounts for'));
+ return slides.map(s=>s.id==='reader-membership'?{...s,blocks:s.blocks.map(b=>b.type==='text'&&b.value===previous?{...b,value:replacement.value}:b)}:s);
 }
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){

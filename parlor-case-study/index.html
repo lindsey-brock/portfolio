@@ -934,7 +934,7 @@ chevLeft.addEventListener('click',()=>goTo(current-1));
 
 /* Keyboard */
 document.addEventListener('keydown',e=>{
-  if(document.querySelector('.cms-design-dialog[open]'))return;
+  if(document.querySelector('.cms-design-dialog[open],.cms-image-zoom[open]'))return;
   if(e.key==='ArrowRight'||e.key==='ArrowDown') goTo(current+1);
   if(e.key==='ArrowLeft'||e.key==='ArrowUp') goTo(current-1);
 });
@@ -947,7 +947,7 @@ document.addEventListener('touchstart',e=>{
   touchStartY=e.touches[0].clientY;
 },{passive:true});
 document.addEventListener('touchend',e=>{
-  if(document.querySelector('.cms-design-dialog[open]'))return;
+  if(document.querySelector('.cms-design-dialog[open],.cms-image-zoom[open]'))return;
   const dx=e.changedTouches[0].clientX-touchStartX;
   const dy=e.changedTouches[0].clientY-touchStartY;
   if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>40){
@@ -979,3 +979,4 @@ window.cmsRefreshSlides=()=>{slides=track.querySelectorAll('.slide');total=slide
 <script src="/cms/shared.js"></script><script src="/cms/case.js"></script>
 </body>
 </html>
+

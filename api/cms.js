@@ -12,10 +12,11 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
-  const slides=upgradeParlorDesignSystem(members,template.slides);
+  const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
+  const slides=upgradeReaderJourneys(designed,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -75,6 +76,24 @@ function upgradeParlorDesignSystem(slides,defaults){
  const choice=defaults.find(s=>s.id==='parlor-hub').choices.find(c=>c.target==='parlor-design-system');
  return slides.map(s=>s.id==='parlor-hub'&&Array.isArray(s.choices)&&!s.choices.some(c=>c.target===choice.target)?{...s,choices:[...s.choices,choice]}:s);
 }
+// Preserve customized text and media while upgrading the stock journey evidence.
+function upgradeReaderJourneys(slides,defaults){
+ const prior={"reader-signup":{"title":"MAKE THE FIRST STEP CLEAR","blocks":[{"type":"text","value":"The sign-up interface supports email/password and Google authentication. The explanatory notice sets expectations about free membership and newsletter enrollment, with an explicit choice to unsubscribe without losing membership.","caption":""},{"type":"text","value":"Design decision: preserve the return destination when an authentication step is triggered by another task, such as event registration.","caption":""},{"type":"image","value":"/cms/assets/parlor/signup.webp","caption":"Actual account registration screen"}]},"reader-plans":{"title":"A CLEAR MEMBERSHIP OFFER","blocks":[{"type":"text","value":"The Reader’s Circle plan communicates full digital access and benefits before payment. The design separates free account creation from paid membership, so users understand what they are choosing.","caption":""},{"type":"text","value":"System considerations: subscription plan selection, checkout, payment webhooks, access entitlements and account-level recovery.","caption":""},{"type":"image","value":"/cms/assets/parlor/plans.webp","caption":"Actual membership plan page"},{"type":"image","value":"","caption":"Checkout and post-payment confirmation"}]}};
+ return slides.map(s=>{
+  const old=prior[s.id],next=defaults.find(x=>x.id===s.id);if(!old||!next)return s;
+  const entrance=next.blocks[2],destination=next.blocks[3],end=next.blocks[4];
+  let blocks=s.blocks.map(b=>{
+   const index=old.blocks.findIndex(x=>x.type===b.type&&x.value===b.value&&x.caption===b.caption);
+   if(index===0||index===1)return next.blocks[index];
+   if(index===2)return destination;
+   if(index===3&&!b.value)return end;
+   return b;
+  });
+  if(!blocks.some(b=>b.caption===entrance.caption||(entrance.value&&b.value===entrance.value))){const i=blocks.findIndex(b=>b.type!=='text');blocks.splice(i<0?blocks.length:i,0,entrance)}
+  if(!blocks.some(b=>b.caption===end.caption)&&!blocks.some(b=>b.caption===old.blocks[3]?.caption)&&s.id==='reader-signup')blocks.push(end);
+  return {...s,title:s.title===old.title?next.title:s.title,layout:s.layout==='split'?next.layout:s.layout,blocks};
+ });
+}
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){
  const r=await fetch(e.url+route,{method,headers:{apikey:token===e.key?e.key:e.anon,Authorization:'Bearer '+token,'Content-Type':'application/json',...headers},body:body===undefined?undefined:JSON.stringify(body)});
@@ -104,7 +123,7 @@ function validate(projects){
   if(p.coverItems!==undefined&&(!Array.isArray(p.coverItems)||p.coverItems.length>24||!['grid','stack'].includes(p.coverArrangement)||p.coverItems.some(m=>!m||!['image','video','embed','desktop-mockup','mobile-mockup'].includes(m.type)||!mediaUrl(m.value)||typeof m.label!=='string'||m.label.length>500||!['contain','cover'].includes(m.fit)||!['auto','wide','square','portrait'].includes(m.ratio)||(m.previewUrl!==undefined&&!mediaUrl(m.previewUrl)))))throw fail(400,'Invalid cover media.');
   for(const s of p.slides){
    if(s?.chapter!==undefined&&(typeof s.chapter!=='string'||s.chapter.length>80))throw fail(400,'Invalid case study chapter.');
-   if(s?.layout!==undefined&&!['stack','split','grid'].includes(s.layout))throw fail(400,'Invalid slide layout.');
+   if(s?.layout!==undefined&&!['stack','split','grid','flow'].includes(s.layout))throw fail(400,'Invalid slide layout.');
    if(s?.choices!==undefined&&(!Array.isArray(s.choices)||s.choices.length>12||s.choices.some(c=>!c||!mediaUrl(c.image)||typeof c.target!=='string'||typeof c.title!=='string'||typeof c.eyebrow!=='string'||typeof c.description!=='string'||c.title.length>200||c.description.length>1000||c.eyebrow.length>200)))throw fail(400,'Invalid case study choices.');
    if(!s||!Array.isArray(s.fields)||!Array.isArray(s.blocks)||s.blocks.length>50||s.fields.some(f=>typeof f.value!=='string'||(f.kind==='media'&&!mediaUrl(f.value)))||s.blocks.some(b=>!['text','image','video','embed'].includes(b.type)||typeof b.value!=='string'||(b.type!=='text'&&!mediaUrl(b.value))))throw fail(400,'Invalid slide.');
   }
@@ -162,4 +181,5 @@ module.exports=async(req,res)=>{
   return json(res,404,{error:'Not found.'});
  }catch(error){return json(res,error.status||500,{error:error.status?error.message:'CMS request failed.'});}
 };
+
 

@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "description": "An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.",
   "tech": "Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify",
   "tags": [
@@ -113,24 +113,35 @@
       "id": "reader-signup",
       "chapter": "reader",
       "label": "03 · Identity & consent",
-      "title": "MAKE THE FIRST STEP CLEAR",
-      "layout": "split",
+      "title": "FROM ARTICLE TO FREE ACCOUNT",
+      "layout": "flow",
       "fields": [],
       "blocks": [
         {
           "type": "text",
-          "value": "The sign-up interface supports email/password and Google authentication. The explanatory notice sets expectations about free membership and newsletter enrollment, with an explicit choice to unsubscribe without losing membership.",
+          "value": "A reader discovers an article and encounters the “Subscribe to Keep Reading” gate. Entering an email identifies a new reader and routes them to free account creation; existing subscribers can sign in.",
           "caption": ""
         },
         {
           "type": "text",
-          "value": "Design decision: preserve the return destination when an authentication step is triggered by another task, such as event registration.",
+          "value": "The registration page explains newsletter enrollment and supports email/password or Google. The article return destination is preserved so authentication serves the original reading task.",
           "caption": ""
         },
         {
           "type": "image",
-          "value": "/cms/assets/parlor/signup.webp",
-          "caption": "Actual account registration screen"
+          "value": "/cms/assets/parlor/article-free-gate.webp",
+          "caption": "Article gate · enter email or sign in"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/signup-form-detail.webp",
+          "caption": "New reader · create a free account"
+        },
+        {
+          "type": "image",
+          "value": "",
+          "caption": "Continue reading",
+          "placeholder": "Complete email verification when required (or authenticate with Google), and return to the original article. Subsequent screen not pictured."
         }
       ]
     },
@@ -138,30 +149,36 @@
       "id": "reader-plans",
       "chapter": "reader",
       "label": "04 · Conversion",
-      "title": "A CLEAR MEMBERSHIP OFFER",
-      "layout": "split",
+      "title": "FROM READING TO PAID MEMBERSHIP",
+      "layout": "flow",
       "fields": [],
       "blocks": [
         {
           "type": "text",
-          "value": "The Reader’s Circle plan communicates full digital access and benefits before payment. The design separates free account creation from paid membership, so users understand what they are choosing.",
+          "value": "An embedded invitation appears within an article, after the reader has engaged with the content. The “Become a paid subscriber” action leads to the Reader’s Circle membership offer.",
           "caption": ""
         },
         {
           "type": "text",
-          "value": "System considerations: subscription plan selection, checkout, payment webhooks, access entitlements and account-level recovery.",
+          "value": "The plan page clarifies the price and digital access benefits before payment, separating a free account from paid membership. Checkout and payment events then determine account entitlements.",
           "caption": ""
         },
         {
           "type": "image",
-          "value": "/cms/assets/parlor/plans.webp",
-          "caption": "Actual membership plan page"
+          "value": "",
+          "caption": "In-article CTA · become a paid subscriber",
+          "placeholder": "The “Become a paid subscriber” invitation links from the article to Reader’s Circle. Screenshot not pictured."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/membership-offer-detail.webp",
+          "caption": "Reader’s Circle · membership offer (top of plan card)"
         },
         {
           "type": "image",
           "value": "",
-          "caption": "Checkout and post-payment confirmation",
-          "placeholder": "Authorized test-mode checkout and confirmation screenshot needed; no payment should be made for this case study."
+          "caption": "Checkout & confirmation",
+          "placeholder": "Continue to payment and account entitlement. Checkout and post-payment screens not pictured; no purchase was made."
         }
       ]
     },

@@ -126,6 +126,35 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
    }
   }
  }
+ function zoomFlowImage(src,caption,trigger){
+  const dialog=node('dialog','cms-image-zoom');if(typeof dialog.showModal!=='function'){window.open(src,'_blank','noopener');return}
+  dialog.setAttribute('aria-label',caption||'Expanded screenshot');
+  const header=node('div','cms-image-zoom-header'),title=node('strong','',caption||'Screenshot'),actions=node('div','cms-image-zoom-actions');
+  const minus=node('button','','−'),plus=node('button','','+'),reset=node('button','','Fit'),close=node('button','','× Close'),readout=node('span','','100%');
+  minus.setAttribute('aria-label','Zoom out');plus.setAttribute('aria-label','Zoom in');reset.setAttribute('aria-label','Fit screenshot');readout.setAttribute('aria-live','polite');
+  for(const b of [minus,plus,reset,close])b.type='button';
+  actions.append(minus,readout,plus,reset,close);header.append(title,actions);
+  const stage=node('div','cms-image-zoom-stage'),wrap=node('div','cms-image-zoom-wrap'),img=node('img','cms-image-expanded');img.alt=caption||'Screenshot';wrap.append(img);stage.append(wrap);dialog.append(header,stage);
+  let scale=1;function apply(){if(!img.naturalWidth)return;const fit=Math.min(img.naturalWidth,Math.max(1,stage.clientWidth-32),Math.max(1,stage.clientHeight-32)*img.naturalWidth/img.naturalHeight);img.style.width=Math.round(fit*scale)+'px';readout.textContent=Math.round(scale*100)+'%';minus.disabled=scale<=1;plus.disabled=scale>=4;}
+  minus.addEventListener('click',()=>{scale=Math.max(1,scale-.5);apply()});plus.addEventListener('click',()=>{scale=Math.min(4,scale+.5);apply()});reset.addEventListener('click',()=>{scale=1;apply();stage.scrollTop=stage.scrollLeft=0});close.addEventListener('click',()=>dialog.close());img.addEventListener('load',apply);
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>{window.removeEventListener('resize',apply);dialog.remove();trigger.focus()},{once:true});
+  document.body.append(dialog);dialog.showModal();img.src=src;window.addEventListener('resize',apply);if(img.complete)apply();close.focus();
+ }
+ function flowBlocks(content,items,media){
+  const copy=node('div','cms-flow-copy');blocks(copy,items.filter(b=>b.type==='text'),media);content.append(copy);
+  const steps=node('ol','cms-flow-chart');steps.setAttribute('aria-label','User journey steps');
+  for(const b of items.filter(b=>b.type!=='text'&&(b.value||b.placeholder))){
+   const visual=mediaElement(b.type,b.value,media,b.caption),step=node('li','cms-flow-step'+(!visual&&b.placeholder?' cms-flow-note':''));
+   step.append(node('span','cms-flow-step-number',String(steps.children.length+1).padStart(2,'0')),node('h3','cms-flow-step-title',b.caption||'Step'));
+   if(visual&&b.type==='image'){
+    const zoom=node('button','cms-flow-zoom');zoom.type='button';zoom.setAttribute('aria-label','Enlarge '+(b.caption||'screenshot'));zoom.append(visual,node('span','cms-flow-zoom-label','⌕ View screenshot'));
+    zoom.addEventListener('click',()=>zoomFlowImage(visual.src,b.caption,zoom));step.append(zoom);
+   }else if(visual)step.append(visual);
+   else step.append(node('p','cms-flow-step-note',b.placeholder));
+   steps.append(step);
+  }
+  content.append(steps);
+ }
  function openDesignSystem(trigger){
   const dialog=node('dialog','cms-design-dialog'),header=node('div','cms-design-header'),title=node('strong','','The Parlor · Design System'),actions=node('div','cms-design-actions');
   if(typeof dialog.showModal!=='function'){location.href='/parlor-design-system/';return}
@@ -149,7 +178,7 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   let content=node('div','cms-blocks'+(s.layout?' cms-study-content cms-study-'+s.layout:''));
   if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
    const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media);content.append(copy,visual);
-  }else blocks(content,s.blocks,media);
+  }else if(s.layout==='flow')flowBlocks(content,s.blocks,media);else blocks(content,s.blocks,media);
   if(project.id==='parlor-case-study'&&s.id==='parlor-hub'){
    for(const p of content.querySelectorAll('p.body-text')){
     const value=p.textContent;
@@ -177,4 +206,5 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
  }
  return {get,seed,node,url,projectLink,applyFields,coverItems,isMockup,deviceMockup,openDevicePreview,mediaElement,blocks,slide};
 })();
+
 

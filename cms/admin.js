@@ -79,7 +79,7 @@
  fields.append(field('Editor label',s.label,v=>{s.label=v;title.textContent=String(i+1).padStart(2,'0')+' — '+v}));if(!Number.isInteger(s.legacyIndex)){
   fields.append(field('Slide heading',s.title,v=>s.title=v));
   fields.append(field('Case study chapter (optional; same name groups slides)',s.chapter||'',v=>s.chapter=v));
-  fields.append(select('Slide layout',s.layout||'stack',[['stack','Stacked content'],['split','Text left / visuals right'],['grid','Media gallery']],v=>{s.layout=v}));
+  fields.append(select('Slide layout',s.layout||'stack',[['stack','Stacked content'],['split','Text left / visuals right'],['grid','Media gallery'],['flow','Numbered flowchart · zoomable screens']],v=>{s.layout=v}));
   fields.append(select('Slide type',Array.isArray(s.choices)?'chooser':'content',[['content','Content slide'],['chooser','Case study chooser']],v=>{if(v==='chooser')s.choices=s.choices||[];else delete s.choices;change();reopen(i)}));
   if(Array.isArray(s.choices)){
    fields.append(n('small','','Choice cards link to a target slide. Slides with the same chapter name become an independent case study.'));
@@ -106,4 +106,5 @@
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
  load().catch(err=>{if(!err.message.includes('Sign in first'))notice(err.message,true)});
 })();
+
 

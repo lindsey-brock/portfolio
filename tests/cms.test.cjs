@@ -1,0 +1,42 @@
+const assert=require('node:assert/strict');
+const api=require('../api/cms.js');
+const seed=require('../cms/seed.json');
+let row=null;
+const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json'}});
+global.fetch=async (url,o={})=>{
+ const u=new URL(url),method=o.method||'GET',body=o.body&&JSON.parse(o.body);
+ if(u.pathname==='/auth/v1/token')return body.password==='test-password'?json({access_token:'fake-test-token',expires_in:3600}):json({},401);
+ if(u.pathname==='/auth/v1/user')return o.headers.Authorization==='Bearer fake-test-token'?json({email:'admin@example.test'}):json({},401);
+ if(u.pathname==='/rest/v1/portfolio_cms'){
+  if(method==='GET')return json(row?[row]:[]);
+  if(method==='POST'){if(row)return json({},409);row=body;return json({});}
+  if(method==='PATCH'){if(Number(u.searchParams.get('revision').split('.')[1])!==row.revision)return json([]);row={...row,...body};return json([row]);}
+ }
+ if(u.pathname.startsWith('/storage/v1/object/upload/sign'))return json({url:'/object/upload/sign/portfolio-media/a.png?token=test'});
+ if(u.pathname.startsWith('/storage/v1/object/sign'))return json(body.paths.map(path=>({path,signedURL:'/object/sign/portfolio-media/'+path+'?token=test'})));
+ throw Error('Unexpected request '+url);
+};
+async function call(action,method='GET',body,cookie='',origin='https://portfolio.example.test'){
+ let result;const req={url:'/api/cms?action='+action,method,body,headers:{host:'portfolio.example.test',origin,cookie}};
+ const res={headers:{},setHeader(k,v){this.headers[k]=v},end(s){result=JSON.parse(s)}};
+ await api(req,res);return {status:res.statusCode,data:result,headers:res.headers};
+}
+(async()=>{
+ for(const k of ['SUPABASE_URL','SUPABASE_ANON_KEY','SUPABASE_SERVICE_ROLE_KEY','CMS_ADMIN_EMAIL'])delete process.env[k];
+ let r=await call('public');assert.equal(r.status,200);assert.equal(r.data.projects.length,seed.length);
+ assert.equal((await call('admin')).status,503);
+ Object.assign(process.env,{SUPABASE_URL:'https://mock.example.test',SUPABASE_ANON_KEY:'test-anon',SUPABASE_SERVICE_ROLE_KEY:'test-service',CMS_ADMIN_EMAIL:'admin@example.test'});
+ assert.equal((await call('admin')).status,401);
+ r=await call('login','POST',{email:'admin@example.test',password:'test-password'});assert.equal(r.status,200);assert.match(r.headers['Set-Cookie'],/HttpOnly; Secure; SameSite=Strict/);
+ const ck='portfolio_session=fake-test-token';
+ r=await call('admin','GET',undefined,ck);assert.equal(r.data.projects.length,6);
+ const p=r.data.projects;p[0].status='hidden';p[1].title='Edited';p[1].cover={type:'image',url:'storage:abc.png'};
+ assert.equal((await call('admin','PUT',{projects:p,revision:0},ck,'https://evil.example.test')).status,403);
+ assert.equal((await call('admin','PUT',{projects:p,revision:0})).status,401);
+ r=await call('admin','PUT',{projects:p,revision:0},ck);assert.equal(r.status,200);assert.equal(r.data.revision,1);
+ r=await call('public');assert.equal(r.data.projects.length,5);assert.equal(r.data.projects[0].title,'Edited');assert.ok(r.data.media['storage:abc.png']);
+ assert.equal((await call('admin','PUT',{projects:p,revision:0},ck)).status,409);
+ assert.equal((await call('upload','POST',{type:'application/octet-stream',size:100},ck)).status,400);
+ assert.equal((await call('upload','POST',{type:'image/png',size:100},ck)).status,200);
+ console.log('CMS regression tests passed (mock Supabase).');
+})().catch(e=>{console.error(e);process.exitCode=1});

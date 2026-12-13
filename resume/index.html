@@ -255,6 +255,9 @@ nav{
 }
 .skill-name{font-size:12px;font-weight:500;color:var(--text);}
 .skill-tag{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);}
+.skills-pills-section .skill-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:10px;align-items:center}
+.skills-pills-section .skill-name,.skills-pills-section .skill-tag{min-width:0;overflow-wrap:anywhere}
+.skills-pills-section .skill-tag{text-align:right;white-space:normal;line-height:1.5}
 
 .lang-item{
   padding:10px 0;
@@ -564,7 +567,7 @@ nav{
     <h1 class="header-name">LINDSEY<br>BROCK<br><span>MORALES</span></h1>
   </div>
   <div class="header-right">
-    <p class="header-summary">Multilingual editorial designer, data journalist, and civic technologist working at the intersection of politics, science, and community — making complex information impossible to ignore.</p>
+    <p class="header-summary">Multilingual product engineer and creative director bridging product strategy, design, and engineering. I build digital products that make complex systems more accessible, intuitive and human.</p>
     <div class="header-contact">
       <a href="mailto:lindsey.brock2201@gmail.com" class="contact-item">✉ <span>lindsey.brock2201@gmail.com</span></a>
       <a href="https://www.linkedin.com/in/lindsey-brock-morales" class="contact-item" target="_blank">↗ <span>linkedin.com/in/lindsey-brock-morales</span></a>
@@ -596,14 +599,13 @@ nav{
 
     <div class="sidebar-section skills-pills-section" data-sidebar-tab="skills">
       <div class="sidebar-heading">SKILLS</div>
-      <div class="skill-item"><span class="skill-name">Editorial & UX Design</span><span class="skill-tag">Core</span></div>
-      <div class="skill-item"><span class="skill-name">Data Visualization</span><span class="skill-tag">D3 · Leaflet</span></div>
-      <div class="skill-item"><span class="skill-name">Narrative Design</span><span class="skill-tag">Core</span></div>
-      <div class="skill-item"><span class="skill-name">Data Journalism</span><span class="skill-tag">Core</span></div>
-      <div class="skill-item"><span class="skill-name">Editorial Strategy</span><span class="skill-tag">Core</span></div>
-      <div class="skill-item"><span class="skill-name">Frontend Development</span><span class="skill-tag">HTML · CSS · JS</span></div>
-      <div class="skill-item"><span class="skill-name">Science Communication</span><span class="skill-tag">Emerging</span></div>
-      <div class="skill-item"><span class="skill-name">Independent Publishing</span><span class="skill-tag">Print & Digital</span></div>
+      <div class="skill-item"><span class="skill-name">Product &amp; UX Engineering</span><span class="skill-tag">React · TypeScript · JavaScript</span></div>
+      <div class="skill-item"><span class="skill-name">Creative Direction</span><span class="skill-tag">Brand Identity · Visual Systems</span></div>
+      <div class="skill-item"><span class="skill-name">Product &amp; Service Design</span><span class="skill-tag">Figma · Prototyping · Design Systems</span></div>
+      <div class="skill-item"><span class="skill-name">Full-Stack Development</span><span class="skill-tag">APIs · Supabase · PostgreSQL</span></div>
+      <div class="skill-item"><span class="skill-name">Data Visualization</span><span class="skill-tag">D3 · Leaflet · Flourish</span></div>
+      <div class="skill-item"><span class="skill-name">Platform Architecture</span><span class="skill-tag">Authentication · CMS · Integrations</span></div>
+      <div class="skill-item"><span class="skill-name">AI-Assisted Development</span><span class="skill-tag">Rapid Prototyping · Implementation</span></div>
     </div>
 
     <div class="sidebar-section" data-sidebar-tab="languages">
@@ -637,11 +639,11 @@ nav{
     <div class="sidebar-section" data-sidebar-tab="tools">
       <div class="sidebar-heading">CODE & DEV</div>
       <div class="skill-item"><span class="skill-name">HTML · CSS · JavaScript</span><span class="skill-tag">Core</span></div>
-      <div class="skill-item"><span class="skill-name">React</span><span class="skill-tag">Frontend</span></div>
+      <div class="skill-item"><span class="skill-name">React · TypeScript</span><span class="skill-tag">Frontend</span></div>
       <div class="skill-item"><span class="skill-name">D3.js</span><span class="skill-tag">Dataviz</span></div>
       <div class="skill-item"><span class="skill-name">Leaflet.js</span><span class="skill-tag">Mapping</span></div>
       <div class="skill-item"><span class="skill-name">Wix Velo</span><span class="skill-tag">Platform</span></div>
-      <div class="skill-item"><span class="skill-name">Supabase</span><span class="skill-tag">Backend</span></div>
+      <div class="skill-item"><span class="skill-name">Supabase · PostgreSQL</span><span class="skill-tag">Backend</span></div>
       <div class="skill-item"><span class="skill-name">Airtable</span><span class="skill-tag">Data</span></div>
       <div class="skill-item"><span class="skill-name">Vercel · GitHub Pages</span><span class="skill-tag">Deploy</span></div>
     </div>
@@ -674,13 +676,13 @@ nav{
         <span class="focus-tag">UX Writing</span>
         <span class="focus-tag">Cross-Cultural</span>
         <span class="focus-tag">Data Visualization</span>
-        <span class="focus-tag skill-pill">Editorial & UX Design</span>
-        <span class="focus-tag skill-pill">Narrative Design</span>
-        <span class="focus-tag skill-pill">Data Journalism</span>
-        <span class="focus-tag skill-pill">Editorial Strategy</span>
-        <span class="focus-tag skill-pill">Frontend Development</span>
-        <span class="focus-tag skill-pill">Science Communication</span>
-        <span class="focus-tag skill-pill">Independent Publishing</span>
+        <span class="focus-tag skill-pill">Product &amp; UX Engineering</span>
+        <span class="focus-tag skill-pill">Creative Direction</span>
+        <span class="focus-tag skill-pill">Product &amp; Service Design</span>
+        <span class="focus-tag skill-pill">Full-Stack Development</span>
+        <span class="focus-tag skill-pill">Data Visualization</span>
+        <span class="focus-tag skill-pill">Platform Architecture</span>
+        <span class="focus-tag skill-pill">AI-Assisted Development</span>
       </div>
     </div>
 
@@ -708,7 +710,7 @@ nav{
         <div class="panel" data-section="experience">
           <div class="panel-type">Experience · 2025 — Present</div>
           <div class="exp-org">THE PARLOR MAGAZINE</div>
-          <div class="exp-role">Founder & Editor-in-Chief · Director of Product Design</div>
+          <div class="exp-role">Founder · Director of Product &amp; Business Operations</div>
           <div class="exp-dates-loc">Aug 2025 — Present · Washington, DC</div>
           <p class="exp-desc">Independent, intersectional feminist publication amplifying voices on motherhood, labor, technology, politics, and power.</p>
           <ul class="exp-bullets">
@@ -725,16 +727,16 @@ nav{
         <div class="panel" data-section="experience">
           <div class="panel-type">Experience · 2024 — Present</div>
           <div class="exp-org">LMB.</div>
-          <div class="exp-role">Editorial Designer · Data Journalist · Civic Technologist</div>
+          <div class="exp-role">Product Engineer · Creative Director</div>
           <div class="exp-dates-loc">Mar 2024 — Present · United States</div>
-          <p class="exp-desc">Designing at the intersection of editorial storytelling and civic infrastructure — turning complex data about power, policy, and public systems into things people can actually see, use, and act on.</p>
+          <p class="exp-desc">Designing and engineering digital products from concept to implementation, bringing together product strategy, service design, creative direction and frontend development.</p>
          <ul class="exp-bullets">
-  <li>Interactive data visualizations and investigative maps built with D3.js, Leaflet, and Flourish — turning policy data, legislative records, and public datasets into explorable visual narratives.</li>
-  <li>Civic technology tools and web applications for independent media organizations, nonprofits, and advocacy groups covering immigration, labor, accountability, and public infrastructure.</li>
-  <li>Editorial design and digital publishing infrastructure for independent publishers — from brand identity and print production to CMS architecture and subscriber platforms.</li>
-  <li>Science communication design for researchers and community scientists — translating fieldwork, climate data, and public health findings into accessible public-facing web presence.</li>
-  <li>Frontend development using HTML, CSS, JavaScript, and React — building custom embeds, serverless API integrations, and data-driven interfaces from scratch.</li>
-</ul>
+            <li>Designed and built custom web applications, responsive interfaces, embeds and serverless API integrations using HTML, CSS, JavaScript and React.</li>
+            <li>Developed brand identities, editorial systems and digital publishing infrastructure for independent publishers, from print production to CMS architecture and subscriber platforms.</li>
+            <li>Built civic technology tools and web applications for independent media organizations, nonprofits and advocacy groups, covering immigration, labor, accountability and public infrastructure.</li>
+            <li>Created interactive data visualizations and maps with D3.js, Leaflet and Flourish, translating policy data and public datasets into explorable visual narratives.</li>
+            <li>Designed public-facing digital experiences for researchers and community scientists, translating fieldwork, climate data and public health findings into accessible information.</li>
+          </ul>
         </div>
 
         <!-- EXP 3: TRAMA DI TERRE -->

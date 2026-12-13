@@ -19,14 +19,99 @@
 <main id="content" tabindex="-1">
 <div class="crumb" id="crumb"></div>
 <div class="page-title"><div><p class="eyebrow" id="eyebrow"></p><h2 id="title"></h2><p id="intro"></p></div><span class="pill documented" id="evidence-label">SOURCE-OBSERVED</span></div>
-<section class="explorer" aria-label="Interactive demonstration">
+<section class="explorer" id="component-explorer" aria-label="Interactive demonstration">
 <div class="explorer-bar"><div class="tabs" aria-label="Display context"><button data-theme="reader" aria-pressed="true">Reader / portal</button><button data-theme="admin" aria-pressed="false">Admin / CMS</button></div><div class="viewport" aria-label="Preview width"><button data-width="desktop" title="Desktop preview" aria-pressed="true">▱ <span>Desktop</span></button><button data-width="mobile" title="Mobile preview" aria-pressed="false">▯ <span>Mobile</span></button></div></div>
 <div class="canvas"><div class="preview" id="preview"></div></div>
 <div class="statebar"><div><p class="eyebrow">INTERACTIVE STATES</p><p id="state-help">Select a state to inspect the component.</p></div><div id="states" class="state-list" aria-label="Available states"></div><button id="reset" class="reset">Reset ↺</button></div>
 </section>
-<section class="guidance"><div><p class="eyebrow">DESIGN INTENT</p><h3 id="intent-title"></h3><p id="intent"></p></div><div><p class="eyebrow">IMPLEMENTATION & ACCESSIBILITY</p><div id="notes"></div></div></section>
-<section class="source-card"><div><p class="eyebrow">EVIDENCE & OWNERSHIP</p><h3 id="source-title"></h3><p id="source"></p></div><div id="source-meta"></div></section>
-<section class="gov-note"><p class="eyebrow">DESIGN SYSTEM MATURITY</p><p>Documented from the live product's implementation. This explorer is a portfolio-safe interactive reconstruction, not an exported production component package. Proposed standardization is identified separately from observed behaviors.</p></section>
+<section class="guidance" id="component-guidance"><div><p class="eyebrow">DESIGN INTENT</p><h3 id="intent-title"></h3><p id="intent"></p></div><div><p class="eyebrow">IMPLEMENTATION & ACCESSIBILITY</p><div id="notes"></div></div></section>
+<section class="source-card" id="component-source"><div><p class="eyebrow">EVIDENCE & OWNERSHIP</p><h3 id="source-title"></h3><p id="source"></p></div><div id="source-meta"></div></section>
+<section class="gov-note" id="component-maturity"><p class="eyebrow">DESIGN SYSTEM MATURITY</p><p>Documented from the live product's implementation. This explorer is a portfolio-safe interactive reconstruction, not an exported production component package. Proposed standardization is identified separately from observed behaviors.</p></section>
+<section id="overview-page" class="ownership-page overview-page" aria-label="Design system overview" hidden>
+  <div class="ownership-lead">
+    <div><p class="eyebrow">PROJECT SCOPE · DESIGN & ENGINEERING</p><h3>One design language, adapted to two user experiences.</h3><p>The Parlor combines a reader-facing publication and member community with a custom editorial and operations CMS. This explorer documents the visual foundations and interaction patterns that connect both experiences, with examples reconstructed from the production implementation.</p></div>
+    <div class="ownership-scope"><span>01 <strong>Visual foundations</strong></span><span>02 <strong>Components & behavior</strong></span><span>03 <strong>Product workflows</strong></span></div>
+  </div>
+  <section class="ownership-section" aria-labelledby="overview-scope-title">
+    <div class="ownership-section-head"><div><p class="eyebrow">01 / TWO PRODUCT CONTEXTS</p><h3 id="overview-scope-title">Shared identity. Different user needs.</h3><p>The reader and admin tabs in component demonstrations show how a common visual language adapts to each context.</p></div></div>
+    <div class="overview-contexts">
+      <article><img src="/cms/assets/parlor/home.webp" alt="The Parlor public website" loading="lazy"><div><p class="eyebrow">READER / PORTAL</p><h4>Discover, join and participate</h4><p>Editorial discovery, account access, membership, events and community. Prioritize readable content, clear next steps and feedback.</p><button class="ownership-link" data-jump="auth">Explore reader interaction patterns →</button></div></article>
+      <article><img src="/cms/assets/parlor/admin-dashboard-redacted.webp" alt="Anonymized Parlor administration dashboard" loading="lazy"><div><p class="eyebrow">ADMIN / CMS</p><h4>Edit, publish and operate</h4><p>Article composition, media management, publishing and subscriber operations. Prioritize efficient tools, data hierarchy and deliberate actions.</p><button class="ownership-link" data-jump="publishing">Explore administrative workflows →</button></div></article>
+    </div>
+  </section>
+  <section class="ownership-section" aria-labelledby="overview-guide-title">
+    <div class="ownership-section-head"><div><p class="eyebrow">02 / EXPLORER GUIDE</p><h3 id="overview-guide-title">What this documentation demonstrates</h3><p>Start with any area. Interactive demonstrations offer state selection, context switching and responsive-width comparisons.</p></div></div>
+    <div class="ownership-evidence overview-guide">
+      <article><span class="ownership-index">01 / FOUNDATIONS</span><h4>Visual rules</h4><p>Compare production-informed colors, typography, spacing and responsive layout conventions.</p><button class="ownership-link" data-jump="colors">Inspect foundations →</button></article>
+      <article><span class="ownership-index">02 / COMPONENTS</span><h4>Behavior & states</h4><p>Interact with buttons, form controls, feedback, selection and confirmation. Inspect pending, error and disabled states.</p><button class="ownership-link" data-jump="buttons">Inspect components →</button></article>
+      <article><span class="ownership-index">03 / INTERACTION PATTERNS</span><h4>End-to-end user journeys</h4><p>Explore authentication, membership access, event registration, publishing and media upload flows.</p><button class="ownership-link" data-jump="events">Inspect workflows →</button></article>
+      <article><span class="ownership-index">04 / OWNERSHIP</span><h4>Consistency, quality & evolution</h4><p>See how shared patterns are applied in production and how I would formalize maintenance and governance.</p><button class="ownership-link" data-jump="governance">Inspect design system ownership →</button></article>
+    </div>
+  </section>
+  <section class="ownership-maturity" aria-label="Evidence and demonstration scope">
+    <div><p class="eyebrow">PRODUCTION EVIDENCE</p><h4>Grounded in the actual product</h4><p>Component and workflow documentation identifies observed implementation references. Existing screenshots are used where appropriate.</p></div>
+    <div><p class="eyebrow">SAFE INTERACTIVE DEMONSTRATIONS</p><h4>Explore without affecting real data</h4><p>Samples use fictional content, simulate actions locally and do not connect to the production platform. Proposed improvements are labeled separately.</p></div>
+  </section>
+</section>
+<section id="ownership-page" class="ownership-page" aria-label="Design system ownership and governance" hidden>
+  <div class="ownership-lead">
+    <div><p class="eyebrow">MY ROLE · FOUNDER / PRODUCT ENGINEER / CREATIVE DIRECTOR</p><h3>Owning the system, not just the interface.</h3><p>I designed and engineered The Parlor’s reader experience and administrative CMS. My responsibility spans the visual language, reusable components, interaction logic and the consistency of the experience as new features are introduced.</p></div>
+    <div class="ownership-scope"><span>01 <strong>Design decisions</strong></span><span>02 <strong>Engineering & implementation</strong></span><span>03 <strong>Maintenance & quality</strong></span></div>
+  </div>
+  <section class="ownership-section" aria-labelledby="ownership-cycle-title">
+    <div class="ownership-section-head"><div><p class="eyebrow">01 / THE OPERATING MODEL</p><h3 id="ownership-cycle-title">A continuous ownership lifecycle</h3><p>A proposed repeatable process for maintaining and scaling the existing system — each change feeds back into the next audit.</p></div><span class="ownership-label roadmap">PROPOSED MODEL</span></div>
+    <div class="ownership-cycle">
+      <figure class="ownership-wheel">
+        <svg viewBox="0 0 480 480" role="img" aria-labelledby="wheel-title wheel-desc">
+          <title id="wheel-title">Six-step design system ownership lifecycle</title><desc id="wheel-desc">Audit, define, build, validate, document, evolve, then repeat.</desc>
+          <defs><marker id="cycle-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#bb9d49"/></marker></defs>
+          <circle cx="240" cy="240" r="164" fill="none" stroke="#3c3423" stroke-width="1" stroke-dasharray="3 5"/>
+          <g fill="none" stroke="#bb9d49" stroke-width="1.6" marker-end="url(#cycle-arrow)">
+            <path d="M281 79 A166 166 0 0 1 352 116"/><path d="M404 207 A166 166 0 0 1 404 270"/><path d="M354 365 A166 166 0 0 1 282 402"/><path d="M198 402 A166 166 0 0 1 126 365"/><path d="M76 270 A166 166 0 0 1 76 207"/><path d="M128 116 A166 166 0 0 1 199 79"/>
+          </g>
+          <circle cx="240" cy="240" r="97" fill="#1b1915" stroke="#5b4b31"/>
+          <text x="240" y="219" class="wheel-center-small">DESIGN SYSTEM</text><text x="240" y="245" class="wheel-center-main">Ownership</text><text x="240" y="269" class="wheel-center-small">CONTINUOUS ITERATION</text>
+          <g class="wheel-node"><circle cx="240" cy="75" r="48"/><text x="240" y="66" class="wheel-num">01</text><text x="240" y="88" class="wheel-label">Audit</text></g>
+          <g class="wheel-node"><circle cx="383" cy="158" r="48"/><text x="383" y="149" class="wheel-num">02</text><text x="383" y="171" class="wheel-label">Define</text></g>
+          <g class="wheel-node"><circle cx="383" cy="322" r="48"/><text x="383" y="313" class="wheel-num">03</text><text x="383" y="335" class="wheel-label">Build</text></g>
+          <g class="wheel-node"><circle cx="240" cy="405" r="48"/><text x="240" y="396" class="wheel-num">04</text><text x="240" y="418" class="wheel-label">Validate</text></g>
+          <g class="wheel-node"><circle cx="97" cy="322" r="48"/><text x="97" y="313" class="wheel-num">05</text><text x="97" y="335" class="wheel-label">Document</text></g>
+          <g class="wheel-node"><circle cx="97" cy="158" r="48"/><text x="97" y="149" class="wheel-num">06</text><text x="97" y="171" class="wheel-label">Evolve</text></g>
+        </svg>
+        <figcaption>Not a one-off handoff: every new interaction is an opportunity to improve the system.</figcaption>
+      </figure>
+      <ol class="ownership-steps">
+        <li><span>01</span><div><strong>Audit</strong><p>Identify repeated UI patterns, inconsistencies and missing states across reader and editor workflows.</p></div></li>
+        <li><span>02</span><div><strong>Define</strong><p>Specify visual roles, component variants, semantics and expected behavior before implementation.</p></div></li>
+        <li><span>03</span><div><strong>Build</strong><p>Reuse existing components where possible; introduce shared logic when the same need recurs.</p></div></li>
+        <li><span>04</span><div><strong>Validate</strong><p>Check success, error, loading and empty states, keyboard access and responsive behavior.</p></div></li>
+        <li><span>05</span><div><strong>Document</strong><p>Record usage, variants, implementation references and changes so decisions are traceable.</p></div></li>
+        <li><span>06</span><div><strong>Evolve</strong><p>Review new needs, improve or retire patterns and version changes that affect consumers.</p></div></li>
+      </ol>
+    </div>
+  </section>
+  <section class="ownership-section" aria-labelledby="ownership-examples-title">
+    <div class="ownership-section-head"><div><p class="eyebrow">02 / EVIDENCE FROM THE PRODUCT</p><h3 id="ownership-examples-title">Ownership in practice</h3><p>Concrete design and engineering decisions visible in The Parlor’s existing implementation.</p></div><span class="ownership-label">SOURCE-OBSERVED</span></div>
+    <div class="ownership-evidence">
+      <article><span class="ownership-index">01 / REUSE & CONSISTENCY</span><h4>Shared account controls</h4><p>Portal form styles define recurring inputs, buttons, toggles, cards and feedback. Shared rules help account screens behave consistently instead of styling each form independently.</p><button data-jump="inputs" class="ownership-link">Inspect form fields & validation →</button></article>
+      <article><span class="ownership-index">02 / INTERACTION SAFETY</span><h4>Central confirmation behavior</h4><p>A shared confirmation host coordinates confirm and cancel actions throughout the application. Escape handling and queued requests are implemented in the source.</p><button data-jump="dialogs" class="ownership-link">Inspect confirmation dialogs →</button></article>
+      <article><span class="ownership-index">03 / STATE DESIGN</span><h4>Editorial publishing</h4><p>The CMS distinguishes save, publish and pending actions, exposes access and featured settings, and surfaces errors. The media picker includes loading, upload and recovery states.</p><button data-jump="publishing" class="ownership-link">Inspect publishing workflow →</button></article>
+      <article><span class="ownership-index">04 / SERVICE DESIGN</span><h4>Registration & membership states</h4><p>Registration distinguishes a guest, pending registration, confirmed attendance, waitlist and error. Explicit states make next steps clear for different users.</p><button data-jump="events" class="ownership-link">Inspect registration workflow →</button></article>
+    </div>
+  </section>
+  <section class="ownership-section" aria-labelledby="ownership-quality-title">
+    <div class="ownership-section-head"><div><p class="eyebrow">03 / MAINTENANCE & QUALITY ASSURANCE</p><h3 id="ownership-quality-title">How I would govern changes as the system grows</h3><p>Practical standards to formalize the patterns already used in production.</p></div><span class="ownership-label roadmap">NEXT STEPS</span></div>
+    <div class="ownership-quality">
+      <article><h4>Component contract</h4><ul><li>Document purpose, anatomy, variants and state matrix.</li><li>Specify behavior, accessibility and implementation API.</li><li>Centralize semantic tokens where repeated styles diverge.</li></ul></article>
+      <article><h4>Quality checklist</h4><ul><li>Validate default, focus, disabled, pending, error and success.</li><li>Check keyboard navigation, contrast, zoom and viewport reflow.</li><li>Add automated interaction and visual regression coverage.</li></ul></article>
+      <article><h4>Change & version control</h4><ul><li>Review additions against existing patterns before building.</li><li>Record decisions and release changes with implementation references.</li><li>Document breaking changes, migration paths and deprecations.</li></ul></article>
+    </div>
+  </section>
+  <section class="ownership-maturity" aria-label="Current implementation and proposed improvements">
+    <div><p class="eyebrow">CURRENT IMPLEMENTATION</p><h4>Production-informed foundations</h4><p>Shared portal form CSS, reusable confirmation behavior, native controls, and explicit workflow states already exist in the codebase.</p></div>
+    <div><p class="eyebrow">PROPOSED EVOLUTION</p><h4>A governed component system</h4><p>A centralized token layer, documented component APIs, release conventions and dedicated accessibility and visual regression checks are recommendations, not claims of an existing formal governance program.</p></div>
+  </section>
+</section>
 </main>
 </div>
 <div id="demo-layer"></div>

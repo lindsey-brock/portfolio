@@ -23,6 +23,21 @@ window.PortfolioCMS=(()=>{
    else{el.textContent=edit.value;el.style.whiteSpace='pre-line';}
   }
  }
+ // Migrate old cover fields for editing without changing untouched legacy cards.
+ function coverItems(p){
+  if(Array.isArray(p.coverItems))return p.coverItems;
+  const item=(type,value,label='',fit='contain',ratio='auto',previewUrl)=>({type,value,label,fit,ratio,...(previewUrl?{previewUrl}:{})});
+  if(p.cover?.type!=='none'&&p.cover?.url)return [item(p.cover.type,p.cover.url,'',p.cover.type==='video'?'cover':'contain')];
+  const modals=p.modalFields||[],items=[];
+  for(const [i,f] of (p.cardFields||[]).entries()){
+   const modal=modals[i],type=f.tag==='iframe'?'embed':f.tag==='source'||f.tag==='video'?'video':'image';
+   const label=p.id==='parlor-case-study'?['Website','Print Magazine'][i]||'':(f.label&&!/^(img|iframe)\s*$/i.test(f.label)?f.label.replace(/^iframe\s+/i,''):'');
+   if(f.value)items.push(item(type,f.value,label,type==='video'?'cover':'contain','auto',modal?.value));
+   else if(modal?.value)items.push(item('embed',modal.value,modal.label||''));
+  }
+  for(const m of modals.slice((p.cardFields||[]).length))if(m.value)items.push(item('embed',m.value,m.label||''));
+  return items;
+ }
  function mediaElement(type,value,media,caption=''){
   let src=url(value,media);if(!src)return null;
   let el=node(type==='image'?'img':type==='video'?'video':'iframe','cms-media');
@@ -33,5 +48,5 @@ window.PortfolioCMS=(()=>{
   for(const b of arr||[]){if(b.type==='text'){const p=node('p','body-text',b.value);p.style.whiteSpace='pre-line';container.append(p)}else{const el=mediaElement(b.type,b.value,media,b.caption);if(!el)continue;const f=node('figure','cms-figure');f.append(el);if(b.caption)f.append(node('figcaption','body-text',b.caption));container.append(f)}}
  }
  function slide(project,s,media,i){let el=node('div','slide'+(i===0?' slide-hero':''));el.append(node('div','slide-rule'));if(i===0){let back=node('a','back-link','← Back to work');back.href='/#work';el.append(back);let tags=node('div','case-tags');project.tags.forEach(t=>tags.append(node('span','case-tag',t)));el.append(tags)}el.append(node('span','slide-label',s.label||('Slide '+(i+1))));el.append(node(i===0?'h1':'h2',i===0?'case-title':'slide-heading',s.title||project.title));let content=node('div','cms-blocks');blocks(content,s.blocks,media);el.append(content);return el}
- return {get,seed,node,url,projectLink,applyFields,mediaElement,blocks,slide};
+ return {get,seed,node,url,projectLink,applyFields,coverItems,mediaElement,blocks,slide};
 })();

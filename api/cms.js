@@ -31,6 +31,7 @@ function validate(projects){
   if(!p||typeof p.id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id)||p.id.length>100||ids.has(p.id)||!['visible','hidden'].includes(p.status)||typeof p.title!=='string'||!p.title.trim()||!['wide','split'].includes(p.layout))throw fail(400,'Invalid project.');
   ids.add(p.id);if(!Array.isArray(p.tags)||!Array.isArray(p.categories)||!Array.isArray(p.slides)||!Array.isArray(p.cardFields)||!mediaUrl(p.cover?.url)||!['none','image','video','embed'].includes(p.cover?.type))throw fail(400,'Invalid project content.');
   if(p.slides.length>100||p.cardFields.some(f=>!mediaUrl(f.value))||(p.modalFields||[]).some(f=>!mediaUrl(f.value)))throw fail(400,'Invalid media.');
+  if(p.coverItems!==undefined&&(!Array.isArray(p.coverItems)||p.coverItems.length>24||!['grid','stack'].includes(p.coverArrangement)||p.coverItems.some(m=>!m||!['image','video','embed'].includes(m.type)||!mediaUrl(m.value)||typeof m.label!=='string'||m.label.length>500||!['contain','cover'].includes(m.fit)||!['auto','wide','square','portrait'].includes(m.ratio)||(m.previewUrl!==undefined&&!mediaUrl(m.previewUrl)))))throw fail(400,'Invalid cover media.');
   for(const s of p.slides){
    if(!s||!Array.isArray(s.fields)||!Array.isArray(s.blocks)||s.blocks.length>50||s.fields.some(f=>typeof f.value!=='string'||(f.kind==='media'&&!mediaUrl(f.value)))||s.blocks.some(b=>!['text','image','video','embed'].includes(b.type)||typeof b.value!=='string'||(b.type!=='text'&&!mediaUrl(b.value))))throw fail(400,'Invalid slide.');
   }

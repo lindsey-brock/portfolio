@@ -30,11 +30,11 @@ async function call(action,method='GET',body,cookie='',origin='https://portfolio
  r=await call('login','POST',{email:'admin@example.test',password:'test-password'});assert.equal(r.status,200);assert.match(r.headers['Set-Cookie'],/HttpOnly; Secure; SameSite=Strict/);
  const ck='portfolio_session=fake-test-token';
  r=await call('admin','GET',undefined,ck);assert.equal(r.data.projects.length,6);
- const p=r.data.projects;p[0].status='hidden';p[1].title='Edited';p[1].cover={type:'image',url:'storage:abc.png'};
+ const p=r.data.projects;p[0].status='hidden';p[1].title='Edited';p[1].cover={type:'none',url:''};p[1].coverItems=[{type:'image',value:'storage:abc.png',label:'Demo',ratio:'portrait',fit:'contain'}];p[1].coverArrangement='stack';
  assert.equal((await call('admin','PUT',{projects:p,revision:0},ck,'https://evil.example.test')).status,403);
  assert.equal((await call('admin','PUT',{projects:p,revision:0})).status,401);
  r=await call('admin','PUT',{projects:p,revision:0},ck);assert.equal(r.status,200);assert.equal(r.data.revision,1);
- r=await call('public');assert.equal(r.data.projects.length,5);assert.equal(r.data.projects[0].title,'Edited');assert.ok(r.data.media['storage:abc.png']);
+ r=await call('public');assert.equal(r.data.projects.length,5);assert.equal(r.data.projects[0].title,'Edited');assert.ok(r.data.media['storage:abc.png']);assert.equal(r.data.projects[0].coverItems[0].label,'Demo');const invalid=structuredClone(p);invalid[1].coverItems[0].ratio='bogus';assert.equal((await call('admin','PUT',{projects:invalid,revision:1},ck)).status,400);
  assert.equal((await call('admin','PUT',{projects:p,revision:0},ck)).status,409);
  assert.equal((await call('upload','POST',{type:'application/octet-stream',size:100},ck)).status,400);
  assert.equal((await call('upload','POST',{type:'image/png',size:100},ck)).status,200);

@@ -40,3 +40,5 @@
   #app select option::checkmark{order:1;margin-inline-start:auto;color:var(--accent)}
 }
 @media(prefers-reduced-motion:reduce){#app select,#app select::picker-icon{transition:none}}
+
+.cover-editor{display:grid;gap:14px;border-top:1px solid var(--border);padding-top:18px}.cover-item{padding:16px;gap:14px}.cover-item-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.cover-item-title{font-size:16px;font-weight:600;color:var(--accent);overflow-wrap:anywhere}.cover-item .block{border:0;padding:0;background:transparent}.cover-item .media-preview{max-height:300px}.cover-item .media-preview-wrap:empty{display:none}.cover-item>.controls{justify-content:flex-end}.cover-editor>.primary{justify-self:start}.cover-item>button{justify-self:start}

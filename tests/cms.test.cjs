@@ -24,7 +24,7 @@ async function call(action,method='GET',body,cookie='',origin='https://portfolio
 (async()=>{
  for(const k of ['SUPABASE_URL','SUPABASE_ANON_KEY','SUPABASE_SERVICE_ROLE_KEY','CMS_ADMIN_EMAIL'])delete process.env[k];
  let r=await call('public');assert.equal(r.status,200);assert.equal(r.data.projects.length,seed.length);
- assert.equal((await call('admin')).status,503);
+ const missing=await call('admin');assert.equal(missing.status,503);for(const name of ['SUPABASE_URL','SUPABASE_ANON_KEY','SUPABASE_SERVICE_ROLE_KEY','CMS_ADMIN_EMAIL'])assert.ok(missing.data.error.includes(name));
  Object.assign(process.env,{SUPABASE_URL:'https://mock.example.test',SUPABASE_ANON_KEY:'test-anon',SUPABASE_SERVICE_ROLE_KEY:'test-service',CMS_ADMIN_EMAIL:'admin@example.test'});
  assert.equal((await call('admin')).status,401);
  r=await call('login','POST',{email:'admin@example.test',password:'test-password'});assert.equal(r.status,200);assert.match(r.headers['Set-Cookie'],/HttpOnly; Secure; SameSite=Strict/);

@@ -2,7 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const bucket = 'portfolio-media';
-const env = () => ({url:process.env.SUPABASE_URL?.replace(/\/$/,''), anon:process.env.SUPABASE_ANON_KEY, key:process.env.SUPABASE_SERVICE_ROLE_KEY, email:process.env.CMS_ADMIN_EMAIL?.toLowerCase()});
+const env = () => ({url:process.env.SUPABASE_URL?.trim().replace(/\/$/,''), anon:process.env.SUPABASE_ANON_KEY?.trim(), key:process.env.SUPABASE_SERVICE_ROLE_KEY?.trim(), email:process.env.CMS_ADMIN_EMAIL?.trim().toLowerCase()});
 const fail=(status,message)=>Object.assign(new Error(message),{status});
 const json=(res,status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(data));};
 async function getSeed(){return JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'))}
@@ -49,13 +49,14 @@ module.exports=async(req,res)=>{
  const e=env(), action=new URL(req.url,'http://localhost').searchParams.get('action')||'public';
  try{
   if(req.method!=='GET')sameOrigin(req);
-  const configured=!!(e.url&&e.anon&&e.key&&e.email);
+  const missing=Object.entries({SUPABASE_URL:e.url,SUPABASE_ANON_KEY:e.anon,SUPABASE_SERVICE_ROLE_KEY:e.key,CMS_ADMIN_EMAIL:e.email}).filter(([,value])=>!value).map(([name])=>name);
+  const configured=missing.length===0;
   if(action==='public'&&req.method==='GET'){
    const data=configured?await state(e):{projects:await getSeed(),revision:0};
    const projects=data.projects.filter(p=>p.status==='visible');
    return json(res,200,{projects,media:configured?await signedAssets(e,projects):{},configured});
   }
-  if(!configured)throw fail(503,'CMS setup required. Configure Supabase and the admin email in Vercel.');
+  if(!configured)throw fail(503,'CMS setup required. Missing Vercel environment variables: '+missing.join(', ')+'.');
   if(action==='login'&&req.method==='POST'){
    const body=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
    if(typeof body.email!=='string'||body.email.toLowerCase()!==e.email||typeof body.password!=='string')throw fail(401,'Invalid credentials.');

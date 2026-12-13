@@ -26,7 +26,10 @@
     background: var(--lens-surface,#101010); overflow: hidden;
     pointer-events: none; z-index: 2147483646; transform: translate(-50%,-50%);
     contain: layout paint style; user-select: none;
+    opacity: 1; transition: transform 150ms ease-out, opacity 150ms ease-out;
   }
+  .portfolio-lens.is-leaving { transform: translate(-50%,-50%) scale(.18); opacity: .15; }
+  @media (prefers-reduced-motion: reduce) { .portfolio-lens { transition: none; } }
   .portfolio-lens[hidden] { display: none !important; }
   .portfolio-lens-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
   .portfolio-lens::after { content: ''; position: absolute; inset: 0; background: var(--lens-color,#e8c547); opacity: .12; border-radius: 50%; pointer-events: none; }

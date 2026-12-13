@@ -12,12 +12,13 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4,5].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5,6].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
   const journeys=current.parlorCaseStudyVersion<5?upgradeReaderJourneys(designed,template.slides):designed;
-  const slides=upgradeArticleCTA(journeys,template.slides);
+  const cta=current.parlorCaseStudyVersion<6?upgradeArticleCTA(journeys,template.slides):journeys;
+  const slides=removeRedundantAdminArchitecture(cta,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -99,6 +100,20 @@ function upgradeReaderJourneys(slides,defaults){
 function upgradeArticleCTA(slides,defaults){
  const evidence=defaults.find(s=>s.id==='reader-plans').blocks.find(b=>b.caption==='In-article CTA · become a paid subscriber');
  return slides.map(s=>s.id==='reader-plans'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&!b.value&&b.caption===evidence.caption?evidence:b)}:s);
+}
+// Keep the architecture diagram in the technical chapter rather than the dashboard overview.
+function removeRedundantAdminArchitecture(slides,defaults){
+ const diagram='/cms/assets/parlor/architecture.png';
+ const closing=slides.find(s=>s.id==='admin-architecture');
+ if(!closing)return slides;
+ const evidence=defaults.find(s=>s.id==='admin-architecture').blocks.find(b=>b.type==='image'&&b.value===diagram);
+ const overview=slides.find(s=>s.id==='admin-overview');
+ if(!overview?.blocks.some(b=>b.type==='image'&&b.value===diagram))return slides;
+ return slides.map(s=>{
+  if(s.id==='admin-overview')return {...s,blocks:s.blocks.filter(b=>!(b.type==='image'&&b.value===diagram))};
+  if(s.id==='admin-architecture'&&!s.blocks.some(b=>b.type==='image'&&b.value===diagram))return {...s,blocks:[...s.blocks,evidence]};
+  return s;
+ });
 }
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){

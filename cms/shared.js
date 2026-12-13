@@ -161,7 +161,7 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   if(i===0){let back=node('a','back-link','← Back to work');back.href='/#work';el.append(back);let tags=node('div','case-tags');project.tags.forEach(t=>tags.append(node('span','case-tag',t)));el.append(tags)}
   if(s.chapter&&nav.back){const back=node('button','cms-chapter-back','← All case studies');back.type='button';back.addEventListener('click',nav.back);el.append(back);}
   el.append(node('span','slide-label',s.label||('Slide '+(i+1))));
-  el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+(s.layout?' cms-study-heading':''),s.title||project.title));
+  if(typeof s.title==='string'&&s.title.trim())el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+(s.layout?' cms-study-heading':''),s.title));
   let content=node('div','cms-blocks'+(s.layout?' cms-study-content cms-study-'+s.layout:''));
   if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
    const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media);content.append(copy,visual);

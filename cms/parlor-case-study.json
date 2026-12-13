@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "description": "An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.",
   "tech": "Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify",
   "tags": [
@@ -139,9 +139,8 @@
         },
         {
           "type": "image",
-          "value": "",
-          "caption": "Continue reading",
-          "placeholder": "Complete email verification when required (or authenticate with Google), and return to the original article. Subsequent screen not pictured."
+          "value": "/cms/assets/parlor/article-return.webp",
+          "caption": "Continue reading"
         }
       ]
     },

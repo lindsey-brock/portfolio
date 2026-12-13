@@ -1,0 +1,3221 @@
+[
+  {
+    "id": "parlor-case-study",
+    "legacy": true,
+    "title": "THE PARLOR MAGAZINE",
+    "description": "An independent intersectional print and digital magazine covering labor, politics, culture, and community. Built the full editorial identity, member portal with custom authentication, threaded community platform, and complete submission infrastructure from scratch — alone.",
+    "tech": "Wix Velo · Serverless APIs · Custom AuthAirtable · Editorial Design · Print Production",
+    "tags": [
+      "Editorial Design",
+      "Publishing",
+      "Platform Architecture",
+      "Journalism"
+    ],
+    "categories": [
+      "editorial",
+      "journalism",
+      "platform"
+    ],
+    "status": "visible",
+    "layout": "wide",
+    "cardFields": [
+      {
+        "kind": "media",
+        "tag": "img",
+        "attr": "src",
+        "value": "https://res.cloudinary.com/dmegrbq5k/image/upload/v1778518454/Untitled_design_-_2026-05-11T185358.044_h6sjjw.png",
+        "label": "img ",
+        "id": "0"
+      },
+      {
+        "kind": "media",
+        "tag": "img",
+        "attr": "src",
+        "value": "https://res.cloudinary.com/dmegrbq5k/image/upload/c_crop,g_north_west,h_1003,w_703,x_607,y_19/Untitled_design_-_2026-05-11T185311.878_jjnyet.png",
+        "label": "img ",
+        "id": "1"
+      }
+    ],
+    "cover": {
+      "type": "none",
+      "url": ""
+    },
+    "slides": [
+      {
+        "id": "legacy-0",
+        "legacyIndex": 0,
+        "label": "Opening slide",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Editorial Design",
+            "label": "case tag",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Platform Architecture",
+            "label": "case tag",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "UX Design",
+            "label": "case tag",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Independent Publishing",
+            "label": "case tag muted",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Product Strategy",
+            "label": "case tag muted",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "h1",
+            "value": "THEPARLORMAGAZINE",
+            "label": "case title",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The Parlor needed to exist, and it needed to get out there fast. When I started it I just had a background in design — no technical knowledge, no frontend, no backend. Since then I've harnessed Wix Velo's serverless functions and grown into full custom API endpoints and web applications that I've integrated into the basic foundation of what I built through Wix. It's still evolving.",
+            "label": "case intro text",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Role",
+            "label": "case meta label",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Founder · Creative Director · Product Designer · Developer",
+            "label": "case meta value",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Platform",
+            "label": "case meta label",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Custom-built on Wix Velo · Supabase (migrating)",
+            "label": "case meta value",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Status",
+            "label": "case meta label",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Live & evolving — theparlormagazine.com",
+            "label": "case meta value",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Year",
+            "label": "case meta label",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "October 2025 — present",
+            "label": "case meta value",
+            "id": "14"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-1",
+        "legacyIndex": 1,
+        "label": "01 — The Platform Decision",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "01 — The Platform Decision",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "SHIP FAST.FIGURE ITOUT LATER.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The conventional wisdom says don't build on Wix if you're serious. The conventional wisdom hasn't tried to solo-found a feminist media platform while also editing, writing, designing, and running the business.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The Parlor needed to exist. Not in six months after a perfect technical spec — now. Wix offered something no other platform could at that moment: a full editorial CMS, hosting, payments infrastructure, and a serverless backend I could bend to my will, all without an engineering team.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The workarounds became features. The constraints became architecture decisions. What started as a fast launch became a fully custom platform — one that no template could have produced.",
+            "label": "callout text",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Wix Velo — the platform's serverless layer — gives you backend JavaScript files that run server-side, HTTP functions that expose real API endpoints, a live database, and a secrets manager. It's comparable to Netlify Functions or Vercel Edge Functions. Most Wix users never touch it. I built my entire platform on top of it.",
+            "label": "body text",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Over time I built custom-coded elements across the site — authentication systems, subscription flows, paywalls, interactive embeds — using Velo to bridge gaps the platform wasn't designed to fill. Each constraint I engineered around is now a documented capability.",
+            "label": "body text",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Wix Velo",
+            "label": "tech pill",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Serverless Functions",
+            "label": "tech pill",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "HTTP API Endpoints",
+            "label": "tech pill",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Wix Plans",
+            "label": "tech pill",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Custom Auth",
+            "label": "tech pill",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "GitHub",
+            "label": "tech pill",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Vercel",
+            "label": "tech pill",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Supabase (migrating)",
+            "label": "tech pill",
+            "id": "14"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-2",
+        "legacyIndex": 2,
+        "label": "02 — Authentication Architecture",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "02 — Authentication Architecture",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "A LOGIN SYSTEMBUILT FROM SCRATCH",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Wix provides authentication out of the box. What it doesn't provide is a system that bridges that authentication with a separate member portal, a living database, and persistent session state across custom-coded features. So I built one.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The authentication layer bridges Wix Auth with proprietary portal logic. When a member logs in, their session propagates through the portal, connects to the database, and determines what they can access based on their membership tier. It's not a plugin — it's custom architecture that happens to run on Wix infrastructure.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The member portal is a separate application entirely — its own codebase, hosted on GitHub and deployed on Vercel, then embedded back into the Wix site via iframe. This is a micro-frontend architecture: the portal is an independent app that lives inside the Wix shell, bridging back to Wix Auth and the live database through the custom authentication layer.",
+            "label": "body text",
+            "id": "4"
+          },
+          {
+            "kind": "media",
+            "tag": "source",
+            "attr": "src",
+            "value": "https://res.cloudinary.com/dmegrbq5k/video/upload/v1778706533/Untitled_design_55_ra0oeo.mp4",
+            "label": "source ",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "AUTH FLOW",
+            "label": "arch title",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→User login triggers Wix Auth session creation",
+            "label": "arch item",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Custom Velo backend intercepts session, queries member database",
+            "label": "arch item",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Member tier determined — subscriber, contributor, or community member",
+            "label": "arch item",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Portal access granted based on tier — different views, features, and content for each",
+            "label": "arch item",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Session state persists across portal navigation and all custom-coded components",
+            "label": "arch item",
+            "id": "11"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-3",
+        "legacyIndex": 3,
+        "label": "03 — The Member Portal",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "03 — The Member Portal",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "A PUBLICATIONTHAT LIVESFROM THE INSIDE.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The Parlor isn't just a magazine you read. It's a platform you inhabit. The member portal is a separate application — its own codebase, deployed on Vercel, embedded back into the Wix shell — that gives subscribers a completely different experience of the publication from the inside.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The portal has its own navigation, identity, and logic. It knows who you are, what tier you're on, what you've saved, what you've read, and what's new since you last logged in. It's built to feel like a room, not a dashboard.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The goal was never a paywall with a members page bolted on. The goal was a community platform that happens to also be how you access the magazine.",
+            "label": "callout text",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Vercel Serverless",
+            "label": "tech pill",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Airtable (migrating)",
+            "label": "tech pill",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Supabase",
+            "label": "tech pill",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "REST APIs",
+            "label": "tech pill",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "GitHub",
+            "label": "tech pill",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "WHAT THE PORTAL DOES",
+            "label": "arch title",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Reading Room — threaded forum with categories, upvoting, nested replies, library linking, and writer Q&As. All live via Airtable API, migrating to Supabase.",
+            "label": "arch item",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→The Library — curated content drops per theme: essays, books, audio, film, protest posters. Filtered by type, month, or theme. Member activity tracked (saves, reads, history).",
+            "label": "arch item",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Events calendar — weekly view with community-proposed events, RSVP logic, and type filtering. Members can propose roundtables, book clubs, writing workshops, organizing sessions.",
+            "label": "arch item",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Member inbox — direct messaging between members and editors, with threaded conversations, compose, and admin broadcast capability.",
+            "label": "arch item",
+            "id": "14"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Notifications — reply alerts, library drops, event confirmations, editor messages. Panel and full page view.",
+            "label": "arch item",
+            "id": "15"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The backend started on Airtable — the right call for speed. Each feature is a serverless Vercel function querying Airtable's REST API: filtered reads, PATCH updates for upvote counts and reply tallies, relational lookups across tables. It worked. As the platform grows in complexity — relational joins, real-time events, row-level security, performance at scale — Supabase is the natural next layer. The migration is underway, designed to be invisible to members.",
+            "label": "body text",
+            "id": "16"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-4",
+        "legacyIndex": 4,
+        "label": "04 — Content Architecture & Monetization",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "04 — Content Architecture & Monetization",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "BUILD THE AUDIENCE.THEN MONETIZE DEPTH.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Free editorial is how The Parlor grows. Readers find the reporting through search, through sharing, through organic trust that only comes from journalism that doesn't ask for anything before it gives. The Parlor's audience was built on free content — and that audience is the foundation everything else sits on.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Microtransactions exist because depth has value without making access a barrier. The $2.50 price point is deliberate — low enough to be an impulse decision, high enough to be meaningful at scale. Each tier serves a different reader relationship.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The print magazine is a fully designed artifact — full color throughout, with original commissioned illustration as a core part of the visual identity.",
+            "label": "body text",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Print fulfillment runs through Peecho — a print-on-demand service. At current scale, inventory risk doesn't make sense. POD means print runs scale with demand, overhead stays low, focus stays on the editorial product.",
+            "label": "body text",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "FREE EDITORIAL",
+            "label": "tier name",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Original reporting, essays, and human interest journalism. Always fully accessible — but not to everyone. Anonymous users must sign up for a free membership before accessing any content. The sign-up flow calls Wix Auth directly to create a session and assign the free tier. Once a member, all editorial is fully accessible with no gates.",
+            "label": "body text",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Some articles carry premium media accompaniments — custom audio and video players with microtransactions built in. The reporting is free. Going deeper costs $2.50.",
+            "label": "body text",
+            "id": "8"
+          },
+          {
+            "kind": "media",
+            "tag": "iframe",
+            "attr": "src",
+            "value": "https://www.loom.com/embed/cbc963d74e854f3b8637aba5c97c5a59",
+            "label": "iframe ",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "DIGITAL ISSUE",
+            "label": "tier name",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The same articles contained in the print magazine, presented as a fully designed digital experience. Always fully paywalled — free members hit the paywall at 10 seconds. Audio plays during the preview window, then the paywall interrupts both audio and scroll simultaneously.",
+            "label": "body text",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Two paths forward: upgrade to a digital subscription for full access, or purchase the single article for $2.50. Neither path redirects away from the page.",
+            "label": "body text",
+            "id": "12"
+          },
+          {
+            "kind": "media",
+            "tag": "iframe",
+            "attr": "src",
+            "value": "https://www.loom.com/embed/40decca26c784b9aa4b67bbde2575faa",
+            "label": "iframe ",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "PRINT",
+            "label": "tier name",
+            "id": "14"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The physical magazine. Full color throughout, with original commissioned illustration as a core part of the visual identity.",
+            "label": "body text",
+            "id": "15"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Fulfilled through Peecho on demand — no inventory risk, print runs scale with demand. A flipbook reader lets readers browse before committing. Print subscribers get everything in digital plus the physical artifact.",
+            "label": "body text",
+            "id": "16"
+          },
+          {
+            "kind": "media",
+            "tag": "source",
+            "attr": "src",
+            "value": "https://res.cloudinary.com/dmegrbq5k/video/upload/v1778705210/The_Parlor_Borderlands_of_Identity_q6u9wo.mp4",
+            "label": "source ",
+            "id": "17"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-5",
+        "legacyIndex": 5,
+        "label": "05 — The Digital Issue Paywall",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "05 — The Digital Issue Paywall",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "10 SECONDS.THEN THEWALL HITS.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "When a reader lands on a digital issue article, the audio — many recorded by the writers themselves — begins playing. They can read and listen freely for 10 seconds. Then the paywall fires.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "It doesn't just block the content — it interrupts the audio and locks the scroll simultaneously. Both sensory channels cut off at once. The reader feels the absence of something they were already experiencing.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "media",
+            "tag": "source",
+            "attr": "src",
+            "value": "https://res.cloudinary.com/dmegrbq5k/video/upload/v1778709581/Untitled_design_56_zm5dgy.mp4",
+            "label": "source ",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "PAYWALL SEQUENCE",
+            "label": "arch title",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Page load — article visible, audio begins",
+            "label": "arch item",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→10s timer fires — paywall overlay renders",
+            "label": "arch item",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Audio interrupted + scroll locked simultaneously",
+            "label": "arch item",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Two options — digital subscription or $2.50 single article",
+            "label": "arch item",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→On purchase — paywall dismisses, audio resumes, scroll unlocks",
+            "label": "arch item",
+            "id": "10"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-6",
+        "legacyIndex": 6,
+        "label": "06 — Print Purchase Flow",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "06 — Print Purchase Flow",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "BROWSE.THEN BUY.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The print magazine needed to sell itself. So I built a complete conversion experience — preview, decision, payment — without the reader ever leaving the page.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "01",
+            "label": "flow num",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Custom Button",
+            "label": "flow label",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Embedded in editorial pages — triggers the preview",
+            "label": "flow desc",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "02",
+            "label": "flow num",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Flipbook Reader",
+            "label": "flow label",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Custom iframe — browse the print magazine before committing",
+            "label": "flow desc",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "03",
+            "label": "flow num",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Decision Point",
+            "label": "flow label",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Two exit paths — subscribe or buy single issue",
+            "label": "flow desc",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "04",
+            "label": "flow num",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Payment",
+            "label": "flow label",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Wix Plans (recurring) · direct purchase link (one-time)",
+            "label": "flow desc",
+            "id": "14"
+          },
+          {
+            "kind": "media",
+            "tag": "iframe",
+            "attr": "src",
+            "value": "https://www.loom.com/embed/b5cd3258c19947509ea994c719ffef9d",
+            "label": "iframe ",
+            "id": "15"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-7",
+        "legacyIndex": 7,
+        "label": "07 — Still Building",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "07 — Still Building",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "BUILT SOLO.STILL BUILDING.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The Parlor is not a finished product. It's a living platform that evolves with the publication's needs and my own technical growth. Parts of the site are still under construction — intentionally. Each rebuild is better than the last.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The current migration from Airtable to Supabase is underway — moving the backend infrastructure to a more robust, scalable foundation while keeping the frontend experience continuous for existing members.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "IN DEVELOPMENT",
+            "label": "arch title",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Supabase migration — replacing Airtable with scalable relational database",
+            "label": "arch item",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Custom audio/video players — with microtransactions built in",
+            "label": "arch item",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Submission management — expanded contributor portal with editorial workflow",
+            "label": "arch item",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Issue 2 infrastructure — open call platform and competition management",
+            "label": "arch item",
+            "id": "8"
+          }
+        ],
+        "blocks": []
+      }
+    ],
+    "modalFields": [
+      {
+        "id": "0",
+        "modalId": "parlorModal",
+        "value": "https://www.loom.com/embed/a5a647c2d2cd43dd8ed4bb38450af5d3",
+        "label": "Website preview video"
+      },
+      {
+        "id": "1",
+        "modalId": "flipbookModal",
+        "value": "https://lindsey-brock.github.io/flipbook/",
+        "label": "Print magazine preview"
+      }
+    ]
+  },
+  {
+    "id": "foreign-regime-changes",
+    "legacy": true,
+    "title": "133 YEARS OF US INTERVENTION",
+    "description": "Interactive timeline mapping US foreign regime changes from 1893 to 2026. Fly-to animation, century navigation, pulsing markers — making history explorable and accountable.",
+    "tech": "Leaflet.js · JavaScriptGitHub Pages · ARIA",
+    "tags": [
+      "Data Visualization",
+      "History",
+      "Accountability"
+    ],
+    "categories": [
+      "data-viz",
+      "journalism"
+    ],
+    "status": "visible",
+    "layout": "split",
+    "cardFields": [
+      {
+        "kind": "media",
+        "tag": "iframe",
+        "attr": "data-src",
+        "value": "https://lindsey-brock.github.io/regime-changes/",
+        "label": "iframe 133 Years of US Intervention",
+        "id": "0"
+      }
+    ],
+    "cover": {
+      "type": "none",
+      "url": ""
+    },
+    "slides": [
+      {
+        "id": "legacy-0",
+        "legacyIndex": 0,
+        "label": "Opening slide",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Data Visualization",
+            "label": "case tag",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "History",
+            "label": "case tag",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Accountability",
+            "label": "case tag muted",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "JavaScript",
+            "label": "case tag muted",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "h1",
+            "value": "133 YEARSOF USINTERVENTION",
+            "label": "case title",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "An interactive timeline mapping 133 years of U.S. involvement in foreign regime changes — from the overthrow of the Hawaiian Kingdom in 1893 to military strikes in Venezuela in 2026. Fly-to animation, century navigation, pulsing markers. Making the history of American empire impossible to look away from.",
+            "label": "case intro text",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Role",
+            "label": "case meta label",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Research · Data Design · Frontend Development",
+            "label": "case meta value",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Publication",
+            "label": "case meta label",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "The Parlor Magazine · Independent",
+            "label": "case meta value",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Sources",
+            "label": "case meta label",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Wikipedia · Declassified government records · Scholarly sources",
+            "label": "case meta value",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Stack",
+            "label": "case meta label",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Leaflet.js · JavaScript · GitHub Pages · ARIA",
+            "label": "case meta value",
+            "id": "13"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-1",
+        "legacyIndex": 1,
+        "label": "01 — The Editorial Argument",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "01 — The Editorial Argument",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "THE MAP TELLS THE STORY.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Every American foreign policy debate treats each intervention as a discrete event — a specific administration, a specific crisis, a specific set of justifications. The Iran coup of 1953. The Guatemala coup of 1954. The Chilean coup of 1973. Each one is taught, if it's taught at all, in isolation.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "What happens when you put all 29 events on the same map, spanning 133 years? The pattern becomes undeniable. This isn't a series of regrettable mistakes or exceptional circumstances. It's a continuous foreign policy tradition.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The visualization doesn't editorialize. The geography and the timeline do the work. The argument is structural.",
+            "label": "callout text",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The interactive format matters here — it makes the reader an active participant in the reckoning. You navigate the timeline yourself. You fly to each country. You read what happened. The accumulation is yours to experience.",
+            "label": "body text",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The dataset covers 29 events across four centuries, from the military occupation of Cuba and the Philippines following the Spanish-American War, through Cold War covert operations in Iran, Guatemala, Indonesia, and Chile, to the 21st century invasions of Afghanistan and Iraq, and the 2026 U.S. military operation in Venezuela.",
+            "label": "body text",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Each event is documented with primary sources and Wikipedia citations.",
+            "label": "body text",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "WHAT COUNTS AS AN INTERVENTION",
+            "label": "arch title",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "✓Included — Direct military occupations, covert CIA operations, proxy forces, invasions",
+            "label": "arch item",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "✓Included — Operations that resulted in regime change or attempted regime change",
+            "label": "arch item",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "✓Included — Operations with documented U.S. government involvement, even if covert",
+            "label": "arch item",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "✗Excluded — Economic sanctions, diplomatic pressure, arms sales without direct military action",
+            "label": "arch item",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "✗Excluded — Contested or unverified operations without documented evidence",
+            "label": "arch item",
+            "id": "13"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-2",
+        "legacyIndex": 2,
+        "label": "02 — The Dataset",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "02 — The Dataset",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "29",
+            "label": "stat num",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Events documented",
+            "label": "stat label",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "133",
+            "label": "stat num",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Years covered",
+            "label": "stat label",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "25+",
+            "label": "stat num",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Countries affected",
+            "label": "stat label",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "4",
+            "label": "stat num",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Century segments",
+            "label": "stat label",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The dataset is hand-curated from primary sources, Wikipedia, and declassified government documents. Each event has a date or date range, a geographic coordinate for the map marker, a zoom level for the fly-to animation, a headline, a narrative summary, and a source link.",
+            "label": "body text",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The events are organized into four century segments — 19th Century, 20th Century (1901–1959), 20th Century (1960–2000), and 21st Century — corresponding to distinct foreign policy eras. The century navigation tabs let readers jump to any era directly, providing context for the volume and type of interventions in each period.",
+            "label": "body text",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The Cold War era (1953–1994) accounts for the largest concentration of covert operations — the CIA's decade-by-decade involvement in the political life of countries on every continent.",
+            "label": "callout text",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "DATA STRUCTURE PER EVENT",
+            "label": "arch title",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→date — year or range (e.g. \"1979–1992\")",
+            "label": "arch item",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→title — event name (e.g. \"Chilean Coup d'État\")",
+            "label": "arch item",
+            "id": "14"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→url — primary source or Wikipedia citation",
+            "label": "arch item",
+            "id": "15"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→desc — 2–3 sentence documented summary",
+            "label": "arch item",
+            "id": "16"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→lat / lng — geographic coordinates for map marker",
+            "label": "arch item",
+            "id": "17"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→zoom — Leaflet zoom level for fly-to animation",
+            "label": "arch item",
+            "id": "18"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→type — \"event\" or \"century\" (for navigation segments)",
+            "label": "arch item",
+            "id": "19"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Leaflet.js",
+            "label": "tech pill",
+            "id": "20"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "OpenStreetMap",
+            "label": "tech pill",
+            "id": "21"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "DivIcon markers",
+            "label": "tech pill",
+            "id": "22"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "CSS animations",
+            "label": "tech pill",
+            "id": "23"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "GitHub Pages",
+            "label": "tech pill",
+            "id": "24"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "ARIA",
+            "label": "tech pill",
+            "id": "25"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-3",
+        "legacyIndex": 3,
+        "label": "03 — A Selection of Events",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "03 — A Selection of Events",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "133 YEARS.29 EVENTS.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "1893",
+            "label": "event year",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Overthrow of the Hawaiian Kingdom",
+            "label": "event title",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "U.S. Marines support the Committee of Safety in overthrowing Queen Liliʻuokalani. Annexation follows in 1898.",
+            "label": "event desc",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "1953",
+            "label": "event year",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Iranian Coup d'État",
+            "label": "event title",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "CIA and MI6 orchestrate the overthrow of Prime Minister Mosaddegh after he nationalizes Iran's oil industry.",
+            "label": "event desc",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "1954",
+            "label": "event year",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Guatemalan Coup d'État",
+            "label": "event title",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Operation PBSuccess overthrows elected President Árbenz. Initiates decades of U.S.-backed military rule.",
+            "label": "event desc",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "1973",
+            "label": "event year",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Chilean Coup d'État",
+            "label": "event title",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Nixon and Kissinger use the CIA to destabilize Allende's government. Pinochet's dictatorship follows.",
+            "label": "event desc",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "1979–92",
+            "label": "event year",
+            "id": "14"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Support for Afghan Mujahideen",
+            "label": "event title",
+            "id": "15"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Operation Cyclone: the CIA arms and finances militant Islamic groups in one of its most expensive covert operations.",
+            "label": "event desc",
+            "id": "16"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "2026",
+            "label": "event year",
+            "id": "17"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "U.S. Strikes in Venezuela",
+            "label": "event title",
+            "id": "18"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Operation Absolute Resolve: 150+ U.S. aircraft bomb northern Venezuela. Maduro is captured.",
+            "label": "event desc",
+            "id": "19"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "These six represent the range — from 19th-century territorial seizure to Cold War covert operations to 21st-century military action. The full 29 are navigable in the live map, each with documented sources.",
+            "label": "body text",
+            "id": "20"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-4",
+        "legacyIndex": 4,
+        "label": "04 — Interaction Design",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "04 — Interaction Design",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "FLY-TO.EVERY TIME.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Each navigation action — clicking Prev/Next, clicking a dot, clicking a century tab, pressing an arrow key — triggers a Leaflet flyTo() animation that moves the map to the relevant country at a pre-set zoom level. The transition takes 1.2 seconds. The reader watches the world move.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "After the fly-to lands, a pan offset adjusts the map vertically so the pulsing gold marker sits above the event popover rather than behind it. The information and the location are always visible simultaneously.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The fly-to animation makes the geography come to life — you feel the distance between the Hawaiian Kingdom and Iran, between Guatemala and Chile. The map makes the reach of American power legible.",
+            "label": "callout text",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Navigation",
+            "label": "method label",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "5 INPUT METHODS",
+            "label": "method title",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Prev/Next buttons, scrollable dot row, century tabs, arrow keys, and dot scroll detection all trigger the same flyTo sequence.",
+            "label": "method desc",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Markers",
+            "label": "method label",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "PULSING GOLD",
+            "label": "method title",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "CSS keyframe animation creates a gold pulse ring that expands and fades. One active marker at a time — previous markers are removed before the new one is placed.",
+            "label": "method desc",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Popover",
+            "label": "method label",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "MINIMIZE TO TAB",
+            "label": "method title",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "The event popover minimizes to a labeled tab on the timeline bar — keeping the event accessible without obscuring the map view.",
+            "label": "method desc",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Map Style",
+            "label": "method label",
+            "id": "14"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "DARK FILTERED",
+            "label": "method title",
+            "id": "15"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "OpenStreetMap tiles processed with CSS filter: brightness 55%, saturation 30%, hue-rotate 200deg. Editorial dark palette, not a default tile skin.",
+            "label": "method desc",
+            "id": "16"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "FLY-TO SEQUENCE",
+            "label": "arch title",
+            "id": "17"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→User navigates — any of 5 input methods",
+            "label": "arch item",
+            "id": "18"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Previous marker removed from map layer",
+            "label": "arch item",
+            "id": "19"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→flyTo() fires — 1.2s duration, cubic-bezier easing",
+            "label": "arch item",
+            "id": "20"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→New pulse marker added at event coordinates",
+            "label": "arch item",
+            "id": "21"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Pan offset applied on moveend — marker clears popover",
+            "label": "arch item",
+            "id": "22"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Popover renders with date, title, description, source link",
+            "label": "arch item",
+            "id": "23"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-5",
+        "legacyIndex": 5,
+        "label": "05 — Accessibility & Technical Approach",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "05 — Accessibility & Technical Approach",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "BUILT FOREVERYONE.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The map is keyboard-navigable from end to end. Left and right arrow keys move through the timeline. Escape closes the popover. The century tabs are keyboard-accessible with Enter and Space. The dot row scrolls smoothly to the active dot on any navigation.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The map itself is marked aria-hidden=\"true\" — a decorative layer for sighted users. All substantive content lives in the popover and timeline, which are fully accessible. Screen reader users navigate the events via the popover's structured content, not the map.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The progressive counter — 01 / 29 — gives users a persistent sense of where they are in the sequence. The century tabs provide high-level navigation for users who want to jump between eras rather than progress linearly.",
+            "label": "body text",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Keyboard navigation",
+            "label": "tech pill",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "ARIA hidden map",
+            "label": "tech pill",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Focus management",
+            "label": "tech pill",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Escape key dismiss",
+            "label": "tech pill",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Scroll snap dots",
+            "label": "tech pill",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Touch swipe ready",
+            "label": "tech pill",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "TECHNICAL ARCHITECTURE",
+            "label": "arch title",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Single HTML file — no build step, no dependencies beyond CDN Leaflet",
+            "label": "arch item",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Leaflet.js via CDN — map rendering, flyTo, marker management",
+            "label": "arch item",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→OpenStreetMap tiles — CSS-filtered to match editorial dark palette",
+            "label": "arch item",
+            "id": "14"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Inline data array — 29 events + 4 century markers, no external API calls",
+            "label": "arch item",
+            "id": "15"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→GitHub Pages — static hosting, instant deployment on commit",
+            "label": "arch item",
+            "id": "16"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Embedded via iframe in Vercel portfolio — cross-origin, no restrictions",
+            "label": "arch item",
+            "id": "17"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "DESIGN DECISIONS",
+            "label": "arch title",
+            "id": "18"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→No external data source — history doesn't update; inline array is appropriate",
+            "label": "arch item",
+            "id": "19"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Wikipedia as primary citation — transparent, verifiable, publicly accessible",
+            "label": "arch item",
+            "id": "20"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Minimize-to-tab popover — keeps event info accessible without obscuring geography",
+            "label": "arch item",
+            "id": "21"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Gold pulse marker — matches LBM design system accent; signals active location",
+            "label": "arch item",
+            "id": "22"
+          }
+        ],
+        "blocks": []
+      }
+    ],
+    "modalFields": [
+      {
+        "id": "0",
+        "modalId": "regimeModal",
+        "value": "https://lindsey-brock.github.io/regime-changes/index.html",
+        "label": "Expanded map"
+      }
+    ]
+  },
+  {
+    "id": "immigration-laws-by-state",
+    "legacy": true,
+    "title": "IMMIGRATION LAW BY STATE",
+    "description": "Choropleth map of immigration enforcement legislation across all 50 states, connected to a live serverless API. Interactive tooltips reveal bill details, status, and legislative history.",
+    "tech": "D3 v7 · TopoJSONWix Velo API · ARIA",
+    "tags": [
+      "Data Visualization",
+      "Policy",
+      "Live Data"
+    ],
+    "categories": [
+      "data-viz",
+      "science"
+    ],
+    "status": "visible",
+    "layout": "split",
+    "cardFields": [
+      {
+        "kind": "media",
+        "tag": "iframe",
+        "attr": "data-src",
+        "value": "https://theparlormagazine.github.io/immigrationLawsByState.html/",
+        "label": "iframe Immigration Law by State map",
+        "id": "0"
+      }
+    ],
+    "cover": {
+      "type": "none",
+      "url": ""
+    },
+    "slides": [
+      {
+        "id": "legacy-0",
+        "legacyIndex": 0,
+        "label": "Opening slide",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Data Visualization",
+            "label": "case tag",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Journalism",
+            "label": "case tag",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Policy",
+            "label": "case tag muted",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Live Data",
+            "label": "case tag muted",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "h1",
+            "value": "IMMIGRATIONLAW BYSTATE",
+            "label": "case title",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "A choropleth map tracking immigration enforcement legislation across all 50 states — built to accompany \"Fifty Ways to Enforce a Border,\" a piece of original reporting on the devolution of federal immigration enforcement to the state level. The data is live. The argument is visual.",
+            "label": "case intro text",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Role",
+            "label": "case meta label",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Data Journalism · Visualization Design · API Architecture",
+            "label": "case meta value",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Publication",
+            "label": "case meta label",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "The Parlor Magazine",
+            "label": "case meta value",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Data Source",
+            "label": "case meta label",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "National Conference of State Legislatures",
+            "label": "case meta value",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Stack",
+            "label": "case meta label",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "D3 v7 · TopoJSON · Wix Velo API · ARIA",
+            "label": "case meta value",
+            "id": "13"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-1",
+        "legacyIndex": 1,
+        "label": "01 — The Editorial Argument",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "01 — The Editorial Argument",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "THE MAP ISTHE ARGUMENT.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The piece it accompanies — \"Fifty Ways to Enforce a Border\" — was reported by a Parlor reporting fellow. It covers a specific and underreported story: as federal immigration enforcement has become more politically volatile, conservative states have moved to fill the gap themselves, passing their own enforcement legislation and forming coalitions between state police forces and ICE.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "That story is hard to tell in prose alone. You can cite numbers. You can name states. But the geographic pattern — the concentration, the spread, the states that opted in aggressively vs those that didn't — only becomes legible when you can see it all at once.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "This map makes a claim: that immigration enforcement has been systematically redistributed from the federal to the state level, and the geography of that redistribution is not random.",
+            "label": "callout text",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The map shows enforcement-specific legislation only — laws directly tied to police cooperation with ICE, state-level detention powers, deportation facilitation, and enforcement coalition agreements. It does not include driver's license legislation or other immigration-adjacent bills.",
+            "label": "body text",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "That's a deliberate editorial decision. Other outlets — including the Marshall Project — included all immigration-related legislation when covering the same dataset. We found that approach diluted the enforcement story. A state passing a law about driver's licenses for undocumented residents is doing something categorically different from a state empowering its police force to act as ICE agents. Treating them as equivalent obscures the argument.",
+            "label": "body text",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "EDITORIAL SCOPE",
+            "label": "arch title",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "✓Included — ICE cooperation agreements, state detention authority, enforcement coalition legislation",
+            "label": "arch item",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "✓Included — State police empowerment bills, deportation facilitation measures",
+            "label": "arch item",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "✗Excluded — Driver's license legislation, generic immigration status bills",
+            "label": "arch item",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "✗Excluded — Non-enforcement immigration measures included by other outlets",
+            "label": "arch item",
+            "id": "11"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-2",
+        "legacyIndex": 2,
+        "label": "02 — Data Architecture",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "02 — Data Architecture",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "LIVE DATA.EVERY LOAD.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The map doesn't use a static JSON file. It calls a live HTTP endpoint built in Wix Velo — a serverless function that queries the data collection and returns the current state of the dataset on every page load.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "That means as new legislation passes and the dataset is updated, the map automatically populates — no redeployment required. The visualization stays connected to the reality it's describing, which matters for a story that's still unfolding. Immigration enforcement legislation didn't stop in 2024. States are still moving.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The source data comes from the National Conference of State Legislatures immigration legislation database — a comprehensive tracker of state-level immigration bills, their status, last action dates, and bill summaries. We pulled enforcement-specific records and built the Velo collection around that filtered dataset.",
+            "label": "body text",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "D3 v7",
+            "label": "tech pill",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "TopoJSON",
+            "label": "tech pill",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Wix Velo",
+            "label": "tech pill",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "HTTP Functions",
+            "label": "tech pill",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "NCSL Database",
+            "label": "tech pill",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "ARIA",
+            "label": "tech pill",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "AlbersUSA Projection",
+            "label": "tech pill",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "DATA FLOW",
+            "label": "arch title",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→NCSL database — source data, manually filtered to enforcement scope",
+            "label": "arch item",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Wix data collection — structured records by state, bill, year, status, summary",
+            "label": "arch item",
+            "id": "14"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Velo HTTP function — /_functions/immigrationLawsByState returns live JSON",
+            "label": "arch item",
+            "id": "15"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→D3 + TopoJSON — fetches endpoint on load, renders choropleth, binds tooltip data",
+            "label": "arch item",
+            "id": "16"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Wix iframe embed — map lives in The Parlor article, data stays live",
+            "label": "arch item",
+            "id": "17"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "DATA STRUCTURE PER STATE",
+            "label": "arch title",
+            "id": "18"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→bill — bill number or name",
+            "label": "arch item",
+            "id": "19"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→year — legislative session year",
+            "label": "arch item",
+            "id": "20"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→summary — plain language description",
+            "label": "arch item",
+            "id": "21"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→status_detail — enacted, passed, introduced",
+            "label": "arch item",
+            "id": "22"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→last_action_date — most recent legislative movement",
+            "label": "arch item",
+            "id": "23"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-3",
+        "legacyIndex": 3,
+        "label": "03 — The Visualization",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "03 — The Visualization",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "SEE THEGEOGRAPHY.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The map uses a four-step color scale to show enforcement density by state — from no laws in the dataset through to six or more. The AlbersUSA projection keeps Alaska and Hawaii visible without distorting the continental states.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Hovering any state with legislation opens a tooltip showing each bill — its number, year, plain-language summary, current status, and last action date. States with no enforcement legislation in scope are not interactive. The visual distinction between active and inactive states is immediate.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "None",
+            "label": "scale label",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "No enforcement laws in dataset",
+            "label": "scale desc",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "1–2",
+            "label": "scale label",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Limited enforcement activity",
+            "label": "scale desc",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "3–5",
+            "label": "scale label",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Active enforcement legislation",
+            "label": "scale desc",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "6+",
+            "label": "scale label",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "High-density enforcement states",
+            "label": "scale desc",
+            "id": "11"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-4",
+        "legacyIndex": 4,
+        "label": "04 — Design & Accessibility",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "04 — Design & Accessibility",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "DATA VIZFOR REAL PEOPLE.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The Parlor's readers are not data scientists. The map needed to be immediately legible to someone who has never interacted with a choropleth — and it needed to work for readers who navigate by keyboard or use assistive technology.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Every state with legislation is keyboard-navigable with a tab index. ARIA labels describe each state's content for screen readers. The tooltip is marked as a live region so screen reader users hear updates as they navigate. States without legislation in scope are explicitly excluded from the tab order — they're not interactive, so they shouldn't pretend to be.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Accessibility in data journalism isn't an afterthought. If the visualization only works for sighted users with a mouse, it's not actually public-facing journalism.",
+            "label": "callout text",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Interaction",
+            "label": "method label",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "HOVER + KEYBOARD",
+            "label": "method title",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Mouse hover and keyboard focus both trigger the tooltip. Tab order follows states with legislation only.",
+            "label": "method desc",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Screen Readers",
+            "label": "method label",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "ARIA LIVE",
+            "label": "method title",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Tooltip marked aria-live=\"polite\". Each state has a descriptive aria-label with law count.",
+            "label": "method desc",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Tooltip",
+            "label": "method label",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "SMART POSITION",
+            "label": "method title",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Tooltip repositions to stay within viewport bounds — no clipping at edges or corners.",
+            "label": "method desc",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Projection",
+            "label": "method label",
+            "id": "14"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "ALBERS USA",
+            "label": "method title",
+            "id": "15"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Standard US cartographic projection — Alaska and Hawaii inset, continental states undistorted.",
+            "label": "method desc",
+            "id": "16"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "WCAG 2.1",
+            "label": "tech pill",
+            "id": "17"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "ARIA roles",
+            "label": "tech pill",
+            "id": "18"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Keyboard nav",
+            "label": "tech pill",
+            "id": "19"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Focus visible",
+            "label": "tech pill",
+            "id": "20"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Live regions",
+            "label": "tech pill",
+            "id": "21"
+          }
+        ],
+        "blocks": []
+      }
+    ],
+    "modalFields": [
+      {
+        "id": "0",
+        "modalId": "immigModal",
+        "value": "https://theparlormagazine.github.io/immigrationLawsByState.html/",
+        "label": "Expanded map"
+      }
+    ]
+  },
+  {
+    "id": "twitch-case-study",
+    "legacy": true,
+    "title": "HARASSMENT ON TWITCH",
+    "description": "132,409 enforcement actions made visible. Platform accountability data transformed into a public-facing visualization — donut chart, bar chart, tabbed navigation, fully responsive.",
+    "tech": "JavaScript · SVGD3-free · GitHub Pages",
+    "tags": [
+      "Accountability",
+      "Data Viz",
+      "Platform Policy"
+    ],
+    "categories": [
+      "data-viz",
+      "journalism"
+    ],
+    "status": "visible",
+    "layout": "split",
+    "cardFields": [
+      {
+        "kind": "media",
+        "tag": "iframe",
+        "attr": "data-src",
+        "value": "https://lindsey-brock.github.io/twitch-preview.html/",
+        "label": "iframe ",
+        "id": "0"
+      }
+    ],
+    "cover": {
+      "type": "none",
+      "url": ""
+    },
+    "slides": [
+      {
+        "id": "legacy-0",
+        "legacyIndex": 0,
+        "label": "Opening slide",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Data Visualization",
+            "label": "case tag",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Reported Journalism",
+            "label": "case tag",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Platform Accountability",
+            "label": "case tag muted",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "The Parlor",
+            "label": "case tag purple",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "h1",
+            "value": "STREAMINGON HARDMODE",
+            "label": "case title",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "A data visualization built to accompany original reporting on what female and queer streamers actually face on Twitch — harassment, unpaid moderation labor, algorithmic invisibility, and a platform that frames its own failure as progress. The chart uses Twitch's numbers to say what Twitch won't.",
+            "label": "case intro text",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Role",
+            "label": "case meta label",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Data Journalism · Visualization Design · Frontend Development",
+            "label": "case meta value",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Publication",
+            "label": "case meta label",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "The Parlor Magazine",
+            "label": "case meta value",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Data Source",
+            "label": "case meta label",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Twitch Transparency Report 2024 (H1 + H2 combined)",
+            "label": "case meta value",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Stack",
+            "label": "case meta label",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "JavaScript · SVG · D3-free · GitHub Pages",
+            "label": "case meta value",
+            "id": "13"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-1",
+        "legacyIndex": 1,
+        "label": "01 — The Editorial Argument",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "01 — The Editorial Argument",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "TWITCH'SDATA.OUR ARGUMENT.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "\"Streaming on Hard Mode\" is reported journalism — interviews with female and queer streamers, firsthand accounts of harassment, stalking, and real-world danger, and a structural analysis of why the platform fails the people who power it. The reporting is the story. The visualization is the evidence.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Twitch released its 2024 Transparency Report in two halves and framed a 27% decline in sexual harassment enforcements in H2 as early signs of progress. The visualization reframes that number: 132,409 documented actions isn't progress — it's a partial count of a problem the platform's own moderation system consistently underreaches.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The 4% figure doesn't show how common harassment is. It shows how little of it the platform actually sees. Female and queer streamers rely on volunteer mods or self-moderate entirely — meaning a significant share of harassment never enters Twitch's enforcement system at all. The gap between actions taken and documented incidents is the story.",
+            "label": "callout text",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "As BrieBello, a female streamer interviewed for the piece, put it: \"I try not to give my mods too much of a job — they work for free, after all.\" Lydbutton, another interviewee, was more direct: \"I wish I could pay my mods — one of them literally uses social work training for free in my space.\"",
+            "label": "body text",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "This is what the enforcement data doesn't capture: the unpaid emotional labor that keeps women safe on a platform that profits from their visibility without adequately protecting it. The visualization puts Twitch's own numbers in context so the reader understands what 132,409 means — and what it doesn't.",
+            "label": "body text",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "WHAT THE REPORTING FOUND",
+            "label": "arch title",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Harassment is structural — not isolated incidents but a documented pattern across the platform",
+            "label": "arch item",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Women self-moderate — volunteer mods, blocked word lists, follower-only chat reduce Twitch's enforcement burden and their own visibility",
+            "label": "arch item",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Underreporting is structural — harassment that never reaches Twitch's system doesn't appear in the transparency data",
+            "label": "arch item",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Twitch framed decline as progress — the visualization challenges that framing with context",
+            "label": "arch item",
+            "id": "11"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-2",
+        "legacyIndex": 2,
+        "label": "02 — The Dataset",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "02 — The Dataset",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "132,409",
+            "label": "stat num",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Documented actions",
+            "label": "stat label",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "−27%",
+            "label": "stat num",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "H2 decline (Twitch's framing)",
+            "label": "stat label",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "28,760",
+            "label": "stat num",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Appeals filed",
+            "label": "stat label",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "~4%",
+            "label": "stat num",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Of all enforcement actions",
+            "label": "stat label",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The dataset uses Twitch's own Transparency Report 2024, published in two halves. H1 and H2 figures are combined for annual totals. Twitch publishes these reports voluntarily — they are not legally required, and the methodology for counting actions is not fully disclosed. That opacity is itself part of the story.",
+            "label": "body text",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The visualization doesn't claim the data is complete. It claims that even Twitch's own partial accounting — 132,409 documented sexual harassment actions in a single year — is not a number a platform should frame as evidence of improvement. When Twitch cited the H2 decline as progress, they were describing fewer documented incidents on a platform where documentation depends on how much women are willing to report, and how much the system is willing to act.",
+            "label": "body text",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "As GameHuntaD, a male streamer, observed in the piece: \"Twitch can't be everywhere. You have to build a community that doesn't tolerate that behavior.\" That sentence describes the failure perfectly — Twitch has offloaded its safety responsibility onto its creators.",
+            "label": "callout text",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "DATA DECISIONS",
+            "label": "arch title",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Source — Twitch Transparency Report 2024, H1 + H2 combined",
+            "label": "arch item",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Scope — 8 enforcement categories, sexual harassment as focal metric",
+            "label": "arch item",
+            "id": "14"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→No external API — data is inline JSON; static, no ongoing updates needed",
+            "label": "arch item",
+            "id": "15"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Appeals included — 28,760 total (18,565 H1 + 10,195 H2) shown in source note",
+            "label": "arch item",
+            "id": "16"
+          },
+          {
+            "kind": "text",
+            "tag": "li",
+            "value": "→Framing is editorial — the visualization presents Twitch's numbers, not independent verification",
+            "label": "arch item",
+            "id": "17"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Twitch Transparency Report",
+            "label": "tech pill",
+            "id": "18"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "H1 + H2 2024",
+            "label": "tech pill",
+            "id": "19"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "8 categories",
+            "label": "tech pill",
+            "id": "20"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Inline JSON",
+            "label": "tech pill",
+            "id": "21"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "No external API",
+            "label": "tech pill",
+            "id": "22"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-3",
+        "legacyIndex": 3,
+        "label": "03 — The Visualization",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "03 — The Visualization",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "TWO CHARTS.ONE ARGUMENT.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The donut shows proportion — sexual harassment as a share of all enforcement. The bar chart shows rank — where sexual harassment sits relative to other policy categories. Together they make the same point from two angles: this is not a marginal problem.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "media",
+            "tag": "iframe",
+            "attr": "src",
+            "value": "https://lindsey-brock.github.io/twitch-preview.html/",
+            "label": "iframe Harassment on Twitch visualization",
+            "id": "3"
+          }
+        ],
+        "blocks": []
+      },
+      {
+        "id": "legacy-4",
+        "legacyIndex": 4,
+        "label": "04 — Interaction & Design",
+        "fields": [
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "04 — Interaction & Design",
+            "label": "slide label",
+            "id": "0"
+          },
+          {
+            "kind": "text",
+            "tag": "h2",
+            "value": "ANIMATIONAS ARGUMENT.",
+            "label": "slide heading",
+            "id": "1"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "Both charts animate on load. The donut draws in over 1.4 seconds with a cubic-bezier easing curve — the gold segment filling first, the percentage counter ticking up simultaneously. The bar chart animates on tab switch, bars drawing in staggered at 80ms intervals.",
+            "label": "body text",
+            "id": "2"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "These aren't decorative choices. Animation draws the eye to the data as it appears, making the reveal feel like a discovery rather than a static display. The reader watches the number arrive. It lands differently than reading a number that was already there.",
+            "label": "body text",
+            "id": "3"
+          },
+          {
+            "kind": "text",
+            "tag": "p",
+            "value": "The gold highlight on \"Sexual Harassment\" in the bar chart is the only use of the accent color in that panel. Everything else is muted. The eye goes there first — which is the point.",
+            "label": "callout text",
+            "id": "4"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Donut Chart",
+            "label": "method label",
+            "id": "5"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "SVG ANIMATION",
+            "label": "method title",
+            "id": "6"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "stroke-dasharray and stroke-dashoffset drive the draw-in. No D3 — pure SVG with CSS transitions and a JS counter.",
+            "label": "method desc",
+            "id": "7"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Bar Chart",
+            "label": "method label",
+            "id": "8"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "STAGGERED FILL",
+            "label": "method title",
+            "id": "9"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "CSS width transition on each bar-fill div, triggered via setTimeout with 80ms stagger per bar on tab activation.",
+            "label": "method desc",
+            "id": "10"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Color",
+            "label": "method label",
+            "id": "11"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "SINGLE ACCENT",
+            "label": "method title",
+            "id": "12"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Gold for sexual harassment only. All other bars muted at 20–50% opacity. The hierarchy is immediate and unambiguous.",
+            "label": "method desc",
+            "id": "13"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Typography",
+            "label": "method label",
+            "id": "14"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "PORTFOLIO SYSTEM",
+            "label": "method title",
+            "id": "15"
+          },
+          {
+            "kind": "text",
+            "tag": "div",
+            "value": "Bebas Neue for numbers and labels. DM Sans for UI. Matches the LBM editorial design system throughout.",
+            "label": "method desc",
+            "id": "16"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Pure SVG",
+            "label": "tech pill",
+            "id": "17"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "No D3",
+            "label": "tech pill",
+            "id": "18"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "CSS transitions",
+            "label": "tech pill",
+            "id": "19"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "JS counter",
+            "label": "tech pill",
+            "id": "20"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "Tab navigation",
+            "label": "tech pill",
+            "id": "21"
+          },
+          {
+            "kind": "text",
+            "tag": "span",
+            "value": "GitHub Pages",
+            "label": "tech pill",
+            "id": "22"
+          }
+        ],
+        "blocks": []
+      }
+    ],
+    "modalFields": [
+      {
+        "id": "0",
+        "modalId": "twitchModal",
+        "value": "https://lindsey-brock.github.io/twitch-user-data/",
+        "label": "Expanded visualization"
+      }
+    ]
+  },
+  {
+    "id": "community-archaeology",
+    "legacy": true,
+    "title": "COMMUNITY ARCHAEOLOGY & CLIMATE RESILIENCE",
+    "description": "Data visualization and web presence for a community archaeologist working at the intersection of climate science, and community resilience. Coming soon.",
+    "tech": "GIS · Data VisualizationScience Communication · Web Design",
+    "tags": [
+      "Science Communication",
+      "GIS",
+      "Climate",
+      "In Development"
+    ],
+    "categories": [
+      "science",
+      "civic"
+    ],
+    "status": "visible",
+    "layout": "wide",
+    "cardFields": [
+      {
+        "kind": "media",
+        "tag": "iframe",
+        "attr": "data-src",
+        "value": "https://lindsey-brock.github.io/kawsay-pacha/",
+        "label": "iframe Community Archaeology & Climate Resilience",
+        "id": "0"
+      }
+    ],
+    "cover": {
+      "type": "none",
+      "url": ""
+    },
+    "slides": [],
+    "modalFields": []
+  },
+  {
+    "id": "non-da-sola",
+    "legacy": true,
+    "title": "NON DA SOLA",
+    "description": "A multilingual civic app redesign for pregnant women in Emilia Romagna — connecting them directly to consultori, psychological services, and public birthing classes. Built from personal experience navigating a broken phone-dependent system as a pregnant woman during COVID, and seven years advocating for women who faced the same barriers.",
+    "tech": "React · Supabase · FSE IntegrationMultilingual UX · Civic Technology",
+    "tags": [
+      "Civic Technology",
+      "Public Health",
+      "UX Design",
+      "In Development"
+    ],
+    "categories": [
+      "civic",
+      "science",
+      "platform"
+    ],
+    "status": "visible",
+    "layout": "split",
+    "cardFields": [
+      {
+        "kind": "media",
+        "tag": "img",
+        "attr": "src",
+        "value": "https://res.cloudinary.com/dmegrbq5k/image/upload/v1778673389/Untitled_design_-_2026-05-13T135623.419_j282wj.png",
+        "label": "img ",
+        "id": "0"
+      }
+    ],
+    "cover": {
+      "type": "none",
+      "url": ""
+    },
+    "slides": [],
+    "modalFields": []
+  }
+]

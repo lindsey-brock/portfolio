@@ -1,0 +1,89 @@
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const bucket = 'portfolio-media';
+const env = () => ({url:process.env.SUPABASE_URL?.replace(/\/$/,''), anon:process.env.SUPABASE_ANON_KEY, key:process.env.SUPABASE_SERVICE_ROLE_KEY, email:process.env.CMS_ADMIN_EMAIL?.toLowerCase()});
+const fail=(status,message)=>Object.assign(new Error(message),{status});
+const json=(res,status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(data));};
+async function getSeed(){return JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'))}
+async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){
+ const r=await fetch(e.url+route,{method,headers:{apikey:token===e.key?e.key:e.anon,Authorization:'Bearer '+token,'Content-Type':'application/json',...headers},body:body===undefined?undefined:JSON.stringify(body)});
+ let result;try{result=await r.json()}catch{result=null}
+ if(!r.ok)throw fail(r.status===401?401:502,'Storage or authentication request failed ('+r.status+').');
+ return result;
+}
+function cookie(req){return (req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('portfolio_session='))?.split('=')[1]}
+function setCookie(res,value,age){res.setHeader('Set-Cookie','portfolio_session='+value+'; Path=/; Max-Age='+age+'; HttpOnly; Secure; SameSite=Strict')}
+async function requireAdmin(req,e){
+ let token=cookie(req);if(!token)throw fail(401,'Sign in first.');
+ const u=await request(e,'/auth/v1/user',{token});if(u.email?.toLowerCase()!==e.email)throw fail(403,'Not authorized.');
+}
+async function state(e){
+ const rows=await request(e,'/rest/v1/portfolio_cms?id=eq.1&select=projects,revision');
+ return rows[0]||{projects:await getSeed(),revision:0};
+}
+function sameOrigin(req){const origin=req.headers.origin; if(origin&&new URL(origin).host!==req.headers.host)throw fail(403,'Invalid origin.')}
+function mediaUrl(v){return typeof v==='string' && (v===''||/^https:\/\//i.test(v)||/^storage:[a-z0-9/_.-]+$/i.test(v))}
+function validate(projects){
+ if(!Array.isArray(projects)||projects.length>100)throw fail(400,'Invalid projects.');
+ const ids=new Set();
+ for(const p of projects){
+  if(!p||typeof p.id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id)||p.id.length>100||ids.has(p.id)||!['visible','hidden'].includes(p.status)||typeof p.title!=='string'||!p.title.trim()||!['wide','split'].includes(p.layout))throw fail(400,'Invalid project.');
+  ids.add(p.id);if(!Array.isArray(p.tags)||!Array.isArray(p.categories)||!Array.isArray(p.slides)||!Array.isArray(p.cardFields)||!mediaUrl(p.cover?.url)||!['none','image','video','embed'].includes(p.cover?.type))throw fail(400,'Invalid project content.');
+  if(p.slides.length>100||p.cardFields.some(f=>!mediaUrl(f.value))||(p.modalFields||[]).some(f=>!mediaUrl(f.value)))throw fail(400,'Invalid media.');
+  for(const s of p.slides){
+   if(!s||!Array.isArray(s.fields)||!Array.isArray(s.blocks)||s.blocks.length>50||s.fields.some(f=>typeof f.value!=='string'||(f.kind==='media'&&!mediaUrl(f.value)))||s.blocks.some(b=>!['text','image','video','embed'].includes(b.type)||typeof b.value!=='string'||(b.type!=='text'&&!mediaUrl(b.value))))throw fail(400,'Invalid slide.');
+  }
+ }
+ if(JSON.stringify(projects).length>3000000)throw fail(413,'Project data too large.');
+}
+async function signedAssets(e,projects){
+ const keys=new Set(); const scan=v=>{if(typeof v==='string'&&v.startsWith('storage:'))keys.add(v.slice(8));else if(v&&typeof v==='object')Object.values(v).forEach(scan)};scan(projects);
+ const media={};if(keys.size){
+  const result=await request(e,'/storage/v1/object/sign/'+bucket,{method:'POST',body:{paths:[...keys],expiresIn:900}});
+  for(const item of result||[])if(item.signedURL||item.signedUrl)media['storage:'+item.path]=e.url+'/storage/v1'+(item.signedURL||item.signedUrl);
+ }
+ return media;
+}
+module.exports=async(req,res)=>{
+ const e=env(), action=new URL(req.url,'http://localhost').searchParams.get('action')||'public';
+ try{
+  if(req.method!=='GET')sameOrigin(req);
+  const configured=!!(e.url&&e.anon&&e.key&&e.email);
+  if(action==='public'&&req.method==='GET'){
+   const data=configured?await state(e):{projects:await getSeed(),revision:0};
+   const projects=data.projects.filter(p=>p.status==='visible');
+   return json(res,200,{projects,media:configured?await signedAssets(e,projects):{},configured});
+  }
+  if(!configured)throw fail(503,'CMS setup required. Configure Supabase and the admin email in Vercel.');
+  if(action==='login'&&req.method==='POST'){
+   const body=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
+   if(typeof body.email!=='string'||body.email.toLowerCase()!==e.email||typeof body.password!=='string')throw fail(401,'Invalid credentials.');
+   let auth;try{auth=await request(e,'/auth/v1/token?grant_type=password',{method:'POST',token:e.anon,body:{email:body.email,password:body.password}})}catch{throw fail(401,'Invalid credentials.')}
+   setCookie(res,auth.access_token,Math.min(auth.expires_in||3600,3600));return json(res,200,{ok:true});
+  }
+  if(action==='logout'&&req.method==='POST'){setCookie(res,'',0);return json(res,200,{ok:true});}
+  await requireAdmin(req,e);
+  if(action==='admin'&&req.method==='GET'){const data=await state(e);return json(res,200,{...data,media:await signedAssets(e,data.projects)});}
+  if(action==='admin'&&req.method==='PUT'){
+   const body=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
+   validate(body.projects);if(!Number.isInteger(body.revision)||body.revision<0)throw fail(400,'Invalid revision.');
+   if(body.revision===0){
+    try{await request(e,'/rest/v1/portfolio_cms',{method:'POST',body:{id:1,projects:body.projects,revision:1},headers:{Prefer:'return=minimal'}})}catch{throw fail(409,'Content changed. Reload before editing.')}
+   }else{
+    const rows=await request(e,'/rest/v1/portfolio_cms?id=eq.1&revision=eq.'+body.revision,{method:'PATCH',body:{projects:body.projects,revision:body.revision+1},headers:{Prefer:'return=representation'}});
+    if(!rows.length)throw fail(409,'Content changed. Reload before editing.');
+   }
+   return json(res,200,{revision:body.revision+1});
+  }
+  if(action==='upload'&&req.method==='POST'){
+   const b=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
+   if(!['image/jpeg','image/png','image/webp','image/gif','image/avif','video/mp4','video/webm','video/quicktime'].includes(b.type)||!Number.isFinite(b.size)||b.size<=0||b.size>50*1024*1024)throw fail(400,'Choose a supported image or video under 50 MB.');
+   const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'})[b.type];
+   const key=crypto.randomUUID()+'.'+ext;
+   const r=await request(e,'/storage/v1/object/upload/sign/'+bucket+'/'+key,{method:'POST',body:{}});
+   return json(res,200,{url:e.url+'/storage/v1'+r.url,value:'storage:'+key});
+  }
+  return json(res,404,{error:'Not found.'});
+ }catch(error){return json(res,error.status||500,{error:error.status?error.message:'CMS request failed.'});}
+};

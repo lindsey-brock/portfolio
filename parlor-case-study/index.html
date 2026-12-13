@@ -898,8 +898,8 @@ nav{
 
 <script>
 const track = document.getElementById('track');
-const slides = track.querySelectorAll('.slide');
-const total = slides.length;
+let slides= track.querySelectorAll('.slide');
+let total= slides.length;
 const chevLeft = document.getElementById('chevLeft');
 const chevRight = document.getElementById('chevRight');
 const progressCurrent = document.getElementById('progressCurrent');
@@ -970,5 +970,9 @@ function showTier(n){
   }
 })();
 </script>
+<script>
+window.cmsRefreshSlides=()=>{slides=track.querySelectorAll('.slide');total=slides.length;progressDots.replaceChildren();for(let i=0;i<total;i++){const d=document.createElement('div');d.className='progress-dot';progressDots.appendChild(d);}document.getElementById('progressTotal').textContent=String(total).padStart(2,'0');goTo(0);};
+</script>
+<script src="/cms/shared.js"></script><script src="/cms/case.js"></script>
 </body>
 </html>

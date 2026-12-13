@@ -12,8 +12,9 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if(current.parlorCaseStudyVersion===1){
-  const slides=upgradeParlorEvidence(current.slides,template.slides);
+ if([1,2].includes(current.parlorCaseStudyVersion)){
+  const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
+  const slides=upgradeParlorMembers(evidence,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -48,6 +49,24 @@ function upgradeParlorEvidence(slides,defaults){
   const choices=s.id==='parlor-hub'&&Array.isArray(s.choices)?s.choices.map(c=>c.target==='admin-overview'&&c.image==='/cms/assets/parlor/publishing.png'?{...c,image:d.choices[1].image}:c):s.choices;
   result.push({...s,label,blocks,...(choices?{choices}:{})});
   if(s.id==='admin-editor'&&!slides.some(x=>x.id==='admin-controls'))result.push(lookup('admin-controls'));
+ }
+ return result;
+}
+// Populate only the stock membership screenshot slot and insert the detail slide.
+function upgradeParlorMembers(slides,defaults){
+ if(!slides.some(s=>s.id==='parlor-hub'))return slides;
+ const lookup=id=>defaults.find(s=>s.id===id);
+ const result=[];
+ for(const s of slides){
+  if(s.id==='admin-members'){
+   const image=lookup(s.id).blocks.find(b=>b.value.endsWith('/admin-subscribers-redacted.webp'));
+   const blocks=s.blocks.map(b=>b.type==='image'&&!b.value&&b.caption==='Members / subscribers dashboard'?image:b);
+   result.push({...s,blocks});
+   if(!slides.some(x=>x.id==='admin-member-detail'))result.push(lookup('admin-member-detail'));
+  }else if(['admin-event-ops','admin-comms','admin-architecture'].includes(s.id)){
+   const d=lookup(s.id);
+   result.push({...s,label:s.label?.slice(2)===d.label.slice(2)?d.label:s.label});
+  }else result.push(s);
  }
  return result;
 }

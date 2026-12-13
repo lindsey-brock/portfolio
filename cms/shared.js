@@ -150,6 +150,17 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
    const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media);content.append(copy,visual);
   }else blocks(content,s.blocks,media);
+  if(project.id==='parlor-case-study'&&s.id==='parlor-hub'){
+   for(const p of content.querySelectorAll('p.body-text')){
+    const value=p.textContent;
+    if(!/^ROLE:\s/i.test(value))continue;
+    const parts=value.split(/(ROLE:|STATUS:)/gi);
+    p.replaceChildren(...parts.map(part=>{
+     if(!/^(ROLE:|STATUS:)$/i.test(part))return document.createTextNode(part);
+     const label=node('span','cms-role-status-label',part);label.style.color='var(--accent,#e8c547)';return label;
+    }));
+   }
+  }
   el.append(content);
   if(Array.isArray(s.choices)&&s.choices.length){const grid=node('div','cms-choice-grid');for(const choice of s.choices){
    const resource=project.id==='parlor-case-study'&&choice.target==='parlor-design-system';

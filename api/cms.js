@@ -8,11 +8,48 @@ const json=(res,status,data)=>{res.statusCode=status;res.setHeader('Content-Type
 async function getSeed(){return JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'))}
 async function applyParlorCaseStudy(data){
  const current=data.projects.find(p=>p.id==='parlor-case-study');
- if(!current||current.parlorCaseStudyVersion===1)return data;
+ if(!current)return data;
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
+ if(current.parlorCaseStudyVersion===version)return data;
+ if(current.parlorCaseStudyVersion===1){
+  const slides=upgradeParlorEvidence(current.slides,template.slides);
+  return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
+ }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
  return {...data,projects:data.projects.map(p=>p===current?{...p,...replacement,parlorCaseStudyVersion:version,parlorCaseStudyBackup:previous}:p)};
+}
+// Update only the stock evidence slots in a saved v1 study; preserve CMS edits and uploads.
+function upgradeParlorEvidence(slides,defaults){
+ const lookup=id=>defaults.find(s=>s.id===id);
+ if(!slides.some(s=>s.id==='parlor-hub'))return slides;
+ const replaceSlots={
+  'admin-overview':{'Administration overview':'admin-dashboard-redacted.webp'},
+  'admin-editor':{'Article editor':'admin-article-editor.webp','Media and publication settings':'admin-media-picker.webp'}
+ };
+ const addAssets={'admin-publishing':['admin-article-list.webp']};
+ const stockEditor='The repository uses TipTap for rich-text editing and Cloudinary for media; screenshot slots below are reserved for the authentic working interface.';
+ const result=[];
+ for(const s of slides){
+  const d=lookup(s.id);if(!d){result.push(s);continue;}
+  let blocks=s.blocks.map(b=>{
+   const name=replaceSlots[s.id]?.[b.caption];
+   if(name&&b.type==='image'&&!b.value){
+    const next=d.blocks.find(x=>x.value.endsWith('/'+name));return next||b;
+   }
+   if(s.id==='admin-editor'&&b.type==='text'&&b.value===stockEditor)return {...b,value:d.blocks[1].value};
+   return b;
+  });
+  for(const name of addAssets[s.id]||[]){
+   const next=d.blocks.find(x=>x.type==='image'&&x.value.endsWith('/'+name));
+   if(next&&!blocks.some(b=>b.value===next.value))blocks.push(next);
+  }
+  const label=s.label&&/^0[4-7] · /.test(s.label)&&s.label.slice(2)===d.label.slice(2)?d.label:s.label;
+  const choices=s.id==='parlor-hub'&&Array.isArray(s.choices)?s.choices.map(c=>c.target==='admin-overview'&&c.image==='/cms/assets/parlor/publishing.png'?{...c,image:d.choices[1].image}:c):s.choices;
+  result.push({...s,label,blocks,...(choices?{choices}:{})});
+  if(s.id==='admin-editor'&&!slides.some(x=>x.id==='admin-controls'))result.push(lookup('admin-controls'));
+ }
+ return result;
 }
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){

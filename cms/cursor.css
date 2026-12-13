@@ -1,7 +1,20 @@
-/* Small portfolio accent cursor. No JS, overlays or touch-device changes. */
+/* Portfolio accent cursor. Native cursor, no overlay or touch-device changes. */
 @media (hover: hover) and (pointer: fine) {
-  html, body, body * {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5.5' fill='%23e8c547' stroke='%23101010' stroke-width='0.8'/%3E%3C/svg%3E") 8 8, auto !important;
+  html {
+    --portfolio-dot-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='%23e8c547' stroke='%23101010' stroke-width='0.8'/%3E%3C/svg%3E") 12 12, auto;
+    --portfolio-dot-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='%23101010'/%3E%3C/svg%3E") 12 12, auto;
+    --portfolio-dot: var(--portfolio-dot-yellow);
+  }
+  html, body, body * { cursor: var(--portfolio-dot) !important; }
+  /* Accent-filled surfaces; descendants inherit black while on the yellow area. */
+  :is(.nav-cta, .ticker, .contact-btn.primary, .project-cta:not(.coming-soon), .download-btn, .map-link,
+      .progress-dot.active, .mob-prog-dot.active, .track-node.active .track-dot, .skip,
+      .state-list button[aria-pressed='true'],
+      [style*="background:var(--accent)"], [style*="background: var(--accent)"],
+      [style*="background-color:var(--accent)"], [style*="background-color: var(--accent)"],
+      [style*="background:#e8c547" i], [style*="background: #e8c547" i],
+      [style*="background-color:#e8c547" i], [style*="background-color: #e8c547" i]) {
+    --portfolio-dot: var(--portfolio-dot-black);
   }
   input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']), textarea, [contenteditable='true'], [contenteditable='true'] * {
     cursor: text !important;

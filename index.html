@@ -93,12 +93,13 @@ video{
 
 .intro-skip{
   position:absolute;right:clamp(24px,4vw,56px);bottom:clamp(24px,5vh,52px);z-index:11;
-  display:inline-flex;align-items:center;justify-content:center;gap:12px;
-  padding:14px 24px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);
-  font:600 11px/1.5 var(--sans);letter-spacing:.15em;text-transform:uppercase;cursor:pointer;
-  box-shadow:0 6px 24px rgba(0,0,0,.35);transition:background .2s,color .2s;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:8px 4px;border:0;background:transparent;color:#8a8478;
+  font:500 10px/1.5 var(--sans);letter-spacing:.15em;text-transform:uppercase;cursor:pointer;
+  transition:color .2s;
 }
-.intro-skip:hover{background:var(--bg);color:var(--accent)}
+.intro-skip .scroll-line{height:32px;background:currentColor}
+.intro-skip:hover{color:var(--accent)}
 .intro-skip:focus-visible{outline:2px solid var(--text);outline-offset:4px}
 .intro-skip[hidden]{display:none!important}
 
@@ -738,7 +739,7 @@ footer{
 
   <!-- Click capture layer -->
   <div class="click-layer" id="clickLayer"></div>
-  <button type="button" class="intro-skip" id="introSkip" aria-label="Go to portfolio — skip video intro">Go to portfolio <span aria-hidden="true">↗</span></button>
+  <button type="button" class="intro-skip" id="introSkip" aria-label="Go to portfolio — continue to final animation" hidden><span class="scroll-line" aria-hidden="true"></span><span>Go to portfolio</span></button>
 
   <!-- LAYER 2: Particles -->
   <canvas id="bg"></canvas>
@@ -1618,16 +1619,15 @@ if(hasPlayed){
 } else {
   document.body.style.overflow='hidden';
   let introRevealed=false;
-  const scrollFallback=setTimeout(()=>{
+  let scrollFallback=setTimeout(()=>{
     document.body.style.overflow='';
     revealHero();
   },15000);
 
-  function revealHero(immediate=false){
+  function revealHero(){
     if(introRevealed)return;introRevealed=true;
     clearTimeout(scrollFallback);
     introSkip.hidden=true;
-    const after=(fn,ms)=>immediate===true?fn():setTimeout(fn,ms);
     sessionStorage.setItem('heroPlayed','true');
     clickLayer.style.display='none';
     document.body.style.overflow='';
@@ -1636,17 +1636,17 @@ if(hasPlayed){
     document.getElementById('heroOverlay').classList.add('show');
     document.getElementById('heroStrip').classList.add('show');
     document.getElementById('heroLine').classList.add('show');
-    after(()=>document.getElementById('heroContent').classList.add('reveal'),800);
-    after(()=>document.getElementById('heroEdition').classList.add('show'),900);
-    after(()=>document.getElementById('ht1').classList.add('show'),1100);
-    after(()=>document.getElementById('ht2').classList.add('show'),1250);
-    after(()=>document.getElementById('ht3').classList.add('show'),1400);
-    after(()=>{
+    setTimeout(()=>document.getElementById('heroContent').classList.add('reveal'),800);
+    setTimeout(()=>document.getElementById('heroEdition').classList.add('show'),900);
+    setTimeout(()=>document.getElementById('ht1').classList.add('show'),1100);
+    setTimeout(()=>document.getElementById('ht2').classList.add('show'),1250);
+    setTimeout(()=>document.getElementById('ht3').classList.add('show'),1400);
+    setTimeout(()=>{
       document.getElementById('heroMeta').classList.add('show');
       document.querySelector('nav').classList.add('visible');
     },1700);
     // Re-enable smooth scroll after hero completes
-after(() => {
+setTimeout(() => {
   document.documentElement.style.scrollBehavior = 'smooth';
 }, 2000);
   }
@@ -1654,15 +1654,32 @@ after(() => {
   video.addEventListener('ended',revealHero);
   video.addEventListener('error',revealHero);
 
-  function skipIntro(){
-    if(introRevealed)return;
-    showIntroStill();
-    revealHero(true);
-    const title=document.querySelector('.hero-title');
-    if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
+  // Same timing as the original click-anywhere interaction: skip the hold
+  // on the collage, then allow the underlining and final animation to play.
+  const INTRO_PROMPT_START=3, INTRO_ENDING_START=9;
+  function canContinueIntro(){
+    return !introRevealed&&window.innerWidth>768&&video.currentTime>=INTRO_PROMPT_START&&video.currentTime<INTRO_ENDING_START;
   }
+  function syncIntroPrompt(){
+    const visible=canContinueIntro();
+    introSkip.hidden=!visible;
+    clickLayer.style.cursor=visible?'pointer':'default';
+  }
+  function skipIntro(){
+    if(!canContinueIntro())return;
+    video.currentTime=INTRO_ENDING_START;
+    syncIntroPrompt();
+    // Leave enough time for the actual ending to finish, even after buffering.
+    clearTimeout(scrollFallback);
+    scrollFallback=setTimeout(revealHero,15000);
+    if(video.paused)video.play().catch(()=>{});
+  }
+  video.addEventListener('timeupdate',syncIntroPrompt);
+  video.addEventListener('seeked',syncIntroPrompt);
+  video.addEventListener('loadedmetadata',syncIntroPrompt);
   introSkip.addEventListener('click',skipIntro);
   clickLayer.addEventListener('click',skipIntro);
+  syncIntroPrompt();
 
   if(window.innerWidth<=768){
     video.removeEventListener('ended',revealHero);

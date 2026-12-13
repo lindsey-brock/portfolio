@@ -33,13 +33,12 @@
   visual.replaceChildren();visual.classList.add('cms-media-grid');visual.classList.toggle('cms-stack',p.coverArrangement==='stack');
   let count=0;
   for(const item of p.coverItems){
-   const el=C.mediaElement(item.type,item.value,media,item.label);if(!el)continue;count++;
+   const mockup=C.isMockup(item.type),el=mockup?C.deviceMockup(item.type,item.value,media,item.label,item.previewUrl):C.mediaElement(item.type,item.value,media,item.label);if(!el)continue;count++;
    const figure=C.node('figure','cms-media-item'),frame=C.node('div','cms-media-frame');
    const ratio=({'wide':'16 / 9','square':'1 / 1','portrait':'3 / 4'})[item.ratio];
-   if(item.type==='image'&&item.ratio==='auto'&&item.fit==='contain')frame.classList.add('cms-natural');else frame.style.aspectRatio=ratio||'16 / 10';
-   el.style.objectFit=item.fit;frame.append(el);figure.append(frame);
+   if(mockup){figure.append(el)}else{if(item.type==='image'&&item.ratio==='auto'&&item.fit==='contain')frame.classList.add('cms-natural');else frame.style.aspectRatio=ratio||'16 / 10';el.style.objectFit=item.fit;frame.append(el);figure.append(frame);}
    if(item.label)figure.append(C.node('figcaption','',item.label));
-   const src=C.url(item.previewUrl,media);if(src){const open=C.node('button','cms-expand-media','Expand preview ↗');open.type='button';open.setAttribute('aria-label','Expand '+(item.label||'media')+' preview');open.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showPreview(src,item.label)});figure.append(open);}
+   const src=C.url(item.previewUrl,media);if(src&&!mockup){const open=C.node('button','cms-expand-media','Expand preview ↗');open.type='button';open.setAttribute('aria-label','Expand '+(item.label||'media')+' preview');open.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showPreview(src,item.label)});figure.append(open);}
    visual.append(figure);
   }
   visual.classList.toggle('cms-single',count<=1);

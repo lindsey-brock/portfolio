@@ -160,8 +160,13 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   el.append(node('div','slide-rule'));
   if(i===0){let back=node('a','back-link','← Back to work');back.href='/#work';el.append(back);let tags=node('div','case-tags');project.tags.forEach(t=>tags.append(node('span','case-tag',t)));el.append(tags)}
   if(s.chapter&&nav.back){const back=node('button','cms-chapter-back','← All case studies');back.type='button';back.addEventListener('click',nav.back);el.append(back);}
-  el.append(node('span','slide-label',s.label||('Slide '+(i+1))));
-  if(typeof s.title==='string'&&s.title.trim())el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+(s.layout?' cms-study-heading':''),s.title));
+  const eyebrowOnly=project.id==='parlor-case-study';
+  if(eyebrowOnly){
+   if(typeof s.label==='string'&&s.label.trim())el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+' cms-study-heading cms-eyebrow-heading',s.label));
+  }else{
+   el.append(node('span','slide-label',s.label||('Slide '+(i+1))));
+   if(typeof s.title==='string'&&s.title.trim())el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+(s.layout?' cms-study-heading':''),s.title));
+  }
   let content=node('div','cms-blocks'+(s.layout?' cms-study-content cms-study-'+s.layout:''));
   if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
    const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media);content.append(copy,visual);
@@ -193,7 +198,11 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
    const thumbnail=mediaElement('image',choice.image,media,choice.title);
    if(thumbnail)btn.append(thumbnail);else btn.append(node('div','cms-choice-placeholder',resource?'Design system':'Case study'));
    const details=resource?node('div','cms-design-choice-copy'):btn;
-   details.append(node('span','cms-choice-eyebrow',choice.eyebrow),node('strong','cms-choice-title',choice.title),node('span','cms-choice-description',choice.description),node('span','cms-choice-link',resource?'Explore interactive design system ↗':'Explore case study ↗'));
+   if(eyebrowOnly){
+    if(choice.eyebrow?.trim())details.append(node('strong','cms-choice-title cms-choice-eyebrow-title',choice.eyebrow));
+    else btn.setAttribute('aria-label',choice.title||'Explore case study');
+   }else details.append(node('span','cms-choice-eyebrow',choice.eyebrow),node('strong','cms-choice-title',choice.title));
+   details.append(node('span','cms-choice-description',choice.description),node('span','cms-choice-link',resource?'Explore interactive design system ↗':'Explore case study ↗'));
    if(resource){btn.append(details);}
    else{btn.disabled=!nav.hasTarget?.(choice.target);btn.addEventListener('click',()=>nav.open?.(choice.target));}grid.append(btn);
   }el.append(grid);}

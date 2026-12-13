@@ -7,5 +7,10 @@ for(const id of ['reader-signup','reader-plans']){
 }
 console.log('PASS: article-first sequence, step arrows layout contract, zoom and fit controls, close/focus restore');
 
-const sample=template.slides.find(x=>x.id==='reader-plans');for(const title of ['', '   ', undefined]){const slide=C.slide({id:'parlor-case-study',title:'The Parlor Magazine'},{...sample,title},{},1);assert.ok(!slide.children.some(x=>['h1','h2'].includes(x.tagName)),'blank slide heading is omitted')};
+const sample=template.slides.find(x=>x.id==='reader-plans');for(const title of ['', '   ', undefined]){const slide=C.slide({id:'another-project',title:'The Parlor Magazine'},{...sample,title},{},1);assert.ok(!slide.children.some(x=>['h1','h2'].includes(x.tagName)),'blank slide heading is omitted')};
 console.log('PASS: blank and whitespace-only slide titles render without a project-title fallback');
+
+const parlorSlide=C.slide({id:'parlor-case-study',title:'The Parlor Magazine'},{...sample,label:'04 · Conversion',title:'Legacy title'},{},1);assert.equal(parlorSlide.children.filter(x=>x.tagName==='h2').length,1);assert.equal(parlorSlide.children.find(x=>x.tagName==='h2').textContent,'04 · Conversion');
+const blankEyebrow=C.slide({id:'parlor-case-study',title:'The Parlor Magazine'},{...sample,label:'',title:'Legacy title'},{},1);assert.ok(!blankEyebrow.children.some(x=>x.tagName==='h2'));
+const cardSlide=C.slide({id:'parlor-case-study',title:'The Parlor Magazine'},{...sample,label:'Chooser',choices:[{title:'Legacy card title',eyebrow:'01 · Reader-facing product',description:'A description',image:'',target:'reader-overview'}]},{},1,{hasTarget:()=>true});const card=cardSlide.children.at(-1).children[0];assert.equal(card.children.find(x=>x.tagName==='strong').textContent,'01 · Reader-facing product');assert.ok(!card.children.some(x=>x.textContent==='Legacy card title'));
+console.log('PASS: Parlor slide and choice eyebrows are the sole visible headings');

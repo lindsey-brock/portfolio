@@ -76,14 +76,14 @@
  if(p.parlorCaseStudyBackup)slides.append(button('Restore previous Parlor case study',()=>{if(!confirm('Restore the previous Parlor description, tags, technology and slides? Current cover media will stay unchanged.'))return;Object.assign(p,p.parlorCaseStudyBackup);delete p.parlorCaseStudyBackup;change();render()},'danger'));
  const reopen=i=>{render();const target=document.querySelectorAll('.slide-editor')[i];if(target)target.open=true};
  p.slides.forEach((s,i)=>{let d=n('details','slide-editor');let title=n('summary','',String(i+1).padStart(2,'0')+' — '+(s.label||'Slide'));d.append(title);let fields=n('div','fields');let controls=n('div','controls');controls.append(button('Move up',()=>move(p.slides,i,-1)),button('Move down',()=>move(p.slides,i,1)),button('Delete slide',()=>{if(confirm('Remove this slide?')){p.slides.splice(i,1);change();render()}},'danger'));fields.append(controls);
- fields.append(field('Editor label',s.label,v=>{s.label=v;title.textContent=String(i+1).padStart(2,'0')+' — '+v}));if(!Number.isInteger(s.legacyIndex)){
-  fields.append(field('Slide heading',s.title,v=>s.title=v));
+ fields.append(field(p.id==='parlor-case-study'&&!Number.isInteger(s.legacyIndex)?'Slide eyebrow / displayed heading':'Editor label',s.label,v=>{s.label=v;title.textContent=String(i+1).padStart(2,'0')+' — '+v}));if(!Number.isInteger(s.legacyIndex)){
+  if(p.id!=='parlor-case-study')fields.append(field('Slide heading',s.title,v=>s.title=v));
   fields.append(field('Case study chapter (optional; same name groups slides)',s.chapter||'',v=>s.chapter=v));
   fields.append(select('Slide layout',s.layout||'stack',[['stack','Stacked content'],['split','Text left / visuals right'],['grid','Media gallery'],['flow','Numbered flowchart · zoomable screens']],v=>{s.layout=v}));
   fields.append(select('Slide type',Array.isArray(s.choices)?'chooser':'content',[['content','Content slide'],['chooser','Case study chooser']],v=>{if(v==='chooser')s.choices=s.choices||[];else delete s.choices;change();reopen(i)}));
   if(Array.isArray(s.choices)){
    fields.append(n('small','','Choice cards link to a target slide. Slides with the same chapter name become an independent case study.'));
-   s.choices.forEach((choice,j)=>{const card=n('div','block');card.append(n('small','','CASE STUDY CARD '+(j+1)),field('Eyebrow',choice.eyebrow,v=>choice.eyebrow=v),field('Title',choice.title,v=>choice.title=v),field('Description',choice.description,v=>choice.description=v,'textarea'));
+   s.choices.forEach((choice,j)=>{const card=n('div','block');card.append(n('small','','CASE STUDY CARD '+(j+1)),field(p.id==='parlor-case-study'?'Eyebrow / displayed title':'Eyebrow',choice.eyebrow,v=>choice.eyebrow=v),...(p.id==='parlor-case-study'?[]:[field('Title',choice.title,v=>choice.title=v)]),field('Description',choice.description,v=>choice.description=v,'textarea'));
     card.append(select('Target slide',choice.target,[['','Choose target slide'],...(p.id==='parlor-case-study'?[['parlor-design-system','Design system explorer (standalone page)']]:[]),...p.slides.filter(other=>other.id!==s.id).map(other=>[other.id,(other.chapter?other.chapter+' · ':'')+(other.label||other.title||other.id)])],v=>choice.target=v));
     card.append(mediaField('Card image',choice,'image','image'));
     card.append(button('Remove case study card',()=>{s.choices.splice(j,1);change();reopen(i)},'danger'));fields.append(card);

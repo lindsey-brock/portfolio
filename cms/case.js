@@ -67,6 +67,8 @@
 .cms-choice-placeholder{display:grid;place-items:center;color:#a29b8d}
 .cms-choice-eyebrow{font:600 11px/1.4 'DM Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#e8c547}
 .cms-choice-title{font:500 clamp(20px,2vw,30px)/1.2 'DM Sans',sans-serif}
+.cms-eyebrow-heading{color:#f5f0e8;font-size:clamp(32px,3.8vw,52px)!important;letter-spacing:.025em;margin-top:8px!important}
+.cms-choice-eyebrow-title{color:#f5f0e8;font-size:clamp(19px,1.8vw,27px);font-weight:600;letter-spacing:.035em;text-transform:uppercase}
 .cms-choice-description{font:14px/1.5 'DM Sans',sans-serif;color:#b5aea0}
 .cms-choice-link{font:600 13px/1.4 'DM Sans',sans-serif;color:#e8c547;margin-top:auto}
 .cms-design-choice{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;text-decoration:none;border-color:#9c8240;gap:clamp(18px,3vw,40px)}

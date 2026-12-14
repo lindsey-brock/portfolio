@@ -17,3 +17,8 @@ assert.ok(links.every(l=>/^https:\/\//.test(l)&&!l.slice(8).includes('https://')
 assert.equal((body.match(/<h2 /g)||[]).length,4);
 assert.ok(body.includes('Designing for the margins doesn’t weaken the center—it strengthens it.'));
 console.log('PASS: original blog article, all twenty hyperlinks, cover, date, homepage and archive links');
+
+assert.doesNotMatch(home,/Thinking out loud|<span>ESSAYS<\/span>/i);
+assert.match(home,/<span>STREAM OF CONSCIENCE<\/span>/);
+for(const page of [home,blog,article])assert.match(page,/<p class="blog-category-chip">Field Notes<\/p>/);
+console.log('PASS: blog category naming and article chip');

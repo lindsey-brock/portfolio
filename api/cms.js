@@ -12,7 +12,7 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
@@ -30,7 +30,8 @@ async function applyParlorCaseStudy(data){
   const registration=current.parlorCaseStudyVersion<17?addRegistrationEvidence(journey,template.slides):journey;
   const cms=current.parlorCaseStudyVersion<18?organizeCmsWorkflow(registration,template.slides):registration;
   const membersFlow=current.parlorCaseStudyVersion<19?organizeSubscriberWorkflow(cms,template.slides):cms;
-  const slides=removeDuplicateEventOperations(membersFlow);
+  const operations=current.parlorCaseStudyVersion<20?removeDuplicateEventOperations(membersFlow):membersFlow;
+  const slides=finishReaderJourney(operations);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -234,6 +235,11 @@ function removeDuplicateEventOperations(slides){
   if(s.id==='admin-architecture'&&s.label?.startsWith('09 · '))return {...s,label:s.label.replace(/^09 · /,'08 · ')};
   return s;
  });
+}
+// Remove the duplicate reader architecture slide and the explicitly redundant closing disclaimer.
+function finishReaderJourney(slides){
+ const disclaimer=' This is an ongoing platform, not a claim of completed or measured outcomes for every feature.';
+ return slides.filter(s=>s.id!=='reader-wrap').map(s=>s.id==='admin-architecture'?{...s,blocks:s.blocks.map(b=>b.type==='text'?{...b,value:b.value.replace(disclaimer,'')}:b)}:s);
 }
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){

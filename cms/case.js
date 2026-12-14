@@ -7,6 +7,20 @@
  const byId=new Map(p.slides.map(s=>[s.id,s]));
  const hasChapters=p.slides.some(s=>Array.isArray(s.choices)&&s.choices.length)&&p.slides.some(s=>s.chapter);
  let activeChapter='';
+ const next=data.projects.slice(data.projects.indexOf(p)+1).find(x=>x.slides.length);
+ const footer=document.querySelector('.next-project-footer');
+ const footerTitle=footer.querySelector('.next-footer-title');
+ const footerLabel=footer.querySelector('.next-footer-label');
+ function updateFooter(){
+  const continueAdmin=p.id==='parlor-case-study'&&activeChapter==='reader'&&byId.has('admin-overview');
+  if(continueAdmin){
+   const params=new URLSearchParams(location.search);params.set('chapter','admin');
+   footer.href='?'+params.toString();footerTitle.textContent='Continue to the Administrative Product';if(footerLabel)footerLabel.textContent='Next case study';
+   footer.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();renderDeck('admin-overview')};
+  }else{
+   footer.href=next?C.projectLink(next):'/#work';footerTitle.textContent=next?next.title:'Back to selected work';if(footerLabel)footerLabel.textContent='Next case study';footer.onclick=null;
+  }
+ }
  function renderDeck(target){
   const requested=byId.get(target);
   if(hasChapters)activeChapter=requested?.chapter||'';
@@ -18,11 +32,10 @@
    else deck.push(C.slide(p,s,data.media,i,navigation));
   }
   if(!deck.length)deck.push(C.slide(p,{label:'Overview',title:p.title,blocks:[{type:'text',value:p.description}]},data.media,0));
-  track.replaceChildren(...deck);window.cmsRefreshSlides();
+  track.replaceChildren(...deck);window.cmsRefreshSlides();updateFooter();
   const idx=target?selected.findIndex(s=>s.id===target):0;if(idx>0&&typeof window.goTo==='function')window.goTo(idx);
  }
- renderDeck();document.title=p.title+' — Lindsey Brock Morales';
- const next=data.projects.slice(data.projects.indexOf(p)+1).find(x=>x.slides.length);const footer=document.querySelector('.next-project-footer');footer.href=next?C.projectLink(next):'/#work';footer.querySelector('.next-footer-title').textContent=next?next.title:'Back to selected work';
+ renderDeck(p.id==='parlor-case-study'&&new URLSearchParams(location.search).get('chapter')==='admin'&&byId.has('admin-overview')?'admin-overview':undefined);document.title=p.title+' — Lindsey Brock Morales';
  const style=document.createElement('style');style.textContent='.cms-blocks{display:grid;gap:24px;margin-top:24px}.cms-figure{margin:0;max-width:100%}.cms-media{display:block;max-width:100%;width:100%;max-height:60vh;object-fit:contain;border:0;position:static}.cms-figure iframe{height:55vh}.cms-figure figcaption{margin-top:12px}';style.textContent+=`
 .cms-study-heading{font-size:clamp(32px,4.8vw,64px)!important;line-height:1.02;margin-bottom:22px!important}
 .cms-study-content{margin:8px 0 20px!important;gap:24px!important}

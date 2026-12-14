@@ -1,737 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4"/>
+<link rel="alternate icon" href="/favicon.ico?v=4"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<script>history.scrollRestoration = 'manual';</script>
+
 <title>Lindsey Brock Morales — Product Engineer &amp; Creative Director</title>
+<meta name="description" content="Designing systems. Telling stories. Connecting people."/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Lindsey Brock Morales — Product Engineer &amp; Creative Director"/>
+<meta property="og:description" content="Human stories. Digital spaces. Designing systems. Telling stories. Connecting people."/>
+<meta property="og:url" content="https://www.lindseybrockmorales.com/"/>
+<meta property="og:image" content="https://www.lindseybrockmorales.com/social-preview.jpg?v=2"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Lindsey Brock Morales — Product Engineer &amp; Creative Director. Designing systems. Telling stories. Connecting people."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Lindsey Brock Morales — Product Engineer &amp; Creative Director"/>
+<meta name="twitter:description" content="Designing systems. Telling stories. Connecting people."/>
+<meta name="twitter:image" content="https://www.lindseybrockmorales.com/social-preview.jpg?v=2"/>
+<meta name="twitter:image:alt" content="Lindsey Brock Morales — Product Engineer &amp; Creative Director."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
+
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --bg:#0c0c0c;
-  --text:#f5f0e8;
-  --muted:#8a8478;
-  --accent:#e8c547;
-  --red:#c94040;
-  --border:rgba(245,240,232,0.1);
-  --display:'Bebas Neue',sans-serif;
-  --serif:'Libre Baskerville',serif;
-  --sans:'DM Sans',sans-serif;
-}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;}
-::-webkit-scrollbar{width:3px;}
-::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:var(--accent);}
-
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:0 48px;height:60px;
-  background:rgba(12,12,12,0.96);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-  opacity:0;
-  transition:opacity 0.8s ease;
-}
-nav.visible{opacity:1;}
-.nav-logo{
-  font-family:var(--display);font-size:28px;
-  letter-spacing:0.15em;color:var(--text);
-  text-decoration:none;line-height:1;
-}
-.nav-logo span{color:var(--accent);}
-.nav-links{display:flex;gap:0;align-items:center;height:100%;}
-.nav-link{
-  font-family:var(--sans);font-size:11px;font-weight:500;
-  letter-spacing:0.15em;text-transform:uppercase;
-  color:var(--muted);text-decoration:none;
-  padding:0 24px;height:100%;
-  display:flex;align-items:center;
-  border-bottom:2px solid transparent;
-  transition:color 0.2s,border-color 0.2s;
-}
-.nav-link:hover{color:var(--accent);border-bottom-color:var(--accent);}
-.nav-cta{
-  font-family:var(--sans);font-size:11px;font-weight:500;
-  letter-spacing:0.15em;text-transform:uppercase;
-  color:var(--bg);background:var(--accent);
-  padding:10px 20px;text-decoration:none;
-  margin-left:16px;
-  transition:opacity 0.2s;
-  border-bottom:2px solid transparent !important;
-}
-.nav-cta:hover{opacity:0.85;color:var(--bg) !important;border-bottom-color:transparent !important;}
-
-/* HERO */
-
-.hero{
-  width:100vw;height:100vh;
-  position:relative;
-  overflow:hidden;
-  background:#0c0c0c;
-}
-
-/* LAYER 1 — Video underlay, full screen */
-video{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  object-fit:cover;
-  z-index:1;
-}
-
-/* Click capture layer — sits over video, triggers skip */
-.click-layer{
-  position:absolute;inset:0;
-  z-index:9;
-  cursor:pointer;
-  background:transparent;
-}
-
-.intro-skip{
-  position:absolute;right:clamp(24px,4vw,56px);bottom:clamp(24px,5vh,52px);z-index:11;
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-  padding:8px 4px;border:0;background:transparent;color:#8a8478;
-  font:500 10px/1.5 var(--sans);letter-spacing:.15em;text-transform:uppercase;cursor:pointer;
-  transition:color .2s;
-}
-.intro-skip .scroll-line{height:32px;background:currentColor}
-.intro-skip:hover{color:var(--accent)}
-.intro-skip:focus-visible{outline:2px solid var(--text);outline-offset:4px}
-.intro-skip[hidden]{display:none!important}
-
-/* LAYER 2 — Particle canvas, fades in after video ends */
-canvas#bg{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  z-index:4;
-  opacity:0;
-  transition:opacity 1.2s ease;
-  pointer-events:none;
-}
-canvas#bg.show{opacity:1;}
-
-/* LAYER 3 — Dark gradient overlay */
-.hero-overlay{
-  position:absolute;inset:0;
-  background:
-    linear-gradient(to right, rgba(12,12,12,0.96) 0%, rgba(12,12,12,0.96) 35%, rgba(12,12,12,0.4) 60%, rgba(12,12,12,0) 100%),
-    linear-gradient(to top, rgba(12,12,12,0.98) 0%, rgba(12,12,12,0.5) 50%, rgba(12,12,12,0.1) 100%);
-  z-index:3;
-  opacity:0;
-  transition:opacity 0.8s ease;
-  pointer-events:none;
-}
-.hero-overlay.show{opacity:1;}
-
-/* LAYER 4 — Gold/red rule at top */
-.hero-rule{
-  position:absolute;top:0;left:0;right:0;
-  height:3px;
-  background:linear-gradient(90deg,#e8c547,#c94040,#e8c547);
-  z-index:10;
-}
-
-/* Bottom strip — independent, pinned to bottom */
-.hero-bottom-strip{
-  position:absolute;
-  bottom:0;left:0;right:0;
-  height:120px;
-  background:rgba(12,12,12,0.96);
-  z-index:4;
-  opacity:0;
-  transition:opacity 0.8s ease;
-  pointer-events:none;
-}
-.hero-bottom-strip.show{opacity:1;}
-
-/* Line sits right at the top edge of the strip */
-.hero-bottom-line{
-  position:absolute;
-  bottom:119px;left:0;right:0;
-  height:1px;
-  background:rgba(245,240,232,0.35);
-  z-index:5;
-  opacity:0;
-  transition:opacity 0.8s ease;
-  pointer-events:none;
-}
-.hero-bottom-line.show{opacity:1;}
-
-/* LAYER 5 — Hero content */
-.hero-content{
-  position:absolute;
-  /* bottom:64px places tagline area just above the 120px strip */
-  bottom:150px;left:48px;right:48px;
-  z-index:6;
-  visibility:hidden;
-  pointer-events:none;
-}
-.hero-content.reveal{
-  visibility:visible;
-}
-
-.hero-edition{
-  font-family:'DM Sans',sans-serif;
-  font-size:10px;font-weight:500;
-  letter-spacing:0.2em;text-transform:uppercase;
-  color:#e8c547;margin-bottom:24px;
-  opacity:0;transform:translateY(20px);
-  transition:opacity 0.8s ease,transform 0.8s ease;
-}
-.hero-edition.show{opacity:1;transform:translateY(0);}
-
-.hero-title{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(72px,12vw,160px);
-  line-height:0.92;letter-spacing:0.02em;
-  color:#ffffff;
-}
-.hero-title-line{display:block;overflow:hidden;}
-.hero-title-inner{
-  display:block;
-  transform:translateY(100%);
-  transition:transform 0.9s cubic-bezier(0.16,1,0.3,1);
-  color:#ffffff;
-  text-shadow:0 2px 20px rgba(0,0,0,0.8),0 0 40px rgba(0,0,0,0.6);
-}
-.hero-title-inner.show{transform:translateY(0);}
-.hero-title-line:nth-child(3) .hero-title-inner{color:#e8c547;text-shadow:0 2px 20px rgba(0,0,0,0.8);}
-
-/* Tagline and scroll sit inside the strip */
-.hero-meta{
-  position:absolute;
-  bottom:20px;left:48px;right:48px;
-  display:flex;align-items:flex-end;justify-content:space-between;
-  z-index:6;
-  opacity:0;transform:translateY(20px);
-  transition:opacity 0.8s ease,transform 0.8s ease;
-  pointer-events:none;
-}
-.hero-meta.show{opacity:1;transform:translateY(0);}
-.hero-desc{
-  font-family:'Libre Baskerville',serif;
-  font-size:16px;font-style:italic;
-  color:#8a8478;max-width:480px;line-height:1.7;
-  align-self:center;
-}
-.hero-scroll{
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-  font-family:'DM Sans',sans-serif;
-  font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#8a8478;
-}
-.scroll-line{
-  width:1px;height:48px;background:#8a8478;
-  animation:scrollPulse 2s ease-in-out infinite;
-}
-@keyframes scrollPulse{
-  0%,100%{transform:scaleY(1);opacity:0.5;}
-  50%{transform:scaleY(0.5);opacity:1;}
-}
-
-.replay-btn{
-  position:fixed;bottom:16px;right:16px;
-  font-family:'Bebas Neue',sans-serif;
-  font-size:11px;letter-spacing:0.12em;
-  color:#8a8478;background:transparent;
-  border:1px solid rgba(255,255,255,0.12);
-  padding:7px 14px;cursor:pointer;
-  opacity:0;transition:opacity 0.3s,color 0.2s;z-index:100;
-}
-.replay-btn:hover{color:#e8c547;}
-.replay-btn.show{opacity:1;}
-
-@media(max-width:768px){
-  video, .click-layer, .intro-skip{display:none !important;}
-  canvas#bg{opacity:1 !important;}
-  .hero-overlay{opacity:1 !important;}
-  .hero-bottom-strip{opacity:1 !important;height:180px;}
-  .hero-bottom-line{opacity:1 !important;bottom:179px;}
-  .hero-content{
-    bottom:auto;
-    top:50%;
-    transform:translateY(-60%);
-    left:24px;right:24px;
-    visibility:visible !important;
-  }
-  .hero-title{font-size:clamp(80px,22vw,120px);}
-  .hero-edition{opacity:1 !important;transform:none !important;}
-  .hero-title-inner{transform:translateY(0) !important;}
-  .hero-meta{left:24px;right:24px;bottom:24px;opacity:1 !important;transform:none !important;}
-  /* Project info: tighter spacing */
-  .project-info{padding:24px !important;}
-  .project.wide .project-info{padding:24px !important;gap:24px !important;}
-  .project-tags{margin-bottom:12px;}
-  .project-title{margin-bottom:12px;}
-  .project-desc{margin-bottom:20px;}
-  .project-footer{padding-top:16px;gap:16px;}
-  /* Work header: stack heading and filter vertically */
-  .work-header{flex-direction:column;align-items:flex-start;gap:24px;}
-  .work-filter{flex-direction:row;align-items:center;gap:12px;}
-  .filter-select{min-width:0;flex:1;}
-  /* Projects: single column, no rtl flip */
-  .project{grid-template-columns:1fr;min-height:auto;}
-  .project:nth-child(even){direction:ltr;}
-  /* Wide project visual: stack website + magazine vertically */
-  .project.wide .project-visual{
-    grid-template-columns:1fr !important;
-    height:auto !important;
-  }
-  /* Turn the vertical 1px divider into a horizontal rule */
-  .project.wide .project-visual > div:nth-child(2){
-    width:100% !important;
-    height:1px !important;
-    margin:0 !important;
-    align-self:auto !important;
-  }
-  /* Each panel full width */
-  .project.wide .project-visual > div:nth-child(1),
-  .project.wide .project-visual > div:nth-child(3){
-    width:100%;
-    padding:32px 24px !important;
-  }
-  /* Magazine image: full width instead of 60% */
-  .project.wide .project-visual > div:nth-child(3) > div{
-    width:80% !important;
-  }
-  /* Overlays hidden on mobile — tap goes directly to modal via ontouchstart */
-  #regimeOverlay,#immigOverlay,#twitchOverlay,#parlorOverlay,#parlorMagOverlay{
-    display:none !important;
-  }
-  /* Modal close button: icon only on mobile */
-  .close-label{display:none;}
-  /* Non da Sola: center and enlarge image */
-  div:has(#nonDaSolaOverlay) > img {
-    left:50% !important;
-    transform:translate(-50%,-50%) !important;
-    width:80% !important;
-  }
-  /* Contact: single column */
-  .contact-inner{
-    display:flex !important;
-    flex-direction:column !important;
-    gap:40px !important;
-  }
-  /* Footer: pull copyright into flex flow, hide desktop balance spacer */
-  .footer-logo{position:static !important;transform:none !important;}
-  footer > div:last-child{display:none !important;}
-}
-/* MARQUEE TICKER */
-.ticker{
-  background:var(--accent);
-  padding:12px 0;
-  overflow:hidden;
-  white-space:nowrap;
-}
-.ticker-inner{
-  display:inline-flex;
-  animation:ticker 28s linear infinite;
-}
-.ticker-inner:hover{animation-play-state:paused;}
-.ticker-set{display:inline-flex;align-items:center;}
-.issue-item{
-  font-family:var(--sans);font-size:10px;font-weight:500;
-  letter-spacing:0.15em;text-transform:uppercase;
-  color:var(--bg);white-space:nowrap;
-  padding:0 32px;
-}
-.issue-sep{color:rgba(12,12,12,0.35);}
-@keyframes ticker{
-  0%{transform:translateX(0);}
-  100%{transform:translateX(-50%);}
-}
-
-/* WORK SECTION */
-.work-section{padding:0 0 120px;}
-.work-header{
-  padding:80px 48px 64px;
-  display:flex;align-items:baseline;justify-content:space-between;
-  border-bottom:1px solid var(--border);
-}
-.work-heading{
-  font-family:var(--display);font-size:clamp(48px,7vw,96px);
-  letter-spacing:0.05em;line-height:1;
-}
-.work-count{
-  font-family:var(--serif);font-size:14px;font-style:italic;
-  color:var(--muted);
-}
-
-/* PROJECT CARDS */
-.project{
-  display:grid;grid-template-columns:1fr 1fr;
-  min-height:520px;
-  border-bottom:1px solid var(--border);
-  opacity:0;transform:translateY(40px);
-  transition:opacity 0.8s ease,transform 0.8s ease;
-  cursor:pointer;
-  text-decoration:none;color:inherit;
-}
-.project.visible{opacity:1;transform:translateY(0);}
-.project:nth-child(even){direction:rtl;}
-.project:nth-child(even) .project-info{direction:ltr;}
-.project:nth-child(even) .project-visual{direction:ltr;}
-
-.project-visual{
-  position:relative;overflow:hidden;
-  min-height:400px;
-}
-.project-visual canvas{
-  position:absolute;inset:0;width:100%;height:100%;
-}
-.project-visual-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(12,12,12,0.2),rgba(12,12,12,0.6));
-}
-.project-num{
-  position:absolute;top:32px;left:32px;
-  font-family:var(--display);font-size:80px;
-  color:rgba(255,255,255,0.08);line-height:1;
-  letter-spacing:0.05em;
-}
-
-.project-info{
-  padding:56px;
-  display:flex;flex-direction:column;
-  justify-content:space-between;
-  background:var(--bg);
-}
-.project-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
-.project-tag{
-  font-size:9px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;
-  padding:5px 10px;border:1px solid var(--border);color:var(--muted);
-}
-.project-tag.active{border-color:var(--accent);color:var(--accent);}
-.project-title{
-  font-family:var(--display);
-  font-size:clamp(36px,4vw,56px);
-  letter-spacing:0.03em;line-height:1.0;
-  margin-bottom:20px;
-}
-.project-desc{
-  font-family:var(--serif);font-size:14px;font-style:italic;
-  color:var(--muted);line-height:1.9;
-  margin-bottom:32px;flex:1;
-}
-.project-footer{
-  display:flex;flex-direction:column;align-items:flex-start;
-  gap:24px;
-  padding-top:24px;border-top:1px solid var(--border);
-}
-.project-footer .project-cta {
-  align-self: stretch;
-  justify-content: center;
-  padding: 16px 20px;
-  font-size: 11px;
-}
-.project-tech{font-size:11px;color:var(--muted);letter-spacing:0.05em;line-height:1.8;}
-.project-arrow{
-  font-size:32px;color:var(--accent);
-  transition:transform 0.3s;display:block;
-  line-height:1;
-}
-.project:hover .project-arrow{transform:translate(6px,-6px);}
-
-/* WIDE PROJECT */
-.project.wide{grid-template-columns:1fr;min-height:auto;}
-.project.wide .project-visual{min-height:420px;}
-.project.wide .project-info{
-  padding:56px;
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:48px;align-items:start;
-}
-.project.wide .project-title{font-size:clamp(48px,5vw,72px);}
-.project-desc-col{display:flex;flex-direction:column;justify-content:space-between;height:100%;}
-
-/* WORK FILTER */
-.work-filter{
-  display:flex;align-items:center;gap:16px;
-}
-.filter-label{
-  font-family:var(--serif);font-size:13px;font-style:italic;
-  color:var(--muted);
-}
-.filter-select{
-  font-family:var(--sans);font-size:11px;font-weight:500;
-  letter-spacing:0.12em;text-transform:uppercase;
-  background:transparent;
-  color:var(--text);
-  border:1px solid var(--border);
-  padding:10px 40px 10px 16px;
-  cursor:pointer;
-  appearance:none;
-  -webkit-appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e8c547' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;
-  background-position:right 14px center;
-  transition:border-color 0.2s;
-  min-width:220px;
-}
-.filter-select:hover{border-color:var(--accent);}
-.filter-select:focus{outline:none;border-color:var(--accent);}
-.filter-select option{background:#1a1a1a;color:var(--text);}
-
-.project.hidden{display:none;}
-.project.fade-out{
-  opacity:0;transform:translateY(20px);
-  transition:opacity 0.3s,transform 0.3s;
-}
-.reporting-section{
-  padding:0 0 0;
-  border-top:1px solid var(--border);
-}
-.reporting-header{
-  padding:80px 48px 64px;
-  display:flex;align-items:baseline;justify-content:space-between;
-  border-bottom:1px solid var(--border);
-}
-.reporting-grid{
-  display:grid;grid-template-columns:2fr 1fr;
-  gap:2px;
-}
-.report-card{
-  padding:56px;background:var(--bg2);
-  display:flex;flex-direction:column;
-  text-decoration:none;color:inherit;
-  transition:background 0.2s;
-}
-.report-card:hover{background:var(--bg3);}
-.report-card.placeholder-report{cursor:default;}
-.report-card.placeholder-report:hover{background:var(--bg2);}
-.featured-report{background:var(--bg2);}
-.report-outlet{
-  font-family:var(--sans);font-size:10px;font-weight:500;
-  letter-spacing:0.2em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:20px;
-}
-.report-title{
-  font-family:var(--display);font-size:clamp(28px,3vw,42px);
-  letter-spacing:0.03em;line-height:1.05;
-  margin-bottom:20px;flex:1;
-}
-.report-desc{
-  font-family:var(--serif);font-size:14px;font-style:italic;
-  color:var(--muted);line-height:1.9;
-  margin-bottom:32px;
-}
-.report-footer{
-  display:flex;flex-direction:column;align-items:flex-start;
-  gap:24px;
-  padding-top:24px;border-top:1px solid var(--border);
-}
-.report-date{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;}
-.report-arrow{font-size:28px;color:var(--accent);transition:transform 0.3s;line-height:1;}
-.report-card:hover .report-arrow{transform:translate(4px,-4px);}
-
-@media(max-width:900px){
-  .reporting-grid{grid-template-columns:1fr;}
-  .reporting-header{padding:56px 24px 40px;}
-  .report-card{padding:40px 24px;}
-}
-.about-section{
-  min-height:100vh;
-  display:grid;grid-template-columns:1fr 1fr;
-  border-top:1px solid var(--border);
-}
-.about-visual{
-  position:relative;overflow:hidden;
-  background:#111;min-height:600px;
-}
-.about-visual canvas{position:absolute;inset:0;width:100%;height:100%;}
-.about-content{
-  padding:80px 64px;
-  display:flex;flex-direction:column;
-  justify-content:center;
-  border-left:1px solid var(--border);
-}
-.about-eyebrow{
-  font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:32px;
-}
-.about-title{
-  font-family:var(--display);font-size:clamp(48px,5vw,72px);
-  letter-spacing:0.03em;line-height:0.95;
-  margin-bottom:40px;
-}
-.about-body{
-  font-family:var(--serif);font-size:15px;font-style:italic;
-  color:var(--muted);line-height:1.9;
-  margin-bottom:48px;
-}
-.about-body strong{color:var(--text);font-style:normal;}
-.skill-line{
-  display:flex;justify-content:space-between;align-items:center;gap:16px;
-  padding:14px 0;border-bottom:1px solid var(--border);
-  opacity:0;transform:translateX(-20px);
-  transition:opacity 0.5s,transform 0.5s;
-}
-.skill-line.visible{opacity:1;transform:translateX(0);}
-.skill-name{font-size:13px;font-weight:500;}
-.skill-tag{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);text-align:right;}
-
-/* CONTACT */
-.contact-section{
-  min-height:80vh;
-  display:flex;flex-direction:column;
-  justify-content:center;
-  padding:120px 48px;
-  border-top:3px solid var(--accent);
-  position:relative;overflow:hidden;
-}
-.contact-section canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0.15;}
-.contact-inner{position:relative;z-index:1;}
-.contact-eyebrow{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;}
-.contact-title{
-  font-family:var(--display);font-size:clamp(64px,10vw,128px);
-  letter-spacing:0.02em;line-height:0.9;
-  margin-bottom:48px;
-}
-.contact-title span{color:var(--accent);}
-.contact-links{display:flex;gap:16px;flex-wrap:wrap;}
-.contact-btn{
-  font-family:var(--sans);font-size:12px;font-weight:500;
-  letter-spacing:0.12em;text-transform:uppercase;
-  padding:16px 32px;text-decoration:none;
-  transition:all 0.2s;display:inline-block;
-}
-.contact-btn.primary{background:var(--accent);color:var(--bg);}
-.contact-btn.primary:hover{opacity:0.85;}
-.contact-btn.ghost{border:1px solid var(--border);color:var(--text);}
-.contact-btn.ghost:hover{border-color:var(--accent);color:var(--accent);}
-
-footer{
-  padding:32px 48px;border-top:1px solid var(--border);
-  display:flex;justify-content:space-between;align-items:center;
-  position:relative;
-}
-  
-.fade-up{
-  opacity:0;transform:translateY(32px);
-  transition:opacity 0.8s ease,transform 0.8s ease;
-}
-.fade-up.visible{opacity:1;transform:translateY(0);}
-
-@media(max-width:900px){
-  nav{padding:20px 24px;}
-  .hero{padding:0 24px 48px;}
-  .issue-bar{padding:12px 24px;}
-  .work-header{padding:56px 24px 40px;}
-  .project{grid-template-columns:1fr;}
-  .project:nth-child(even){direction:ltr;}
-  .project.wide .project-info{grid-template-columns:1fr;}
-  .project-info{padding:40px 24px;}
-  .about-section{grid-template-columns:1fr;}
-  .about-visual{min-height:300px;}
-  .about-content{padding:56px 24px;border-left:none;border-top:1px solid var(--border);}
-  .contact-section{padding:80px 24px;}
-  footer{flex-direction:column;gap:16px;padding:24px;text-align:center;}
-}
-@keyframes ndsfade {
-  from { opacity: 0; transform: translateY(-50%) translateX(20px); }
-  to   { opacity: 1; transform: translateY(-50%) translateX(0); }
-}
-/* PROJECT CTA — replaces bare arrow */
-.project-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--sans);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--bg);
-  background: var(--accent);
-  padding: 12px 20px;
-  transition: opacity 0.2s, gap 0.3s;
-}
-.project:hover .project-cta { gap: 16px; opacity: 0.9; }
-.project-cta-arrow { font-size: 14px; line-height: 1; }
-
-.project-cta.coming-soon {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  cursor: default;
-}
-
-/* CARD FOCUS SYSTEM */
-.project-dim-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(12,12,12,0.72);
-  z-index: 20;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.project { position: relative; }
-.project.dimmed .project-dim-overlay { opacity: 1; }
-
-/* Reveal gradient mask — sits below each card, fades out as card enters */
-.project-reveal-mask {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 220px;
-  background: linear-gradient(to top, rgba(12,12,12,1) 0%, rgba(12,12,12,0) 100%);
-  z-index: 21;
-  pointer-events: none;
-  opacity: 1;
-  transition: opacity 0.7s ease;
-}
-.project.in-view .project-reveal-mask { opacity: 0; }
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
-.hamburger span{display:block;width:22px;height:2px;background:var(--text);transition:all 0.3s;}
-.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.hamburger.open span:nth-child(2){opacity:0;}
-.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-@media(max-width:768px){
-  .hamburger{display:flex;}
-  .nav-links{
-    display:none;
-    position:fixed;
-    top:60px;left:0;right:0;
-    background:rgba(12,12,12,0.98);
-    backdrop-filter:blur(16px);
-    flex-direction:column;
-    align-items:stretch;
-    height:auto;
-    border-bottom:1px solid var(--border);
-    z-index:199;
-    padding:16px 0;
-  }
-  .nav-links.open{display:flex;}
-  .nav-link{
-    height:auto;
-    padding:16px 24px;
-    border-bottom:none;
-    border-top:1px solid var(--border);
-  }
-  .nav-link:first-child{border-top:none;}
-  .nav-cta{margin:16px 24px 8px;padding:14px 24px;text-align:center;justify-content:center;}
-  /* Reporting: more breathing room above title, tighter gap below it */
-  .reporting-header{padding:80px 24px 8px;}
-}
-</style>
+<link rel="stylesheet" href="/cms/portfolio.css?v=1"/>
+<link rel="stylesheet" href="/cms/portfolio-overview.css?v=9"/>
 <link rel="stylesheet" href="/cms/cursor.css">
 <script defer src="/cms/cursor.js"></script>
+<link rel="canonical" href="https://www.lindseybrockmorales.com/"/>
+<script>history.scrollRestoration='manual';const oldPortfolioRoutes={'#reporting':'/written-works/','#written-works':'/written-works/','#art-direction':'/creative-direction/'};if(oldPortfolioRoutes[location.hash])location.replace(oldPortfolioRoutes[location.hash]+location.search);</script>
 </head>
 <body>
-
 <nav>
-  <a class="nav-logo" href="#">LBM<span>.</span></a>
-  <div class="nav-links">
-    <a class="nav-link" href="#work">Work</a>
-    <a class="nav-link" href="#reporting">Reporting</a>
-    <a class="nav-link" href="#about">About</a>
-    <a class="nav-link nav-cta" href="#contact">Let's talk</a>
+  <a class="nav-logo" href="/">LBM<span>.</span></a>
+  <div class="nav-links" id="portfolioNav">
+    <a class="nav-link" href="/#work">Work</a>
+    <a class="nav-link" href="/blog/">Blog</a>
+    <a class="nav-link" href="/#about">About</a>
+    <a class="nav-link nav-cta" href="/#contact">Let's talk</a>
   </div>
-  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="portfolioNav"><span></span><span></span><span></span></button>
 </nav>
-
+<main id="main-content">
 <!-- HERO -->
 <section class="hero">
   <!-- LAYER 1: Video underlay -->
@@ -768,7 +79,7 @@ footer{
 
   <!-- Tagline and scroll — inside strip -->
   <div class="hero-meta" id="heroMeta">
-    <p class="hero-desc">Building digital products that make complex systems more accessible, intuitive and human.</p>
+    <p class="hero-desc">Designing systems. Telling stories. Connecting people.</p>
     <div class="hero-scroll">
       <div class="scroll-line"></div>
       <span>Scroll</span>
@@ -806,452 +117,69 @@ footer{
   </div>
 </div>
 
-<!-- WORK -->
-<div class="work-header fade-up" id="work">
-  <h1 class="work-heading">SELECTED<br>WORK</h1>
-  <div class="work-filter">
-    <span class="filter-label">Filter by</span>
-    <select class="filter-select" id="workFilter">
-      <option value="all">All Work</option>
-      <option value="data-viz">Data Visualization</option>
-      <option value="editorial">Editorial Design</option>
-      <option value="civic">Civic Technology</option>
-      <option value="science">Science Communication</option>
-      <option value="platform">Platform & UX</option>
-    </select>
-  </div>
-</div>
- <div data-separator="true" style="padding:24px 48px;display:flex;align-items:center;gap:16px;border-top:2px solid transparent;border-image:linear-gradient(90deg,#c94040,#e8c547,transparent) 1;">
-  <span style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:0.15em;line-height:1;background:linear-gradient(90deg,#c94040,#e8c547);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">01</span>
-  <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(201,64,64,0.4),rgba(232,197,71,0.4),transparent);"></div>
- </div>
-<a class="project work-card wide" href="parlor-case-study/" data-category="editorial journalism platform">
-<div class="project-visual" style="overflow:hidden;z-index:1;background:#0c0c0c;height:560px;position:relative;display:grid;grid-template-columns:1fr 1px 1fr;">
 
-  <!-- LEFT: WEBSITE -->
-  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px 32px;"
-    onmouseenter="document.getElementById('parlorOverlay').style.opacity='1';"
-    onmouseleave="document.getElementById('parlorOverlay').style.opacity='0';"
-    ontouchstart="this._tx=event.touches[0].clientX;this._ty=event.touches[0].clientY;"
-    ontouchend="if(Math.abs(event.changedTouches[0].clientX-this._tx)<10&&Math.abs(event.changedTouches[0].clientY-this._ty)<10){event.preventDefault();event.stopPropagation();document.getElementById('parlorModal').style.display='block';document.body.style.overflow='hidden';}">
-    <div style="position:relative;width:100%;">
-      <img src="https://res.cloudinary.com/dmegrbq5k/image/upload/v1778518454/Untitled_design_-_2026-05-11T185358.044_h6sjjw.png"
-        style="width:100%;height:auto;display:block;box-shadow:-4px 8px 32px rgba(0,0,0,0.7);"
-      />
-      <div id="parlorOverlay" style="position:absolute;inset:0;background:rgba(12,12,12,0.6);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;">
-        <button style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--bg);background:var(--accent);border:none;padding:12px 24px;cursor:pointer;"
-          onclick="event.preventDefault();event.stopPropagation();document.getElementById('parlorModal').style.display='block';document.body.style.overflow='hidden';">
-          ▶ Preview Site
-        </button>
+<section class="overview-section" id="work" aria-labelledby="overviewWork">
+  <div class="overview-heading">
+    <div><h2 class="work-heading" id="overviewWork">EXPLORE MY WORK</h2></div>
+  </div>
+  <div class="overview-grid">
+    <a class="overview-card" href="/digital-products/">
+      <div class="overview-visual overview-digital">
+        <img src="/cms/assets/parlor/home.webp" alt="The Parlor Magazine digital publishing platform" loading="lazy" class="overview-screen-one">
+        <img src="/cms/assets/gb/connect-demo.webp" alt="GB System Connect building management dashboard" loading="lazy" class="overview-screen-two">
       </div>
-    </div>
-    <div style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,240,232,0.5);">Website</div>
-  </div>
-<div style="width:1px;background:rgba(245,240,232,0.25);align-self:stretch;margin:40px 0;"></div>
-  <!-- RIGHT: PRINT MAGAZINE -->
-  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:24px 48px 32px;"
-    onmouseenter="document.getElementById('parlorMagOverlay').style.opacity='1';"
-    onmouseleave="document.getElementById('parlorMagOverlay').style.opacity='0';"
-    ontouchstart="this._tx=event.touches[0].clientX;this._ty=event.touches[0].clientY;"
-    ontouchend="if(Math.abs(event.changedTouches[0].clientX-this._tx)<10&&Math.abs(event.changedTouches[0].clientY-this._ty)<10){event.preventDefault();event.stopPropagation();openFlipbookModal();}">
-    <div style="position:relative;width:60%;">
-      <img src="https://res.cloudinary.com/dmegrbq5k/image/upload/c_crop,g_north_west,h_1003,w_703,x_607,y_19/Untitled_design_-_2026-05-11T185311.878_jjnyet.png"
-        style="width:100%;height:auto;display:block;box-shadow:4px 8px 32px rgba(0,0,0,0.7);"
-      />
-      <div id="parlorMagOverlay" style="position:absolute;inset:0;background:rgba(12,12,12,0.6);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;">
-        <button style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:#0c0c0c;background:#e8c547;border:none;padding:12px 24px;cursor:pointer;"
-          onclick="event.preventDefault();event.stopPropagation();openFlipbookModal();">
-          Look Inside <svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-    </div>
-    <div style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,240,232,0.5);">Print Magazine</div>
-  </div>
-
-  <div class="project-visual-overlay" style="pointer-events:none;"></div>
-</div>
-    <div class="project-info">
-    <div>
-      <div class="project-tags">
-        <span class="project-tag active">Editorial Design</span>
-        <span class="project-tag active">Publishing</span>
-        <span class="project-tag">Platform Architecture</span>
-        <span class="project-tag">Journalism</span>
-      </div>
-      <h3 class="project-title">THE PARLOR MAGAZINE</h3>
-    </div>
-    <div class="project-desc-col">
-      <p class="project-desc">An independent intersectional print and digital magazine covering labor, politics, culture, and community. Built the full editorial identity, member portal with custom authentication, threaded community platform, and complete submission infrastructure from scratch — alone.</p>
-      <div class="project-footer">
-        <div class="project-tech">Wix Velo · Serverless APIs · Custom Auth<br>Airtable · Editorial Design · Print Production</div>
-        <div class="project-cta"><span>Read More</span><span class="project-cta-arrow" style="display:flex;align-items:center"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      </div>
-    </div>
-  </div>
-</a>
-
-<!-- FLIPBOOK MODAL -->
-<div id="flipbookModal" style="
-  display:none;position:fixed;inset:0;
-  z-index:9999;background:#0a0a0a;
-  flex-direction:column;
-">
-  <button onclick="closeFlipbookModal()" style="
-    position:fixed;top:16px;right:24px;z-index:10000;
-    font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;
-    letter-spacing:0.15em;text-transform:uppercase;
-    color:rgba(255,255,255,0.6);background:rgba(12,12,12,0.9);
-    border:1px solid rgba(255,255,255,0.2);padding:8px 14px;cursor:pointer;
-  "><span class="close-x">✕</span><span class="close-label"> Close</span></button>
-  <iframe
-    src="https://lindsey-brock.github.io/flipbook/"
-    style="width:100%;height:100%;border:none;display:block;"
-    allowfullscreen>
-  </iframe>
-</div>
-  <!-- PARLOR MODAL -->
-<div id="parlorModal" style="
-  display:none;
-  position:fixed;inset:0;
-  z-index:500;
-  background:var(--bg);
-">
-  <button id="parlorClose" style="
-    position:fixed;top:16px;right:24px;
-    z-index:600;
-    font-family:var(--sans);font-size:10px;font-weight:500;
-    letter-spacing:0.15em;text-transform:uppercase;
-    color:var(--muted);
-    border:1px solid var(--border);
-    background:rgba(12,12,12,0.92);
-    backdrop-filter:blur(12px);
-    padding:8px 14px;
-    cursor:pointer;
-    transition:color 0.2s,border-color 0.2s;
-    display:flex;align-items:center;gap:8px;
-  "><span class="close-x">✕</span><span class="close-label"> Close</span></button>
-  <div style="position:relative;padding-bottom:62.5%;height:0;margin-top:60px;">
-    <iframe src="https://www.loom.com/embed/a5a647c2d2cd43dd8ed4bb38450af5d3"
-      frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen
-      style="position:absolute;top:0;left:0;width:100%;height:100%;">
-    </iframe>
-  </div>
-</div>
-
-<!-- 02 REGIME CHANGES -->
-<div data-separator="true" style="padding:24px 48px;display:flex;align-items:center;gap:16px;border-top:2px solid transparent;border-image:linear-gradient(90deg,#c94040,#e8c547,transparent) 1;">
-  <span style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:0.15em;line-height:1;background:linear-gradient(90deg,#c94040,#e8c547);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">02</span>
-  <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(201,64,64,0.4),rgba(232,197,71,0.4),transparent);"></div>
-</div>
-<a class="project work-card" href="foreign-regime-changes/" data-category="data-viz journalism" style="overflow:hidden;">
-  <div class="project-visual" style="min-height:520px;height:520px;position:relative;"
-    onmouseenter="document.getElementById('regimeOverlay').style.opacity='1'"
-    onmouseleave="document.getElementById('regimeOverlay').style.opacity='0'"
-    ontouchstart="this._tx=event.touches[0].clientX;this._ty=event.touches[0].clientY;"
-    ontouchend="if(Math.abs(event.changedTouches[0].clientX-this._tx)<10&&Math.abs(event.changedTouches[0].clientY-this._ty)<10){event.preventDefault();event.stopPropagation();document.getElementById('regimeModal').style.display='block';document.body.style.overflow='hidden';document.getElementById('regimeFrame').src='https://lindsey-brock.github.io/regime-changes/index.html';}">
-    <iframe 
-      data-src="https://lindsey-brock.github.io/regime-changes/"
-      src="about:blank"
-      style="position:absolute;inset:0;width:100%;height:100%;border:none;pointer-events:none;"
-      title="133 Years of US Intervention">
-      tabindex="-1">
-    </iframe>
-    <div id="regimeOverlay" style="
-      position:absolute;inset:0;z-index:10;
-      background:rgba(12,12,12,0.55);
-      display:flex;align-items:center;justify-content:center;
-      opacity:0;transition:opacity 0.3s;
-    ">
-      <button id="regimeExpandBtn" style="
-        font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;
-        letter-spacing:0.15em;text-transform:uppercase;
-        color:var(--bg);background:var(--accent);
-        border:none;padding:12px 24px;cursor:pointer;
-        display:flex;align-items:center;gap:10px;
-      " onclick="event.preventDefault();event.stopPropagation();
-        document.getElementById('regimeModal').style.display='block';
-        document.body.style.overflow='hidden';
-        document.getElementById('regimeFrame').src='https://lindsey-brock.github.io/regime-changes/index.html';">
-        ⤢ Expand Map
-      </button>
-    </div>
-  </div>
-  <div class="project-info">
-    <div class="project-tags">
-      <span class="project-tag active">Data Visualization</span>
-      <span class="project-tag active">History</span>
-      <span class="project-tag">Accountability</span>
-    </div>
-    <h3 class="project-title">133 YEARS OF US INTERVENTION</h3>
-    <p class="project-desc">Interactive timeline mapping US foreign regime changes from 1893 to 2026. Fly-to animation, century navigation, pulsing markers — making history explorable and accountable.</p>
-    <div class="project-footer">
-      <div class="project-tech">Leaflet.js · JavaScript<br>GitHub Pages · ARIA</div>
-      <div class="project-cta"><span>Read More</span><span class="project-cta-arrow" style="display:flex;align-items:center"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-    </div>
-  </div>
-</a>
-
-<!-- REGIME CHANGES MODAL -->
-<div id="regimeModal" style="
-  display:none;
-  position:fixed;inset:0;
-  z-index:500;
-  background:var(--bg);
-">
-  <button id="regimeClose" style="
-    position:fixed;top:16px;right:24px;
-    z-index:600;
-    font-family:var(--sans);font-size:10px;font-weight:500;
-    letter-spacing:0.15em;text-transform:uppercase;
-    color:var(--muted);
-    border:1px solid var(--border);
-    background:rgba(12,12,12,0.92);
-    backdrop-filter:blur(12px);
-    padding:8px 14px;
-    cursor:pointer;
-    transition:color 0.2s,border-color 0.2s;
-    display:flex;align-items:center;gap:8px;
-  "><span class="close-x">✕</span><span class="close-label"> Close</span></button>
-  <iframe id="regimeFrame" src="" style="width:100%;height:100%;border:none;" title="133 Years of US Intervention"></iframe>
-</div>
-
-  <!-- 03 IMMIGRATION -->
- <div data-separator="true" style="padding:24px 48px;display:flex;align-items:center;gap:16px;border-top:2px solid transparent;border-image:linear-gradient(90deg,#c94040,#e8c547,transparent) 1;">
-  <span style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:0.15em;line-height:1;background:linear-gradient(90deg,#c94040,#e8c547);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">03</span>
-  <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(201,64,64,0.4),rgba(232,197,71,0.4),transparent);"></div>
-</div>
-<a class="project work-card" href="immigration-laws-by-state/" data-category="data-viz science" style="overflow:hidden;">
-  <div class="project-visual" style="min-height:520px;height:520px;position:relative;"
-    onmouseenter="document.getElementById('immigOverlay').style.opacity='1'"
-    onmouseleave="document.getElementById('immigOverlay').style.opacity='0'"
-    ontouchstart="this._tx=event.touches[0].clientX;this._ty=event.touches[0].clientY;"
-    ontouchend="if(Math.abs(event.changedTouches[0].clientX-this._tx)<10&&Math.abs(event.changedTouches[0].clientY-this._ty)<10){event.preventDefault();event.stopPropagation();document.getElementById('immigModal').style.display='block';document.body.style.overflow='hidden';document.getElementById('immigFrame').src='https://theparlormagazine.github.io/immigrationLawsByState.html/';}">
-    <iframe 
-      data-src="https://theparlormagazine.github.io/immigrationLawsByState.html/"
-      src="about:blank"
-      style="position:absolute;inset:0;width:100%;height:100%;border:none;pointer-events:none;"
-      title="Immigration Law by State map">
-      tabindex="-1">
-    </iframe>
-    <div id="immigOverlay" style="
-      position:absolute;inset:0;z-index:10;
-      background:rgba(12,12,12,0.55);
-      display:flex;align-items:center;justify-content:center;
-      opacity:0;transition:opacity 0.3s;
-    ">
-      <button id="immigExpandBtn" style="
-        font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;
-        letter-spacing:0.15em;text-transform:uppercase;
-        color:var(--bg);background:var(--accent);
-        border:none;padding:12px 24px;cursor:pointer;
-        display:flex;align-items:center;gap:10px;
-      " onclick="event.preventDefault();event.stopPropagation();
-        document.getElementById('immigModal').style.display='block';
-        document.body.style.overflow='hidden';
-        document.getElementById('immigFrame').src='https://theparlormagazine.github.io/immigrationLawsByState.html/';">
-        ⤢ Expand Map
-      </button>
-    </div>
-  </div>
-  <div class="project-info">
-    <div class="project-tags">
-      <span class="project-tag active">Data Visualization</span>
-      <span class="project-tag active">Policy</span>
-      <span class="project-tag">Live Data</span>
-    </div>
-    <h3 class="project-title">IMMIGRATION LAW BY STATE</h3>
-    <p class="project-desc">Choropleth map of immigration enforcement legislation across all 50 states, connected to a live serverless API. Interactive tooltips reveal bill details, status, and legislative history.</p>
-    <div class="project-footer">
-      <div class="project-tech">D3 v7 · TopoJSON<br>Wix Velo API · ARIA</div>
-      <div class="project-cta"><span>Read More</span><span class="project-cta-arrow" style="display:flex;align-items:center"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-    </div>
-  </div>
-</a>
-
-<!-- IMMIGRATION MODAL -->
-<div id="immigModal" style="
-  display:none;
-  position:fixed;inset:0;
-  z-index:500;
-  background:var(--bg);
-">
-  <button id="immigClose" style="
-    position:fixed;top:16px;right:24px;
-    z-index:600;
-    font-family:var(--sans);font-size:10px;font-weight:500;
-    letter-spacing:0.15em;text-transform:uppercase;
-    color:var(--muted);
-    border:1px solid var(--border);
-    background:rgba(12,12,12,0.92);
-    backdrop-filter:blur(12px);
-    padding:8px 14px;
-    cursor:pointer;
-    transition:color 0.2s,border-color 0.2s;
-    display:flex;align-items:center;gap:8px;
-  "><span class="close-x">✕</span><span class="close-label"> Close</span></button>
-  <iframe id="immigFrame" src="" style="width:100%;height:100%;border:none;" title="Immigration Law by State"></iframe>
-</div>
-
- <!-- 04 TWITCH -->
-<div data-separator="true" style="padding:24px 48px;display:flex;align-items:center;gap:16px;border-top:2px solid transparent;border-image:linear-gradient(90deg,#c94040,#e8c547,transparent) 1;">
-  <span style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:0.15em;line-height:1;background:linear-gradient(90deg,#c94040,#e8c547);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">04</span>
-  <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(201,64,64,0.4),rgba(232,197,71,0.4),transparent);"></div>
-</div>
-  <a class="project work-card" href="twitch-case-study/" data-category="data-viz journalism" style="overflow:hidden;">
-  <div class="project-visual" style="min-height:520px;height:520px;position:relative;"
-    onmouseenter="document.getElementById('twitchOverlay').style.opacity='1'"
-    onmouseleave="document.getElementById('twitchOverlay').style.opacity='0'"
-    ontouchstart="this._tx=event.touches[0].clientX;this._ty=event.touches[0].clientY;"
-    ontouchend="if(Math.abs(event.changedTouches[0].clientX-this._tx)<10&&Math.abs(event.changedTouches[0].clientY-this._ty)<10){event.preventDefault();event.stopPropagation();document.getElementById('twitchModal').style.display='block';document.body.style.overflow='hidden';document.getElementById('twitchFrame').src='https://lindsey-brock.github.io/twitch-user-data/';}">
-    <iframe data-src="https://lindsey-brock.github.io/twitch-preview.html/"
-      src="about:blank"
-      style="position:absolute;inset:0;width:100%;height:100%;border:none;pointer-events:none;"
-tabindex="-1">
-    </iframe>
-    <div id="twitchOverlay" style="
-      position:absolute;inset:0;z-index:10;
-      background:rgba(12,12,12,0.55);
-      display:flex;align-items:center;justify-content:center;
-      opacity:0;transition:opacity 0.3s;
-    ">
-      <button style="
-        font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;
-        letter-spacing:0.15em;text-transform:uppercase;
-        color:var(--bg);background:var(--accent);
-        border:none;padding:12px 24px;cursor:pointer;
-      " onclick="event.preventDefault();event.stopPropagation();
-        document.getElementById('twitchModal').style.display='block';
-        document.body.style.overflow='hidden';
-        document.getElementById('twitchFrame').src='https://lindsey-brock.github.io/twitch-user-data/';">
-        ⤢ Expand Visualization
-      </button>
-    </div>
-  </div>
-  <div class="project-info">
-    <div class="project-tags">
-      <span class="project-tag active">Accountability</span>
-      <span class="project-tag active">Data Viz</span>
-      <span class="project-tag">Platform Policy</span>
-    </div>
-    <h3 class="project-title">HARASSMENT ON TWITCH</h3>
-    <p class="project-desc">132,409 enforcement actions made visible. Platform accountability data transformed into a public-facing visualization — donut chart, bar chart, tabbed navigation, fully responsive.</p>
-    <div class="project-footer">
-      <div class="project-tech">JavaScript · SVG<br>D3-free · GitHub Pages</div>
-      <div class="project-cta"><span>Read More</span><span class="project-cta-arrow" style="display:flex;align-items:center"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-    </div>
-  </div>
-</a>
-
-<!-- TWITCH MODAL -->
-<div id="twitchModal" style="
-  display:none;position:fixed;inset:0;z-index:500;background:var(--bg);
-">
-  <button id="twitchClose" style="
-    position:fixed;top:16px;right:24px;z-index:600;
-    font-family:var(--sans);font-size:10px;font-weight:500;
-    letter-spacing:0.15em;text-transform:uppercase;
-    color:var(--muted);border:1px solid var(--border);
-    background:rgba(12,12,12,0.92);backdrop-filter:blur(12px);
-    padding:8px 14px;cursor:pointer;
-    transition:color 0.2s,border-color 0.2s;
-    display:flex;align-items:center;gap:8px;
-  "><span class="close-x">✕</span><span class="close-label"> Close</span></button>
-  <iframe id="twitchFrame" src="" style="width:100%;height:100%;border:none;"></iframe>
-</div>
-  <!-- 05 CLIMATE - COMING SOON -->
-  <div data-separator="true" style="padding:24px 48px;display:flex;align-items:center;gap:16px;border-top:2px solid transparent;border-image:linear-gradient(90deg,#c94040,#e8c547,transparent) 1;">
-  <span style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:0.15em;line-height:1;background:linear-gradient(90deg,#c94040,#e8c547);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">05</span>
-  <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(201,64,64,0.4),rgba(232,197,71,0.4),transparent);"></div>
-</div>
-  <div class="project work-card wide" data-category="science civic"><div class="project-visual" style="min-height:420px;height:420px;position:relative;">
-  <iframe
-    data-src="https://lindsey-brock.github.io/kawsay-pacha/"
-    src="about:blank"
-    style="position:absolute;inset:0;width:100%;height:100%;border:none;pointer-events:none;"
-    title="Community Archaeology & Climate Resilience">
-    tabindex="-1">
-  </iframe>
-  <div id="climateOverlay" style="
-    position:absolute;inset:0;z-index:10;
-    background:rgba(12,12,12,0.55);
-    display:flex;align-items:center;justify-content:center;
-    opacity:1;
-  ">
-  </div>
-</div>
-    <div class="project-info">
-      <div>
-        <div class="project-tags">
-          <span class="project-tag active">Science Communication</span>
-          <span class="project-tag active">GIS</span>
-          <span class="project-tag active">Climate</span>
-          <span class="project-tag">In Development</span>
-        </div>
-        <h3 class="project-title">COMMUNITY ARCHAEOLOGY &amp; CLIMATE RESILIENCE</h3>
-      </div>
-      <div class="project-desc-col">
-        <p class="project-desc">Data visualization and web presence for a community archaeologist working at the intersection of climate science, and community resilience. Coming soon.</p>
-        <div class="project-footer">
-          <div class="project-tech">GIS · Data Visualization<br>Science Communication · Web Design</div>
-          <div class="project-cta" style="align-self:stretch;justify-content:center;padding:16px 20px;font-size:11px;background:transparent;border:1px solid rgba(245,240,232,0.15);color:var(--muted);cursor:default;">○ &nbsp;Coming Soon</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
- <!-- 06 NON DA SOLA - COMING SOON -->
-<div data-separator="true" style="padding:24px 48px;display:flex;align-items:center;gap:16px;border-top:2px solid transparent;border-image:linear-gradient(90deg,#c94040,#e8c547,transparent) 1;">
-  <span style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:0.15em;line-height:1;background:linear-gradient(90deg,#c94040,#e8c547);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">06</span>
-  <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(201,64,64,0.4),rgba(232,197,71,0.4),transparent);"></div>
-</div>
-<div class="project work-card" data-category="civic science platform">
-  <div class="project-visual" style="min-height:420px;height:420px;position:relative;overflow:hidden;">
-    <img
-      src="https://res.cloudinary.com/dmegrbq5k/image/upload/v1778673389/Untitled_design_-_2026-05-13T135623.419_j282wj.png"
-      style="position:absolute;top:50%;left:0;transform:translateY(-50%);width:55%;height:auto;object-fit:contain;opacity:0;animation:ndsfade 1.4s ease 0.3s forwards;"
-    />
-    <div id="nonDaSolaOverlay" style="position:absolute;inset:0;z-index:10;background:rgba(12,12,12,0.55);opacity:1;"></div>
-  </div>
-  <div class="project-info">
-    <div class="project-tags">
-      <span class="project-tag active">Civic Technology</span>
-      <span class="project-tag active">Public Health</span>
-      <span class="project-tag active">UX Design</span>
-      <span class="project-tag">In Development</span>
-    </div>
-    <h3 class="project-title">NON DA SOLA</h3>
-    <p class="project-desc">A multilingual civic app redesign for pregnant women in Emilia Romagna — connecting them directly to consultori, psychological services, and public birthing classes. Built from personal experience navigating a broken phone-dependent system as a pregnant woman during COVID, and seven years advocating for women who faced the same barriers.</p>
-    <div class="project-footer">
-      <div class="project-tech">React · Supabase · FSE Integration<br>Multilingual UX · Civic Technology</div>
-      <div class="project-cta" style="align-self:stretch;justify-content:center;padding:16px 20px;font-size:11px;background:transparent;border:1px solid rgba(245,240,232,0.15);color:var(--muted);cursor:default;">○ &nbsp;Coming Soon</div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- REPORTING -->
-<section class="reporting-section" id="reporting">
-  <div class="reporting-header fade-up">
-    <h1 class="work-heading">REPORTING</h1>
-    <span class="work-count" style="font-family:var(--serif);font-style:italic;">Journalism & essays</span>
-  </div>
-  <div style="padding:64px 48px;border-top:3px solid #e8c547;border-bottom:1px solid rgba(245,240,232,0.1);display:flex;align-items:baseline;gap:24px;">
-</div>
-  <div class="reporting-grid">
-    <a class="report-card featured-report fade-up" href="https://observer.com/2025/07/how-elon-musk-and-peter-thiel-consolidated-power-in-2025/" target="_blank">
-      <div class="report-outlet">The Observer</div>
-      <h3 class="report-title">The New Tech Nationalists: Silicon Valley's 2025 Power Play</h3>
-      <p class="report-desc">How Elon Musk and Peter Thiel consolidated power in 2025 — on Silicon Valley's strategic entrenchment in Washington, the coordinated agenda to privatize public infrastructure, capture regulatory bodies, and reshape public policy in the service of private power.</p>
-      <div class="report-footer">
-        <span class="report-date">July 2025</span>
-        <div class="project-cta" style="align-self:stretch;justify-content:center;padding:16px 20px;font-size:11px;"><span>Read More</span><span class="project-cta-arrow" style="display:flex;align-items:center"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="overview-card-body">
+        <span class="overview-number" aria-hidden="true"></span>
+        <h3>DIGITAL PRODUCTS</h3>
+        <p>Product design, engineering, platform architecture and integrated systems.</p>
+        <span class="overview-link">Explore digital products <span aria-hidden="true">↗</span></span>
       </div>
     </a>
-    <div class="report-card placeholder-report fade-up">
-      <div class="report-outlet" style="color:var(--muted);">More reporting</div>
-      <h3 class="report-title" style="color:var(--muted);font-size:20px;">Further clips available on request</h3>
-      <p class="report-desc">Covering labor, reproductive rights, immigration policy, civic technology, and independent media.</p>
-    </div>
+    <a class="overview-card" href="/creative-direction/">
+      <div class="overview-visual overview-creative">
+        <img src="/cms/assets/creative-direction/digital-cover.webp" alt="The World We’re Building digital cover" class="overview-creative-digital" loading="lazy">
+        <img src="/cms/assets/creative-direction/cover.webp" alt="The World We’re Building illustrated print cover" class="overview-creative-print" loading="lazy">
+      </div>
+      <div class="overview-card-body">
+        <span class="overview-number" aria-hidden="true"></span><h3>CREATIVE DIRECTION</h3>
+        <p>Editorial design, original illustration and visual identities across print and digital formats.</p>
+        <span class="overview-link">Explore creative direction <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+    <a class="overview-card" href="/written-works/">
+      <div class="overview-visual overview-writing">
+        <img src="/cms/assets/against-the-cloud/44.webp" alt="Print spread from Against the Cloud" loading="lazy" class="overview-page-one">
+        <img src="/cms/assets/written/observer-article.webp" alt="The Observer article The New Tech Nationalists: Silicon Valley’s 2025 Power Play" loading="lazy" class="overview-page-two" width="2048" height="1280">
+      </div>
+      <div class="overview-card-body">
+        <span class="overview-number" aria-hidden="true"></span>
+        <h3>WRITTEN WORKS</h3>
+        <p>Journalism, investigations and essays on human rights, community organizing, emerging tech ethics and power.</p>
+        <span class="overview-link">Explore written works <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+<section class="overview-blog" id="blog">
+  <div class="overview-heading">
+    <div><h2 class="work-heading">BLOG</h2></div>
+    <a class="overview-link" href="/blog/">Visit the blog <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="overview-blog-content">
+    <p class="overview-intro">Notes on designing systems, tech ethics, and navigating the gap between what we believe in and what we build.</p>
+    <div class="overview-blog-topics" aria-label="Blog categories"><a href="/blog/?category=field-notes">Field Notes</a><a href="/blog/?category=stream-of-conscience">Stream of Conscience</a><a href="/blog/?category=building-in-public">Building in Public</a></div>
+  </div>
+  <div class="blog-home-feature">
+    <p class="overview-kicker">Latest post</p>
+    <a class="blog-post-card" href="/blog/from-patchwork-to-purpose/">
+  <div class="blog-post-image"><img src="/cms/assets/blog/italian-healthcare.webp" alt="Patients and caregivers in a hospital ward" width="1536" height="2048" loading="lazy"></div>
+  <div class="blog-post-copy">
+    <p class="blog-category-chip">Field Notes</p>
+    <h3>From Patchwork to Purpose: Implementing Design Thinking for a More Just Italian Healthcare System</h3>
+    <p class="blog-post-summary">What the experiences of migrant women reveal about healthcare systems, and how inclusive service design and UX can make public services more equitable.</p>
+    <div class="blog-post-meta"><div class="blog-post-date-topics"><time datetime="2025-05-14">May 2025</time><div class="blog-secondary-tags" aria-label="Article topics"><span>Service Design</span><span>Healthcare</span><span>Equity</span></div></div><span class="overview-link">Read post <span aria-hidden="true">↗</span></span></div>
+  </div>
+</a>
   </div>
 </section>
 <div class="reporting-header fade-up" id="about">
@@ -1318,18 +246,19 @@ tabindex="-1">
   </div>
 </section>
 
+
+</main>
 <footer>
   <div style="display:flex;gap:16px;align-items:center;">
-    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://lindsey-brock.github.io/portfolio/" target="_blank" class="footer-links" style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#e8c547'" onmouseout="this.style.color='#8a8478'">Share on LinkedIn</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.lindseybrockmorales.com/" target="_blank" class="footer-links" style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#e8c547'" onmouseout="this.style.color='#8a8478'">Share on LinkedIn</a>
     <span style="color:var(--border);">·</span>
-    <a href="https://twitter.com/intent/tweet?url=https://lindsey-brock.github.io/portfolio/&text=Check out Lindsey Brock Morales — Editorial Designer & Data Journalist" target="_blank" style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#e8c547'" onmouseout="this.style.color='#8a8478'">Share on X</a>
+    <a href="https://twitter.com/intent/tweet?url=https://www.lindseybrockmorales.com/&text=Check out Lindsey Brock Morales — Editorial Designer & Data Journalist" target="_blank" style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#e8c547'" onmouseout="this.style.color='#8a8478'">Share on X</a>
     <span style="color:var(--border);">·</span>
-    <a href="https://wa.me/?text=Check out Lindsey Brock Morales — Editorial Designer %26 Data Journalist https://lindsey-brock.github.io/portfolio/" target="_blank" style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#e8c547'" onmouseout="this.style.color='#8a8478'">Share on WhatsApp</a>
+    <a href="https://wa.me/?text=Check out Lindsey Brock Morales — Editorial Designer %26 Data Journalist https://www.lindseybrockmorales.com/" target="_blank" style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#e8c547'" onmouseout="this.style.color='#8a8478'">Share on WhatsApp</a>
   </div>
   <div class="footer-logo" style="position:absolute;left:50%;transform:translateX(-50%);">© LBM. 2026 — All Rights Reserved</div>
   <div style="width:200px;"></div>
 </footer>
-
 <script>
 // Fix: force scroll to top on fresh load, but allow hash navigation from other pages
 if (window.location.hash) {
@@ -1517,23 +446,6 @@ window.addEventListener('load',()=>{
   initContactCanvas();
 });
 
-/* WORK FILTER */
-const workFilter=document.getElementById('workFilter');
-if(workFilter){
-  workFilter.addEventListener('change',()=>{
-    const val=workFilter.value;
-    const projects=document.querySelectorAll('.project');
-    projects.forEach(p=>{
-      const cats=(p.dataset.category||'').split(' ');
-      const show=val==='all'||cats.includes(val);
-      p.style.display=show?'':'none';
-      if(show) setTimeout(()=>p.classList.add('visible'),50);
-      else p.classList.remove('visible');
-      const sep=p.previousElementSibling;
-      if(sep&&sep.dataset.separator) sep.style.display=show?'':'none';
-    });
-  });
-}
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
 },{threshold:0.12});
@@ -1592,7 +504,7 @@ if(aboutPhoto){
 const video=document.getElementById('heroVideo');
 const clickLayer=document.getElementById('clickLayer');
 const introSkip=document.getElementById('introSkip');
-const hasPlayed=sessionStorage.getItem('heroPlayed');
+const hasPlayed=sessionStorage.getItem('heroPlayed') || Boolean(window.location?.hash);
 
 function showIntroStill(){
   video.pause();
@@ -1693,112 +605,8 @@ setTimeout(() => {
     revealHero();
   }
 }
-// REGIME MODAL
-document.getElementById('regimeClose').addEventListener('click', () => {
-  document.getElementById('regimeModal').style.display = 'none';
-  document.getElementById('regimeFrame').src = '';
-  document.body.style.overflow = '';
-});
-document.getElementById('immigClose').addEventListener('click', () => {
-  document.getElementById('immigModal').style.display = 'none';
-  document.getElementById('immigFrame').src = '';
-  document.body.style.overflow = '';
-});
-document.getElementById('parlorClose').addEventListener('click', () => {
-  document.getElementById('parlorModal').style.display = 'none';
-  document.body.style.overflow = '';
-});
-document.getElementById('twitchClose').addEventListener('click', () => {
-  document.getElementById('twitchModal').style.display = 'none';
-  document.getElementById('twitchFrame').src = '';
-  document.body.style.overflow = '';
-});
-// CARD FOCUS — dim all others when one is active
-(function(){
-  const projects = Array.from(document.querySelectorAll('.work-card'));
 
-  // Inject overlay + mask into every card
-  projects.forEach(p => {
-    const overlay = document.createElement('div');
-    overlay.className = 'project-dim-overlay';
-    p.appendChild(overlay);
-
-    const mask = document.createElement('div');
-    mask.className = 'project-reveal-mask';
-    p.appendChild(mask);
-  });
-
-  let activeProject = null;
-
-  const focusObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        activeProject = entry.target;
-        entry.target.classList.add('in-view');
-
-        // Dim everything except the active card
-        projects.forEach(p => {
-          if (p !== activeProject) {
-            p.classList.add('dimmed');
-          } else {
-            p.classList.remove('dimmed');
-          }
-        });
-      }
-    });
-  }, {
-    threshold: 0.45,   // card must be ~45% visible to become active
-    rootMargin: '0px'
-  });
-
-  projects.forEach(p => focusObserver.observe(p));
-})();
-function injectFlipbookMobileStyles() {
-  if (window.innerWidth > 768) return;
-  try {
-    const doc = document.querySelector('#flipbookModal iframe').contentDocument;
-    if (doc && !doc.getElementById('fb-mobile-overrides')) {
-      const s = doc.createElement('style');
-      s.id = 'fb-mobile-overrides';
-      s.textContent = '.fb-close{display:none!important;}#fbPrevBtn,#fbNextBtn{display:none!important;}';
-      doc.head.appendChild(s);
-    }
-  } catch(e) {}
-}
-document.querySelector('#flipbookModal iframe').addEventListener('load', injectFlipbookMobileStyles);
-function openFlipbookModal() {
-  const m = document.getElementById('flipbookModal');
-  m.style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-  injectFlipbookMobileStyles();
-}
-function closeFlipbookModal() {
-  const m = document.getElementById('flipbookModal');
-  m.style.display = 'none';
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeFlipbookModal();
-});
 </script>
-<script>
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.querySelector('.nav-links');
-if (hamburger) {
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    navLinks.classList.toggle('open');
-  });
-  navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      navLinks.classList.remove('open');
-    });
-  });
-}
-</script>
-<script src="/cms/shared.js"></script>
-<script src="/cms/home.js"></script>
+<script src="/cms/page-shell.js" defer></script>
 </body>
-</html>
 </html>

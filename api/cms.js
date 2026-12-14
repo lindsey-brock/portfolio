@@ -12,6 +12,7 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
+ if(current.parlorCaseStudyVersion===23)return {...data,projects:data.projects.map(p=>p===current?{...p,tags:template.tags,parlorCaseStudyVersion:version}:p)};
  if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
@@ -34,7 +35,7 @@ async function applyParlorCaseStudy(data){
   const reader=current.parlorCaseStudyVersion<21?finishReaderJourney(operations):operations;
   const email=current.parlorCaseStudyVersion<22?upgradeEmailManagementTree(reader,template.slides):reader;
   const slides=updateEmailTreeLabels(email);
-  return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
+  return {...data,projects:data.projects.map(p=>p===current?{...p,slides,tags:template.tags,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
  return {...data,projects:data.projects.map(p=>p===current?{...p,...replacement,parlorCaseStudyVersion:version,parlorCaseStudyBackup:previous}:p)};

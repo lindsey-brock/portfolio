@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4"/>
+<link rel="alternate icon" href="/favicon.ico?v=4"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>133 Years of US Intervention — Case Study — Lindsey Brock Morales</title>
@@ -257,17 +259,16 @@ nav{
   .chevron-right{right:0;left:auto;}
   .progress{padding:10px 44px;}
 }
+.nav-link[hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="/cms/cursor.css">
-<script defer src="/cms/cursor.js"></script>
 </head>
 <body>
 
 <nav>
   <a class="nav-logo" href="../">LBM<span>.</span></a>
   <div class="nav-links">
-    <a class="nav-link" href="../#work">Work</a>
-    <a class="nav-link" href="../#reporting">Reporting</a>
+    <a class="nav-link" href="/#work">Work</a>
+    <a class="nav-link" href="/blog/">Blog</a>
     <a class="nav-link" href="../#about">About</a>
     <a class="nav-link nav-cta" href="../#contact">Let's talk</a>
   </div>
@@ -280,7 +281,7 @@ nav{
     <!-- SLIDE 01 — HERO -->
     <div class="slide slide-hero">
       <div class="slide-rule"></div>
-      <a class="back-link" href="../#work">← Back to work</a>
+      <a class="back-link" href="/digital-products/">← Back to Digital Products</a>
       <div class="case-tags">
         <span class="case-tag">Data Visualization</span>
         <span class="case-tag">History</span>
@@ -625,6 +626,6 @@ goTo(0);
 <script>
 window.cmsRefreshSlides=()=>{slides=track.querySelectorAll('.slide');total=slides.length;progressDots.replaceChildren();for(let i=0;i<total;i++){const d=document.createElement('div');d.className='progress-dot';progressDots.appendChild(d);}document.getElementById('progressTotal').textContent=String(total).padStart(2,'0');goTo(0);};
 </script>
-<script src="/cms/shared.js"></script><script src="/cms/case.js"></script>
+<script src="/cms/shared.js?v=2"></script><script src="/cms/case.js?v=3"></script>
 </body>
 </html>

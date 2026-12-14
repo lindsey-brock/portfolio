@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4"/>
+<link rel="alternate icon" href="/favicon.ico?v=4"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>133 Years of US Intervention — Case Study — Lindsey Brock Morales</title>
@@ -257,17 +259,19 @@ nav{
   .chevron-right{right:0;left:auto;}
   .progress{padding:10px 44px;}
 }
+.nav-link[hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="/cms/cursor.css">
 <script defer src="/cms/cursor.js"></script>
+<style>@media(min-width:769px){.cms-case-loading{justify-content:center;align-items:center;text-align:center}.cms-case-loading>.body-text{margin:0}}</style>
 </head>
 <body>
 
 <nav>
   <a class="nav-logo" href="../">LBM<span>.</span></a>
   <div class="nav-links">
-    <a class="nav-link" href="../#work">Work</a>
-    <a class="nav-link" href="../#reporting">Reporting</a>
+    <a class="nav-link" href="/#work">Work</a>
+    <a class="nav-link" href="/blog/">Blog</a>
     <a class="nav-link" href="../#about">About</a>
     <a class="nav-link nav-cta" href="../#contact">Let's talk</a>
   </div>
@@ -276,7 +280,7 @@ nav{
 
 <div class="carousel-outer">
   <div class="carousel-track" id="track">
-<div class="slide slide-hero"><h1 class="case-title">Loading project…</h1></div>
+<div class="slide slide-hero cms-case-loading" role="status"><p class="body-text">Loading case study…</p></div>
   </div><!-- end track -->
 </div>
 
@@ -296,10 +300,10 @@ nav{
 </div>
 
 <!-- NEXT PROJECT -->
-<a class="next-project-footer" href="../immigration-laws-by-state/">
+<a class="next-project-footer" href="/digital-products/">
   <div class="next-footer-left">
-    <div class="next-footer-label">Next Case Study</div>
-    <div class="next-footer-title">IMMIGRATION LAW BY STATE</div>
+    <div class="next-footer-label">Portfolio</div>
+    <div class="next-footer-title">Back to Digital Products</div>
   </div>
   <div class="next-footer-arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 20L20 4M20 4H8M20 4V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </a>
@@ -370,7 +374,8 @@ goTo(0);
 <script>
 window.cmsRefreshSlides=()=>{slides=track.querySelectorAll('.slide');total=slides.length;progressDots.replaceChildren();for(let i=0;i<total;i++){const d=document.createElement('div');d.className='progress-dot';progressDots.appendChild(d);}document.getElementById('progressTotal').textContent=String(total).padStart(2,'0');goTo(0);};
 </script>
-<script src="/cms/shared.js"></script><script src="/cms/case.js"></script>
+<script src="/cms/shared.js?v=3"></script><script src="/cms/gb-gate.js?v=3"></script><script src="/cms/case.js?v=3"></script>
 </body>
 </html>
+
 

@@ -22,3 +22,6 @@ assert.doesNotMatch(home,/Thinking out loud|<span>ESSAYS<\/span>/i);
 assert.match(home,/<span>STREAM OF CONSCIENCE<\/span>/);
 for(const page of [home,blog,article])assert.match(page,/<p class="blog-category-chip">Field Notes<\/p>/);
 console.log('PASS: blog category naming and article chip');
+
+for(const page of [home,blog,article])assert.match(page,/<time datetime="2025-05-14">[^<]+<\/time>(?:<\/p>)?\s*<div class="blog-secondary-tags"[^>]*><span>Service Design<\/span><span>Healthcare<\/span><span>Equity<\/span>/);
+console.log('PASS: secondary article topics appear beneath the date');

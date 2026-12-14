@@ -86,3 +86,8 @@
 
 .blog-category-chip{display:inline-flex;align-self:flex-start;width:max-content;max-width:100%;padding:8px 11px;border:1px solid var(--accent);color:var(--accent);font:500 10px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
 .blog-article-title .blog-category-chip{display:flex}
+
+.blog-post-date-topics{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.blog-secondary-tags{display:flex;flex-wrap:wrap;gap:7px}
+.blog-secondary-tags span{border:1px solid var(--border);padding:6px 9px;color:var(--muted);font:500 10px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase}
+.blog-article-title .blog-secondary-tags{margin-top:12px}

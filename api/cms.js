@@ -12,7 +12,7 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4,5,6,7,8,9,10,11,12,13].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5,6,7,8,9,10,11,12,13,14].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
@@ -24,7 +24,8 @@ async function applyParlorCaseStudy(data){
   const diagram=current.parlorCaseStudyVersion<10?cleanMembershipDiagram(article):article;
   const checkout=current.parlorCaseStudyVersion<11?upgradeCheckoutEvidence(diagram,template.slides):diagram;
   const portal=current.parlorCaseStudyVersion<12?upgradePortalTree(checkout,template.slides):checkout;
-  const slides=addPortalDashboard(portal,template.slides);
+  const dashboard=current.parlorCaseStudyVersion<14?addPortalDashboard(portal,template.slides):portal;
+  const slides=addPortalScreenshots(dashboard,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -164,6 +165,11 @@ function upgradePortalTree(slides,defaults){
 function addPortalDashboard(slides,defaults){
  const image=defaults.find(s=>s.id==='reader-community').blocks.find(b=>b.caption==='Member dashboard');
  return slides.map(s=>s.id==='reader-community'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&b.caption==='Member dashboard'&&(!b.value||b.value==='/cms/assets/parlor/portal-dashboard-overview.webp')?{...b,value:image.value,placeholder:''}:b)}:s);
+}
+// Populate the existing labeled portal nodes, retaining any uploaded custom images.
+function addPortalScreenshots(slides,defaults){
+ const images=new Map(defaults.find(s=>s.id==='reader-community').blocks.filter(b=>b.type==='image'&&b.treeBranch&&b.value).map(b=>[b.caption,b.value]));
+ return slides.map(s=>s.id==='reader-community'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&!b.value&&images.has(b.caption)?{...b,value:images.get(b.caption),placeholder:''}:b)}:s);
 }
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){

@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "description": "An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.",
   "tech": "Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify",
   "tags": [
@@ -205,61 +205,61 @@
         },
         {
           "type": "image",
-          "value": "",
+          "value": "/cms/assets/parlor/portal-inbox-safe.webp",
           "caption": "Inbox",
           "treeBranch": "Personal space"
         },
         {
           "type": "image",
-          "value": "",
+          "value": "/cms/assets/parlor/portal-notifications-safe.webp",
           "caption": "Notifications",
           "treeBranch": "Personal space"
         },
         {
           "type": "image",
-          "value": "",
+          "value": "/cms/assets/parlor/portal-forums-safe.webp",
           "caption": "Forums",
           "treeBranch": "Explore"
         },
         {
           "type": "image",
-          "value": "",
+          "value": "/cms/assets/parlor/portal-film-club-safe.webp",
           "caption": "Film Club",
           "treeBranch": "Explore"
         },
         {
           "type": "image",
-          "value": "",
+          "value": "/cms/assets/parlor/portal-archive-safe.webp",
           "caption": "The Archive",
           "treeBranch": "Explore"
         },
         {
           "type": "image",
-          "value": "",
+          "value": "/cms/assets/parlor/portal-events-safe.webp",
           "caption": "Events",
           "treeBranch": "Explore"
         },
         {
           "type": "image",
-          "value": "",
+          "value": "/cms/assets/parlor/portal-profile-safe.webp",
           "caption": "My profile",
           "treeBranch": "Account"
         },
         {
           "type": "image",
-          "value": "",
+          "value": "/cms/assets/parlor/portal-settings-safe.webp",
           "caption": "Settings",
           "treeBranch": "Account"
         },
         {
           "type": "image",
-          "value": "",
+          "value": "/cms/assets/parlor/portal-orders-safe.webp",
           "caption": "Orders",
           "treeBranch": "Account"
         },
         {
           "type": "image",
-          "value": "",
+          "value": "/cms/assets/parlor/portal-subscription-safe.webp",
           "caption": "Manage subscription",
           "treeBranch": "Account"
         }

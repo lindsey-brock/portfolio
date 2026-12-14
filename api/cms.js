@@ -12,7 +12,7 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
@@ -26,7 +26,8 @@ async function applyParlorCaseStudy(data){
   const portal=current.parlorCaseStudyVersion<12?upgradePortalTree(checkout,template.slides):checkout;
   const dashboard=current.parlorCaseStudyVersion<14?addPortalDashboard(portal,template.slides):portal;
   const withPortal=current.parlorCaseStudyVersion<15?addPortalScreenshots(dashboard,template.slides):dashboard;
-  const slides=upgradeEventJourney(withPortal,template.slides);
+  const journey=current.parlorCaseStudyVersion<16?upgradeEventJourney(withPortal,template.slides):withPortal;
+  const slides=addRegistrationEvidence(journey,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -188,6 +189,11 @@ function upgradeEventJourney(slides,defaults){
   for(const b of media)if(!used.has(b)&&b.value!=='/cms/assets/parlor/events.png')nodes.push({...b,journeyStage:b.journeyStage||'Additional evidence'});
   return {...s,layout:'journey',blocks:[...s.blocks.filter(b=>b.type==='text'),...nodes]};
  });
+}
+// Fill the stock registration outcome node without replacing custom image or note.
+function addRegistrationEvidence(slides,defaults){
+ const image=defaults.find(s=>s.id==='reader-events').blocks.find(b=>b.journeyStage==='Complete registration');
+ return slides.map(s=>s.id==='reader-events'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&b.journeyStage==='Complete registration'&&!b.value&&b.caption==='Registration outcome'?{...b,value:image.value,caption:image.caption}:b)}:s);
 }
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){

@@ -12,7 +12,7 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4,5,6,7,8,9,10].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5,6,7,8,9,10,11].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
@@ -22,7 +22,8 @@ async function applyParlorCaseStudy(data){
   const states=current.parlorCaseStudyVersion<8?updateMembershipStates(architecture,template.slides):architecture;
   const article=current.parlorCaseStudyVersion<9?upgradeArticleReturn(states,template.slides):states;
   const diagram=current.parlorCaseStudyVersion<10?cleanMembershipDiagram(article):article;
-  const slides=upgradeCheckoutEvidence(diagram,template.slides);
+  const checkout=current.parlorCaseStudyVersion<11?upgradeCheckoutEvidence(diagram,template.slides):diagram;
+  const slides=upgradePortalTree(checkout,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -139,6 +140,25 @@ function upgradeCheckoutEvidence(slides,defaults){
  const evidence=defaults.find(s=>s.id==='reader-plans').blocks.find(b=>b.value==='/cms/assets/parlor/stripe-checkout-redacted.webp');
  return slides.map(s=>s.id==='reader-plans'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&!b.value&&['Checkout & confirmation','Checkout and post-payment confirmation'].includes(b.caption)?evidence:b)}:s);
 }
+// Keep saved screenshots and custom text; organize the member portal by its actual navigation groups.
+function upgradePortalTree(slides,defaults){
+ const tree=defaults.find(s=>s.id==='reader-community');
+ return slides.map(s=>{
+  if(s.id!=='reader-community'||s.layout==='tree')return s;
+  const images=s.blocks.filter(b=>b.type!=='text');
+  const root=images.find(b=>b.caption==='Member dashboard')||images[0];
+  const forum=images.find(b=>b.caption==='Forum / thread view'||b.caption==='Forums');
+  const used=new Set([root,forum]);
+  const defaults=tree.blocks.filter(b=>b.type!=='text');
+  const nodes=defaults.map((b,i)=>{
+   const existing=i===0?root:b.caption==='Forums'?forum:images.find(x=>x.caption?.toLowerCase()===b.caption.toLowerCase());
+   if(existing){used.add(existing);return {...b,...existing,caption:b.caption,treeBranch:b.treeBranch,placeholder:b.placeholder||''}}
+   return b;
+  });
+  for(const b of images)if(!used.has(b))nodes.push({...b,treeBranch:b.treeBranch||'Other pages'});
+  return {...s,layout:'tree',blocks:[...s.blocks.filter(b=>b.type==='text'),...nodes]};
+ });
+}
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){
  const r=await fetch(e.url+route,{method,headers:{apikey:token===e.key?e.key:e.anon,Authorization:'Bearer '+token,'Content-Type':'application/json',...headers},body:body===undefined?undefined:JSON.stringify(body)});
@@ -168,7 +188,7 @@ function validate(projects){
   if(p.coverItems!==undefined&&(!Array.isArray(p.coverItems)||p.coverItems.length>24||!['grid','stack'].includes(p.coverArrangement)||p.coverItems.some(m=>!m||!['image','video','embed','desktop-mockup','mobile-mockup'].includes(m.type)||!mediaUrl(m.value)||typeof m.label!=='string'||m.label.length>500||!['contain','cover'].includes(m.fit)||!['auto','wide','square','portrait'].includes(m.ratio)||(m.previewUrl!==undefined&&!mediaUrl(m.previewUrl)))))throw fail(400,'Invalid cover media.');
   for(const s of p.slides){
    if(s?.chapter!==undefined&&(typeof s.chapter!=='string'||s.chapter.length>80))throw fail(400,'Invalid case study chapter.');
-   if(s?.layout!==undefined&&!['stack','split','grid','flow'].includes(s.layout))throw fail(400,'Invalid slide layout.');
+   if(s?.layout!==undefined&&!['stack','split','grid','flow','tree'].includes(s.layout))throw fail(400,'Invalid slide layout.');
    if(s?.choices!==undefined&&(!Array.isArray(s.choices)||s.choices.length>12||s.choices.some(c=>!c||!mediaUrl(c.image)||typeof c.target!=='string'||typeof c.title!=='string'||typeof c.eyebrow!=='string'||typeof c.description!=='string'||c.title.length>200||c.description.length>1000||c.eyebrow.length>200)))throw fail(400,'Invalid case study choices.');
    if(!s||!Array.isArray(s.fields)||!Array.isArray(s.blocks)||s.blocks.length>50||s.fields.some(f=>typeof f.value!=='string'||(f.kind==='media'&&!mediaUrl(f.value)))||s.blocks.some(b=>!['text','image','video','embed'].includes(b.type)||typeof b.value!=='string'||(b.type!=='text'&&!mediaUrl(b.value))))throw fail(400,'Invalid slide.');
   }

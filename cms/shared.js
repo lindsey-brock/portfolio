@@ -155,6 +155,37 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   }
   content.append(steps);
  }
+ function treeBlocks(content,items,media){
+  const copy=node('div','cms-flow-copy');blocks(copy,items.filter(b=>b.type==='text'),media);content.append(copy);
+  const diagram=node('div','cms-tree');diagram.setAttribute('aria-label','Member portal navigation tree');
+  const screens=items.filter(b=>b.type!=='text');
+  if(!screens.length)return;
+  function makeNode(b,root=false){
+   const card=node('div',root?'cms-tree-root':'cms-tree-leaf');
+   card.append(node(root?'h3':'span',root?'cms-tree-root-title':'cms-tree-leaf-title',b.caption||(root?'Dashboard':'Page')));
+   const visual=mediaElement(b.type,b.value,media,b.caption);
+   if(visual&&b.type==='image'){
+    const zoom=node('button',root?'cms-flow-zoom cms-tree-root-zoom':'cms-tree-leaf-zoom');zoom.type='button';zoom.setAttribute('aria-label','Enlarge '+(b.caption||'screenshot'));
+    if(root)zoom.append(visual,node('span','cms-flow-zoom-label','⌕ View screenshot'));
+    else zoom.append(node('span','','⌕ View screenshot'));
+    zoom.addEventListener('click',()=>zoomFlowImage(visual.src,b.caption,zoom));card.append(zoom);
+   }else if(visual&&root)card.append(visual);
+   return card;
+  }
+  diagram.append(makeNode(screens[0],true));
+  const groups=new Map();
+  for(const b of screens.slice(1)){const group=b.treeBranch?.trim()||'Pages';if(!groups.has(group))groups.set(group,[]);groups.get(group).push(b)}
+  const branches=node('div','cms-tree-branches');branches.style.setProperty?.('--branches',String(groups.size));branches.className+=' cms-tree-count-'+groups.size;
+  for(const [name,children] of groups){
+   const group=node('section','cms-tree-branch');
+   group.append(node('h4','cms-tree-branch-title',name));
+   const leaves=node('div','cms-tree-leaves');
+   for(const b of children)leaves.append(makeNode(b));
+   group.append(leaves);branches.append(group);
+  }
+  if(groups.size)diagram.append(branches);
+  content.append(diagram);
+ }
  function slide(project,s,media,i,nav={}){
   let el=node('div','slide'+(i===0?' slide-hero':''));
   el.append(node('div','slide-rule'));
@@ -170,7 +201,7 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   let content=node('div','cms-blocks'+(s.layout?' cms-study-content cms-study-'+s.layout:''));
   if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
    const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media);content.append(copy,visual);
-  }else if(s.layout==='flow')flowBlocks(content,s.blocks,media);else blocks(content,s.blocks,media);
+  }else if(s.layout==='flow')flowBlocks(content,s.blocks,media);else if(s.layout==='tree')treeBlocks(content,s.blocks,media);else blocks(content,s.blocks,media);
   if(project.id==='parlor-case-study'&&s.id==='parlor-hub'){
    for(const p of content.querySelectorAll('p.body-text')){
     const value=p.textContent;
@@ -210,5 +241,3 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
  }
  return {get,seed,node,url,projectLink,applyFields,coverItems,isMockup,deviceMockup,openDevicePreview,mediaElement,blocks,slide};
 })();
-
-

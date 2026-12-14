@@ -79,7 +79,7 @@
  fields.append(field(p.id==='parlor-case-study'&&!Number.isInteger(s.legacyIndex)?'Slide eyebrow / displayed heading':'Editor label',s.label,v=>{s.label=v;title.textContent=String(i+1).padStart(2,'0')+' — '+v}));if(!Number.isInteger(s.legacyIndex)){
   if(p.id!=='parlor-case-study')fields.append(field('Slide heading',s.title,v=>s.title=v));
   fields.append(field('Case study chapter (optional; same name groups slides)',s.chapter||'',v=>s.chapter=v));
-  fields.append(select('Slide layout',s.layout||'stack',[['stack','Stacked content'],['split','Text left / visuals right'],['grid','Media gallery'],['flow','Numbered flowchart · zoomable screens']],v=>{s.layout=v}));
+  fields.append(select('Slide layout',s.layout||'stack',[['stack','Stacked content'],['split','Text left / visuals right'],['grid','Media gallery'],['flow','Numbered flowchart · zoomable screens'],['tree','Navigation tree · root and branches']],v=>{s.layout=v;change();reopen(i)}));
   fields.append(select('Slide type',Array.isArray(s.choices)?'chooser':'content',[['content','Content slide'],['chooser','Case study chooser']],v=>{if(v==='chooser')s.choices=s.choices||[];else delete s.choices;change();reopen(i)}));
   if(Array.isArray(s.choices)){
    fields.append(n('small','','Choice cards link to a target slide. Slides with the same chapter name become an independent case study.'));
@@ -91,7 +91,7 @@
   }
  }
  for(const f of s.fields){if(f.kind==='media')fields.append(mediaField(f.label||'Media URL',f,'value',f.tag==='iframe'?'embed':f.tag==='video'||f.tag==='source'?'video':'image'));else fields.append(field(f.label||'Text',f.value,v=>f.value=v,f.value.length>70?'textarea':'text'))}
- s.blocks.forEach((b,j)=>{let block=n('div','block'),c=n('div','controls');c.append(button('↑',()=>move(s.blocks,j,-1)),button('↓',()=>move(s.blocks,j,1)),button('Remove block',()=>{s.blocks.splice(j,1);change();render()},'danger'));block.append(n('small','',b.type.toUpperCase()),c);if(b.type==='text')block.append(field('Text',b.value,v=>b.value=v,'textarea'));else block.append(mediaField('Media URL',b,'value',b.type),field('Caption',b.caption,v=>b.caption=v),field('Placeholder note (optional; shown when media URL is empty)',b.placeholder||'',v=>b.placeholder=v));fields.append(block)});
+ s.blocks.forEach((b,j)=>{let block=n('div','block'),c=n('div','controls');c.append(button('↑',()=>move(s.blocks,j,-1)),button('↓',()=>move(s.blocks,j,1)),button('Remove block',()=>{s.blocks.splice(j,1);change();render()},'danger'));block.append(n('small','',b.type.toUpperCase()),c);if(b.type==='text')block.append(field('Text',b.value,v=>b.value=v,'textarea'));else block.append(mediaField('Media URL',b,'value',b.type),field('Caption',b.caption,v=>b.caption=v),field('Placeholder note (optional; shown when media URL is empty)',b.placeholder||'',v=>b.placeholder=v));if(s.layout==='tree'&&b.type!=='text')block.append(field('Tree branch (first media block is the root)',b.treeBranch||'',v=>b.treeBranch=v));fields.append(block)});
  const add=n('div','controls');for(const type of ['text','image','video','embed'])add.append(button('+ '+type,()=>{s.blocks.push({type,value:'',caption:''});change();render();document.querySelectorAll('.slide-editor')[i].open=true}));fields.append(add);d.append(fields);slides.append(d)});
  slides.append(button('Add slide',()=>{p.slides.push(blankSlide());change();render();document.querySelectorAll('.slide-editor')[p.slides.length-1].open=true},'primary'));editor.append(slides);
  if(!p.legacy)editor.append(button('Delete project',()=>{if(confirm('Delete this project from the CMS?')){projects.splice(projects.indexOf(p),1);selected=projects[0]?.id;change();render()}},'danger'));
@@ -106,5 +106,3 @@
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
  load().catch(err=>{if(!err.message.includes('Sign in first'))notice(err.message,true)});
 })();
-
-

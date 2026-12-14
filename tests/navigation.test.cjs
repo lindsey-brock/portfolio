@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const pages=['index.html','digital-products/index.html','written-works/index.html','blog/index.html','blog/from-patchwork-to-purpose/index.html','art-direction/index.html','project/index.html','parlor-case-study/index.html','twitch-case-study/index.html','foreign-regime-changes/index.html','immigration-laws-by-state/index.html'];
+const pages=['index.html','digital-products/index.html','written-works/index.html','blog/index.html','blog/from-patchwork-to-purpose/index.html','art-direction/index.html','creative-direction/index.html','creative-direction/the-world-were-building/index.html','project/index.html','parlor-case-study/index.html','twitch-case-study/index.html','foreign-regime-changes/index.html','immigration-laws-by-state/index.html'];
 for(const path of pages){
  const s=fs.readFileSync(path,'utf8');
  const nav=s.match(/<nav(?: [^>]*)?>[\s\S]*?<\/nav>/)[0];
@@ -11,7 +11,7 @@ for(const path of pages){
 }
 const homepage=fs.readFileSync('index.html','utf8'),digital=fs.readFileSync('digital-products/index.html','utf8'),written=fs.readFileSync('written-works/index.html','utf8');
 assert.match(homepage,/<a class="overview-card" href="\/digital-products\/">/);
-assert.match(homepage,/<a class="overview-card" href="\/art-direction\/" hidden>/);
+assert.match(homepage,/<a class="overview-card" href="\/creative-direction\/">/);
 assert.match(homepage,/<a class="overview-card" href="\/written-works\/">/);
 assert.match(homepage,/class="overview-blog" id="blog"/);
 assert.match(homepage,/id="about"/);
@@ -23,7 +23,7 @@ assert.ok(written.includes('Writes across human rights, Community organizing, em
 assert.match(written,/cms\/print-flipbook.js/);
 assert.match(fs.readFileSync('art-direction/index.html','utf8'),/name="robots" content="noindex,follow"/);
 assert.match(fs.readFileSync('blog/index.html','utf8'),/<h1 class="work-heading">BLOG<\/h1>/);
-for(const slug of ['digital-products','written-works','blog','art-direction'])assert.match(fs.readFileSync(slug+'/index.html','utf8'),new RegExp('rel="canonical" href="https://www.lindseybrockmorales.com/'+slug+'/'));
+for(const slug of ['digital-products','written-works','blog','creative-direction','creative-direction/the-world-were-building'])assert.match(fs.readFileSync(slug+'/index.html','utf8'),new RegExp('rel="canonical" href="https://www.lindseybrockmorales.com/'+slug+'/'));
 console.log('PASS: category routes, homepage overview, hidden art direction, blog and existing navigation');
 const reporting=written.match(/<section class="reporting-section" id="written-works">[\s\S]*?<\/section>/)[0];
 const parlor=reporting.match(/<a class="report-card fade-up" href="https:\/\/theparlormagazine\.com\/post\/who-gets-to-speak"[\s\S]*?<\/a>/)[0];

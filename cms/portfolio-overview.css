@@ -105,3 +105,9 @@ a.blog-category-chip:hover{background:var(--accent);color:var(--bg)}
 .blog-filter-empty{padding:48px 24px;border:1px solid var(--border);background:#101010}
 .blog-filter-empty h2{font:36px/1.15 var(--display);margin-bottom:14px}
 .blog-filter-empty p{font:italic 14px/1.8 var(--serif);color:var(--muted);margin-bottom:24px}
+/* Third work category: print cover and its interactive counterpart. */
+.overview-creative{background:radial-gradient(ellipse at center,#35282e,#111 75%)}
+.overview-creative-digital{width:72%;height:70%;right:6%;top:11%;object-position:center;border-radius:4px}
+.overview-creative-print{height:85%;width:auto;max-width:44%;left:8%;top:8%;object-fit:contain!important;transform:rotate(-5deg);z-index:1}
+.overview-card:hover .overview-creative-print{transform:rotate(-5deg) translateY(-4px)}
+@media(min-width:901px){.overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.overview-card-body h3{font-size:clamp(29px,3vw,50px)}}

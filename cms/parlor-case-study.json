@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "description": "An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.",
   "tech": "Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify",
   "tags": [
@@ -514,35 +514,9 @@
       ]
     },
     {
-      "id": "admin-event-ops",
-      "chapter": "admin",
-      "label": "07 · Event operations",
-      "title": "CONNECT PROGRAMMING TO PARTICIPATION",
-      "layout": "split",
-      "fields": [],
-      "blocks": [
-        {
-          "type": "text",
-          "value": "Event administration brings together scheduling, eligibility, registrations, member communications and related discussions. Film Club adds external screening ticketing and member-benefit workflows; implementation status varies by flow.",
-          "caption": ""
-        },
-        {
-          "type": "image",
-          "value": "/cms/assets/parlor/events.png",
-          "caption": "Conceptual event service blueprint"
-        },
-        {
-          "type": "image",
-          "value": "",
-          "caption": "Events or Film Club admin",
-          "placeholder": "Signed-in event list / screening management screen with attendee information obscured."
-        }
-      ]
-    },
-    {
       "id": "admin-comms",
       "chapter": "admin",
-      "label": "08 · Integrations",
+      "label": "07 · Integrations",
       "title": "EMAIL AS PART OF THE PRODUCT",
       "layout": "split",
       "fields": [],
@@ -568,7 +542,7 @@
     {
       "id": "admin-architecture",
       "chapter": "admin",
-      "label": "09 · Technical architecture",
+      "label": "08 · Technical architecture",
       "title": "BUILT FROM CONCEPT TO SYSTEM",
       "layout": "split",
       "fields": [],

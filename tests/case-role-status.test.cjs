@@ -12,7 +12,8 @@ vm.runInNewContext(fs.readFileSync('cms/shared.js','utf8'),ctx);
 const C=ctx.window.PortfolioCMS;
 for(const [id,slideId] of [['gb-system-case-study','gb-hub'],['parlor-case-study','parlor-hub']]){
  const value='ROLE: Product Engineer. STATUS: Product design in progress.';
- const slide=C.slide({id,tags:[]},{id:slideId,label:'Overview',layout:'stack',blocks:[{type:'text',value}]},{},0);
+ const slide=C.slide({id,tags:['Product Design','Platform Architecture','Creative Direction']},{id:slideId,label:'Overview',layout:'stack',blocks:[{type:'text',value}]},{},0);
+ const tags=slide.children.find(el=>el.className==='case-tags');assert.deepEqual(tags.children.map(el=>el.className),id==='parlor-case-study'?['case-tag','case-tag','case-tag muted']:['case-tag','case-tag','case-tag']);
  const paragraph=slide.querySelectorAll('p.body-text')[0];
  assert.equal(paragraph.textContent,value);
  assert.deepEqual(paragraph.children.filter(c=>c.className==='cms-role-status-label').map(c=>c.textContent),['ROLE:','STATUS:']);

@@ -40,6 +40,7 @@ module.exports=async(req,res)=>{
   if(asset){res.statusCode=200;res.setHeader('Content-Type',contentType(asset));return res.end(Buffer.from(await result.arrayBuffer()));}
   const project=await result.json();
   if(project.id!=='gb-system-case-study'||!Array.isArray(project.slides)||!Array.isArray(project.tags))return json(res,503,{error:'Private case study content is invalid.'});
+  project.tags=project.tags.filter(tag=>String(tag).trim().toLowerCase()!=='creative direction');
   const media={};function scan(v){if(typeof v==='string'&&v.startsWith('private:')&&assetPath(v.slice(8)))media[v]='/api/gb-study?asset='+encodeURIComponent(v.slice(8));else if(v&&typeof v==='object')Object.values(v).forEach(scan)}scan(project);
   return json(res,200,{projects:[project],media});
  }catch{return json(res,503,{error:'Private case study temporarily unavailable.'});}

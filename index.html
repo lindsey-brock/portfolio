@@ -516,6 +516,10 @@ canvas#bg.show{opacity:1;}
 }
 .report-card:hover{background:var(--bg3);}
 .report-card.placeholder-report{cursor:default;}
+@media(min-width:901px){
+  .reporting-grid > .report-card:not(.placeholder-report){grid-column:1;}
+  .reporting-grid > .placeholder-report{grid-column:2;grid-row:1 / span 2;}
+}
 .report-card.placeholder-report:hover{background:var(--bg2);}
 .featured-report{background:var(--bg2);}
 .report-outlet{
@@ -1262,6 +1266,15 @@ tabindex="-1">
       <p class="report-desc">How Elon Musk and Peter Thiel consolidated power in 2025 — on Silicon Valley's strategic entrenchment in Washington, the coordinated agenda to privatize public infrastructure, capture regulatory bodies, and reshape public policy in the service of private power.</p>
       <div class="report-footer">
         <span class="report-date">July 2025</span>
+        <div class="project-cta" style="align-self:stretch;justify-content:center;padding:16px 20px;font-size:11px;"><span>Read More</span><span class="project-cta-arrow" style="display:flex;align-items:center"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </div>
+    </a>
+    <a class="report-card fade-up" href="https://theparlormagazine.com/post/who-gets-to-speak" target="_blank" rel="noopener noreferrer">
+      <div class="report-outlet">The Parlor Magazine</div>
+      <h3 class="report-title">Who Gets to Speak?</h3>
+      <p class="report-desc">An investigation into the institutional, scientific, legal and commercial forces shaping access to communication for nonspeaking autistic people, and the contested right to be heard.</p>
+      <div class="report-footer">
+        <span class="report-date">July 26, 2026</span>
         <div class="project-cta" style="align-self:stretch;justify-content:center;padding:16px 20px;font-size:11px;"><span>Read More</span><span class="project-cta-arrow" style="display:flex;align-items:center"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       </div>
     </a>

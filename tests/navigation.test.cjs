@@ -15,3 +15,12 @@ assert.match(homepage,/<h1 class="work-heading">DIGITAL<br>PRODUCTS<\/h1>/);
 assert.match(homepage,/<h1 class="work-heading">WRITTEN WORKS<\/h1>/);
 assert.ok(homepage.includes('Writes across human rights, Community organizing, emerging tech ethics, and power.'));
 console.log('PASS: renamed navigation preserves destinations and hidden art direction section');
+
+const reporting=homepage.match(/<section class="reporting-section" id="reporting">[\s\S]*?<\/section>/)[0];
+const parlor=reporting.match(/<a class="report-card fade-up" href="https:\/\/theparlormagazine\.com\/post\/who-gets-to-speak"[\s\S]*?<\/a>/)[0];
+assert.match(parlor,/The Parlor Magazine/);
+assert.match(parlor,/Who Gets to Speak\?/);
+assert.match(parlor,/July 26, 2026/);
+assert.match(parlor,/Read More/);
+assert.match(reporting,/The Observer/);
+console.log('PASS: Written Works includes both published articles');

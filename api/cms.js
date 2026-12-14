@@ -12,7 +12,7 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
@@ -27,7 +27,8 @@ async function applyParlorCaseStudy(data){
   const dashboard=current.parlorCaseStudyVersion<14?addPortalDashboard(portal,template.slides):portal;
   const withPortal=current.parlorCaseStudyVersion<15?addPortalScreenshots(dashboard,template.slides):dashboard;
   const journey=current.parlorCaseStudyVersion<16?upgradeEventJourney(withPortal,template.slides):withPortal;
-  const slides=addRegistrationEvidence(journey,template.slides);
+  const registration=current.parlorCaseStudyVersion<17?addRegistrationEvidence(journey,template.slides):journey;
+  const slides=organizeCmsWorkflow(registration,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -194,6 +195,21 @@ function upgradeEventJourney(slides,defaults){
 function addRegistrationEvidence(slides,defaults){
  const image=defaults.find(s=>s.id==='reader-events').blocks.find(b=>b.journeyStage==='Complete registration');
  return slides.map(s=>s.id==='reader-events'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&b.journeyStage==='Complete registration'&&!b.value&&b.caption==='Registration outcome'?{...b,value:image.value,caption:image.caption}:b)}:s);
+}
+// Move the article index into the editor workflow; retain edited copy and customized image URLs.
+function organizeCmsWorkflow(slides,defaults){
+ const publishing=slides.find(s=>s.id==='admin-publishing'), editor=slides.find(s=>s.id==='admin-editor');
+ if(!editor)return slides;
+ const next=defaults.find(s=>s.id==='admin-editor');
+ const isIndex=b=>b.type==='image'&&(b.value==='/cms/assets/parlor/admin-article-list.webp'||b.caption?.startsWith('Article index ·'));
+ const index=editor.blocks.find(isIndex)||publishing?.blocks.find(isIndex)||next.blocks.find(isIndex);
+ const names=next.blocks.filter(b=>b.type==='image');
+ const images=editor.blocks.filter(b=>b.type!=='text'&&!isIndex(b)).map(b=>{
+  const stock=names.find(x=>x.value===b.value);
+  return stock?{...b,caption:stock.caption}:b;
+ });
+ const indexNode={...index,caption:names[0].caption};
+ return slides.map(s=>s.id==='admin-publishing'?{...s,blocks:s.blocks.filter(b=>!isIndex(b))}:s.id==='admin-editor'?{...s,layout:'flow',blocks:[...s.blocks.filter(b=>b.type==='text'),indexNode,...images]}:s);
 }
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){

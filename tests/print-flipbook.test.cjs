@@ -32,3 +32,7 @@ assert.match(css,/\.report-card\.print-report\{display:grid;grid-template-column
 assert.match(css,/\.print-report \.print-report-cover\{width:100%;max-width:200px;max-height:204px/);
 assert.match(css,/max-width:640px[^\n]*width:120px/);
 console.log('PASS: cover thumbnail is constrained and the grid overrides the generic card display');
+
+assert.match(html,/<div class="print-report-copy">[\s\S]*?<p class="report-desc">[^<]+<\/p>\s*<\/div>\s*<div class="report-footer">/);
+assert.match(css,/\.print-report > \.report-footer\{grid-column:1 \/ -1;width:100%/);
+console.log('PASS: print card footer spans both columns and is independent of the text');

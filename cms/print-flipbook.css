@@ -1,8 +1,10 @@
 .report-card.print-report{display:grid;grid-template-columns:clamp(128px,14vw,200px) minmax(0,1fr);gap:28px;align-items:start}
-.print-report .print-report-cover{width:100%;max-width:200px;max-height:204px;height:auto;object-fit:contain;display:block;align-self:start}
+.print-report .print-report-cover{width:100%;max-width:200px;max-height:204px;height:auto;object-fit:contain;display:block;align-self:start;margin-top:-8px}
 .print-report-copy{min-width:0}
+.print-report .report-desc{margin-bottom:0}
+.print-report > .report-footer{grid-column:1 / -1;width:100%;align-self:stretch}
 .print-report .report-title{flex:none}
-.print-book-launch{border:0;cursor:pointer;width:100%;justify-content:center;min-height:46px}
+.print-book-launch{border:0;cursor:pointer;width:100%;justify-content:center;min-height:46px;padding:16px 20px;font-size:11px}
 .print-book-launch:hover{opacity:.85}
 .print-book-launch:focus-visible,.print-book button:focus-visible{outline:2px solid #e8c547;outline-offset:4px}
 @media(max-width:640px){.report-card.print-report{grid-template-columns:1fr;gap:18px}.print-report .print-report-cover{width:120px;max-width:100%;max-height:124px;margin:0}}

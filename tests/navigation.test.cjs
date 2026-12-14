@@ -43,3 +43,7 @@ console.log('PASS: writing focus is first and dates omit the day');
 assert.ok(homepage.includes("'#reporting':'/written-works/'"));
 
 assert.ok(!homepage.includes("'#work':'/digital-products/'")); // Work goes to homepage category overview.
+
+assert.match(homepage,/class="overview-visual overview-writing">[\s\S]*?against-the-cloud\/44.webp[\s\S]*?written\/observer-article.webp/);
+assert.doesNotMatch(homepage,/class="overview-visual overview-writing">[\s\S]*?against-the-cloud\/cover.webp/);
+assert.equal(fs.readFileSync('cms/assets/written/observer-article.webp').subarray(8,12).toString(),'WEBP');

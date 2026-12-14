@@ -24,8 +24,8 @@
 .overview-screen-one{width:65%;height:77%;left:6%;top:10%;object-position:top;border-radius:5px}
 .overview-screen-two{width:57%;height:64%;right:6%;bottom:8%;object-position:top;border-radius:5px}
 .overview-writing{background:radial-gradient(ellipse at 50% 50%,#33282b,#111 72%)}
-.overview-page-one{height:84%;width:auto;max-width:49%;object-fit:contain!important;left:16%;top:8%;transform:rotate(-7deg)}
-.overview-page-two{height:84%;width:auto;max-width:50%;object-fit:contain!important;right:13%;top:8%;border:0!important;box-shadow:none!important}
+.overview-page-one{height:84%;width:auto;max-width:49%;object-fit:contain!important;left:10%;top:8%;transform:rotate(-7deg)}
+.overview-page-two{width:63%;height:68%;right:6%;bottom:8%;object-position:left top;border-radius:4px;z-index:1}
 .overview-card:hover .overview-page-one{transform:rotate(-7deg) translateY(-4px)}
 .overview-art span{font:clamp(40px,7vw,110px)/.85 var(--display);letter-spacing:.04em;color:var(--accent)}
 .overview-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:clamp(20px,3vw,36px);gap:14px}

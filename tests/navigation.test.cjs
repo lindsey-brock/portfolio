@@ -1,11 +1,10 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const pages=['index.html','digital-products/index.html','written-works/index.html','blog/index.html','art-direction/index.html','project/index.html','parlor-case-study/index.html','twitch-case-study/index.html','foreign-regime-changes/index.html','immigration-laws-by-state/index.html'];
+const pages=['index.html','digital-products/index.html','written-works/index.html','blog/index.html','blog/from-patchwork-to-purpose/index.html','art-direction/index.html','project/index.html','parlor-case-study/index.html','twitch-case-study/index.html','foreign-regime-changes/index.html','immigration-laws-by-state/index.html'];
 for(const path of pages){
  const s=fs.readFileSync(path,'utf8');
  const nav=s.match(/<nav(?: [^>]*)?>[\s\S]*?<\/nav>/)[0];
- assert.match(nav,/href="\/digital-products\/"(?: aria-current="page")?>Digital Products<\/a>/);
- assert.match(nav,/href="\/written-works\/"(?: aria-current="page")?>Written Works<\/a>/);
- assert.match(nav,/href="\/art-direction\/"(?: aria-current="page")? hidden>Art Direction<\/a>/);
+ assert.match(nav,/href="\/#work">Work<\/a>/);
+ assert.doesNotMatch(nav,/>Digital Products<\/a>|>Written Works<\/a>|>Art Direction<\/a>/);
  assert.match(nav,/href="\/blog\/"(?: aria-current="page")?>Blog<\/a>/);
  assert.match(nav,/>About<\/a>/);
  assert.match(nav,/>Let's talk<\/a>/);
@@ -42,3 +41,5 @@ assert.ok(reporting.indexOf(focus)<reporting.indexOf('The Observer'));
 console.log('PASS: writing focus is first and dates omit the day');
 
 assert.ok(homepage.includes("'#reporting':'/written-works/'"));
+
+assert.ok(!homepage.includes("'#work':'/digital-products/'")); // Work goes to homepage category overview.

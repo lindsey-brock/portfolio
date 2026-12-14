@@ -4,10 +4,10 @@
  let data;try{
   if(id===window.PortfolioGBGate?.id){
    document.title='GB System — Case study';
-   try{data=await PortfolioGBGate.load()}catch(error){if(error.status!==401)throw error;if(!await PortfolioGBGate.prompt()){location.assign('/#work');return;}data=await PortfolioGBGate.load()}
+   try{data=await PortfolioGBGate.load()}catch(error){if(error.status!==401)throw error;if(!await PortfolioGBGate.prompt()){location.assign('/digital-products/');return;}data=await PortfolioGBGate.load()}
   }else data=await C.get()
- }catch(error){track.replaceChildren(C.node('div','slide',id===window.PortfolioGBGate?.id?error.message:'Project temporarily unavailable.'));window.cmsRefreshSlides();document.querySelector('.next-project-footer').href='/#work';return}
- const p=data.projects.find(x=>x.id===id);if(!p){track.replaceChildren(C.node('div','slide','This project is not available.'));window.cmsRefreshSlides();document.querySelector('.next-project-footer').href='/#work';return}
+ }catch(error){track.replaceChildren(C.node('div','slide',id===window.PortfolioGBGate?.id?error.message:'Project temporarily unavailable.'));window.cmsRefreshSlides();document.querySelector('.next-project-footer').href='/digital-products/';return}
+ const p=data.projects.find(x=>x.id===id);if(!p){track.replaceChildren(C.node('div','slide','This project is not available.'));window.cmsRefreshSlides();document.querySelector('.next-project-footer').href='/digital-products/';return}
  const baseline=(await C.seed()).find(x=>x.id===id);
  const byId=new Map(p.slides.map(s=>[s.id,s]));
  const hasChapters=p.slides.some(s=>Array.isArray(s.choices)&&s.choices.length)&&p.slides.some(s=>s.chapter);
@@ -23,7 +23,7 @@
    footer.href='?'+params.toString();footerTitle.textContent='Continue to the Administrative Product';if(footerLabel)footerLabel.textContent='Next case study';
    footer.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();renderDeck('admin-overview')};
   }else{
-   footer.href=next?C.projectLink(next):'/#work';footerTitle.textContent=next?next.title:'Back to selected work';if(footerLabel)footerLabel.textContent='Next case study';footer.onclick=null;
+   footer.href=next?C.projectLink(next):'/digital-products/';footerTitle.textContent=next?next.title:'Back to selected work';if(footerLabel)footerLabel.textContent='Next case study';footer.onclick=null;
   }
  }
  function renderDeck(target){

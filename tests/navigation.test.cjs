@@ -1,22 +1,32 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
-for(const path of ['index.html','project/index.html','parlor-case-study/index.html','twitch-case-study/index.html','foreign-regime-changes/index.html','immigration-laws-by-state/index.html']){
+const pages=['index.html','digital-products/index.html','written-works/index.html','blog/index.html','art-direction/index.html','project/index.html','parlor-case-study/index.html','twitch-case-study/index.html','foreign-regime-changes/index.html','immigration-laws-by-state/index.html'];
+for(const path of pages){
  const s=fs.readFileSync(path,'utf8');
- const nav=s.match(/<nav>[\s\S]*?<\/nav>/)[0];
- assert.match(nav,/href="(?:\.\.\/)?#work">Digital Products<\/a>/);
- assert.match(nav,/href="(?:\.\.\/)?#written-works">Written Works<\/a>/);
- assert.match(nav,/href="(?:\.\.\/)?#art-direction" hidden>Art Direction<\/a>/);
- assert.match(s,/\.nav-link\[hidden\][^{]*\{display:none!important\}/);
+ const nav=s.match(/<nav(?: [^>]*)?>[\s\S]*?<\/nav>/)[0];
+ assert.match(nav,/href="\/digital-products\/"(?: aria-current="page")?>Digital Products<\/a>/);
+ assert.match(nav,/href="\/written-works\/"(?: aria-current="page")?>Written Works<\/a>/);
+ assert.match(nav,/href="\/art-direction\/"(?: aria-current="page")? hidden>Art Direction<\/a>/);
+ assert.match(nav,/href="\/blog\/"(?: aria-current="page")?>Blog<\/a>/);
  assert.match(nav,/>About<\/a>/);
  assert.match(nav,/>Let's talk<\/a>/);
 }
-assert.match(fs.readFileSync('index.html','utf8'),/id="art-direction" hidden>/);
-const homepage=fs.readFileSync('index.html','utf8');
-assert.match(homepage,/<h1 class="work-heading">DIGITAL<br>PRODUCTS<\/h1>/);
-assert.match(homepage,/<h1 class="work-heading">WRITTEN WORKS<\/h1>/);
-assert.ok(homepage.includes('Writes across human rights, Community organizing, emerging tech ethics, and power.'));
-console.log('PASS: renamed navigation preserves destinations and hidden art direction section');
-
-const reporting=homepage.match(/<section class="reporting-section" id="written-works">[\s\S]*?<\/section>/)[0];
+const homepage=fs.readFileSync('index.html','utf8'),digital=fs.readFileSync('digital-products/index.html','utf8'),written=fs.readFileSync('written-works/index.html','utf8');
+assert.match(homepage,/<a class="overview-card" href="\/digital-products\/">/);
+assert.match(homepage,/<a class="overview-card" href="\/art-direction\/" hidden>/);
+assert.match(homepage,/<a class="overview-card" href="\/written-works\/">/);
+assert.match(homepage,/class="overview-blog" id="blog"/);
+assert.match(homepage,/id="about"/);
+assert.doesNotMatch(homepage,/class="project work-card|class="report-card|cms\/home.js/);
+assert.match(digital,/<h1 class="work-heading">DIGITAL<br>PRODUCTS<\/h1>/);
+assert.match(digital,/cms\/home.js/);
+assert.match(written,/<h1 class="work-heading">WRITTEN WORKS<\/h1>/);
+assert.ok(written.includes('Writes across human rights, Community organizing, emerging tech ethics, and power.'));
+assert.match(written,/cms\/print-flipbook.js/);
+assert.match(fs.readFileSync('art-direction/index.html','utf8'),/name="robots" content="noindex,follow"/);
+assert.match(fs.readFileSync('blog/index.html','utf8'),/<h1 class="work-heading">BLOG<\/h1>/);
+for(const slug of ['digital-products','written-works','blog','art-direction'])assert.match(fs.readFileSync(slug+'/index.html','utf8'),new RegExp('rel="canonical" href="https://www.lindseybrockmorales.com/'+slug+'/'));
+console.log('PASS: category routes, homepage overview, hidden art direction, blog and existing navigation');
+const reporting=written.match(/<section class="reporting-section" id="written-works">[\s\S]*?<\/section>/)[0];
 const parlor=reporting.match(/<a class="report-card fade-up" href="https:\/\/theparlormagazine\.com\/post\/who-gets-to-speak"[\s\S]*?<\/a>/)[0];
 assert.match(parlor,/The Parlor Magazine/);
 assert.match(parlor,/Who Gets to Speak\?/);
@@ -31,4 +41,4 @@ assert.ok(focus.indexOf('Writes across human rights')<focus.indexOf('Further cli
 assert.ok(reporting.indexOf(focus)<reporting.indexOf('The Observer'));
 console.log('PASS: writing focus is first and dates omit the day');
 
-assert.ok(homepage.includes("location.hash === '#reporting'"));
+assert.ok(homepage.includes("'#reporting':'/written-works/'"));

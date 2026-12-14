@@ -251,7 +251,7 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
  function slide(project,s,media,i,nav={}){
   let el=node('div','slide'+(i===0?' slide-hero':''));
   el.append(node('div','slide-rule'));
-  if(i===0){let back=node('a','back-link','← Back to work');back.href='/#work';el.append(back);let tags=node('div','case-tags');project.tags.forEach(t=>tags.append(node('span','case-tag',t)));el.append(tags)}
+  if(i===0){let back=node('a','back-link','← Back to work');back.href='/digital-products/';el.append(back);let tags=node('div','case-tags');project.tags.forEach(t=>tags.append(node('span','case-tag',t)));el.append(tags)}
   if(s.chapter&&nav.back){const back=node('button','cms-chapter-back','← All case studies');back.type='button';back.addEventListener('click',nav.back);el.append(back);}
   const eyebrowOnly=['parlor-case-study','gb-system-case-study'].includes(project.id);
   if(eyebrowOnly){

@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const html=fs.readFileSync('index.html','utf8');
+const html=fs.readFileSync('written-works/index.html','utf8');
 assert.match(html,/Against the Cloud<\/h3>[\s\S]*August 2026[\s\S]*aria-controls="printBookDialog"/);
 for(const n of ['cover',...Array.from({length:12},(_,i)=>i+44)]){
  const b=fs.readFileSync('cms/assets/against-the-cloud/'+n+'.webp');

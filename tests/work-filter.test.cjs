@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const html=fs.readFileSync('index.html','utf8');
+const html=fs.readFileSync('digital-products/index.html','utf8');
 const selectHtml=html.match(/<select class="filter-select" id="workFilter">[\s\S]*?<\/select>/)[0];
 const parsed=[...selectHtml.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)];
 assert.deepEqual(parsed.map(x=>x[1]),['all','platform-architecture','integrated-systems','web-design','brand-design-system']);
@@ -14,7 +14,7 @@ assert.deepEqual(cats({id:'new',categories:['platform'],tags:['Integrated System
 const home=fs.readFileSync('cms/home.js','utf8');
 assert.match(home,/PortfolioWorkFilter\.categories\(p\)\.join/);
 assert.match(home,/sep\.hidden=!match/);
-assert.match(html,/\.work-filter-options\{[^}]*background:#151515/);
+assert.match(fs.readFileSync('cms/portfolio.css','utf8'),/\.work-filter-options\{[^}]*background:#151515/);
 const doc={activeElement:null,documentElement:{dataset:{}},querySelectorAll:()=>cards,addEventListener(){}};
 function el(){return {events:{},attrs:{},dataset:{},children:[],classList:{add(){}},hidden:false,
  addEventListener(k,f){this.events[k]=f},setAttribute(k,v){this.attrs[k]=v},append(...x){this.children.push(...x)},

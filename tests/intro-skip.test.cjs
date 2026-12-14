@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
-const html=fs.readFileSync('index.html','utf8'),start=html.indexOf("const video=document.getElementById('heroVideo')"),end=html.indexOf('// REGIME MODAL',start);
+const html=fs.readFileSync('index.html','utf8'),start=html.indexOf("const video=document.getElementById('heroVideo')"),end=html.indexOf('</script>',start);
 assert.ok(html.includes('id="introSkip"'));assert.ok(start>=0&&end>start);
 function run({played=false,width=1440}={}){
  const nodes={},timers=new Map(),session={heroPlayed:played?'true':null};let next=0;
@@ -24,3 +24,4 @@ const returning=run({played:true});assert.equal(returning.get('introSkip').hidde
 const normal=run();normal.get('heroVideo').currentTime=9;normal.get('heroVideo').events.timeupdate();assert.equal(normal.get('introSkip').hidden,true);normal.get('heroVideo').events.ended({});assert.equal(normal.get('introSkip').hidden,true);assert.equal(normal.session.heroPlayed,'true');
 const mobile=run({width:390});assert.equal(mobile.get('introSkip').hidden,true);assert.equal(mobile.session.heroPlayed,'true');
 console.log('PASS: timed intro prompt, click-to-seek to original ending, natural completion, returning session and mobile behavior');
+

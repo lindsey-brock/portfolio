@@ -1,0 +1,350 @@
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const bucket = 'portfolio-media';
+const env = () => ({url:process.env.SUPABASE_URL?.trim().replace(/\/$/,''), anon:process.env.SUPABASE_ANON_KEY?.trim(), key:process.env.SUPABASE_SERVICE_ROLE_KEY?.trim(), email:process.env.CMS_ADMIN_EMAIL?.trim().toLowerCase()});
+const fail=(status,message)=>Object.assign(new Error(message),{status});
+const json=(res,status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(data));};
+async function getSeed(){return JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'))}
+async function applyParlorCaseStudy(data){
+ const current=data.projects.find(p=>p.id==='parlor-case-study');
+ if(!current)return data;
+ const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
+ const {version,...replacement}=template;
+ if(current.parlorCaseStudyVersion===version)return data;
+ if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22].includes(current.parlorCaseStudyVersion)){
+  const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
+  const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
+  const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
+  const journeys=current.parlorCaseStudyVersion<5?upgradeReaderJourneys(designed,template.slides):designed;
+  const cta=current.parlorCaseStudyVersion<6?upgradeArticleCTA(journeys,template.slides):journeys;
+  const architecture=current.parlorCaseStudyVersion<7?removeRedundantAdminArchitecture(cta,template.slides):cta;
+  const states=current.parlorCaseStudyVersion<8?updateMembershipStates(architecture,template.slides):architecture;
+  const article=current.parlorCaseStudyVersion<9?upgradeArticleReturn(states,template.slides):states;
+  const diagram=current.parlorCaseStudyVersion<10?cleanMembershipDiagram(article):article;
+  const checkout=current.parlorCaseStudyVersion<11?upgradeCheckoutEvidence(diagram,template.slides):diagram;
+  const portal=current.parlorCaseStudyVersion<12?upgradePortalTree(checkout,template.slides):checkout;
+  const dashboard=current.parlorCaseStudyVersion<14?addPortalDashboard(portal,template.slides):portal;
+  const withPortal=current.parlorCaseStudyVersion<15?addPortalScreenshots(dashboard,template.slides):dashboard;
+  const journey=current.parlorCaseStudyVersion<16?upgradeEventJourney(withPortal,template.slides):withPortal;
+  const registration=current.parlorCaseStudyVersion<17?addRegistrationEvidence(journey,template.slides):journey;
+  const cms=current.parlorCaseStudyVersion<18?organizeCmsWorkflow(registration,template.slides):registration;
+  const membersFlow=current.parlorCaseStudyVersion<19?organizeSubscriberWorkflow(cms,template.slides):cms;
+  const operations=current.parlorCaseStudyVersion<20?removeDuplicateEventOperations(membersFlow):membersFlow;
+  const reader=current.parlorCaseStudyVersion<21?finishReaderJourney(operations):operations;
+  const email=current.parlorCaseStudyVersion<22?upgradeEmailManagementTree(reader,template.slides):reader;
+  const slides=updateEmailTreeLabels(email);
+  return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
+ }
+ const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
+ return {...data,projects:data.projects.map(p=>p===current?{...p,...replacement,parlorCaseStudyVersion:version,parlorCaseStudyBackup:previous}:p)};
+}
+// Update only the stock evidence slots in a saved v1 study; preserve CMS edits and uploads.
+function upgradeParlorEvidence(slides,defaults){
+ const lookup=id=>defaults.find(s=>s.id===id);
+ if(!slides.some(s=>s.id==='parlor-hub'))return slides;
+ const replaceSlots={
+  'admin-overview':{'Administration overview':'admin-dashboard-redacted.webp'},
+  'admin-editor':{'Article editor':'admin-article-editor.webp','Media and publication settings':'admin-media-picker.webp'}
+ };
+ const addAssets={'admin-publishing':['admin-article-list.webp']};
+ const stockEditor='The repository uses TipTap for rich-text editing and Cloudinary for media; screenshot slots below are reserved for the authentic working interface.';
+ const result=[];
+ for(const s of slides){
+  const d=lookup(s.id);if(!d){result.push(s);continue;}
+  let blocks=s.blocks.map(b=>{
+   const name=replaceSlots[s.id]?.[b.caption];
+   if(name&&b.type==='image'&&!b.value){
+    const next=d.blocks.find(x=>x.value.endsWith('/'+name));return next||b;
+   }
+   if(s.id==='admin-editor'&&b.type==='text'&&b.value===stockEditor)return {...b,value:d.blocks[1].value};
+   return b;
+  });
+  for(const name of addAssets[s.id]||[]){
+   const next=d.blocks.find(x=>x.type==='image'&&x.value.endsWith('/'+name));
+   if(next&&!blocks.some(b=>b.value===next.value))blocks.push(next);
+  }
+  const label=s.label&&/^0[4-7] · /.test(s.label)&&s.label.slice(2)===d.label.slice(2)?d.label:s.label;
+  const choices=s.id==='parlor-hub'&&Array.isArray(s.choices)?s.choices.map(c=>c.target==='admin-overview'&&c.image==='/cms/assets/parlor/publishing.png'?{...c,image:d.choices[1].image}:c):s.choices;
+  result.push({...s,label,blocks,...(choices?{choices}:{})});
+  if(s.id==='admin-editor'&&!slides.some(x=>x.id==='admin-controls'))result.push(lookup('admin-controls'));
+ }
+ return result;
+}
+// Populate only the stock membership screenshot slot and insert the detail slide.
+function upgradeParlorMembers(slides,defaults){
+ if(!slides.some(s=>s.id==='parlor-hub'))return slides;
+ const lookup=id=>defaults.find(s=>s.id===id);
+ const result=[];
+ for(const s of slides){
+  if(s.id==='admin-members'){
+   const image=lookup('admin-member-detail').blocks.find(b=>b.value.endsWith('/admin-subscribers-redacted.webp'));
+   const blocks=s.blocks.map(b=>b.type==='image'&&!b.value&&b.caption==='Members / subscribers dashboard'?image:b);
+   result.push({...s,blocks});
+   if(!slides.some(x=>x.id==='admin-member-detail'))result.push(lookup('admin-member-detail'));
+  }else if(['admin-comms','admin-architecture'].includes(s.id)){
+   const d=lookup(s.id);
+   result.push({...s,label:s.label?.slice(2)===d.label.slice(2)?d.label:s.label});
+  }else result.push(s);
+ }
+ return result;
+}
+function upgradeParlorDesignSystem(slides,defaults){
+ const choice=defaults.find(s=>s.id==='parlor-hub').choices.find(c=>c.target==='parlor-design-system');
+ return slides.map(s=>s.id==='parlor-hub'&&Array.isArray(s.choices)&&!s.choices.some(c=>c.target===choice.target)?{...s,choices:[...s.choices,choice]}:s);
+}
+// Preserve customized text and media while upgrading the stock journey evidence.
+function upgradeReaderJourneys(slides,defaults){
+ const prior={"reader-signup":{"title":"MAKE THE FIRST STEP CLEAR","blocks":[{"type":"text","value":"The sign-up interface supports email/password and Google authentication. The explanatory notice sets expectations about free membership and newsletter enrollment, with an explicit choice to unsubscribe without losing membership.","caption":""},{"type":"text","value":"Design decision: preserve the return destination when an authentication step is triggered by another task, such as event registration.","caption":""},{"type":"image","value":"/cms/assets/parlor/signup.webp","caption":"Actual account registration screen"}]},"reader-plans":{"title":"A CLEAR MEMBERSHIP OFFER","blocks":[{"type":"text","value":"The Reader’s Circle plan communicates full digital access and benefits before payment. The design separates free account creation from paid membership, so users understand what they are choosing.","caption":""},{"type":"text","value":"System considerations: subscription plan selection, checkout, payment webhooks, access entitlements and account-level recovery.","caption":""},{"type":"image","value":"/cms/assets/parlor/plans.webp","caption":"Actual membership plan page"},{"type":"image","value":"","caption":"Checkout and post-payment confirmation"}]}};
+ return slides.map(s=>{
+  const old=prior[s.id],next=defaults.find(x=>x.id===s.id);if(!old||!next)return s;
+  const entrance=next.blocks[2],destination=next.blocks[3],end=next.blocks[4];
+  let blocks=s.blocks.map(b=>{
+   const index=old.blocks.findIndex(x=>x.type===b.type&&x.value===b.value&&x.caption===b.caption);
+   if(index===0||index===1)return next.blocks[index];
+   if(index===2)return destination;
+   if(index===3&&!b.value)return end;
+   return b;
+  });
+  if(!blocks.some(b=>b.caption===entrance.caption||(entrance.value&&b.value===entrance.value))){const i=blocks.findIndex(b=>b.type!=='text');blocks.splice(i<0?blocks.length:i,0,entrance)}
+  if(!blocks.some(b=>b.caption===end.caption)&&!blocks.some(b=>b.caption===old.blocks[3]?.caption)&&s.id==='reader-signup')blocks.push(end);
+  return {...s,title:s.title===old.title?next.title:s.title,layout:s.layout==='split'?next.layout:s.layout,blocks};
+ });
+}
+// Fill only the stock CTA placeholder; never overwrite a custom image.
+function upgradeArticleCTA(slides,defaults){
+ const evidence=defaults.find(s=>s.id==='reader-plans').blocks.find(b=>b.caption==='In-article CTA · become a paid subscriber');
+ return slides.map(s=>s.id==='reader-plans'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&!b.value&&b.caption===evidence.caption?evidence:b)}:s);
+}
+// Keep the architecture diagram in the technical chapter rather than the dashboard overview.
+function removeRedundantAdminArchitecture(slides,defaults){
+ const diagram='/cms/assets/parlor/architecture.png';
+ const closing=slides.find(s=>s.id==='admin-architecture');
+ if(!closing)return slides;
+ const evidence=defaults.find(s=>s.id==='admin-architecture').blocks.find(b=>b.type==='image'&&b.value===diagram);
+ const overview=slides.find(s=>s.id==='admin-overview');
+ if(!overview?.blocks.some(b=>b.type==='image'&&b.value===diagram))return slides;
+ return slides.map(s=>{
+  if(s.id==='admin-overview')return {...s,blocks:s.blocks.filter(b=>!(b.type==='image'&&b.value===diagram))};
+  if(s.id==='admin-architecture'&&!s.blocks.some(b=>b.type==='image'&&b.value===diagram))return {...s,blocks:[...s.blocks,evidence]};
+  return s;
+ });
+}
+function updateMembershipStates(slides,defaults){
+ const previous="Interaction states: existing accounts, email confirmation, duplicate identities, failed payment and cancellation. These are design considerations, not claimed measured outcomes.";
+ const replacement=defaults.find(s=>s.id==='reader-membership').blocks.find(b=>b.type==='text'&&b.value.startsWith('The membership journey accounts for'));
+ return slides.map(s=>s.id==='reader-membership'?{...s,blocks:s.blocks.map(b=>b.type==='text'&&b.value===previous?{...b,value:replacement.value}:b)}:s);
+}
+// Fill only the stock return-to-article image placeholder.
+function upgradeArticleReturn(slides,defaults){
+ const evidence=defaults.find(s=>s.id==='reader-signup').blocks.find(b=>b.caption==='Continue reading');
+ return slides.map(s=>s.id==='reader-signup'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&!b.value&&b.caption===evidence.caption?evidence:b)}:s);
+}
+// Refresh the stock journey graphic and remove its redundant caption.
+function cleanMembershipDiagram(slides){
+ const oldCaption='Conceptual membership journey · account, subscription and entitlement states';
+ return slides.map(s=>s.id==='reader-membership'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&b.value==='/cms/assets/parlor/membership.png'?{...b,value:'/cms/assets/parlor/membership-journey.png',caption:b.caption===oldCaption?'':b.caption}:b)}:s);
+}
+// Replace the empty checkout placeholder with the redacted payment screenshot.
+function upgradeCheckoutEvidence(slides,defaults){
+ const evidence=defaults.find(s=>s.id==='reader-plans').blocks.find(b=>b.value==='/cms/assets/parlor/stripe-checkout-redacted.webp');
+ return slides.map(s=>s.id==='reader-plans'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&!b.value&&['Checkout & confirmation','Checkout and post-payment confirmation'].includes(b.caption)?evidence:b)}:s);
+}
+// Keep saved screenshots and custom text; organize the member portal by its actual navigation groups.
+function upgradePortalTree(slides,defaults){
+ const tree=defaults.find(s=>s.id==='reader-community');
+ return slides.map(s=>{
+  if(s.id!=='reader-community'||s.layout==='tree')return s;
+  const images=s.blocks.filter(b=>b.type!=='text');
+  const root=images.find(b=>b.caption==='Member dashboard')||images[0];
+  const forum=images.find(b=>b.caption==='Forum / thread view'||b.caption==='Forums');
+  const used=new Set([root,forum]);
+  const defaults=tree.blocks.filter(b=>b.type!=='text');
+  const nodes=defaults.map((b,i)=>{
+   const existing=i===0?root:b.caption==='Forums'?forum:images.find(x=>x.caption?.toLowerCase()===b.caption.toLowerCase());
+   if(existing){used.add(existing);return {...b,...existing,caption:b.caption,treeBranch:b.treeBranch,placeholder:b.placeholder||''}}
+   return b;
+  });
+  for(const b of images)if(!used.has(b))nodes.push({...b,treeBranch:b.treeBranch||'Other pages'});
+  return {...s,layout:'tree',blocks:[...s.blocks.filter(b=>b.type==='text'),...nodes]};
+ });
+}
+// Fill an empty dashboard root or upgrade the stock cropped preview; preserve custom screenshots.
+function addPortalDashboard(slides,defaults){
+ const image=defaults.find(s=>s.id==='reader-community').blocks.find(b=>b.caption==='Member dashboard');
+ return slides.map(s=>s.id==='reader-community'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&b.caption==='Member dashboard'&&(!b.value||b.value==='/cms/assets/parlor/portal-dashboard-overview.webp')?{...b,value:image.value,placeholder:''}:b)}:s);
+}
+// Populate the existing labeled portal nodes, retaining any uploaded custom images.
+function addPortalScreenshots(slides,defaults){
+ const images=new Map(defaults.find(s=>s.id==='reader-community').blocks.filter(b=>b.type==='image'&&b.treeBranch&&b.value).map(b=>[b.caption,b.value]));
+ return slides.map(s=>s.id==='reader-community'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&!b.value&&images.has(b.caption)?{...b,value:images.get(b.caption),placeholder:''}:b)}:s);
+}
+// Arrange existing event evidence inside the six lifecycle stages. Keep customized copy and pictures.
+function upgradeEventJourney(slides,defaults){
+ const next=defaults.find(s=>s.id==='reader-events');
+ return slides.map(s=>{
+  if(s.id!=='reader-events'||s.layout==='journey')return s;
+  const media=s.blocks.filter(b=>b.type!=='text');
+  const detail=media.find(b=>b.caption==='Actual public event detail'||b.value==='/cms/assets/parlor/event.webp');
+  const registration=media.find(b=>b.caption?.startsWith('Actual registration entry point')||b.value==='/cms/assets/parlor/registration.webp');
+  const used=new Set([detail,registration]);
+  const nodes=next.blocks.filter(b=>b.type!=='text').map(b=>{
+   const original=b.journeyStage==='Discover event'?detail:b.journeyStage==='Identify attendee'?registration:null;
+   return original&&original.value?{...b,value:original.value}:b;
+  });
+  for(const b of media)if(!used.has(b)&&b.value!=='/cms/assets/parlor/events.png')nodes.push({...b,journeyStage:b.journeyStage||'Additional evidence'});
+  return {...s,layout:'journey',blocks:[...s.blocks.filter(b=>b.type==='text'),...nodes]};
+ });
+}
+// Fill the stock registration outcome node without replacing custom image or note.
+function addRegistrationEvidence(slides,defaults){
+ const image=defaults.find(s=>s.id==='reader-events').blocks.find(b=>b.journeyStage==='Complete registration');
+ return slides.map(s=>s.id==='reader-events'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&b.journeyStage==='Complete registration'&&!b.value&&b.caption==='Registration outcome'?{...b,value:image.value,caption:image.caption}:b)}:s);
+}
+// Move the article index into the editor workflow; retain edited copy and customized image URLs.
+function organizeCmsWorkflow(slides,defaults){
+ const publishing=slides.find(s=>s.id==='admin-publishing'), editor=slides.find(s=>s.id==='admin-editor');
+ if(!editor)return slides;
+ const next=defaults.find(s=>s.id==='admin-editor');
+ const isIndex=b=>b.type==='image'&&(b.value==='/cms/assets/parlor/admin-article-list.webp'||b.caption?.startsWith('Article index ·'));
+ const index=editor.blocks.find(isIndex)||publishing?.blocks.find(isIndex)||next.blocks.find(isIndex);
+ const names=next.blocks.filter(b=>b.type==='image');
+ const images=editor.blocks.filter(b=>b.type!=='text'&&!isIndex(b)).map(b=>{
+  const stock=names.find(x=>x.value===b.value);
+  return stock?{...b,caption:stock.caption}:b;
+ });
+ const indexNode={...index,caption:names[0].caption};
+ return slides.map(s=>s.id==='admin-publishing'?{...s,blocks:s.blocks.filter(b=>!isIndex(b))}:s.id==='admin-editor'?{...s,layout:'flow',blocks:[...s.blocks.filter(b=>b.type==='text'),indexNode,...images]}:s);
+}
+// Move the directory beside its detail drawer and retain custom uploaded screenshots.
+function organizeSubscriberWorkflow(slides,defaults){
+ const members=slides.find(s=>s.id==='admin-members'),detail=slides.find(s=>s.id==='admin-member-detail');
+ if(!detail)return slides;
+ const next=defaults.find(s=>s.id==='admin-member-detail');
+ const isDirectory=b=>b.type==='image'&&(b.value==='/cms/assets/parlor/admin-subscribers-redacted.webp'||b.caption==='Members / subscribers dashboard'||b.caption?.startsWith('Subscriber directory ·'));
+ const storedDirectory=members?.blocks.find(isDirectory)||detail.blocks.find(isDirectory);
+ const directory=next.blocks.find(isDirectory);
+ const overlay=next.blocks.find(b=>b.value==='/cms/assets/parlor/admin-subscriber-drawer-overlay.webp');
+ const isStockDrawer=b=>b.type==='image'&&b.value==='/cms/assets/parlor/admin-subscriber-detail-redacted.webp';
+ const media=detail.blocks.filter(b=>b.type!=='text'&&!isDirectory(b)).map(b=>isStockDrawer(b)?{...b,value:overlay.value,caption:overlay.caption}:b);
+ if(!media.length)media.push(overlay);
+ return slides.map(s=>s.id==='admin-members'?{...s,blocks:s.blocks.filter(b=>!isDirectory(b))}:s.id==='admin-member-detail'?{...s,layout:'flow',blocks:[...s.blocks.filter(b=>b.type==='text'),{...directory,...storedDirectory,value:storedDirectory?.value||directory.value,caption:directory.caption},...media]}:s);
+}
+// Remove only the redundant admin event slide and update the two following numbered headings.
+function removeDuplicateEventOperations(slides){
+ return slides.filter(s=>s.id!=='admin-event-ops').map(s=>{
+  if(s.id==='admin-comms'&&s.label?.startsWith('08 · '))return {...s,label:s.label.replace(/^08 · /,'07 · ')};
+  if(s.id==='admin-architecture'&&s.label?.startsWith('09 · '))return {...s,label:s.label.replace(/^09 · /,'08 · ')};
+  return s;
+ });
+}
+// Remove the duplicate reader architecture slide and the explicitly redundant closing disclaimer.
+function finishReaderJourney(slides){
+ const disclaimer=' This is an ongoing platform, not a claim of completed or measured outcomes for every feature.';
+ return slides.filter(s=>s.id!=='reader-wrap').map(s=>s.id==='admin-architecture'?{...s,blocks:s.blocks.map(b=>b.type==='text'?{...b,value:b.value.replace(disclaimer,'')}:b)}:s);
+}
+// Replace the email evidence placeholder with the navigable integration tree.
+function upgradeEmailManagementTree(slides,defaults){
+ const next=defaults.find(s=>s.id==='admin-comms');
+ return slides.map(s=>{
+  if(s.id!=='admin-comms'||s.layout==='tree')return s;
+  const evidence=next.blocks.filter(b=>b.type!=='text');
+  const existing=s.blocks.filter(b=>b.type!=='text');
+  const root=existing.find(b=>b.caption==='Campaign and email automation interface')||existing[0];
+  const nodes=evidence.map((b,i)=>i===0&&root?.value?{...b,value:root.value}:b);
+  for(const b of existing)if(b!==root&&b.value&&!nodes.some(n=>n.value===b.value||n.caption===b.caption))nodes.push({...b,treeBranch:b.treeBranch||'Additional evidence'});
+  return {...s,layout:'tree',blocks:[...s.blocks.filter(b=>b.type==='text'),...nodes]};
+ });
+}
+function updateEmailTreeLabels(slides){
+ const labels={'Email Management · campaigns overview':'Email Management · campaigns & delivery tracking','Automation triggers and delivery states':'Automation management'};
+ return slides.map(s=>s.id==='admin-comms'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&Object.hasOwn(labels,b.caption)?{...b,caption:labels[b.caption]}:b)}:s);
+}
+function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
+async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){
+ const r=await fetch(e.url+route,{method,headers:{apikey:token===e.key?e.key:e.anon,Authorization:'Bearer '+token,'Content-Type':'application/json',...headers},body:body===undefined?undefined:JSON.stringify(body)});
+ let result;try{result=await r.json()}catch{result=null}
+ if(!r.ok)throw fail(r.status===401?401:502,'Storage or authentication request failed ('+r.status+').');
+ return result;
+}
+function cookie(req){return (req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('portfolio_session='))?.split('=')[1]}
+function setCookie(res,value,age){res.setHeader('Set-Cookie','portfolio_session='+value+'; Path=/; Max-Age='+age+'; HttpOnly; Secure; SameSite=Strict')}
+async function requireAdmin(req,e){
+ let token=cookie(req);if(!token)throw fail(401,'Sign in first.');
+ const u=await request(e,'/auth/v1/user',{token});if(u.email?.toLowerCase()!==e.email)throw fail(403,'Not authorized.');
+}
+async function state(e){
+ const rows=await request(e,'/rest/v1/portfolio_cms?id=eq.1&select=projects,revision');
+ return applyParlorCaseStudy(rows[0]||{projects:await getSeed(),revision:0});
+}
+function sameOrigin(req){const origin=req.headers.origin; if(origin&&new URL(origin).host!==req.headers.host)throw fail(403,'Invalid origin.')}
+function mediaUrl(v){return typeof v==='string' && (v===''||/^https:\/\//i.test(v)||/^storage:[a-z0-9/_.-]+$/i.test(v)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(v))}
+function validate(projects){
+ if(!Array.isArray(projects)||projects.length>100)throw fail(400,'Invalid projects.');
+ const ids=new Set();
+ for(const p of projects){
+  if(!p||typeof p.id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id)||p.id.length>100||ids.has(p.id)||!['visible','hidden'].includes(p.status)||typeof p.title!=='string'||!p.title.trim()||!['wide','split'].includes(p.layout))throw fail(400,'Invalid project.');
+  ids.add(p.id);if(!Array.isArray(p.tags)||!Array.isArray(p.categories)||!Array.isArray(p.slides)||!Array.isArray(p.cardFields)||!mediaUrl(p.cover?.url)||!['none','image','video','embed'].includes(p.cover?.type))throw fail(400,'Invalid project content.');
+  if(p.slides.length>100||p.cardFields.some(f=>!mediaUrl(f.value))||(p.modalFields||[]).some(f=>!mediaUrl(f.value)))throw fail(400,'Invalid media.');
+  if(p.coverItems!==undefined&&(!Array.isArray(p.coverItems)||p.coverItems.length>24||!['grid','stack'].includes(p.coverArrangement)||p.coverItems.some(m=>!m||!['image','video','embed','desktop-mockup','mobile-mockup'].includes(m.type)||!mediaUrl(m.value)||typeof m.label!=='string'||m.label.length>500||!['contain','cover'].includes(m.fit)||!['auto','wide','square','portrait'].includes(m.ratio)||(m.previewUrl!==undefined&&!mediaUrl(m.previewUrl)))))throw fail(400,'Invalid cover media.');
+  for(const s of p.slides){
+   if(s?.chapter!==undefined&&(typeof s.chapter!=='string'||s.chapter.length>80))throw fail(400,'Invalid case study chapter.');
+   if(s?.layout!==undefined&&!['stack','split','grid','flow','tree','journey'].includes(s.layout))throw fail(400,'Invalid slide layout.');
+   if(s?.choices!==undefined&&(!Array.isArray(s.choices)||s.choices.length>12||s.choices.some(c=>!c||!mediaUrl(c.image)||typeof c.target!=='string'||typeof c.title!=='string'||typeof c.eyebrow!=='string'||typeof c.description!=='string'||c.title.length>200||c.description.length>1000||c.eyebrow.length>200)))throw fail(400,'Invalid case study choices.');
+   if(!s||!Array.isArray(s.fields)||!Array.isArray(s.blocks)||s.blocks.length>50||s.fields.some(f=>typeof f.value!=='string'||(f.kind==='media'&&!mediaUrl(f.value)))||s.blocks.some(b=>!['text','image','video','embed'].includes(b.type)||typeof b.value!=='string'||(b.type!=='text'&&!mediaUrl(b.value))))throw fail(400,'Invalid slide.');
+  }
+ }
+ if(JSON.stringify(projects).length>3000000)throw fail(413,'Project data too large.');
+}
+async function signedAssets(e,projects){
+ const keys=new Set(); const scan=v=>{if(typeof v==='string'&&v.startsWith('storage:'))keys.add(v.slice(8));else if(v&&typeof v==='object')Object.values(v).forEach(scan)};scan(projects);
+ const media={};if(keys.size){
+  const result=await request(e,'/storage/v1/object/sign/'+bucket,{method:'POST',body:{paths:[...keys],expiresIn:900}});
+  for(const item of result||[])if(item.signedURL||item.signedUrl)media['storage:'+item.path]=e.url+'/storage/v1'+(item.signedURL||item.signedUrl);
+ }
+ return media;
+}
+module.exports=async(req,res)=>{
+ const e=env(), action=new URL(req.url,'http://localhost').searchParams.get('action')||'public';
+ try{
+  if(req.method!=='GET')sameOrigin(req);
+  const missing=Object.entries({SUPABASE_URL:e.url,SUPABASE_ANON_KEY:e.anon,SUPABASE_SERVICE_ROLE_KEY:e.key,CMS_ADMIN_EMAIL:e.email}).filter(([,value])=>!value).map(([name])=>name);
+  const configured=missing.length===0;
+  if(action==='public'&&req.method==='GET'){
+   const data=configured?await state(e):await applyParlorCaseStudy({projects:await getSeed(),revision:0});
+   const projects=data.projects.filter(p=>p.status==='visible').map(publicProject);
+   return json(res,200,{projects,media:configured?await signedAssets(e,projects):{},configured});
+  }
+  if(!configured)throw fail(503,'CMS setup required. Missing Vercel environment variables: '+missing.join(', ')+'.');
+  if(action==='login'&&req.method==='POST'){
+   const body=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
+   if(typeof body.email!=='string'||body.email.toLowerCase()!==e.email||typeof body.password!=='string')throw fail(401,'Invalid credentials.');
+   let auth;try{auth=await request(e,'/auth/v1/token?grant_type=password',{method:'POST',token:e.anon,body:{email:body.email,password:body.password}})}catch{throw fail(401,'Invalid credentials.')}
+   setCookie(res,auth.access_token,Math.min(auth.expires_in||3600,3600));return json(res,200,{ok:true});
+  }
+  if(action==='logout'&&req.method==='POST'){setCookie(res,'',0);return json(res,200,{ok:true});}
+  await requireAdmin(req,e);
+  if(action==='admin'&&req.method==='GET'){const data=await state(e);return json(res,200,{...data,media:await signedAssets(e,data.projects)});}
+  if(action==='admin'&&req.method==='PUT'){
+   const body=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
+   validate(body.projects);if(!Number.isInteger(body.revision)||body.revision<0)throw fail(400,'Invalid revision.');
+   if(body.revision===0){
+    try{await request(e,'/rest/v1/portfolio_cms',{method:'POST',body:{id:1,projects:body.projects,revision:1},headers:{Prefer:'return=minimal'}})}catch{throw fail(409,'Content changed. Reload before editing.')}
+   }else{
+    const rows=await request(e,'/rest/v1/portfolio_cms?id=eq.1&revision=eq.'+body.revision,{method:'PATCH',body:{projects:body.projects,revision:body.revision+1},headers:{Prefer:'return=representation'}});
+    if(!rows.length)throw fail(409,'Content changed. Reload before editing.');
+   }
+   return json(res,200,{revision:body.revision+1});
+  }
+  if(action==='upload'&&req.method==='POST'){
+   const b=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
+   if(!['image/jpeg','image/png','image/webp','image/gif','image/avif','video/mp4','video/webm','video/quicktime'].includes(b.type)||!Number.isFinite(b.size)||b.size<=0||b.size>50*1024*1024)throw fail(400,'Choose a supported image or video under 50 MB.');
+   const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'})[b.type];
+   const key=crypto.randomUUID()+'.'+ext;
+   const r=await request(e,'/storage/v1/object/upload/sign/'+bucket+'/'+key,{method:'POST',body:{}});
+   return json(res,200,{url:e.url+'/storage/v1'+r.url,value:'storage:'+key});
+  }
+  return json(res,404,{error:'Not found.'});
+ }catch(error){return json(res,error.status||500,{error:error.status?error.message:'CMS request failed.'});}
+};
+

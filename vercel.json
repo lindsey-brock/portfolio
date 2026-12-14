@@ -1,0 +1,4 @@
+{
+  "cleanUrls": true,
+  "functions": {"api/cms.js":{"includeFiles":"cms/seed.json"}}
+}

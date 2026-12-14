@@ -1,0 +1,572 @@
+{
+  "version": 23,
+  "description": "An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.",
+  "tech": "Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify",
+  "tags": [
+    "Product Engineering",
+    "Product Design",
+    "Platform Architecture",
+    "UX Engineering",
+    "Service Design",
+    "Full-Stack Development"
+  ],
+  "categories": [
+    "platform",
+    "editorial",
+    "civic"
+  ],
+  "slides": [
+    {
+      "id": "parlor-hub",
+      "chapter": "",
+      "label": "The Parlor Magazine · 2025–present",
+      "title": "ONE PLATFORM. TWO CONNECTED EXPERIENCES.",
+      "layout": "stack",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "I founded The Parlor and designed and engineered a connected digital publishing, membership and operations ecosystem. The platform serves two distinct audiences: readers and the team that manages the publication.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "ROLE: Founder · Product Designer & Engineer   |   STATUS: Live product · ongoing development",
+          "caption": ""
+        }
+      ],
+      "choices": [
+        {
+          "title": "Reader Experience & Membership",
+          "eyebrow": "01 · Reader-facing product",
+          "description": "Website · Accounts · Subscription · Community · Events",
+          "image": "/cms/assets/parlor/home.webp",
+          "target": "reader-overview"
+        },
+        {
+          "title": "Publishing & Operations",
+          "eyebrow": "02 · Administrative product",
+          "description": "Custom CMS · Members · Events · Email automation",
+          "image": "/cms/assets/parlor/admin-dashboard-redacted.webp",
+          "target": "admin-overview"
+        },
+        {
+          "title": "The Parlor Design System",
+          "eyebrow": "03 · Cross-product design system",
+          "description": "Foundations · Components · Error states · Interaction patterns · Accessibility · Ownership",
+          "image": "/cms/assets/parlor/design-system.webp",
+          "target": "parlor-design-system"
+        }
+      ]
+    },
+    {
+      "id": "reader-overview",
+      "chapter": "reader",
+      "label": "01 · Product overview",
+      "title": "FROM READER TO PARTICIPANT",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The challenge\nIndependent publications often fragment reading, registration, payment and community participation across services. I designed a unified reader journey that starts with editorial discovery and extends into membership and active participation.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Design priorities\nContinuity across public and authenticated experiences; a clear path to membership; accessible navigation; transparent account and payment states.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/home.webp",
+          "caption": "Live public homepage · captured December 2026"
+        }
+      ]
+    },
+    {
+      "id": "reader-membership",
+      "chapter": "reader",
+      "label": "02 · Membership journey",
+      "title": "A CONNECTED READER LIFECYCLE",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "A single account connects authentication, newsletter consent, a member profile and content access. Stripe subscription events can update membership entitlements, rather than requiring readers to manage independent accounts across services.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "The membership journey accounts for existing accounts, duplicate email addresses, identity verification, payment failures and subscription cancellation. Each state requires distinct feedback, recovery pathways and access rules.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/membership-journey.png",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "reader-signup",
+      "chapter": "reader",
+      "label": "03 · Identity & consent",
+      "title": "FROM ARTICLE TO FREE ACCOUNT",
+      "layout": "flow",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "A reader discovers an article and encounters the “Subscribe to Keep Reading” gate. Entering an email identifies a new reader and routes them to free account creation; existing subscribers can sign in.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "The registration page explains newsletter enrollment and supports email/password or Google. The article return destination is preserved so authentication serves the original reading task.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/article-free-gate.webp",
+          "caption": "Article gate · enter email or sign in"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/signup-form-detail.webp",
+          "caption": "New reader · create a free account"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/article-return.webp",
+          "caption": "Continue reading"
+        }
+      ]
+    },
+    {
+      "id": "reader-plans",
+      "chapter": "reader",
+      "label": "04 · Conversion",
+      "title": "FROM READING TO PAID MEMBERSHIP",
+      "layout": "flow",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "An embedded invitation appears within an article, after the reader has engaged with the content. The “Become a paid subscriber” action leads to the Reader’s Circle membership offer.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "The plan page clarifies the price and digital access benefits before payment, separating a free account from paid membership. Checkout and payment events then determine account entitlements.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/article-paid-cta.webp",
+          "caption": "In-article CTA · become a paid subscriber"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/membership-offer-detail.webp",
+          "caption": "Reader’s Circle · membership offer (top of plan card)"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/stripe-checkout-redacted.webp",
+          "caption": "Stripe checkout · payment"
+        }
+      ]
+    },
+    {
+      "id": "reader-community",
+      "chapter": "reader",
+      "label": "05 · Member portal",
+      "title": "BEYOND THE ARTICLE",
+      "layout": "tree",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The authenticated portal brings together the member’s library, reading room, events, discussions and account settings. The goal is to make participation a continuation of the reading experience rather than a separate product.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Design considerations: navigation hierarchy, role and membership-dependent access, empty and loading states, and continuity between content and discussion.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/portal-dashboard-full-redacted.webp",
+          "caption": "Member dashboard",
+          "treeBranch": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/portal-inbox-safe.webp",
+          "caption": "Inbox",
+          "treeBranch": "Personal space"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/portal-notifications-safe.webp",
+          "caption": "Notifications",
+          "treeBranch": "Personal space"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/portal-forums-safe.webp",
+          "caption": "Forums",
+          "treeBranch": "Explore"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/portal-film-club-safe.webp",
+          "caption": "Film Club",
+          "treeBranch": "Explore"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/portal-archive-safe.webp",
+          "caption": "The Archive",
+          "treeBranch": "Explore"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/portal-events-safe.webp",
+          "caption": "Events",
+          "treeBranch": "Explore"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/portal-profile-safe.webp",
+          "caption": "My profile",
+          "treeBranch": "Account"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/portal-settings-safe.webp",
+          "caption": "Settings",
+          "treeBranch": "Account"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/portal-orders-safe.webp",
+          "caption": "Orders",
+          "treeBranch": "Account"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/portal-subscription-safe.webp",
+          "caption": "Manage subscription",
+          "treeBranch": "Account"
+        }
+      ]
+    },
+    {
+      "id": "reader-events",
+      "chapter": "reader",
+      "label": "06 · Service design",
+      "title": "EVENTS ARE A SERVICE, NOT A SCREEN",
+      "layout": "journey",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The event journey starts with discovery and eligibility. The public registration page explicitly separates existing members from new users, and requires email confirmation for new-account registration. Ticketed screenings add a separate purchase and fulfillment pathway.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/event.webp",
+          "caption": "Public event detail",
+          "journeyStage": "Discover event",
+          "placeholder": "Public listing and event detail"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/registration.webp",
+          "caption": "Registration entry point",
+          "journeyStage": "Identify attendee",
+          "placeholder": "Existing member signs in; new reader creates an account."
+        },
+        {
+          "type": "image",
+          "value": "",
+          "caption": "Eligibility decision",
+          "journeyStage": "Check eligibility",
+          "placeholder": "Free, paid membership or ticketed pathway."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/event-registration-confirmed.webp",
+          "caption": "Confirmed RSVP · calendar options",
+          "journeyStage": "Complete registration",
+          "placeholder": "RSVP, waitlist or external ticket purchase, depending on the event."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/event-rsvp-email.webp",
+          "caption": "RSVP confirmation · email template",
+          "journeyStage": "Confirm and remind",
+          "placeholder": "Confirmation and pre-event reminder emails."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/event-reminder-email.webp",
+          "caption": "Reminder · email template",
+          "journeyStage": "Confirm and remind"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/event-discussion-email.webp",
+          "caption": "Post-screening · email template",
+          "journeyStage": "Continue discussion",
+          "placeholder": "Event-related forum or screening room."
+        }
+      ]
+    },
+    {
+      "id": "admin-overview",
+      "chapter": "admin",
+      "label": "01 · Product overview",
+      "title": "THE OPERATIONS BEHIND THE EXPERIENCE",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Independent publishing requires more than an article editor. Editors and administrators need connected workflows for content, membership, communications, community and events. I built a custom administration system to consolidate these responsibilities.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Users: master admins, editors and contributors. The experience distinguishes their operational needs and permissions from the public reader experience.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-dashboard-redacted.webp",
+          "caption": "Live administration overview · aggregate metrics and recent activity; subscriber identities obscured."
+        }
+      ]
+    },
+    {
+      "id": "admin-publishing",
+      "chapter": "admin",
+      "label": "02 · Editorial workflow",
+      "title": "FROM DRAFT TO PUBLICATION",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "A custom CMS supports structured content production: drafts, rich-text editing, media, metadata, review, preview, scheduling and publication. The workflow connects editorial management to the public article experience.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Key states to showcase: incomplete draft, missing required information, review, scheduled and published content.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/publishing.png",
+          "caption": "Conceptual editorial workflow · six stages"
+        }
+      ]
+    },
+    {
+      "id": "admin-editor",
+      "chapter": "admin",
+      "label": "03 · Custom CMS",
+      "title": "DESIGNING FOR EDITORS",
+      "layout": "flow",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The editor brings writing and page composition into one environment. Rich-text editing, media handling and publication settings are tools for producing consistent content, while leaving editorial decisions with the people who publish it.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "TipTap provides the rich-text writing surface, with inline formatting, links and media embeds. A reusable Cloudinary-backed media picker organizes body, cover and author imagery and allows editors to select or upload assets without leaving the article.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-article-list.webp",
+          "caption": "Article index · open or create an article"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-article-editor.webp",
+          "caption": "TipTap editor · write, format and preview"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-media-picker.webp",
+          "caption": "Media library · select or upload assets"
+        }
+      ]
+    },
+    {
+      "id": "admin-controls",
+      "chapter": "admin",
+      "label": "04 · Editorial controls",
+      "title": "CONTROL WHAT GOES LIVE — AND HOW",
+      "layout": "grid",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Editorial settings sit outside the writing canvas: publication status, featured placement, scheduling, template and access level; separate taxonomy and SEO controls connect each story to discovery, the member library and social distribution.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/editorial-publish-controls.webp",
+          "caption": "Publishing & access · featured status, schedule, standard/custom React template and free/paywalled access."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/editorial-metadata-controls.webp",
+          "caption": "Classification & distribution · vertical, category, theme, tags, member-library inclusion, SEO and downloadable share card."
+        }
+      ]
+    },
+    {
+      "id": "admin-members",
+      "chapter": "admin",
+      "label": "05 · Membership operations",
+      "title": "MANAGING THE MEMBER LIFECYCLE",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The member model connects identity, profile, subscription status, newsletter preferences and permissions. Administrators need clear operational states to understand access and resolve discrepancies without treating the subscriber list as an isolated spreadsheet.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/member-admin.png",
+          "caption": "Conceptual member lifecycle and administrative exception handling"
+        }
+      ]
+    },
+    {
+      "id": "admin-member-detail",
+      "chapter": "admin",
+      "label": "06 · Subscriber management",
+      "title": "FROM A DIRECTORY TO AN ACCOUNT VIEW",
+      "layout": "flow",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The subscriber detail drawer provides a focused view of an individual account without taking the administrator away from the directory. Overview, timeline and print tabs organize different aspects of the member relationship.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Account actions, administrative notes, and engagement indicators are grouped in one interface. This supports subscriber service and operational follow-up without requiring staff to switch between disconnected tools.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-subscribers-redacted.webp",
+          "caption": "Subscriber directory · select View"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-subscriber-drawer-overlay.webp",
+          "caption": "Account detail drawer · reconstructed from redacted screens"
+        }
+      ]
+    },
+    {
+      "id": "admin-comms",
+      "chapter": "admin",
+      "label": "07 · Integrations",
+      "title": "EMAIL AS PART OF THE PRODUCT",
+      "layout": "tree",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Resend and backend automation support transactional and editorial communications, including account confirmation, welcome messages, event reminders and scheduled newsletter or digest workflows. Email is an extension of the product journey, not just an external marketing channel.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "The technical challenge is coordinating event triggers, recipient preferences and delivery states without creating duplicate or inconsistent communications.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-email-overview.webp",
+          "caption": "Email Management · campaigns & delivery tracking"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-email-campaign-editor.webp",
+          "caption": "New campaign · compose and schedule",
+          "treeBranch": "Campaigns"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-email-newsletter.webp",
+          "caption": "Newsletter editor",
+          "treeBranch": "Newsletter"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-email-newsletter-preview.webp",
+          "caption": "Live preview · desktop and mobile",
+          "treeBranch": "Newsletter"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-email-templates.webp",
+          "caption": "Transactional email templates",
+          "treeBranch": "Templates & automation"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-email-automations.webp",
+          "caption": "Automation management",
+          "treeBranch": "Templates & automation"
+        }
+      ]
+    },
+    {
+      "id": "admin-architecture",
+      "chapter": "admin",
+      "label": "08 · Technical architecture",
+      "title": "BUILT FROM CONCEPT TO SYSTEM",
+      "layout": "split",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Next.js and React provide the public and administrative experiences on a Node.js application deployed to Netlify. Supabase/PostgreSQL provide data and authentication; Stripe supports commerce and subscription events; Resend supports automated email; Cloudinary and TipTap support content creation.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "Approach: connect product strategy, interaction design, data modeling and software implementation.",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/architecture.png",
+          "caption": "Simplified architecture — hosted on Netlify"
+        }
+      ]
+    }
+  ]
+}

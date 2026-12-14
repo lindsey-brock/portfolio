@@ -18,19 +18,9 @@ module.exports=async(req,res)=>{
  const pw=process.env.GB_CASE_STUDY_PASSWORD||'',url=process.env.SUPABASE_URL?.replace(/\/$/,''),key=process.env.SUPABASE_SERVICE_ROLE_KEY;
  try{
   const query=new URL(req.url,'https://localhost').searchParams;
-  const preview=query.get('preview'),asset=query.get('asset');
-  // Only the two explicitly approved, simulated previews are public. The storage bucket stays private.
-  const previewPaths={website:'previews/website.json',connect:'previews/connect.json'};
-  if(preview!==null){
-   if(req.method!=='GET')return json(res,405,{error:'Method not allowed.'});
-   if(!Object.hasOwn(previewPaths,preview)||asset!==null||query.getAll('preview').length!==1||[...query.keys()].some(k=>k!=='preview'))return json(res,404,{error:'Not found.'});
-   if(!url||!key)return json(res,503,{error:'Interactive preview storage is not configured yet.'});
-   const result=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/'+previewPaths[preview],{headers:{Authorization:'Bearer '+key,apikey:key},cache:'no-store'});
-   if(!result.ok)return json(res,result.status===404?404:503,{error:'Interactive preview is not available yet.'});
-   const data=await result.json();
-   if(typeof data.html!=='string'||data.html.length>8_000_000||!/^<!doctype html>/i.test(data.html))return json(res,503,{error:'Interactive preview is invalid.'});
-   return json(res,200,{html:data.html});
-  }
+  const asset=query.get('asset');
+  // Public simulation requests belong exclusively to /api/gb-preview.
+  if(query.has('preview'))return json(res,404,{error:'Not found.'});
   if(pw.length<20||!url||!key)return json(res,503,{error:'Private case study access is not configured yet.'});
   if(req.method==='POST'){
    const origin=req.headers.origin;

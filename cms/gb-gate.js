@@ -17,7 +17,9 @@ window.PortfolioGBGate=(()=>{
  });}
  async function previewContent(kind){
   if(!['website','connect'].includes(kind))throw Error('Unknown preview.');
-  const r=await fetch('/api/gb-study?preview='+kind,{cache:'no-store',credentials:'omit'});
+  // The Vercel preview deployment authentication cookie must travel on same-origin requests.
+  // This does not require or test the separate GB case-study password.
+  const r=await fetch('/api/gb-preview?view='+kind,{cache:'no-store',credentials:'same-origin'});
   const result=await r.json();
   if(!r.ok||typeof result.html!=='string')throw Error(result.error||'Interactive preview unavailable.');
   return result.html;

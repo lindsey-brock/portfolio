@@ -111,3 +111,5 @@ a.blog-category-chip:hover{background:var(--accent);color:var(--bg)}
 .overview-creative-print{height:85%;width:auto;max-width:44%;left:8%;top:8%;object-fit:contain!important;transform:rotate(-5deg);z-index:1}
 .overview-card:hover .overview-creative-print{transform:rotate(-5deg) translateY(-4px)}
 @media(min-width:901px){.overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.overview-card-body h3{font-size:clamp(29px,3vw,50px)}}
+
+.blog-list .blog-post-card + .blog-post-card{margin-top:20px}

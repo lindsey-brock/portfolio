@@ -25,7 +25,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/cms/portfolio.css?v=1"/>
-<link rel="stylesheet" href="/cms/portfolio-overview.css?v=4"/>
+<link rel="stylesheet" href="/cms/portfolio-overview.css?v=5"/>
 <link rel="stylesheet" href="/cms/cursor.css">
 <script defer src="/cms/cursor.js"></script>
 <link rel="canonical" href="https://www.lindseybrockmorales.com/blog/"/>
@@ -50,8 +50,16 @@
  <p class="overview-intro">Notes on human-centered technology, independent publishing, creative practice and building products in public.</p>
 </section>
 <section class="blog-list" aria-label="Blog posts">
-  <p class="overview-kicker">Latest writing</p>
-  <a class="blog-post-card" href="/blog/from-patchwork-to-purpose/">
+  <div class="blog-list-heading">
+    <p class="overview-kicker">Latest writing</p>
+    <div class="blog-filter-options" role="group" aria-label="Filter blog by category">
+      <a href="/blog/" data-blog-filter="all" aria-current="true">All Posts</a>
+      <a href="/blog/?category=field-notes" data-blog-filter="field-notes">Field Notes</a>
+      <a href="/blog/?category=stream-of-conscience" data-blog-filter="stream-of-conscience">Stream of Conscience</a>
+      <a href="/blog/?category=building-in-public" data-blog-filter="building-in-public">Building in Public</a>
+    </div>
+  </div>
+  <a class="blog-post-card" data-blog-category="field-notes" href="/blog/from-patchwork-to-purpose/">
   <div class="blog-post-image"><img src="/cms/assets/blog/italian-healthcare.webp" alt="Patients and caregivers in a hospital ward" width="1536" height="2048" loading="lazy"></div>
   <div class="blog-post-copy">
     <p class="blog-category-chip">Field Notes</p>
@@ -60,6 +68,7 @@
     <div class="blog-post-meta"><div class="blog-post-date-topics"><time datetime="2025-05-14">May 2025</time><div class="blog-secondary-tags" aria-label="Article topics"><span>Service Design</span><span>Healthcare</span><span>Equity</span></div></div><span class="overview-link">Read post <span aria-hidden="true">↗</span></span></div>
   </div>
 </a>
+  <div class="blog-filter-empty" hidden role="status"><h2>No posts in this category yet.</h2><p>More writing is on the way.</p><a class="overview-link" href="/blog/" data-blog-filter="all">View all posts</a></div>
 </section>
 </main>
 <footer>
@@ -74,6 +83,7 @@
   <div style="width:200px;"></div>
 </footer>
 <script src="/cms/page-shell.js" defer></script>
+<script src="/cms/blog-filter.js" defer></script>
 
 </body>
 </html>

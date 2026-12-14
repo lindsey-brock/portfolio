@@ -40,7 +40,7 @@
 .overview-blog-content{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
 .overview-blog-content .overview-intro{max-width:660px}
 .overview-blog-topics{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
-.overview-blog-topics span{border:1px solid var(--border);font:500 10px/1.4 var(--sans);letter-spacing:.12em;color:var(--muted);padding:10px 13px}
+.overview-blog-topics a{border:1px solid var(--border);font:500 10px/1.4 var(--sans);letter-spacing:.12em;color:var(--muted);padding:10px 13px}
 .portfolio-page-intro{padding:clamp(55px,7vw,110px) clamp(24px,3.5vw,56px);border-bottom:3px solid var(--accent)}
 .portfolio-page-intro .overview-intro{margin-top:24px;max-width:680px}
 .overview-back{display:inline-block;color:var(--accent);font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;margin-bottom:32px}
@@ -91,3 +91,17 @@
 .blog-secondary-tags{display:flex;flex-wrap:wrap;gap:7px}
 .blog-secondary-tags span{border:1px solid var(--border);padding:6px 9px;color:var(--muted);font:500 10px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase}
 .blog-article-title .blog-secondary-tags{margin-top:12px}
+
+.overview-blog-topics a,.blog-filter-options a{text-decoration:none;transition:color .2s,border-color .2s,background .2s}
+.overview-blog-topics a:hover,.blog-filter-options a:hover{color:var(--accent);border-color:var(--accent)}
+.overview-blog-topics a:focus-visible,.blog-filter-options a:focus-visible,.blog-category-chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.blog-list-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.blog-list-heading .overview-kicker{margin:0}
+.blog-filter-options{display:flex;flex-wrap:wrap;gap:8px}
+.blog-filter-options a{border:1px solid var(--border);padding:10px 13px;color:var(--muted);font:500 10px/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase}
+.blog-filter-options a[aria-current="true"]{border-color:var(--accent);color:var(--accent);background:#e8c54712}
+.blog-category-chip{text-decoration:none}
+a.blog-category-chip:hover{background:var(--accent);color:var(--bg)}
+.blog-filter-empty{padding:48px 24px;border:1px solid var(--border);background:#101010}
+.blog-filter-empty h2{font:36px/1.15 var(--display);margin-bottom:14px}
+.blog-filter-empty p{font:italic 14px/1.8 var(--serif);color:var(--muted);margin-bottom:24px}

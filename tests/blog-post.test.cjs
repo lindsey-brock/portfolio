@@ -19,8 +19,9 @@ assert.ok(body.includes('Designing for the margins doesnâ€™t weaken the centerâ€
 console.log('PASS: original blog article, all twenty hyperlinks, cover, date, homepage and archive links');
 
 assert.doesNotMatch(home,/Thinking out loud|<span>ESSAYS<\/span>/i);
-assert.match(home,/<span>STREAM OF CONSCIENCE<\/span>/);
-for(const page of [home,blog,article])assert.match(page,/<p class="blog-category-chip">Field Notes<\/p>/);
+assert.match(home,/<a href="\/blog\/\?category=stream-of-conscience">Stream of Conscience<\/a>/);
+for(const page of [home,blog])assert.match(page,/<p class="blog-category-chip">Field Notes<\/p>/);
+assert.match(article,/<a class="blog-category-chip" href="\/blog\/\?category=field-notes">Field Notes<\/a>/);
 console.log('PASS: blog category naming and article chip');
 
 for(const page of [home,blog,article])assert.match(page,/<time datetime="2025-05-14">[^<]+<\/time>(?:<\/p>)?\s*<div class="blog-secondary-tags"[^>]*><span>Service Design<\/span><span>Healthcare<\/span><span>Equity<\/span>/);

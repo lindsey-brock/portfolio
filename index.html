@@ -5,7 +5,7 @@
 <link rel="alternate icon" href="/favicon.ico?v=4"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<script>history.scrollRestoration = 'manual';</script>
+<script>history.scrollRestoration = 'manual'; if (location.hash === '#reporting') history.replaceState(history.state, '', location.pathname + location.search + '#written-works');</script>
 <title>Lindsey Brock Morales — Product Engineer &amp; Creative Director</title>
 <meta name="description" content="Building digital products that make complex systems more accessible, intuitive and human."/>
 <meta property="og:type" content="website"/>
@@ -516,7 +516,8 @@ canvas#bg.show{opacity:1;}
   transition:background 0.2s;
 }
 .report-card:hover{background:var(--bg3);}
-.report-card.placeholder-report{cursor:default;}
+.report-card.placeholder-report{cursor:default;justify-content:flex-start;}
+.placeholder-report .report-title{flex:none;margin-bottom:0;}
 @media(min-width:901px){
   .reporting-grid > .report-card:not(.placeholder-report){grid-column:1;}
   .reporting-grid > .placeholder-report{grid-column:2;grid-row:1 / span 3;}
@@ -747,7 +748,7 @@ footer{
   <a class="nav-logo" href="#">LBM<span>.</span></a>
   <div class="nav-links">
     <a class="nav-link" href="#work">Digital Products</a>
-    <a class="nav-link" href="#reporting">Written Works</a>
+    <a class="nav-link" href="#written-works">Written Works</a>
     <a class="nav-link" href="#art-direction" hidden>Art Direction</a>
     <a class="nav-link" href="#about">About</a>
     <a class="nav-link nav-cta" href="#contact">Let's talk</a>
@@ -1253,7 +1254,7 @@ tabindex="-1">
 </section>
 
 <!-- REPORTING -->
-<section class="reporting-section" id="reporting">
+<section class="reporting-section" id="written-works">
   <div class="reporting-header fade-up">
     <h1 class="work-heading">WRITTEN WORKS</h1>
     <span class="work-count" style="font-family:var(--serif);font-style:italic;">Journalism & essays</span>
@@ -1261,6 +1262,10 @@ tabindex="-1">
   <div style="padding:64px 48px;border-top:3px solid #e8c547;border-bottom:1px solid rgba(245,240,232,0.1);display:flex;align-items:baseline;gap:24px;">
 </div>
   <div class="reporting-grid">
+    <aside class="report-card placeholder-report fade-up" aria-label="Writing focus">
+      <p class="report-desc">Writes across human rights, Community organizing, emerging tech ethics, and power.</p>
+      <h3 class="report-title" style="color:var(--muted);font-size:20px;">Further clips available on request</h3>
+    </aside>
     <a class="report-card featured-report fade-up" href="https://observer.com/2025/07/how-elon-musk-and-peter-thiel-consolidated-power-in-2025/" target="_blank">
       <div class="report-outlet">The Observer</div>
       <h3 class="report-title">The New Tech Nationalists: Silicon Valley's 2025 Power Play</h3>
@@ -1275,7 +1280,7 @@ tabindex="-1">
       <h3 class="report-title">Who Gets to Speak?</h3>
       <p class="report-desc">An investigation into the institutional, scientific, legal and commercial forces shaping access to communication for nonspeaking autistic people, and the contested right to be heard.</p>
       <div class="report-footer">
-        <span class="report-date">July 26, 2026</span>
+        <span class="report-date">July 2026</span>
         <div class="project-cta" style="align-self:stretch;justify-content:center;padding:16px 20px;font-size:11px;"><span>Read More</span><span class="project-cta-arrow" style="display:flex;align-items:center"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       </div>
     </a>
@@ -1291,11 +1296,7 @@ tabindex="-1">
         </div>
       </div>
     </article>
-    <div class="report-card placeholder-report fade-up">
-      <div class="report-outlet" style="color:var(--muted);">More reporting</div>
-      <h3 class="report-title" style="color:var(--muted);font-size:20px;">Further clips available on request</h3>
-      <p class="report-desc">Writes across human rights, Community organizing, emerging tech ethics, and power.</p>
-    </div>
+
   </div>
 </section>
 <!-- Art Direction remains hidden until work is added. -->

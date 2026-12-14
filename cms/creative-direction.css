@@ -69,3 +69,5 @@
 .creative-zoom[data-rotate="true"] img{max-width:min(65dvh,66vw);max-height:min(83vw,83dvh);transform:rotate(90deg)}
 @media(max-width:760px){.creative-split{grid-template-columns:1fr}.creative-slide{padding:28px 24px}.creative-list-heading{gap:14px}.creative-list-visual{height:clamp(230px,58vw,420px)}.creative-list-print{left:6%;max-width:42%}.creative-list-poster{right:4%}.creative-list-digital{right:3%;width:65%;top:16%}.creative-overview-art{grid-template-columns:1fr 1fr}.creative-spread{padding:5px;gap:2px}.creative-progress{gap:8px}.creative-dots{gap:5px}.creative-navigation button{padding:9px 10px}.creative-navigation button span{display:none}.creative-navigation .creative-dot{width:8px;height:8px;padding:0}}
 @media(prefers-reduced-motion:reduce){.creative-list-visual img{transition:none}}
+
+.creative-copy button.overview-link{background:transparent;cursor:pointer}.creative-copy button.overview-link:hover{background:var(--accent);color:var(--bg)}

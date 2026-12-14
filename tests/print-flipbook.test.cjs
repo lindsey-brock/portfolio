@@ -13,7 +13,7 @@ const elements=Object.fromEntries(names.map(n=>[n,node()]));
 const launch=node(),dialog=node(),body=node(),mobile=node();mobile.matches=false;
 dialog.querySelector=n=>elements[n];
 vm.runInNewContext(fs.readFileSync('cms/print-flipbook.js','utf8'),{
- document:{querySelector:()=>launch,createElement:()=>dialog,body},
+ document:{querySelector:(selector)=>{assert.match(selector,/data-print-book-launch/);return launch;},createElement:()=>dialog,body},
  matchMedia:()=>mobile,Image:function(){return node()},getComputedStyle:()=>({paddingLeft:'18',paddingRight:'18',paddingTop:'18',paddingBottom:'18'}),ResizeObserver:function(){this.observe=()=>{}}
 });
 const spread=elements['.print-book-spread'],caption=elements['.print-book-count'],next=elements['[data-next]'],prev=elements['[data-prev]'];

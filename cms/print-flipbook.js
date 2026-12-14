@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const launch = document.querySelector('.print-book-launch');
+  const launch = document.querySelector('.print-book-launch, [data-print-book-launch]');
   if (!launch) return;
   const first = 44, last = 55, ratio = 1414 / 2000;
   const mobile = matchMedia('(max-width: 720px)');

@@ -13,7 +13,7 @@
   if(focus){slides[current].querySelector('h1,h2').focus({preventScroll:true});window.scrollTo({top:0,behavior:'auto'});}
  }
  prev.addEventListener('click',()=>go(current-1,true));next.addEventListener('click',()=>go(current+1,true));
- document.addEventListener('keydown',e=>{if(dialog.open)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(current+(e.key==='ArrowRight'?1:-1),true);}});
+ document.addEventListener('keydown',e=>{if(dialog.open||document.getElementById('printBookDialog')?.open||e.defaultPrevented)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(current+(e.key==='ArrowRight'?1:-1),true);}});
  const stage=document.getElementById('creativeSlides');
  stage.addEventListener('touchstart',e=>{if(e.touches.length===1)touch={x:e.touches[0].clientX,y:e.touches[0].clientY};else touch=null;},{passive:true});
  stage.addEventListener('touchend',e=>{if(!touch)return;let dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(current+(dx<0?1:-1),true);},{passive:true});

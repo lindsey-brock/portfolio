@@ -4,7 +4,7 @@
  const separatorTemplate=separators[0]?.cloneNode(true);
  const baseline=await C.seed().catch(()=>null);if(!baseline)return;
  let data;try{data=await C.get()}catch{for(let i=0;i<cards.length;i++){cards[i].hidden=true;if(separators[i])separators[i].hidden=true}document.getElementById('work').insertAdjacentHTML('afterend','<p style="padding:24px">Projects temporarily unavailable. Please refresh.</p>');return}
- const {projects,media}=data;
+ const {media}=data;const projects=[...data.projects.filter(p=>p.id!==PortfolioGBGate.id),PortfolioGBGate.card];
  const styles=document.createElement('style');styles.textContent='[hidden]{display:none!important}.cms-cover{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#0c0c0c}.cms-cover video,.cms-cover iframe,.cms-cover img{width:100%;height:100%;object-fit:contain;border:0;position:static}.cms-cover video{object-fit:cover}.cms-new-card{min-height:420px}.project.cms-text-only{grid-template-columns:1fr;min-height:0}';styles.textContent+=`
 .project .project-visual.cms-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;align-items:start;gap:16px;padding:24px;min-width:0;min-height:0;height:auto;background:#0c0c0c}
 .project .project-visual.cms-media-grid.cms-single,.project .project-visual.cms-media-grid.cms-stack{grid-template-columns:minmax(0,1fr)}
@@ -80,6 +80,7 @@
   if(Array.isArray(p.coverItems))renderCoverItems(p,visual);
   else if(p.cover.type!=='none'){const v=card.querySelector('.project-visual');const cover=C.mediaElement(p.cover.type,p.cover.url,media);if(cover){for(const attr of ['onmouseenter','onmouseleave','ontouchstart','ontouchend'])v.removeAttribute(attr);const wrapper=C.node('div','cms-cover');wrapper.append(cover);v.replaceChildren(wrapper)}}
   if(![...visual.querySelectorAll('img, iframe, video')].some(el=>!el.hidden)){visual.hidden=true;card.classList.add('cms-text-only');}
+  if(p.id===PortfolioGBGate.id)replaceText(card.querySelector('.project-cta'),'Unlock case study ↗');
   replaceText(card.querySelector('.project-title'),p.title);replaceText(card.querySelector('.project-desc'),p.description);
   const tech=card.querySelector('.project-tech');if(!base||p.tech!==base.tech){tech.textContent=p.tech;tech.style.whiteSpace='pre-line'}
   const tags=card.querySelector('.project-tags');if(!base||JSON.stringify(p.tags)!==JSON.stringify(base.tags)){tags.replaceChildren(...p.tags.map((x,i)=>C.node('span','project-tag'+(i<2?' active':''),x)))}
@@ -99,3 +100,4 @@
  const renumber=()=>{let n=0;for(const {card,sep} of live.values()){const match=filter.value==='all'||card.dataset.category.split(' ').includes(filter.value);card.hidden=!match;sep.hidden=!match;if(match){sep.querySelector('span').textContent=String(++n).padStart(2,'0');card.classList.add('visible')}}};
  filter.addEventListener('change',renumber);renumber();
 })().catch(console.error);
+

@@ -1,7 +1,12 @@
 (async()=>{
  const C=PortfolioCMS;const id=new URLSearchParams(location.search).get('id')||location.pathname.split('/').filter(Boolean)[0];
  const track=document.getElementById('track');const original=[...track.querySelectorAll('.slide')];
- let data;try{data=await C.get()}catch{track.replaceChildren(C.node('div','slide','Project temporarily unavailable.'));window.cmsRefreshSlides();return}
+ let data;try{
+  if(id===window.PortfolioGBGate?.id){
+   document.title='GB System — Private case study';
+   try{data=await PortfolioGBGate.load()}catch(error){if(error.status!==401)throw error;if(!await PortfolioGBGate.prompt()){location.assign('/#work');return;}data=await PortfolioGBGate.load()}
+  }else data=await C.get()
+ }catch(error){track.replaceChildren(C.node('div','slide',id===window.PortfolioGBGate?.id?error.message:'Project temporarily unavailable.'));window.cmsRefreshSlides();document.querySelector('.next-project-footer').href='/#work';return}
  const p=data.projects.find(x=>x.id===id);if(!p){track.replaceChildren(C.node('div','slide','This project is not available.'));window.cmsRefreshSlides();document.querySelector('.next-project-footer').href='/#work';return}
  const baseline=(await C.seed()).find(x=>x.id===id);
  const byId=new Map(p.slides.map(s=>[s.id,s]));

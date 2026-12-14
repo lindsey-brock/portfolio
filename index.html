@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://www.lindseybrockmorales.com/social-preview.jpg"/>
 <meta name="twitter:image:alt" content="LBM. Lindsey Brock Morales — Product Engineer &amp; Creative Director."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="/cms/print-flipbook.css"/>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -518,7 +519,7 @@ canvas#bg.show{opacity:1;}
 .report-card.placeholder-report{cursor:default;}
 @media(min-width:901px){
   .reporting-grid > .report-card:not(.placeholder-report){grid-column:1;}
-  .reporting-grid > .placeholder-report{grid-column:2;grid-row:1 / span 2;}
+  .reporting-grid > .placeholder-report{grid-column:2;grid-row:1 / span 3;}
 }
 .report-card.placeholder-report:hover{background:var(--bg2);}
 .featured-report{background:var(--bg2);}
@@ -1278,6 +1279,18 @@ tabindex="-1">
         <div class="project-cta" style="align-self:stretch;justify-content:center;padding:16px 20px;font-size:11px;"><span>Read More</span><span class="project-cta-arrow" style="display:flex;align-items:center"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       </div>
     </a>
+    <article class="report-card print-report fade-up">
+      <img class="print-report-cover" src="/cms/assets/against-the-cloud/cover.webp" alt="Digital &amp; Energy Sovereignty — Against the Cloud, illustrated cover" loading="lazy" width="1060" height="1080">
+      <div class="print-report-copy">
+        <div class="report-outlet">The Parlor Magazine · Vol. 2 · Print</div>
+        <h3 class="report-title">Against the Cloud</h3>
+        <p class="report-desc">Permacomputing, the cyberdeck revival, and the right to own the machine in front of you.</p>
+        <div class="report-footer">
+          <span class="report-date">August 2026</span>
+          <button class="project-cta print-book-launch" type="button" aria-haspopup="dialog" aria-controls="printBookDialog">Read print article <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </article>
     <div class="report-card placeholder-report fade-up">
       <div class="report-outlet" style="color:var(--muted);">More reporting</div>
       <h3 class="report-title" style="color:var(--muted);font-size:20px;">Further clips available on request</h3>
@@ -1834,6 +1847,7 @@ if (hamburger) {
 </script>
 <script src="/cms/shared.js"></script><script src="/cms/gb-gate.js"></script>
 <script src="/cms/home.js"></script>
+<script defer src="/cms/print-flipbook.js"></script>
 </body>
 </html>
 </html>

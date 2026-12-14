@@ -31,3 +31,7 @@ console.log('PASS: Custom CMS article index to editor to media library flow');
 
 const subscriber=template.slides.find(s=>s.id==='admin-member-detail');const subscriberFlow=C.slide({id:'parlor-case-study',title:'The Parlor'},subscriber,{},1).children.at(-1).children[1];assert.equal(subscriberFlow.className,'cms-flow-chart');assert.equal(subscriberFlow.children.length,2);assert.deepEqual(subscriberFlow.children.map(c=>c.children[2].children[0].src),['/cms/assets/parlor/admin-subscribers-redacted.webp','/cms/assets/parlor/admin-subscriber-drawer-overlay.webp']);
 console.log('PASS: directory to subscriber detail drawer overlay');
+
+
+const email=template.slides.find(s=>s.id==='admin-comms');const emailTree=C.slide({id:'parlor-case-study',title:'The Parlor'},email,{},1).children.at(-1).children[1];assert.equal(emailTree.className,'cms-tree');assert.equal(emailTree.children[0].children[1].children[0].src,'/cms/assets/parlor/admin-email-overview.webp');assert.deepEqual(emailTree.children[1].children.map(b=>b.children[0].textContent),['Campaigns','Newsletter','Templates & automation']);const automation=emailTree.children[1].children[2].children[1].children[1];automation.children[1].events.click();assert.equal(body.children.at(-1).open,true);body.children.at(-1).close();assert.equal(automation.children[1].focused,true);
+console.log('PASS: email management navigation tree and screenshot viewer');

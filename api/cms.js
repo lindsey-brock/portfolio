@@ -12,7 +12,7 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
@@ -31,7 +31,8 @@ async function applyParlorCaseStudy(data){
   const cms=current.parlorCaseStudyVersion<18?organizeCmsWorkflow(registration,template.slides):registration;
   const membersFlow=current.parlorCaseStudyVersion<19?organizeSubscriberWorkflow(cms,template.slides):cms;
   const operations=current.parlorCaseStudyVersion<20?removeDuplicateEventOperations(membersFlow):membersFlow;
-  const slides=finishReaderJourney(operations);
+  const reader=current.parlorCaseStudyVersion<21?finishReaderJourney(operations):operations;
+  const slides=upgradeEmailManagementTree(reader,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -241,6 +242,19 @@ function finishReaderJourney(slides){
  const disclaimer=' This is an ongoing platform, not a claim of completed or measured outcomes for every feature.';
  return slides.filter(s=>s.id!=='reader-wrap').map(s=>s.id==='admin-architecture'?{...s,blocks:s.blocks.map(b=>b.type==='text'?{...b,value:b.value.replace(disclaimer,'')}:b)}:s);
 }
+// Replace the email evidence placeholder with the navigable integration tree.
+function upgradeEmailManagementTree(slides,defaults){
+ const next=defaults.find(s=>s.id==='admin-comms');
+ return slides.map(s=>{
+  if(s.id!=='admin-comms'||s.layout==='tree')return s;
+  const evidence=next.blocks.filter(b=>b.type!=='text');
+  const existing=s.blocks.filter(b=>b.type!=='text');
+  const root=existing.find(b=>b.caption==='Campaign and email automation interface')||existing[0];
+  const nodes=evidence.map((b,i)=>i===0&&root?.value?{...b,value:root.value}:b);
+  for(const b of existing)if(b!==root&&b.value&&!nodes.some(n=>n.value===b.value||n.caption===b.caption))nodes.push({...b,treeBranch:b.treeBranch||'Additional evidence'});
+  return {...s,layout:'tree',blocks:[...s.blocks.filter(b=>b.type==='text'),...nodes]};
+ });
+}
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){
  const r=await fetch(e.url+route,{method,headers:{apikey:token===e.key?e.key:e.anon,Authorization:'Bearer '+token,'Content-Type':'application/json',...headers},body:body===undefined?undefined:JSON.stringify(body)});
@@ -328,3 +342,4 @@ module.exports=async(req,res)=>{
   return json(res,404,{error:'Not found.'});
  }catch(error){return json(res,error.status||500,{error:error.status?error.message:'CMS request failed.'});}
 };
+

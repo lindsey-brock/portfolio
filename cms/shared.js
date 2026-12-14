@@ -157,7 +157,7 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
  }
  function treeBlocks(content,items,media){
   const copy=node('div','cms-flow-copy');blocks(copy,items.filter(b=>b.type==='text'),media);content.append(copy);
-  const diagram=node('div','cms-tree');diagram.setAttribute('aria-label','Member portal navigation tree');
+  const diagram=node('div','cms-tree');diagram.setAttribute('aria-label','Product navigation tree');
   const screens=items.filter(b=>b.type!=='text');
   if(!screens.length)return;
   function makeNode(b,root=false){
@@ -266,3 +266,4 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
  }
  return {get,seed,node,url,projectLink,applyFields,coverItems,isMockup,deviceMockup,openDevicePreview,mediaElement,blocks,slide};
 })();
+

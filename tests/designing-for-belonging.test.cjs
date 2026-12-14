@@ -18,6 +18,7 @@ assert.deepEqual(links,[
 assert.equal((body.match(/<h2 /g)||[]).length,5);
 assert.equal((body.match(/<li>/g)||[]).length,3);
 assert.ok(body.includes('affirm the complexity of being human in a digital age.'));
-assert.doesNotMatch(article,/article:published_time|<time datetime=/);
+assert.match(article,/<time datetime="2025-05">May 2025<\/time>/);
+assert.match(archive,/href="\/blog\/designing-for-belonging\/"[\s\S]*?<time datetime="2025-05">May 2025<\/time>/);
 assert.equal(fs.readFileSync('cms/assets/blog/designing-for-belonging.webp').subarray(8,12).toString(),'WEBP');
-console.log('PASS: second Field Notes article, exact title and opening paragraph, five hyperlinks and sections, no invented date');
+console.log('PASS: second Field Notes article, exact title and opening paragraph, five hyperlinks and sections, month-only date without invented day');

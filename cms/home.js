@@ -101,7 +101,7 @@
  }
  function renderCard(p,base,card){
   if(!card){const gb=p.id===PortfolioGBGate.id;card=C.node(gb?'article':'a','project work-card cms-new-card visible in-view');if(!gb)card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(gb?'a':'div','project-cta','Read More ↗');if(gb)cta.href=C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
-  card.classList.toggle('wide',p.layout==='wide');card.dataset.category=p.categories.join(' ');
+  card.classList.toggle('wide',p.layout==='wide');card.dataset.category=PortfolioWorkFilter.categories(p).join(' ');
   const visual=card.querySelector('.project-visual');
   if(base){if(!Array.isArray(p.coverItems)){C.applyFields(visual,base.cardFields,p.cardFields,media,removeCoverMedia);
    if(p.id==='parlor-case-study'){const panels=[visual.children[0],visual.children[2]];for(const panel of panels)if(panel.querySelector('img')?.hidden)panel.hidden=true;if(panels.some(panel=>panel.hidden)){visual.children[1].hidden=true;visual.style.gridTemplateColumns='1fr';}}}
@@ -128,6 +128,6 @@
  for(const el of fragments){marker.parentNode.insertBefore(el,marker);el.hidden=false}
  const filter=document.getElementById('workFilter');
  const renumber=()=>{let n=0;for(const {card,sep} of live.values()){const match=filter.value==='all'||card.dataset.category.split(' ').includes(filter.value);card.hidden=!match;sep.hidden=!match;if(match){sep.querySelector('span').textContent=String(++n).padStart(2,'0');card.classList.add('visible')}}};
- filter.addEventListener('change',renumber);renumber();
+ document.documentElement.dataset.cmsWorkReady='true';filter.addEventListener('change',renumber);renumber();
 })().catch(console.error);
 

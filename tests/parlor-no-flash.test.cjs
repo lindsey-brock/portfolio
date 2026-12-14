@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const products=fs.readFileSync('digital-products/index.html','utf8');
+const study=fs.readFileSync('parlor-case-study/index.html','utf8');
+const home=fs.readFileSync('cms/home.js','utf8');
+const caseRenderer=fs.readFileSync('cms/case.js','utf8');
+// Even with JavaScript disabled or a slow API, no outdated Parlor content is in the initial markup.
+assert.match(products,/data-cms-slot="parlor-case-study" hidden><\/div>/);
+assert.match(products,/html:not\(\[data-cms-work-ready="true"\]\) .work-card/);
+assert.match(products,/Loading digital products…/);
+assert.doesNotMatch(products,/An independent intersectional print and digital magazine|parlorOverlay|parlorClose|id="flipbookModal"/);
+assert.match(study,/class="cms-case-pending"/);
+assert.match(study,/Loading case study…/);
+assert.equal((study.match(/class="slide(?: |")/g)||[]).length,1);
+assert.doesNotMatch(study,/Wix Velo|The Parlor needed to exist|SLIDE 01 — HERO/);
+assert.match(study,/document.body.classList.remove\('cms-case-pending'\)/);
+assert.match(home,/cmsOnly\?null:base,cmsOnly\?null:idx/);
+assert.match(home,/cmsOnly&&idx>=0\)cards\[idx\].remove\(\)/);
+assert.match(home,/if\(status\)status.hidden=true/);
+assert.match(caseRenderer,/id==='parlor-case-study'\?null:/);
+assert.match(caseRenderer,/p.id!=='parlor-case-study'&&b&&original/);
+console.log('PASS: CMS-only Parlor card and deck, loading state and no obsolete initial-content flash');

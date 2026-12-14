@@ -2,8 +2,10 @@
  const C=PortfolioCMS;
  const cards=[...document.querySelectorAll('.work-card')],separators=cards.map(c=>c.previousElementSibling),directions=cards.map(c=>getComputedStyle(c).direction);
  const separatorTemplate=separators[0]?.cloneNode(true);
- const baseline=await C.seed().catch(()=>null);if(!baseline)return;
- let data;try{data=await C.get()}catch{for(let i=0;i<cards.length;i++){cards[i].hidden=true;if(separators[i])separators[i].hidden=true}document.getElementById('work').insertAdjacentHTML('afterend','<p style="padding:24px">Projects temporarily unavailable. Please refresh.</p>');return}
+ const status=document.getElementById('cms-work-status');
+ const unavailable=()=>{if(status)status.textContent='Projects temporarily unavailable. Please refresh.';for(let i=0;i<cards.length;i++){cards[i].hidden=true;if(separators[i])separators[i].hidden=true}};
+ const baseline=await C.seed().catch(()=>null);if(!baseline){unavailable();return;}
+ let data;try{data=await C.get()}catch{unavailable();return}
  const {media}=data;const projects=[...data.projects.filter(p=>p.id!==PortfolioGBGate.id),PortfolioGBGate.card];
  const styles=document.createElement('style');styles.textContent='[hidden]{display:none!important}.cms-cover{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#0c0c0c}.cms-cover video,.cms-cover iframe,.cms-cover img{width:100%;height:100%;object-fit:contain;border:0;position:static}.cms-cover video{object-fit:cover}.cms-new-card{min-height:420px}.project.cms-text-only{grid-template-columns:1fr;min-height:0}';styles.textContent+=`
 .project .project-visual.cms-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;align-items:start;gap:16px;padding:24px;min-width:0;min-height:0;height:auto;background:#0c0c0c}
@@ -104,7 +106,7 @@
   card.classList.toggle('wide',p.layout==='wide');card.dataset.category=PortfolioWorkFilter.categories(p).join(' ');
   const visual=card.querySelector('.project-visual');
   if(base){if(!Array.isArray(p.coverItems)){C.applyFields(visual,base.cardFields,p.cardFields,media,removeCoverMedia);
-   if(p.id==='parlor-case-study'){const panels=[visual.children[0],visual.children[2]];for(const panel of panels)if(panel.querySelector('img')?.hidden)panel.hidden=true;if(panels.some(panel=>panel.hidden)){visual.children[1].hidden=true;visual.style.gridTemplateColumns='1fr';}}}
+   }
    if(p.slides.length&&!base.slides.length){card.tabIndex=0;card.setAttribute('role','link');card.onclick=()=>location.href=C.projectLink(p);card.onkeydown=e=>{if(e.key==='Enter'&&e.target===card)location.href=C.projectLink(p)};replaceText(card.querySelector('.project-cta'),'Read More ↗')}}
   if(p.id===PortfolioGBGate.id&&Array.isArray(p.gbPreviews))renderGBPreviews(p,visual);
   else if(Array.isArray(p.coverItems))renderCoverItems(p,visual);
@@ -119,8 +121,11 @@
  const fragments=[];
  for(const p of projects){
   const idx=baseline.findIndex(b=>b.id===p.id);const base=baseline[idx];const sep=idx>=0?separators[idx]:separatorTemplate.cloneNode(true);
-  const card=renderCard(p,base,idx>=0?cards[idx]:null);if(idx>=0)card.style.direction=directions[idx];if(p.layout==='wide')layoutWideCard(card,sep,p);
-  if(Array.isArray(p.coverItems)){for(const b of base?.modalFields||[]){const modal=document.getElementById(b.modalId);if(modal){modal.hidden=true;const frame=modal.querySelector('iframe');if(frame)frame.src='about:blank';}}}
+  const cmsOnly=p.id==='parlor-case-study';
+  const model=cmsOnly&&!Array.isArray(p.coverItems)?{...p,coverItems:C.coverItems(p)}:p;
+  const card=renderCard(model,cmsOnly?null:base,cmsOnly?null:idx>=0?cards[idx]:null);if(idx>=0)card.style.direction=directions[idx];if(p.layout==='wide')layoutWideCard(card,sep,p);
+  if(cmsOnly&&idx>=0)cards[idx].remove();
+  if(cmsOnly||Array.isArray(p.coverItems)){for(const b of base?.modalFields||[]){const modal=document.getElementById(b.modalId);if(modal){modal.hidden=true;const frame=modal.querySelector('iframe');if(frame)frame.src='about:blank';}}}
   else for(const f of p.modalFields||[]){const b=base?.modalFields?.find(x=>x.id===f.id);if(!b||b.value===f.value)continue;const frame=document.getElementById(b.modalId)?.querySelector('iframe');const src=C.url(f.value,media);if(f.value===''){disablePreview(document.getElementById(previewOverlays[b.modalId]));if(frame){frame.removeAttribute('src');frame.closest('[id$="Modal"]')?.setAttribute('hidden','');}continue;}if(!frame||!src)continue;if(frame.getAttribute('src'))frame.src=src;new MutationObserver(()=>{if(frame.getAttribute('src')&&frame.getAttribute('src')!==src)frame.src=src}).observe(frame,{attributes:true,attributeFilter:['src']});}
   live.set(p.id,{card,sep});fragments.push(sep,card);
  }
@@ -128,6 +133,6 @@
  for(const el of fragments){marker.parentNode.insertBefore(el,marker);el.hidden=false}
  const filter=document.getElementById('workFilter');
  const renumber=()=>{let n=0;for(const {card,sep} of live.values()){const match=filter.value==='all'||card.dataset.category.split(' ').includes(filter.value);card.hidden=!match;sep.hidden=!match;if(match){sep.querySelector('span').textContent=String(++n).padStart(2,'0');card.classList.add('visible')}}};
- document.documentElement.dataset.cmsWorkReady='true';filter.addEventListener('change',renumber);renumber();
-})().catch(console.error);
+ document.documentElement.dataset.cmsWorkReady='true';filter.addEventListener('change',renumber);renumber();if(status)status.hidden=true;
+})().catch(error=>{console.error(error);const status=document.getElementById('cms-work-status');if(status){status.hidden=false;status.textContent='Projects temporarily unavailable. Please refresh.'}});
 

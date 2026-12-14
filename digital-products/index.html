@@ -25,6 +25,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/cms/portfolio.css?v=1"/>
+<style>html:not([data-cms-work-ready="true"]) .work-card,html:not([data-cms-work-ready="true"]) [data-separator]{display:none!important}#cms-work-status{padding:36px 48px;color:var(--muted);font-size:14px;min-height:100px}#cms-work-status[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="/cms/portfolio-overview.css?v=2"/>
 <link rel="stylesheet" href="/cms/cursor.css">
 <script defer src="/cms/cursor.js"></script>
@@ -57,122 +58,13 @@
     </select>
   </div>
 </div>
+ <p id="cms-work-status" role="status" aria-live="polite">Loading digital products…</p>
  <div data-separator="true" style="padding:24px 48px;display:flex;align-items:center;gap:16px;border-top:2px solid transparent;border-image:linear-gradient(90deg,#c94040,#e8c547,transparent) 1;">
   <span style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:0.15em;line-height:1;background:linear-gradient(90deg,#c94040,#e8c547);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">01</span>
   <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(201,64,64,0.4),rgba(232,197,71,0.4),transparent);"></div>
  </div>
-<a class="project work-card wide" href="/parlor-case-study/" data-category="platform-architecture web-design brand-design-system">
-<div class="project-visual" style="overflow:hidden;z-index:1;background:#0c0c0c;height:560px;position:relative;display:grid;grid-template-columns:1fr 1px 1fr;">
-
-  <!-- LEFT: WEBSITE -->
-  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px 32px;"
-    onmouseenter="document.getElementById('parlorOverlay').style.opacity='1';"
-    onmouseleave="document.getElementById('parlorOverlay').style.opacity='0';"
-    ontouchstart="this._tx=event.touches[0].clientX;this._ty=event.touches[0].clientY;"
-    ontouchend="if(Math.abs(event.changedTouches[0].clientX-this._tx)<10&&Math.abs(event.changedTouches[0].clientY-this._ty)<10){event.preventDefault();event.stopPropagation();document.getElementById('parlorModal').style.display='block';document.body.style.overflow='hidden';}">
-    <div style="position:relative;width:100%;">
-      <img src="https://res.cloudinary.com/dmegrbq5k/image/upload/v1778518454/Untitled_design_-_2026-05-11T185358.044_h6sjjw.png"
-        style="width:100%;height:auto;display:block;box-shadow:-4px 8px 32px rgba(0,0,0,0.7);"
-      />
-      <div id="parlorOverlay" style="position:absolute;inset:0;background:rgba(12,12,12,0.6);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;">
-        <button style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--bg);background:var(--accent);border:none;padding:12px 24px;cursor:pointer;"
-          onclick="event.preventDefault();event.stopPropagation();document.getElementById('parlorModal').style.display='block';document.body.style.overflow='hidden';">
-          ▶ Preview Site
-        </button>
-      </div>
-    </div>
-    <div style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,240,232,0.5);">Website</div>
-  </div>
-<div style="width:1px;background:rgba(245,240,232,0.25);align-self:stretch;margin:40px 0;"></div>
-  <!-- RIGHT: PRINT MAGAZINE -->
-  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:24px 48px 32px;"
-    onmouseenter="document.getElementById('parlorMagOverlay').style.opacity='1';"
-    onmouseleave="document.getElementById('parlorMagOverlay').style.opacity='0';"
-    ontouchstart="this._tx=event.touches[0].clientX;this._ty=event.touches[0].clientY;"
-    ontouchend="if(Math.abs(event.changedTouches[0].clientX-this._tx)<10&&Math.abs(event.changedTouches[0].clientY-this._ty)<10){event.preventDefault();event.stopPropagation();openFlipbookModal();}">
-    <div style="position:relative;width:60%;">
-      <img src="https://res.cloudinary.com/dmegrbq5k/image/upload/c_crop,g_north_west,h_1003,w_703,x_607,y_19/Untitled_design_-_2026-05-11T185311.878_jjnyet.png"
-        style="width:100%;height:auto;display:block;box-shadow:4px 8px 32px rgba(0,0,0,0.7);"
-      />
-      <div id="parlorMagOverlay" style="position:absolute;inset:0;background:rgba(12,12,12,0.6);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;">
-        <button style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:#0c0c0c;background:#e8c547;border:none;padding:12px 24px;cursor:pointer;"
-          onclick="event.preventDefault();event.stopPropagation();openFlipbookModal();">
-          Look Inside <svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-    </div>
-    <div style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,240,232,0.5);">Print Magazine</div>
-  </div>
-
-  <div class="project-visual-overlay" style="pointer-events:none;"></div>
-</div>
-    <div class="project-info">
-    <div>
-      <div class="project-tags">
-        <span class="project-tag active">Editorial Design</span>
-        <span class="project-tag active">Publishing</span>
-        <span class="project-tag">Platform Architecture</span>
-        <span class="project-tag">Journalism</span>
-      </div>
-      <h3 class="project-title">THE PARLOR MAGAZINE</h3>
-    </div>
-    <div class="project-desc-col">
-      <p class="project-desc">An independent intersectional print and digital magazine covering labor, politics, culture, and community. Built the full editorial identity, member portal with custom authentication, threaded community platform, and complete submission infrastructure from scratch — alone.</p>
-      <div class="project-footer">
-        <div class="project-tech">Wix Velo · Serverless APIs · Custom Auth<br>Airtable · Editorial Design · Print Production</div>
-        <div class="project-cta"><span>Read More</span><span class="project-cta-arrow" style="display:flex;align-items:center"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="vertical-align:middle;flex-shrink:0"><path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      </div>
-    </div>
-  </div>
-</a>
-
-<!-- FLIPBOOK MODAL -->
-<div id="flipbookModal" style="
-  display:none;position:fixed;inset:0;
-  z-index:9999;background:#0a0a0a;
-  flex-direction:column;
-">
-  <button onclick="closeFlipbookModal()" style="
-    position:fixed;top:16px;right:24px;z-index:10000;
-    font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;
-    letter-spacing:0.15em;text-transform:uppercase;
-    color:rgba(255,255,255,0.6);background:rgba(12,12,12,0.9);
-    border:1px solid rgba(255,255,255,0.2);padding:8px 14px;cursor:pointer;
-  "><span class="close-x">✕</span><span class="close-label"> Close</span></button>
-  <iframe
-    src="https://lindsey-brock.github.io/flipbook/"
-    style="width:100%;height:100%;border:none;display:block;"
-    allowfullscreen>
-  </iframe>
-</div>
-  <!-- PARLOR MODAL -->
-<div id="parlorModal" style="
-  display:none;
-  position:fixed;inset:0;
-  z-index:500;
-  background:var(--bg);
-">
-  <button id="parlorClose" style="
-    position:fixed;top:16px;right:24px;
-    z-index:600;
-    font-family:var(--sans);font-size:10px;font-weight:500;
-    letter-spacing:0.15em;text-transform:uppercase;
-    color:var(--muted);
-    border:1px solid var(--border);
-    background:rgba(12,12,12,0.92);
-    backdrop-filter:blur(12px);
-    padding:8px 14px;
-    cursor:pointer;
-    transition:color 0.2s,border-color 0.2s;
-    display:flex;align-items:center;gap:8px;
-  "><span class="close-x">✕</span><span class="close-label"> Close</span></button>
-  <div style="position:relative;padding-bottom:62.5%;height:0;margin-top:60px;">
-    <iframe src="https://www.loom.com/embed/a5a647c2d2cd43dd8ed4bb38450af5d3"
-      frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen
-      style="position:absolute;top:0;left:0;width:100%;height:100%;">
-    </iframe>
-  </div>
-</div>
+<!-- Slot preserves the legacy project ordering; Parlor content is rendered entirely by CMS. -->
+<div class="project work-card" data-cms-slot="parlor-case-study" hidden></div>
 
 <!-- 02 REGIME CHANGES -->
 <div data-separator="true" style="padding:24px 48px;display:flex;align-items:center;gap:16px;border-top:2px solid transparent;border-image:linear-gradient(90deg,#c94040,#e8c547,transparent) 1;">
@@ -699,10 +591,6 @@ document.getElementById('immigClose').addEventListener('click', () => {
   document.getElementById('immigFrame').src = '';
   document.body.style.overflow = '';
 });
-document.getElementById('parlorClose').addEventListener('click', () => {
-  document.getElementById('parlorModal').style.display = 'none';
-  document.body.style.overflow = '';
-});
 document.getElementById('twitchClose').addEventListener('click', () => {
   document.getElementById('twitchModal').style.display = 'none';
   document.getElementById('twitchFrame').src = '';
@@ -748,37 +636,9 @@ document.getElementById('twitchClose').addEventListener('click', () => {
 
   projects.forEach(p => focusObserver.observe(p));
 })();
-function injectFlipbookMobileStyles() {
-  if (window.innerWidth > 768) return;
-  try {
-    const doc = document.querySelector('#flipbookModal iframe').contentDocument;
-    if (doc && !doc.getElementById('fb-mobile-overrides')) {
-      const s = doc.createElement('style');
-      s.id = 'fb-mobile-overrides';
-      s.textContent = '.fb-close{display:none!important;}#fbPrevBtn,#fbNextBtn{display:none!important;}';
-      doc.head.appendChild(s);
-    }
-  } catch(e) {}
-}
-document.querySelector('#flipbookModal iframe').addEventListener('load', injectFlipbookMobileStyles);
-function openFlipbookModal() {
-  const m = document.getElementById('flipbookModal');
-  m.style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-  injectFlipbookMobileStyles();
-}
-function closeFlipbookModal() {
-  const m = document.getElementById('flipbookModal');
-  m.style.display = 'none';
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeFlipbookModal();
-});
-
 </script>
 <script src="/cms/shared.js"></script><script src="/cms/gb-gate.js?v=2"></script>
 <script src="/cms/work-filter.js?v=1"></script>
-<script src="/cms/home.js?v=2"></script>
+<script src="/cms/home.js?v=3"></script>
 </body>
 </html>

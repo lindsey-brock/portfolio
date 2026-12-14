@@ -12,6 +12,6 @@ assert.equal(website.children[2].tagName,'button');assert.equal(app.children[2].
 const imgs=[website.children[0].children[0].children[0],website.children[0].children[1].children[0],app.children[0].children[0].children[0]];
 for(const img of imgs){assert.equal(img.tagName,'img');assert.ok(img.src.startsWith('/cms/assets/gb/'));assert.ok(fs.existsSync('.'+img.src));}
 for(const f of ['favicon.svg','favicon.ico'])assert.ok(fs.existsSync(f));
-assert.match(fs.readFileSync('index.html','utf8'),/href="\/favicon.svg"/);
+assert.match(fs.readFileSync('index.html','utf8'),/href="\/favicon.svg\?v=2"/);
 assert.equal(p.slides.length,0);
 console.log('PASS: desktop/mobile and app preview frames use existing static assets, favicon exists, and case-study data remains gated');

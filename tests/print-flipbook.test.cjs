@@ -27,12 +27,8 @@ mobile.matches=true;launch.fire('click');assert.equal(spread.children.length,1);
 mobile.matches=false;mobile.fire('change');assert.deepEqual(spread.children.map(x=>x.src.split('/').pop()),['44.webp','45.webp']);
 console.log('PASS: print assets, spread and mobile page navigation, zoom, keyboard ends, and close');
 
-const css=fs.readFileSync('cms/print-flipbook.css','utf8');
-assert.match(css,/\.report-card\.print-report\{display:grid;grid-template-columns:clamp\(128px,14vw,200px\) minmax\(0,1fr\)/);
-assert.match(css,/\.print-report \.print-report-cover\{width:100%;max-width:200px;max-height:204px/);
-assert.match(css,/max-width:640px[^\n]*width:120px/);
-console.log('PASS: cover thumbnail is constrained and the grid overrides the generic card display');
-
-assert.match(html,/<div class="print-report-copy">[\s\S]*?<p class="report-desc">[^<]+<\/p>\s*<\/div>\s*<div class="report-footer">/);
-assert.match(css,/\.print-report > \.report-footer\{grid-column:1 \/ -1;width:100%/);
-console.log('PASS: print card footer spans both columns and is independent of the text');
+const card=html.match(/<article class="report-card print-report fade-up">[\s\S]*?<\/article>/)[0];
+assert.doesNotMatch(card,/<img|print-report-cover|print-report-copy/);
+assert.match(card,/<h3 class="report-title">Against the Cloud<\/h3>[\s\S]*?<div class="report-footer">/);
+assert.match(fs.readFileSync('cms/print-flipbook.css','utf8'),/\.print-book-launch\{[^}]*width:100%/);
+console.log('PASS: text-only print card matches other articles with full-width flipbook button');

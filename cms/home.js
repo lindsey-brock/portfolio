@@ -27,7 +27,7 @@
 .cms-media-frame{position:relative;width:100%;min-width:0;background:#101010;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .cms-media-frame>.cms-media{display:block;position:static;width:100%;height:100%;max-height:560px;border:0}
 .cms-media-frame.cms-natural>img{height:auto;max-height:560px;object-fit:contain}
-.cms-media-item figcaption{font:500 10px/1.5 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,232,.65);text-align:center;overflow-wrap:anywhere}
+.project.wide .cms-gb-previews{min-height:0;padding:clamp(22px,4vw,56px);gap:28px;background:#0c0c0c}.cms-gb-preview{display:grid!important;gap:12px!important}.cms-gb-screen{aspect-ratio:16/10;border:1px solid #48443c;border-radius:7px;overflow:hidden;background:#151515;display:grid;place-items:center;min-width:0}.cms-gb-screen img{width:100%;height:100%;object-fit:contain;display:block}.cms-gb-preview-pending{font:500 12px/1.5 'DM Sans',sans-serif;color:#9d9182;letter-spacing:.1em;text-transform:uppercase}.cms-media-item figcaption{font:500 10px/1.5 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,232,.65);text-align:center;overflow-wrap:anywhere}
 .cms-expand-media{font:500 11px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid #e8c547;color:#e8c547;background:transparent;padding:10px;cursor:pointer;align-self:center}
 .cms-preview-dialog{position:fixed;inset:0;width:min(95vw,1400px);height:90vh;max-width:none;max-height:none;padding:12px;background:#101010;color:#f5f0e8;border:1px solid #e8c547}
 .cms-preview-dialog[open]{display:grid;grid-template-rows:auto 1fr;gap:10px}.cms-preview-dialog::backdrop{background:#000c}.cms-preview-dialog iframe{width:100%;height:100%;border:0;background:#fff}.cms-preview-dialog button{justify-self:end;cursor:pointer;padding:8px 16px;color:#e8c547;background:#101010;border:1px solid #e8c547}
@@ -70,6 +70,16 @@
   heading.append(title,tags);sep.insertBefore(heading,rule);sep.classList.add('cms-wide-heading');
   const details=C.node('div','cms-wide-details'),action=C.node('div','cms-wide-action');details.append(desc,tech);action.append(cta);info.replaceChildren(details,action);card.classList.add('cms-wide-layout');
  }
+ function renderGBPreviews(p,visual){
+  visual.replaceChildren();visual.classList.add('cms-gb-previews','cms-media-grid');
+  for(const item of p.gbPreviews){
+   const figure=C.node('figure','cms-media-item cms-gb-preview');
+   const frame=C.node('div','cms-gb-screen');
+   const image=item.value?C.mediaElement('image',item.value,media,item.label):null;
+   if(image)frame.append(image);else frame.append(C.node('span','cms-gb-preview-pending','Preview pending'));
+   figure.append(frame,C.node('figcaption','',item.label));visual.append(figure);
+  }
+ }
  function renderCard(p,base,card){
   if(!card){card=C.node('a','project work-card cms-new-card visible in-view');card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');ft.append(C.node('div','project-tech'),C.node('div','project-cta','Read More ↗'));inf.append(ft);card.append(v,inf)}
   card.classList.toggle('wide',p.layout==='wide');card.dataset.category=p.categories.join(' ');
@@ -77,10 +87,11 @@
   if(base){if(!Array.isArray(p.coverItems)){C.applyFields(visual,base.cardFields,p.cardFields,media,removeCoverMedia);
    if(p.id==='parlor-case-study'){const panels=[visual.children[0],visual.children[2]];for(const panel of panels)if(panel.querySelector('img')?.hidden)panel.hidden=true;if(panels.some(panel=>panel.hidden)){visual.children[1].hidden=true;visual.style.gridTemplateColumns='1fr';}}}
    if(p.slides.length&&!base.slides.length){card.tabIndex=0;card.setAttribute('role','link');card.onclick=()=>location.href=C.projectLink(p);card.onkeydown=e=>{if(e.key==='Enter'&&e.target===card)location.href=C.projectLink(p)};replaceText(card.querySelector('.project-cta'),'Read More ↗')}}
-  if(Array.isArray(p.coverItems))renderCoverItems(p,visual);
+  if(p.id===PortfolioGBGate.id&&Array.isArray(p.gbPreviews))renderGBPreviews(p,visual);
+  else if(Array.isArray(p.coverItems))renderCoverItems(p,visual);
   else if(p.cover.type!=='none'){const v=card.querySelector('.project-visual');const cover=C.mediaElement(p.cover.type,p.cover.url,media);if(cover){for(const attr of ['onmouseenter','onmouseleave','ontouchstart','ontouchend'])v.removeAttribute(attr);const wrapper=C.node('div','cms-cover');wrapper.append(cover);v.replaceChildren(wrapper)}}
-  if(![...visual.querySelectorAll('img, iframe, video')].some(el=>!el.hidden)){visual.hidden=true;card.classList.add('cms-text-only');}
-  if(p.id===PortfolioGBGate.id)replaceText(card.querySelector('.project-cta'),'Unlock case study ↗');
+  if(p.id!==PortfolioGBGate.id&&![...visual.querySelectorAll('img, iframe, video')].some(el=>!el.hidden)){visual.hidden=true;card.classList.add('cms-text-only');}
+  if(p.id===PortfolioGBGate.id)replaceText(card.querySelector('.project-cta'),'Read More ↗');
   replaceText(card.querySelector('.project-title'),p.title);replaceText(card.querySelector('.project-desc'),p.description);
   const tech=card.querySelector('.project-tech');if(!base||p.tech!==base.tech){tech.textContent=p.tech;tech.style.whiteSpace='pre-line'}
   const tags=card.querySelector('.project-tags');if(!base||JSON.stringify(p.tags)!==JSON.stringify(base.tags)){tags.replaceChildren(...p.tags.map((x,i)=>C.node('span','project-tag'+(i<2?' active':''),x)))}

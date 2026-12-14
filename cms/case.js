@@ -3,7 +3,7 @@
  const track=document.getElementById('track');const original=[...track.querySelectorAll('.slide')];
  let data;try{
   if(id===window.PortfolioGBGate?.id){
-   document.title='GB System — Private case study';
+   document.title='GB System — Case study';
    try{data=await PortfolioGBGate.load()}catch(error){if(error.status!==401)throw error;if(!await PortfolioGBGate.prompt()){location.assign('/#work');return;}data=await PortfolioGBGate.load()}
   }else data=await C.get()
  }catch(error){track.replaceChildren(C.node('div','slide',id===window.PortfolioGBGate?.id?error.message:'Project temporarily unavailable.'));window.cmsRefreshSlides();document.querySelector('.next-project-footer').href='/#work';return}

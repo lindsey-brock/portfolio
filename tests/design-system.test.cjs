@@ -1,7 +1,7 @@
 // DOM contract test for the static design-system explorer. No production requests.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 function el(tag='div'){return{tagName:tag.toUpperCase(),children:[],dataset:{},attributes:{},innerHTML:'',textContent:'',value:'',className:'',classList:{toggle(){},add(){},remove(){}},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,v){this[k]=v},focus(){this.focused=true},querySelector(){return null},closest(){return this}}}
-const ids=['search','nav','content','crumb','eyebrow','title','intro','evidence-label','intent-title','intent','notes','source-title','source','source-meta','preview','states','state-help','reset','demo-layer','component-explorer','component-guidance','component-source','component-maturity','ownership-page','overview-page'];const map=Object.fromEntries(ids.map(id=>[id,el()]));const listeners={};
+const ids=['search','nav','content','crumb','eyebrow','title','intro','evidence-label','intent-title','intent','notes','source-title','source','source-meta','preview','states','state-help','reset','demo-layer','component-explorer','component-guidance','component-source','ownership-page','overview-page'];const map=Object.fromEntries(ids.map(id=>[id,el()]));const listeners={};
 const themes=['reader','admin'].map(t=>Object.assign(el('button'),{dataset:{theme:t}})),widths=['desktop','mobile'].map(t=>Object.assign(el('button'),{dataset:{width:t}}));
 const doc={getElementById:id=>map[id]||null,createElement:el,querySelectorAll:s=>s==='[data-theme]'?themes:widths,querySelector:()=>null,addEventListener:(k,v)=>listeners[k]=v,body:el()};const context={document:doc,window:{parent:null},location:{search:'',origin:'http://test'},URLSearchParams,clearTimeout(){},setTimeout:fn=>{fn();return 1},console};context.window.parent=context.window;
 vm.runInNewContext(fs.readFileSync('parlor-design-system/explorer.js','utf8'),context);
@@ -16,3 +16,4 @@ click({jump:'inputs'});assert.equal(map['ownership-page'].hidden,true);assert.eq
 map.search.value='authentication';map.search.input();assert.ok(map.nav.children.length);assert.ok(map.nav.children.flatMap(x=>x.children).some(x=>x.dataset.id==='auth'));
 const shared=fs.readFileSync('cms/shared.js','utf8');assert.match(shared,/if\(resource\)btn.href='\/parlor-design-system\/'/);assert.doesNotMatch(shared,/openDesignSystem|parlor-design-system\/\?embed=1/);assert.match(fs.readFileSync('cms/admin.js','utf8'),/Design system explorer \(standalone page\)/);
 console.log('PASS: 16 design-system sections, state previews, simulated action transitions, media selection, context and width switching, search, and standalone navigation');
+

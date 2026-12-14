@@ -30,7 +30,7 @@ function show(id,{focus=false}={}){const next=sections.find(x=>x.id===id);if(!ne
 function nav(){const q=$('search').value.trim().toLowerCase();const groups=[...new Set(sections.map(x=>x.group))];$('nav').replaceChildren();for(const group of groups){const found=sections.filter(x=>x.group===group&&(x.title+' '+x.group+' '+x.intro).toLowerCase().includes(q));if(!found.length)continue;const div=document.createElement('div');const lab=document.createElement('p');lab.className='nav-group';lab.textContent=group;div.append(lab);found.forEach(x=>{const b=document.createElement('button');b.className='nav-button';b.type='button';b.dataset.id=x.id;b.textContent=x.title;if(x.id===section.id)b.setAttribute('aria-current','page');div.append(b)});$('nav').append(div)}if(!$('nav').children.length){const p=document.createElement('p');p.className='no-result';p.textContent='No matching patterns.';$('nav').append(p)}}
 function render(){nav();
  const ownership=!!section.ownership,overview=!!section.overview,documentPage=ownership||overview;
- for(const id of ['component-explorer','component-guidance','component-source','component-maturity'])$(id).hidden=documentPage;
+ for(const id of ['component-explorer','component-guidance','component-source'])$(id).hidden=documentPage;
  $('ownership-page').hidden=!ownership;
  $('overview-page').hidden=!overview;
  $('crumb').textContent='DESIGN SYSTEM / '+section.group.toUpperCase();
@@ -61,4 +61,5 @@ document.addEventListener('submit',e=>{if(e.target.id==='demo-form'){e.preventDe
 if(new URLSearchParams(location.search).get('embed')==='1'&&window.parent!==window){document.body.classList.add('embedded');const brand=document.querySelector('.identity');if(brand)brand.tabIndex=-1;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('.demo-modal[open]'))window.parent.postMessage({type:'parlor-design-system-close'},location.origin)})}
 $('search').addEventListener('input',nav);const id=new URLSearchParams(location.search).get('section');show(sections.some(s=>s.id===id)?id:'overview');
 })();
+
 

@@ -6,6 +6,8 @@ ctx.PortfolioGBGate=ctx.window.PortfolioGBGate;ctx.C=ctx.window.PortfolioCMS;ctx
 const home=fs.readFileSync('cms/home.js','utf8');vm.runInContext(home.slice(home.indexOf(' function renderGBPreviews'),home.indexOf(' function renderCard')),ctx);
 const p=ctx.window.PortfolioGBGate.card,visual=new El('div');
 ctx.renderGBPreviews(p,visual);
+assert.match(p.description,/smart building management platform/);
+assert.match(p.gbPreviews[1].label,/smart building management app/);
 assert.equal(visual.children.length,2);
 const [website,app]=visual.children;assert.equal(website.children[0].children.length,2);
 assert.equal(website.children[2].tagName,'button');assert.equal(app.children[2].tagName,'button');assert.ok(website.children[2].events.click);assert.ok(app.children[0].events.click);

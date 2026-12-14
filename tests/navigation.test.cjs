@@ -10,4 +10,8 @@ for(const path of ['index.html','project/index.html','parlor-case-study/index.ht
  assert.match(nav,/>Let's talk<\/a>/);
 }
 assert.match(fs.readFileSync('index.html','utf8'),/id="art-direction" hidden>/);
+const homepage=fs.readFileSync('index.html','utf8');
+assert.match(homepage,/<h1 class="work-heading">DIGITAL<br>PRODUCTS<\/h1>/);
+assert.match(homepage,/<h1 class="work-heading">WRITTEN WORKS<\/h1>/);
+assert.ok(homepage.includes('Writes across human rights, Community organizing, emerging tech ethics, and power.'));
 console.log('PASS: renamed navigation preserves destinations and hidden art direction section');

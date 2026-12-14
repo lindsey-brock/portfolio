@@ -113,3 +113,6 @@ a.blog-category-chip:hover{background:var(--accent);color:var(--bg)}
 @media(min-width:901px){.overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.overview-card-body h3{font-size:clamp(29px,3vw,50px)}}
 
 .blog-list .blog-post-card + .blog-post-card{margin-top:20px}
+
+/* Mask only the screenshot's captured white frame; keep original artwork intact. */
+img[src$="/creative-direction/digital-cover.webp"]{clip-path:inset(1.2% .8% 0 .8% round 2px)}

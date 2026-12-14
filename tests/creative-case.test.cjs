@@ -23,3 +23,6 @@ assert.equal(count.textContent,'01 / 07');assert.equal(prev.disabled,true);next.
 dots.children[6].events.click();assert.equal(next.disabled,true);assert.equal(count.textContent,'07 / 07');
 listeners.keydown({key:'ArrowLeft',preventDefault(){}});assert.equal(count.textContent,'06 / 07');zoom.events.click();assert.equal(dialog.open,true);assert.equal(img.alt,'Cover');close.events.click();assert.equal(dialog.open,false);
 console.log('PASS: Creative Direction route, seven slides, artwork credits, supplied assets, live issue, slide navigation and zoom');
+
+assert.match(fs.readFileSync('cms/portfolio-overview.css','utf8'),/img\[src\$="\/creative-direction\/digital-cover\.webp"\]\{clip-path:inset\(1\.2% \.8% 0 \.8%/);
+console.log('PASS: digital cover screenshot edges are masked in all contexts');

@@ -731,6 +731,7 @@ footer{
   /* Reporting: more breathing room above title, tighter gap below it */
   .reporting-header{padding:80px 24px 8px;}
 }
+.nav-link[hidden],#art-direction[hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="/cms/cursor.css">
 <script defer src="/cms/cursor.js"></script>
@@ -740,8 +741,9 @@ footer{
 <nav>
   <a class="nav-logo" href="#">LBM<span>.</span></a>
   <div class="nav-links">
-    <a class="nav-link" href="#work">Work</a>
-    <a class="nav-link" href="#reporting">Reporting</a>
+    <a class="nav-link" href="#work">Digital Products</a>
+    <a class="nav-link" href="#reporting">Written Works</a>
+    <a class="nav-link" href="#art-direction" hidden>Art Direction</a>
     <a class="nav-link" href="#about">About</a>
     <a class="nav-link nav-cta" href="#contact">Let's talk</a>
   </div>
@@ -1269,6 +1271,10 @@ tabindex="-1">
       <p class="report-desc">Covering labor, reproductive rights, immigration policy, civic technology, and independent media.</p>
     </div>
   </div>
+</section>
+<!-- Art Direction remains hidden until work is added. -->
+<section class="reporting-section" id="art-direction" hidden>
+  <div class="reporting-header"><h1 class="work-heading">ART DIRECTION</h1></div>
 </section>
 <div class="reporting-header fade-up" id="about">
   <h1 class="work-heading">ABOUT</h1>

@@ -17,9 +17,7 @@ window.PortfolioGBGate=(()=>{
  });}
  async function previewContent(kind){
   if(!['website','connect'].includes(kind))throw Error('Unknown preview.');
-  const fetchPreview=()=>fetch('/api/gb-study?preview='+kind,{cache:'no-store',credentials:'same-origin'});
-  let r=await fetchPreview();
-  if(r.status===401){if(!await prompt())return null;r=await fetchPreview();}
+  const r=await fetch('/api/gb-study?preview='+kind,{cache:'no-store',credentials:'omit'});
   const result=await r.json();
   if(!r.ok||typeof result.html!=='string')throw Error(result.error||'Interactive preview unavailable.');
   return result.html;
@@ -32,15 +30,15 @@ window.PortfolioGBGate=(()=>{
   const note=document.createElement('p');note.className='gb-preview-note';note.setAttribute('role','status');note.textContent='Loading interactive preview…';
   dialog.append(top,note);
   close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{dialog.remove();trigger.focus();});
+  document.body.append(dialog);dialog.showModal();close.focus();
   try{
-   const html=await previewContent(kind);if(html===null)return;
+   const html=await previewContent(kind);if(!dialog.open)return;
    const frame=document.createElement('iframe');frame.title=label;frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts allow-modals');
    // Sandbox has an opaque origin; the nested demo cannot access portfolio cookies or APIs.
    const policy='<meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; script-src &apos;unsafe-inline&apos; blob:; style-src &apos;unsafe-inline&apos;; img-src data: blob:; font-src data:; frame-src about: blob: data:; connect-src &apos;none&apos;; form-action &apos;none&apos;; object-src &apos;none&apos;; base-uri &apos;none&apos;">';
    frame.srcdoc=html.replace(/<!doctype html>/i,m=>m+policy);note.replaceWith(frame);
   }catch(err){note.textContent=err.message;}
   finally{trigger.disabled=false;}
-  document.body.append(dialog);dialog.showModal();close.focus();
  }
  document.addEventListener('click',async e=>{const anchor=e.target.closest?.('a');if(!anchor||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const u=new URL(anchor.href,location.href);if(u.origin!==location.origin||u.pathname!=='/project/'||u.searchParams.get('id')!==id||location.pathname==='/project/')return;e.preventDefault();try{await load();location.assign(link);}catch(err){if(err.status!==401&&err.status!==503&&err.status!==404)return; if(await prompt())location.assign(link);}});
  return {id,card,load,prompt,previewContent,openPreview};

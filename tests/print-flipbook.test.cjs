@@ -26,3 +26,9 @@ elements['[data-close]'].fire('click');assert.equal(dialog.open,false);
 mobile.matches=true;launch.fire('click');assert.equal(spread.children.length,1);next.fire('click');assert.match(caption.textContent,/Page 45/);
 mobile.matches=false;mobile.fire('change');assert.deepEqual(spread.children.map(x=>x.src.split('/').pop()),['44.webp','45.webp']);
 console.log('PASS: print assets, spread and mobile page navigation, zoom, keyboard ends, and close');
+
+const css=fs.readFileSync('cms/print-flipbook.css','utf8');
+assert.match(css,/\.report-card\.print-report\{display:grid;grid-template-columns:clamp\(128px,14vw,200px\) minmax\(0,1fr\)/);
+assert.match(css,/\.print-report \.print-report-cover\{width:100%;max-width:200px;max-height:204px/);
+assert.match(css,/max-width:640px[^\n]*width:120px/);
+console.log('PASS: cover thumbnail is constrained and the grid overrides the generic card display');

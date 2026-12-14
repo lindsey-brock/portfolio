@@ -38,7 +38,7 @@
 .cms-gb-dual .cms-gb-desktop{width:90%;flex:none}
 .cms-gb-screen .cms-gb-phone{width:23%;position:absolute;right:6%;bottom:8%;padding:1%;background:#171619;border:1px solid #64616b;border-radius:clamp(7px,1vw,15px);box-shadow:-5px 8px 20px #000c;overflow:hidden}
 .cms-gb-screen .cms-gb-phone img{aspect-ratio:390/844;border-radius:clamp(4px,.7vw,10px)}
-.cms-gb-preview-pending{font:500 12px/1.5 'DM Sans',sans-serif;color:#9d9182;letter-spacing:.1em;text-transform:uppercase}
+.cms-gb-launch{cursor:pointer;position:relative;border:1px solid #e8c547;background:transparent;color:#e8c547;padding:10px 16px;justify-self:center;font:500 11px/1.4 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.1em}.cms-gb-launch:hover{background:#e8c547;color:#111}.cms-gb-launch:focus-visible,.cms-gb-screen[role=button]:focus-visible{outline:2px solid #e8c547;outline-offset:4px}.cms-gb-screen[role=button]{cursor:pointer}.cms-gb-screen[role=button]:hover{border-color:#e8c547}.cms-gb-preview-pending{font:500 12px/1.5 'DM Sans',sans-serif;color:#9d9182;letter-spacing:.1em;text-transform:uppercase}
 .cms-media-item figcaption{font:500 10px/1.5 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,232,.65);text-align:center;overflow-wrap:anywhere}
 .cms-expand-media{font:500 11px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid #e8c547;color:#e8c547;background:transparent;padding:10px;cursor:pointer;align-self:center}
 .cms-preview-dialog{position:fixed;inset:0;width:min(95vw,1400px);height:90vh;max-width:none;max-height:none;padding:12px;background:#101010;color:#f5f0e8;border:1px solid #e8c547}
@@ -77,7 +77,7 @@
   const heading=C.node('div','cms-project-heading'),number=sep.firstElementChild,rule=sep.lastElementChild;
   if(number)number.classList.add('cms-project-number');if(rule)rule.classList.add('cms-heading-rule');
   // Keep the title navigable even though it is now outside the main card link.
-  const href=card.tagName==='A'?card.href:p.slides.length?C.projectLink(p):'';
+  const href=card.tagName==='A'?card.href:(p.slides.length||p.id==='gb-system-case-study')?C.projectLink(p):'';
   if(href){const link=C.node('a','',title.textContent);link.href=href;title.replaceChildren(link);card.setAttribute('aria-label',p.title);}
   heading.append(title,tags);sep.insertBefore(heading,rule);sep.classList.add('cms-wide-heading');
   const details=C.node('div','cms-wide-details'),action=C.node('div','cms-wide-action');details.append(desc,tech);action.append(cta);info.replaceChildren(details,action);card.classList.add('cms-wide-layout');
@@ -91,11 +91,16 @@
    if(image){const device=C.node('div','cms-gb-desktop');device.append(image,C.node('div','cms-gb-laptop-base'));frame.append(device);}
    else frame.append(C.node('span','cms-gb-preview-pending','Preview unavailable'));
    if(item.mobile){const phoneImage=C.mediaElement('image',item.mobile,media,'Corporate website — mobile');if(phoneImage){const phone=C.node('div','cms-gb-phone');phone.append(phoneImage);frame.append(phone);}}
-   figure.append(frame,C.node('figcaption','',item.label));visual.append(figure);
+   figure.append(frame,C.node('figcaption','',item.label));
+   const launch=C.node('button','cms-gb-launch','Open interactive preview ↗');launch.type='button';launch.setAttribute('aria-label','Open '+item.label+' interactive preview');
+   launch.addEventListener('click',()=>PortfolioGBGate.openPreview(item.preview,item.label,launch));
+   // The entire visual is also a pointer target; the separate button provides keyboard access.
+   frame.addEventListener('click',()=>PortfolioGBGate.openPreview(item.preview,item.label,launch));
+   figure.append(launch);visual.append(figure);
   }
  }
  function renderCard(p,base,card){
-  if(!card){card=C.node('a','project work-card cms-new-card visible in-view');card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');ft.append(C.node('div','project-tech'),C.node('div','project-cta','Read More ↗'));inf.append(ft);card.append(v,inf)}
+  if(!card){const gb=p.id===PortfolioGBGate.id;card=C.node(gb?'article':'a','project work-card cms-new-card visible in-view');if(!gb)card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(gb?'a':'div','project-cta','Read More ↗');if(gb)cta.href=C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
   card.classList.toggle('wide',p.layout==='wide');card.dataset.category=p.categories.join(' ');
   const visual=card.querySelector('.project-visual');
   if(base){if(!Array.isArray(p.coverItems)){C.applyFields(visual,base.cardFields,p.cardFields,media,removeCoverMedia);

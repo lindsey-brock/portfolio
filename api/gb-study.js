@@ -30,11 +30,14 @@ module.exports=async(req,res)=>{
   if(req.method!=='GET')return json(res,405,{error:'Method not allowed.'});
   if(!authorized(req,pw))return json(res,401,{error:'Password required.'});
   const query=new URL(req.url,'https://localhost').searchParams;
-  const asset=query.get('asset');
+  const asset=query.get('asset'),preview=query.get('preview');
+  const previewPaths={website:'previews/website.json',connect:'previews/connect.json'};
+  if(preview!==null&&(!Object.hasOwn(previewPaths,preview)||asset!==null))return json(res,404,{error:'Not found.'});
   if(asset!==null&&!assetPath(asset))return json(res,404,{error:'Not found.'});
-  const path=asset||'case-study.json';
+  const path=preview!==null?previewPaths[preview]:asset||'case-study.json';
   const result=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/'+path,{headers:{Authorization:'Bearer '+key,apikey:key},cache:'no-store'});
-  if(!result.ok)return json(res,result.status===404?404:503,{error:asset?'Media unavailable.':'Private case study content is not available yet.'});
+  if(!result.ok)return json(res,result.status===404?404:503,{error:preview!==null?'Interactive preview is not available yet.':asset?'Media unavailable.':'Private case study content is not available yet.'});
+  if(preview!==null){const data=await result.json();if(typeof data.html!=='string'||data.html.length>8_000_000||!/^<!doctype html>/i.test(data.html))return json(res,503,{error:'Interactive preview is invalid.'});return json(res,200,{html:data.html});}
   if(asset){res.statusCode=200;res.setHeader('Content-Type',contentType(asset));return res.end(Buffer.from(await result.arrayBuffer()));}
   const project=await result.json();
   if(project.id!=='gb-system-case-study'||!Array.isArray(project.slides)||!Array.isArray(project.tags))return json(res,503,{error:'Private case study content is invalid.'});

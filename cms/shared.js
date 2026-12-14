@@ -264,7 +264,7 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   if(s.layout==='design-system'&&s.designSystem){designSystemBlocks(content,s.blocks,media,s.designSystem)}else if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
    const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media);content.append(copy,visual);
   }else if(s.layout==='flow')flowBlocks(content,s.blocks,media);else if(s.layout==='tree')treeBlocks(content,s.blocks,media);else if(s.layout==='journey')journeyBlocks(content,s.blocks,media);else blocks(content,s.blocks,media);
-  if(project.id==='parlor-case-study'&&s.id==='parlor-hub'){
+  if((project.id==='parlor-case-study'&&s.id==='parlor-hub')||(project.id==='gb-system-case-study'&&i===0)){
    for(const p of content.querySelectorAll('p.body-text')){
     const value=p.textContent;
     if(!/^ROLE:\s/i.test(value))continue;

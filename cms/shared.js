@@ -186,6 +186,31 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   if(groups.size)diagram.append(branches);
   content.append(diagram);
  }
+ function journeyBlocks(content,items,media){
+  const copy=node('div','cms-journey-copy');blocks(copy,items.filter(b=>b.type==='text'),media);content.append(copy);
+  const chart=node('ol','cms-journey-chart');chart.setAttribute('aria-label','Event participation lifecycle');
+  const groups=new Map();
+  for(const b of items.filter(b=>b.type!=='text')){
+   const name=b.journeyStage?.trim()||b.caption||'Stage';
+   if(!groups.has(name))groups.set(name,[]);groups.get(name).push(b);
+  }
+  if(groups.size===6)chart.className+=' cms-journey-six';
+  for(const [name,evidence] of groups){
+   const step=node('li','cms-journey-stage');step.append(node('span','cms-flow-step-number',String(chart.children.length+1).padStart(2,'0')),node('h3','cms-flow-step-title',name));
+   const note=evidence.find(b=>b.placeholder)?.placeholder;if(note)step.append(node('p','cms-journey-note',note));
+   const gallery=node('div','cms-journey-evidence');
+   for(const b of evidence){
+    const visual=mediaElement(b.type,b.value,media,b.caption);if(!visual)continue;
+    if(b.type==='image'){
+     const zoom=node('button','cms-flow-zoom cms-journey-zoom');zoom.type='button';zoom.setAttribute('aria-label','Enlarge '+(b.caption||name));zoom.append(visual,node('span','cms-flow-zoom-label',b.caption||'View screenshot'));
+     zoom.addEventListener('click',()=>zoomFlowImage(visual.src,b.caption||name,zoom));gallery.append(zoom);
+    }else gallery.append(visual);
+   }
+   if(gallery.children.length)step.append(gallery);else step.className+=' cms-journey-decision';
+   chart.append(step);
+  }
+  content.append(chart);
+ }
  function slide(project,s,media,i,nav={}){
   let el=node('div','slide'+(i===0?' slide-hero':''));
   el.append(node('div','slide-rule'));
@@ -201,7 +226,7 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   let content=node('div','cms-blocks'+(s.layout?' cms-study-content cms-study-'+s.layout:''));
   if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
    const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media);content.append(copy,visual);
-  }else if(s.layout==='flow')flowBlocks(content,s.blocks,media);else if(s.layout==='tree')treeBlocks(content,s.blocks,media);else blocks(content,s.blocks,media);
+  }else if(s.layout==='flow')flowBlocks(content,s.blocks,media);else if(s.layout==='tree')treeBlocks(content,s.blocks,media);else if(s.layout==='journey')journeyBlocks(content,s.blocks,media);else blocks(content,s.blocks,media);
   if(project.id==='parlor-case-study'&&s.id==='parlor-hub'){
    for(const p of content.querySelectorAll('p.body-text')){
     const value=p.textContent;

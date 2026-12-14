@@ -12,7 +12,7 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4,5,6,7,8,9,10,11,12,13,14].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
@@ -25,7 +25,8 @@ async function applyParlorCaseStudy(data){
   const checkout=current.parlorCaseStudyVersion<11?upgradeCheckoutEvidence(diagram,template.slides):diagram;
   const portal=current.parlorCaseStudyVersion<12?upgradePortalTree(checkout,template.slides):checkout;
   const dashboard=current.parlorCaseStudyVersion<14?addPortalDashboard(portal,template.slides):portal;
-  const slides=addPortalScreenshots(dashboard,template.slides);
+  const withPortal=current.parlorCaseStudyVersion<15?addPortalScreenshots(dashboard,template.slides):dashboard;
+  const slides=upgradeEventJourney(withPortal,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -171,6 +172,23 @@ function addPortalScreenshots(slides,defaults){
  const images=new Map(defaults.find(s=>s.id==='reader-community').blocks.filter(b=>b.type==='image'&&b.treeBranch&&b.value).map(b=>[b.caption,b.value]));
  return slides.map(s=>s.id==='reader-community'?{...s,blocks:s.blocks.map(b=>b.type==='image'&&!b.value&&images.has(b.caption)?{...b,value:images.get(b.caption),placeholder:''}:b)}:s);
 }
+// Arrange existing event evidence inside the six lifecycle stages. Keep customized copy and pictures.
+function upgradeEventJourney(slides,defaults){
+ const next=defaults.find(s=>s.id==='reader-events');
+ return slides.map(s=>{
+  if(s.id!=='reader-events'||s.layout==='journey')return s;
+  const media=s.blocks.filter(b=>b.type!=='text');
+  const detail=media.find(b=>b.caption==='Actual public event detail'||b.value==='/cms/assets/parlor/event.webp');
+  const registration=media.find(b=>b.caption?.startsWith('Actual registration entry point')||b.value==='/cms/assets/parlor/registration.webp');
+  const used=new Set([detail,registration]);
+  const nodes=next.blocks.filter(b=>b.type!=='text').map(b=>{
+   const original=b.journeyStage==='Discover event'?detail:b.journeyStage==='Identify attendee'?registration:null;
+   return original&&original.value?{...b,value:original.value}:b;
+  });
+  for(const b of media)if(!used.has(b)&&b.value!=='/cms/assets/parlor/events.png')nodes.push({...b,journeyStage:b.journeyStage||'Additional evidence'});
+  return {...s,layout:'journey',blocks:[...s.blocks.filter(b=>b.type==='text'),...nodes]};
+ });
+}
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){
  const r=await fetch(e.url+route,{method,headers:{apikey:token===e.key?e.key:e.anon,Authorization:'Bearer '+token,'Content-Type':'application/json',...headers},body:body===undefined?undefined:JSON.stringify(body)});
@@ -200,7 +218,7 @@ function validate(projects){
   if(p.coverItems!==undefined&&(!Array.isArray(p.coverItems)||p.coverItems.length>24||!['grid','stack'].includes(p.coverArrangement)||p.coverItems.some(m=>!m||!['image','video','embed','desktop-mockup','mobile-mockup'].includes(m.type)||!mediaUrl(m.value)||typeof m.label!=='string'||m.label.length>500||!['contain','cover'].includes(m.fit)||!['auto','wide','square','portrait'].includes(m.ratio)||(m.previewUrl!==undefined&&!mediaUrl(m.previewUrl)))))throw fail(400,'Invalid cover media.');
   for(const s of p.slides){
    if(s?.chapter!==undefined&&(typeof s.chapter!=='string'||s.chapter.length>80))throw fail(400,'Invalid case study chapter.');
-   if(s?.layout!==undefined&&!['stack','split','grid','flow','tree'].includes(s.layout))throw fail(400,'Invalid slide layout.');
+   if(s?.layout!==undefined&&!['stack','split','grid','flow','tree','journey'].includes(s.layout))throw fail(400,'Invalid slide layout.');
    if(s?.choices!==undefined&&(!Array.isArray(s.choices)||s.choices.length>12||s.choices.some(c=>!c||!mediaUrl(c.image)||typeof c.target!=='string'||typeof c.title!=='string'||typeof c.eyebrow!=='string'||typeof c.description!=='string'||c.title.length>200||c.description.length>1000||c.eyebrow.length>200)))throw fail(400,'Invalid case study choices.');
    if(!s||!Array.isArray(s.fields)||!Array.isArray(s.blocks)||s.blocks.length>50||s.fields.some(f=>typeof f.value!=='string'||(f.kind==='media'&&!mediaUrl(f.value)))||s.blocks.some(b=>!['text','image','video','embed'].includes(b.type)||typeof b.value!=='string'||(b.type!=='text'&&!mediaUrl(b.value))))throw fail(400,'Invalid slide.');
   }

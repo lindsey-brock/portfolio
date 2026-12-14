@@ -73,6 +73,26 @@
 .cms-tree-leaf-zoom{padding:0;background:transparent;border:0;color:#e8c547;font:500 11px/1.4 'DM Sans',sans-serif;cursor:zoom-in}
 .cms-tree-leaf-zoom:focus-visible{outline:2px solid #e8c547;outline-offset:3px}
 @media(max-width:760px){.cms-tree-branches{grid-template-columns:1fr;gap:16px;padding-top:24px;padding-left:16px}.cms-tree-branches::before{left:7px;height:100%;top:0}.cms-tree-branch::before{top:19px;left:-9px;width:9px;height:0;border-left:0;border-top:1px solid var(--tree-line)}.cms-tree-branch::after{display:none}.cms-tree-root{width:100%}}
+/* Lifecycle stages with evidence in the cards, including parallel email examples. */
+.cms-journey-copy{max-width:100%}
+.cms-journey-chart{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 38px;min-width:0}
+.cms-journey-stage{position:relative;min-width:0;background:#171717;border:1px solid #65573a;border-radius:6px;display:flex;flex-direction:column;gap:7px;padding:12px}
+.cms-journey-stage:last-child{border-color:#c4a746;background:#221e14}
+.cms-journey-note{color:#c9c0b2;font:400 12px/1.5 'DM Sans',sans-serif;margin:0}
+.cms-journey-evidence{display:flex;gap:8px;flex:1;min-width:0;align-items:stretch;margin-top:4px}
+.cms-journey-zoom{min-width:0;flex:1;justify-content:flex-end}
+.cms-journey-zoom .cms-media{height:clamp(94px,17vh,195px);min-width:0;max-height:none;object-fit:contain}
+.cms-journey-zoom .cms-flow-zoom-label{padding:6px;font-size:10px}
+.cms-journey-decision{justify-content:center;background:#1a1711;border-style:dashed}
+.cms-journey-stage::after{position:absolute;color:#e8c547;font:22px/1 'DM Sans',sans-serif;pointer-events:none;content:'→';left:calc(100% + 7px);top:48%}
+.cms-journey-stage:last-child::after{display:none}
+.cms-journey-chart:not(.cms-journey-six) .cms-journey-stage:nth-child(3n)::after{display:none}
+.cms-journey-six .cms-journey-stage:nth-child(4){grid-column:3;grid-row:2}
+.cms-journey-six .cms-journey-stage:nth-child(5){grid-column:2;grid-row:2}
+.cms-journey-six .cms-journey-stage:nth-child(6){grid-column:1;grid-row:2}
+.cms-journey-six .cms-journey-stage:nth-child(3)::after{content:'↓';left:calc(50% - 9px);top:calc(100% + 4px)}
+.cms-journey-six .cms-journey-stage:nth-child(4)::after,.cms-journey-six .cms-journey-stage:nth-child(5)::after{content:'←';left:auto;right:calc(100% + 7px)}
+@media(max-width:760px){.cms-journey-chart{grid-template-columns:1fr;gap:28px}.cms-journey-six .cms-journey-stage:nth-child(n){grid-column:auto;grid-row:auto}.cms-journey-chart .cms-journey-stage:nth-child(n):not(:last-child)::after{display:block;content:'↓';left:calc(50% - 9px);right:auto;top:calc(100% + 4px)}.cms-journey-zoom .cms-media{height:clamp(130px,25vh,260px)}.cms-journey-decision{min-height:95px}}
 .cms-study-content .cms-figure figcaption{font-size:12px;margin-top:8px;color:#b5aea0}
 .cms-screenshot-pending{min-height:130px;padding:20px;border:1px dashed #81714d;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#b5aea0;gap:8px;background:#181713}
 .cms-pending-label{color:#e8c547;font-size:10px;letter-spacing:.16em}

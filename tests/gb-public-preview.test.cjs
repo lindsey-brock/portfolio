@@ -9,7 +9,7 @@ async function call(query,method='GET'){
  for(const view of ['website','connect']){const r=await call('?view='+view);assert.equal(r.status,200);assert.match(r.result.html,/Test offline demo/);assert.match(r.headers['Cache-Control'],/no-store/);assert.equal(requests.at(-1),'https://example.test/storage/v1/object/authenticated/portfolio-private/previews/'+view+'.json');}
  for(const q of ['','?view=../case-study','?view=website&asset=media/secret.webp','?view=website&view=connect','?view=constructor'])assert.equal((await call(q)).status,404);
  assert.equal((await call('?view=website','POST')).status,405);assert.equal(requests.length,2);
- const c= {window:{},document:{createElement:()=>({}),head:{append(){}},addEventListener(){}},fetch:async(url,opts)=>{assert.equal(url,'/api/gb-preview?view=website');assert.equal(opts.credentials,'same-origin');return {ok:true,json:async()=>({html:'<!doctype html><html>demo</html>'})}}};
- vm.createContext(c);vm.runInContext(fs.readFileSync('cms/gb-gate.js','utf8'),c);assert.match(await c.window.PortfolioGBGate.previewContent('website'),/demo/);
+ const c= {window:{},document:{createElement:()=>({}),head:{append(){}},addEventListener(){}},fetch:async(url,opts)=>{assert.equal(url,'/api/gb-preview?view=website');assert.equal(opts.credentials,'same-origin');return {ok:true,json:async()=>({html:'<!doctype html><html><style>select{color:white}</style><select id=page></select>demo</html>'})}}};
+ vm.createContext(c);vm.runInContext(fs.readFileSync('cms/gb-gate.js','utf8'),c);const styled=await c.window.PortfolioGBGate.previewContent('website');assert.match(styled,/demo/);assert.match(styled,/background-position:right 12px center/);assert.match(styled,/color-scheme:dark/);assert.match(styled,/<select id=page>/);
  console.log('PASS: public previews independent of password, Vercel same-origin credentials retained, strict paths only and no private media exposure');
 })().catch(e=>{console.error(e);process.exit(1)});

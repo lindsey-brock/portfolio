@@ -15,6 +15,12 @@ window.PortfolioGBGate=(()=>{
   }catch(e){error.textContent=e.message;input.focus();}finally{submit.disabled=false;}});
   document.body.append(dialog);dialog.showModal();input.focus();
  });}
+ // Retain the platform's native select popup and keyboard/touch semantics. Only
+ // the select's closed appearance is styled to align with the preview toolbar.
+ function styleWebsitePreview(html){
+  const toolbarStyle='<style id="gb-portfolio-preview-toolbar">header label{display:inline-flex;align-items:center;gap:8px;min-width:0}select#page{color-scheme:dark;appearance:none;-webkit-appearance:none;-moz-appearance:none;background-color:#222;border:1px solid #626262;border-radius:6px;color:#eee;padding:9px 36px 9px 12px;max-width:min(100%,300px);cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M3.5 6l4.5 4.5L12.5 6%27 fill=%27none%27 stroke=%27%23eee%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:16px 16px;background-position:right 12px center}select#page option{background:#222;color:#eee}select#page:hover{border-color:#8b8b8b}select#page:focus-visible{outline:2px solid #e8c547;outline-offset:3px}@media(max-width:500px){header label{max-width:100%}select#page{max-width:calc(100vw - 88px)}}</style>';
+  return html.replace(/<\/style>/i, m=>m+toolbarStyle);
+ }
  async function previewContent(kind){
   if(!['website','connect'].includes(kind))throw Error('Unknown preview.');
   // The Vercel preview deployment authentication cookie must travel on same-origin requests.
@@ -22,7 +28,7 @@ window.PortfolioGBGate=(()=>{
   const r=await fetch('/api/gb-preview?view='+kind,{cache:'no-store',credentials:'same-origin'});
   const result=await r.json();
   if(!r.ok||typeof result.html!=='string')throw Error(result.error||'Interactive preview unavailable.');
-  return result.html;
+  return kind==='website'?styleWebsitePreview(result.html):result.html;
  }
  async function openPreview(kind,label,trigger){
   if(trigger.disabled)return;trigger.disabled=true;

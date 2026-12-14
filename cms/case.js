@@ -60,6 +60,7 @@
 .cms-flow-zoom:focus-visible,.cms-flow-zoom:hover{outline:2px solid #e8c547;outline-offset:2px}
 .cms-flow-zoom .cms-media{width:100%;height:clamp(180px,33vh,415px);max-height:none;object-fit:contain;display:block;background:#0c0c0c}
 .cms-flow-zoom-label{font:500 11px/1.4 'DM Sans',sans-serif;color:#e8c547;align-self:stretch;padding:9px;text-align:center;background:#201d17}
+.cms-flow-phase{flex:1;min-height:185px;justify-content:flex-start;padding:20px;background:#181818}.cms-flow-phase:last-child{border-color:#c4a746;background:#221e14}.cms-flow-phase .cms-flow-step-title{font-size:clamp(16px,1.5vw,20px)}.cms-flow-phase .cms-flow-step-note{font-size:clamp(13px,1.2vw,16px);line-height:1.65}
 .cms-flow-note{flex:.48;justify-content:center;background:#1a1711;border-style:dashed}
 .cms-flow-step-note{font:400 13px/1.65 'DM Sans',sans-serif;color:#c9c0b2;margin:0}
 .cms-image-zoom{padding:0;width:96vw;max-width:1600px;height:92vh;max-height:92vh;border:1px solid #6c5b3a;border-radius:8px;background:#101010;color:#f5f0e8;overflow:hidden}
@@ -142,3 +143,4 @@
 @media(max-width:760px){.cms-study-split,.cms-study-grid,.cms-choice-grid{grid-template-columns:minmax(0,1fr)}.cms-choice-card{padding:12px}.cms-study-heading{font-size:clamp(30px,8vw,50px)!important}}
 `;document.head.append(style);
 })().catch(console.error);
+

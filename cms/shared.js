@@ -141,11 +141,13 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   document.body.append(dialog);dialog.showModal();img.src=src;window.addEventListener('resize',apply);if(img.complete)apply();close.focus();
  }
  function flowBlocks(content,items,media){
-  const copy=node('div','cms-flow-copy');blocks(copy,items.filter(b=>b.type==='text'),media);content.append(copy);
-  const steps=node('ol','cms-flow-chart');steps.setAttribute('aria-label','User journey steps');
-  for(const b of items.filter(b=>b.type!=='text'&&(b.value||b.placeholder))){
-   const visual=mediaElement(b.type,b.value,media,b.caption),step=node('li','cms-flow-step'+(!visual&&b.placeholder?' cms-flow-note':''));
-   step.append(node('span','cms-flow-step-number',String(steps.children.length+1).padStart(2,'0')),node('h3','cms-flow-step-title',b.caption||'Step'));
+  const phase=b=>b.type==='text'&&typeof b.flowStage==='string'&&b.flowStage.trim();
+  const copy=node('div','cms-flow-copy');blocks(copy,items.filter(b=>b.type==='text'&&!phase(b)),media);content.append(copy);
+  const steps=node('ol','cms-flow-chart');steps.setAttribute('aria-label','Process stages');
+  for(const b of items.filter(b=>phase(b)||(b.type!=='text'&&(b.value||b.placeholder)))){
+   const isPhase=!!phase(b),visual=isPhase?null:mediaElement(b.type,b.value,media,b.caption),step=node('li','cms-flow-step'+(isPhase?' cms-flow-phase':!visual&&b.placeholder?' cms-flow-note':''));
+   step.append(node('span','cms-flow-step-number',String(steps.children.length+1).padStart(2,'0')),node('h3','cms-flow-step-title',isPhase?b.flowStage:b.caption||'Step'));
+   if(isPhase){step.append(node('p','cms-flow-step-note',b.value));steps.append(step);continue;}
    if(visual&&b.type==='image'){
     const zoom=node('button','cms-flow-zoom');zoom.type='button';zoom.setAttribute('aria-label','Enlarge '+(b.caption||'screenshot'));zoom.append(visual,node('span','cms-flow-zoom-label','⌕ View screenshot'));
     zoom.addEventListener('click',()=>zoomFlowImage(visual.src,b.caption,zoom));step.append(zoom);
@@ -216,7 +218,7 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   el.append(node('div','slide-rule'));
   if(i===0){let back=node('a','back-link','← Back to work');back.href='/#work';el.append(back);let tags=node('div','case-tags');project.tags.forEach(t=>tags.append(node('span','case-tag',t)));el.append(tags)}
   if(s.chapter&&nav.back){const back=node('button','cms-chapter-back','← All case studies');back.type='button';back.addEventListener('click',nav.back);el.append(back);}
-  const eyebrowOnly=project.id==='parlor-case-study';
+  const eyebrowOnly=['parlor-case-study','gb-system-case-study'].includes(project.id);
   if(eyebrowOnly){
    if(typeof s.label==='string'&&s.label.trim())el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+' cms-study-heading cms-eyebrow-heading',s.label));
   }else{
@@ -266,4 +268,5 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
  }
  return {get,seed,node,url,projectLink,applyFields,coverItems,isMockup,deviceMockup,openDevicePreview,mediaElement,blocks,slide};
 })();
+
 

@@ -12,7 +12,7 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(current.parlorCaseStudyVersion)){
+ if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
   const designed=current.parlorCaseStudyVersion<4?upgradeParlorDesignSystem(members,template.slides):members;
@@ -28,7 +28,8 @@ async function applyParlorCaseStudy(data){
   const withPortal=current.parlorCaseStudyVersion<15?addPortalScreenshots(dashboard,template.slides):dashboard;
   const journey=current.parlorCaseStudyVersion<16?upgradeEventJourney(withPortal,template.slides):withPortal;
   const registration=current.parlorCaseStudyVersion<17?addRegistrationEvidence(journey,template.slides):journey;
-  const slides=organizeCmsWorkflow(registration,template.slides);
+  const cms=current.parlorCaseStudyVersion<18?organizeCmsWorkflow(registration,template.slides):registration;
+  const slides=organizeSubscriberWorkflow(cms,template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
@@ -73,7 +74,7 @@ function upgradeParlorMembers(slides,defaults){
  const result=[];
  for(const s of slides){
   if(s.id==='admin-members'){
-   const image=lookup(s.id).blocks.find(b=>b.value.endsWith('/admin-subscribers-redacted.webp'));
+   const image=lookup('admin-member-detail').blocks.find(b=>b.value.endsWith('/admin-subscribers-redacted.webp'));
    const blocks=s.blocks.map(b=>b.type==='image'&&!b.value&&b.caption==='Members / subscribers dashboard'?image:b);
    result.push({...s,blocks});
    if(!slides.some(x=>x.id==='admin-member-detail'))result.push(lookup('admin-member-detail'));
@@ -210,6 +211,20 @@ function organizeCmsWorkflow(slides,defaults){
  });
  const indexNode={...index,caption:names[0].caption};
  return slides.map(s=>s.id==='admin-publishing'?{...s,blocks:s.blocks.filter(b=>!isIndex(b))}:s.id==='admin-editor'?{...s,layout:'flow',blocks:[...s.blocks.filter(b=>b.type==='text'),indexNode,...images]}:s);
+}
+// Move the directory beside its detail drawer and retain custom uploaded screenshots.
+function organizeSubscriberWorkflow(slides,defaults){
+ const members=slides.find(s=>s.id==='admin-members'),detail=slides.find(s=>s.id==='admin-member-detail');
+ if(!detail)return slides;
+ const next=defaults.find(s=>s.id==='admin-member-detail');
+ const isDirectory=b=>b.type==='image'&&(b.value==='/cms/assets/parlor/admin-subscribers-redacted.webp'||b.caption==='Members / subscribers dashboard'||b.caption?.startsWith('Subscriber directory ·'));
+ const storedDirectory=members?.blocks.find(isDirectory)||detail.blocks.find(isDirectory);
+ const directory=next.blocks.find(isDirectory);
+ const overlay=next.blocks.find(b=>b.value==='/cms/assets/parlor/admin-subscriber-drawer-overlay.webp');
+ const isStockDrawer=b=>b.type==='image'&&b.value==='/cms/assets/parlor/admin-subscriber-detail-redacted.webp';
+ const media=detail.blocks.filter(b=>b.type!=='text'&&!isDirectory(b)).map(b=>isStockDrawer(b)?{...b,value:overlay.value,caption:overlay.caption}:b);
+ if(!media.length)media.push(overlay);
+ return slides.map(s=>s.id==='admin-members'?{...s,blocks:s.blocks.filter(b=>!isDirectory(b))}:s.id==='admin-member-detail'?{...s,layout:'flow',blocks:[...s.blocks.filter(b=>b.type==='text'),{...directory,...storedDirectory,value:storedDirectory?.value||directory.value,caption:directory.caption},...media]}:s);
 }
 function publicProject(p){const {parlorCaseStudyBackup,...publicFields}=p;return publicFields;}
 async function request(e,route,{method='GET',body,token=e.key,headers={}}={}){

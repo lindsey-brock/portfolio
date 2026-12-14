@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "description": "An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.",
   "tech": "Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify",
   "tags": [
@@ -480,11 +480,6 @@
           "type": "image",
           "value": "/cms/assets/parlor/member-admin.png",
           "caption": "Conceptual member lifecycle and administrative exception handling"
-        },
-        {
-          "type": "image",
-          "value": "/cms/assets/parlor/admin-subscribers-redacted.webp",
-          "caption": "Subscriber directory · search, plan and status filters, onboarding columns and export. Names, emails, dates and onboarding values are permanently obscured."
         }
       ]
     },
@@ -493,7 +488,7 @@
       "chapter": "admin",
       "label": "06 · Subscriber management",
       "title": "FROM A DIRECTORY TO AN ACCOUNT VIEW",
-      "layout": "split",
+      "layout": "flow",
       "fields": [],
       "blocks": [
         {
@@ -508,8 +503,13 @@
         },
         {
           "type": "image",
-          "value": "/cms/assets/parlor/admin-subscriber-detail-redacted.webp",
-          "caption": "Subscriber detail drawer · account actions and activity categories. All individual identity, account values and engagement figures removed."
+          "value": "/cms/assets/parlor/admin-subscribers-redacted.webp",
+          "caption": "Subscriber directory · select View"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/admin-subscriber-drawer-overlay.webp",
+          "caption": "Account detail drawer · reconstructed from redacted screens"
         }
       ]
     },

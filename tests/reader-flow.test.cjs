@@ -27,3 +27,7 @@ console.log('PASS: six-stage event lifecycle, grouped email evidence and screens
 
 const customCms=template.slides.find(s=>s.id==='admin-editor');const cmsFlow=C.slide({id:'parlor-case-study',title:'The Parlor'},customCms,{},1).children.at(-1).children[1];assert.equal(cmsFlow.className,'cms-flow-chart');assert.equal(cmsFlow.children.length,3);assert.deepEqual(cmsFlow.children.map(c=>c.children[2].children[0].src),['/cms/assets/parlor/admin-article-list.webp','/cms/assets/parlor/admin-article-editor.webp','/cms/assets/parlor/admin-media-picker.webp']);assert.ok(!template.slides.find(s=>s.id==='admin-publishing').blocks.some(b=>b.value.endsWith('/admin-article-list.webp')));
 console.log('PASS: Custom CMS article index to editor to media library flow');
+
+
+const subscriber=template.slides.find(s=>s.id==='admin-member-detail');const subscriberFlow=C.slide({id:'parlor-case-study',title:'The Parlor'},subscriber,{},1).children.at(-1).children[1];assert.equal(subscriberFlow.className,'cms-flow-chart');assert.equal(subscriberFlow.children.length,2);assert.deepEqual(subscriberFlow.children.map(c=>c.children[2].children[0].src),['/cms/assets/parlor/admin-subscribers-redacted.webp','/cms/assets/parlor/admin-subscriber-drawer-overlay.webp']);
+console.log('PASS: directory to subscriber detail drawer overlay');

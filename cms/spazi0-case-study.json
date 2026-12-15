@@ -857,26 +857,6 @@
       "layout": "split"
     },
     {
-      "id": "login-preview",
-      "label": "08 · Interactive guest prototype",
-      "title": "",
-      "fields": [],
-      "blocks": [
-        {
-          "type": "text",
-          "value": "Open the Spazi:0 app icon and select Ospite or Gestore. Sign in with the example credentials, then explore the corresponding dashboard. The guest and host views share the same simulated stay, so support and operational changes can be followed across both roles."
-        },
-        {
-          "type": "embed",
-          "value": "/spazi0-preview/",
-          "mockup": "mobile",
-          "caption": ""
-        }
-      ],
-      "layout": "stack",
-      "chapter": "guest"
-    },
-    {
       "id": "host-overview",
       "label": "01 · Host user journey",
       "title": "",

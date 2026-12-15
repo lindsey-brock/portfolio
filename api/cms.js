@@ -8,8 +8,15 @@ const json=(res,status,data)=>{res.statusCode=status;res.setHeader('Content-Type
 async function getSeed(){return JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'))}
 function normalizeSpaziRoles(project){
  const names=[["Video call with Lindsey","Video call with the host"],["Lindsey verifies","The host verifies"],["awaiting Lindsey","awaiting host"],["Lindsey evaluates","The host evaluates"],["call Lindsey","call the host"],["Lindsey coordinates","The host coordinates"],["notifies Lindsey","notifies the host"],["Lindsey reviews","The host reviews"],["In attesa di Lindsey","In attesa dell’host"],["Lindsey","Host"]];
- const walk=v=>typeof v==='string'?names.reduce((s,[from,to])=>s.split(from).join(to),v).replace('The host reviews stay details and submits the relevant guest reporting information.','The host reviews stay details and submits the relevant guest reporting information through Alloggiati Web.'):Array.isArray(v)?v.map(walk):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,walk(x)])):v;
- return {...project,slides:walk(project.slides)};
+ const assets={"/cms/assets/spazi0/booking-appointment.webp":"/cms/assets/spazi0/booking-appointment-host.webp","/cms/assets/spazi0/checkin-screen.webp":"/cms/assets/spazi0/checkin-screen-host.webp","/cms/assets/spazi0/guest-screen.webp":"/cms/assets/spazi0/guest-screen-host.webp","/cms/assets/spazi0/host-screen.webp":"/cms/assets/spazi0/host-screen-host.webp","/cms/assets/spazi0/nonurgent-flow.webp":"/cms/assets/spazi0/nonurgent-flow-host.webp","/cms/assets/spazi0/urgent-flow.webp":"/cms/assets/spazi0/urgent-flow-host.webp","/cms/assets/spazi0/video-checkin-blurred.webp":"/cms/assets/spazi0/video-checkin-blurred-host.webp","/cms/assets/spazi0/video-checkin.webp":"/cms/assets/spazi0/video-checkin-blurred-host.webp"};
+ const walk=v=>typeof v==='string'?names.reduce((s,[from,to])=>s.split(from).join(to),assets[v]||v):Array.isArray(v)?v.map(walk):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,walk(x)])):v;
+ const slides=walk(project.slides).map(s=>{
+  if(s.id==='opening')return {...s,choices:s.choices?.map(c=>c.target==='host-overview'?{...c,image:'/cms/assets/spazi0/host-dashboard.webp'}:c)};
+  if(s.id==='host-stay')return {...s,blocks:s.blocks.map(b=>b.type==='image'&&b.value==='/cms/assets/spazi0/host-screen-host.webp'?{...b,value:'/cms/assets/spazi0/host-dashboard.webp',caption:'Host dashboard · ongoing stays, apartment controls and messages'}:b)};
+  if(s.id==='compliance')return {...s,nativeFlow:s.nativeFlow?.map((g,i)=>i===0?{...g,nodes:g.nodes.map((n,j)=>j===0?{...n,description:n.description==='The host reviews stay details and submits the relevant guest reporting information.'?'The host reviews stay details and submits the relevant guest reporting information through Alloggiati Web.':n.description,crop:{"source":"/cms/assets/spazi0/alloggiati-dashboard.webp","box":[0,0,604,900],"width":604,"height":900}}:n)}:g)};
+  return s;
+ });
+ return {...project,slides};
 }
 async function applySpaziCaseStudy(data){
  const current=data.projects.find(p=>p.id==='spazi0-case-study');

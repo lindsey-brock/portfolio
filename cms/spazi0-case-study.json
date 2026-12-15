@@ -76,7 +76,7 @@
           "title": "Host user journey",
           "eyebrow": "02 · Host user journey",
           "description": "Reservations · Verification · Apartment supervision · Triage · Maintenance · Turnover · Compliance",
-          "image": "/cms/assets/spazi0/host-screen.webp",
+          "image": "/cms/assets/spazi0/host-dashboard.webp",
           "target": "host-overview"
         },
         {
@@ -393,7 +393,7 @@
               "description": "Guest receives an invitation after booking confirmation.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/booking-appointment.webp",
+                "source": "/cms/assets/spazi0/booking-appointment-host.webp",
                 "box": [
                   52,
                   200,
@@ -409,7 +409,7 @@
               "description": "Download the Spazi:0 app.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/booking-appointment.webp",
+                "source": "/cms/assets/spazi0/booking-appointment-host.webp",
                 "box": [
                   257,
                   200,
@@ -425,7 +425,7 @@
               "description": "Select an appointment or, if available, flexible check-in.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/booking-appointment.webp",
+                "source": "/cms/assets/spazi0/booking-appointment-host.webp",
                 "box": [
                   462,
                   200,
@@ -449,7 +449,7 @@
                   "description": "Select an available appointment window.",
                   "actor": "Guest",
                   "crop": {
-                    "source": "/cms/assets/spazi0/booking-appointment.webp",
+                    "source": "/cms/assets/spazi0/booking-appointment-host.webp",
                     "box": [
                       668,
                       200,
@@ -465,7 +465,7 @@
                   "description": "Review the check-in arrangement.",
                   "actor": "Guest",
                   "crop": {
-                    "source": "/cms/assets/spazi0/booking-appointment.webp",
+                    "source": "/cms/assets/spazi0/booking-appointment-host.webp",
                     "box": [
                       873,
                       200,
@@ -617,7 +617,7 @@
               "description": "Open the appointment check-in.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred-host.webp",
                 "box": [
                   110,
                   65,
@@ -633,7 +633,7 @@
               "description": "Check microphone and camera.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred-host.webp",
                 "box": [
                   326,
                   65,
@@ -649,7 +649,7 @@
               "description": "Frame the face in the live call.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred-host.webp",
                 "box": [
                   541,
                   65,
@@ -665,7 +665,7 @@
               "description": "Review the capture.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred-host.webp",
                 "box": [
                   757,
                   65,
@@ -686,7 +686,7 @@
               "description": "Capture the document front.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred-host.webp",
                 "box": [
                   109,
                   382,
@@ -702,7 +702,7 @@
               "description": "Confirm the image before continuing.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred-host.webp",
                 "box": [
                   326,
                   382,
@@ -718,7 +718,7 @@
               "description": "Capture and confirm the reverse.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred-host.webp",
                 "box": [
                   541,
                   382,
@@ -734,7 +734,7 @@
               "description": "The host verifies and authorizes access.",
               "actor": "Guest / host",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred-host.webp",
                 "box": [
                   757,
                   382,
@@ -769,7 +769,7 @@
         },
         {
           "type": "image",
-          "value": "/cms/assets/spazi0/guest-screen.webp",
+          "value": "/cms/assets/spazi0/guest-screen-host.webp",
           "caption": "Guest view · A report and its status",
           "zoom": true
         }
@@ -874,8 +874,8 @@
         },
         {
           "type": "image",
-          "value": "/cms/assets/spazi0/host-screen.webp",
-          "caption": "Host view · Priority and triage",
+          "value": "/cms/assets/spazi0/host-dashboard.webp",
+          "caption": "Host dashboard · ongoing stays, apartment controls and messages",
           "zoom": true
         }
       ],
@@ -1029,7 +1029,7 @@
               "description": "Guest sees “awaiting host.”",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/nonurgent-flow.webp",
+                "source": "/cms/assets/spazi0/nonurgent-flow-host.webp",
                 "box": [
                   92,
                   172,
@@ -1045,7 +1045,7 @@
               "description": "The host evaluates and takes ownership.",
               "actor": "Host",
               "crop": {
-                "source": "/cms/assets/spazi0/nonurgent-flow.webp",
+                "source": "/cms/assets/spazi0/nonurgent-flow-host.webp",
                 "box": [
                   424,
                   172,
@@ -1061,7 +1061,7 @@
               "description": "Send progress and expected intervention time.",
               "actor": "Host",
               "crop": {
-                "source": "/cms/assets/spazi0/nonurgent-flow.webp",
+                "source": "/cms/assets/spazi0/nonurgent-flow-host.webp",
                 "box": [
                   757,
                   172,
@@ -1093,7 +1093,7 @@
               "description": "Guest selects inability to enter and can call the host.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/urgent-flow.webp",
+                "source": "/cms/assets/spazi0/urgent-flow-host.webp",
                 "box": [
                   92,
                   172,
@@ -1109,7 +1109,7 @@
               "description": "Guest sees urgent status and pending ownership.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/urgent-flow.webp",
+                "source": "/cms/assets/spazi0/urgent-flow-host.webp",
                 "box": [
                   424,
                   172,
@@ -1125,7 +1125,7 @@
               "description": "The host coordinates repair and updates the guest.",
               "actor": "Host",
               "crop": {
-                "source": "/cms/assets/spazi0/urgent-flow.webp",
+                "source": "/cms/assets/spazi0/urgent-flow-host.webp",
                 "box": [
                   757,
                   172,
@@ -1211,7 +1211,18 @@
             {
               "title": "Guest verification complete",
               "description": "The host reviews stay details and submits the relevant guest reporting information through Alloggiati Web.",
-              "actor": "Host"
+              "actor": "Host",
+              "crop": {
+                "source": "/cms/assets/spazi0/alloggiati-dashboard.webp",
+                "box": [
+                  0,
+                  0,
+                  604,
+                  900
+                ],
+                "width": 604,
+                "height": 900
+              }
             },
             {
               "title": "Check submission outcome",
@@ -1446,7 +1457,7 @@
         },
         {
           "type": "image",
-          "value": "/cms/assets/spazi0/checkin-screen.webp",
+          "value": "/cms/assets/spazi0/checkin-screen-host.webp",
           "caption": "Original app screen · check-in mode selection",
           "zoom": true
         }

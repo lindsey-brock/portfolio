@@ -604,7 +604,7 @@
       "blocks": [
         {
           "type": "text",
-          "value": "At the entrance, the guest initiates the video appointment through the NFC-enabled entry flow. Guided face and document capture gives the host a structured review sequence. The original screenshots are retained, with the document images covered for privacy."
+          "value": "At the entrance, the guest initiates the video appointment through the NFC-enabled entry flow. Guided face and document capture gives the host a structured review sequence. The original screenshots are retained, with sensitive document details blurred for privacy."
         }
       ],
       "layout": "stack",
@@ -617,7 +617,7 @@
               "description": "Open the appointment check-in.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
                 "box": [
                   110,
                   65,
@@ -633,7 +633,7 @@
               "description": "Check microphone and camera.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
                 "box": [
                   326,
                   65,
@@ -649,7 +649,7 @@
               "description": "Frame the face in the live call.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
                 "box": [
                   541,
                   65,
@@ -665,7 +665,7 @@
               "description": "Review the capture.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
                 "box": [
                   757,
                   65,
@@ -679,14 +679,14 @@
           ]
         },
         {
-          "label": "Document verification · privacy redacted",
+          "label": "Document verification",
           "nodes": [
             {
               "title": "Show document front",
-              "description": "Original document capture is redacted.",
+              "description": "Capture the document front.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
                 "box": [
                   109,
                   382,
@@ -702,7 +702,7 @@
               "description": "Confirm the image before continuing.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
                 "box": [
                   326,
                   382,
@@ -718,7 +718,7 @@
               "description": "Capture and confirm the reverse.",
               "actor": "Guest",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
                 "box": [
                   541,
                   382,
@@ -734,7 +734,7 @@
               "description": "Lindsey verifies and authorizes access.",
               "actor": "Guest / host",
               "crop": {
-                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
                 "box": [
                   757,
                   382,

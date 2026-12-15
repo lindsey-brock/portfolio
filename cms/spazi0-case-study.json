@@ -822,8 +822,98 @@
       "chapter": "guest"
     },
     {
+      "id": "guest-nfc-access",
+      "label": "06 · NFC touch apartment access",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "During an authorized stay, the proposed NFC touch interaction guides the guest from a proximity prompt to the apartment door’s access state. The interface uses explicit closed, opening and open feedback alongside the visual pulse. These screenshots illustrate the simulated access journey; no physical lock is connected to the prototype."
+        }
+      ],
+      "layout": "stack",
+      "chapter": "guest",
+      "nativeFlow": [
+        {
+          "label": "Proximity → touch → opening → confirmation",
+          "nodes": [
+            {
+              "title": "Proximity toast",
+              "description": "When near the apartment door, the guest sees a prompt to tap their phone against the handle.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/nfc-access-flow.webp",
+                "box": [
+                  0,
+                  0,
+                  618,
+                  1107
+                ],
+                "width": 2472,
+                "height": 1107,
+                "maxHeight": 410,
+                "callout": "nfc-toast"
+              }
+            },
+            {
+              "title": "Access ready",
+              "description": "The access panel shows the door as closed and invites the guest to simulate the NFC touch.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/nfc-access-flow.webp",
+                "box": [
+                  618,
+                  0,
+                  1236,
+                  1107
+                ],
+                "width": 2472,
+                "height": 1107,
+                "maxHeight": 410
+              }
+            },
+            {
+              "title": "Opening in progress",
+              "description": "The interface acknowledges the simulated touch and shows the opening state.",
+              "actor": "System",
+              "crop": {
+                "source": "/cms/assets/spazi0/nfc-access-flow.webp",
+                "box": [
+                  1236,
+                  0,
+                  1854,
+                  1107
+                ],
+                "width": 2472,
+                "height": 1107,
+                "maxHeight": 410
+              }
+            },
+            {
+              "title": "Door opened",
+              "description": "The green indicator and explicit open state confirm that the guest can enter.",
+              "actor": "System",
+              "crop": {
+                "source": "/cms/assets/spazi0/nfc-access-flow.webp",
+                "box": [
+                  1854,
+                  0,
+                  2472,
+                  1107
+                ],
+                "width": 2472,
+                "height": 1107,
+                "maxHeight": 410
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "guest-departure",
-      "label": "06 · Checkout and handoff",
+      "label": "07 · Checkout and handoff",
       "title": "",
       "chapter": "guest",
       "fields": [],

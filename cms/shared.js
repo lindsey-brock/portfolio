@@ -356,9 +356,9 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
    button.type='button';button.setAttribute('aria-label','Enlarge screenshot: '+n.title);frame.style.aspectRatio=w+'/'+h;frame.style.setProperty('--crop-ratio',String(w/h));if(Number.isFinite(crop.maxHeight))frame.style.maxWidth='min(245px, '+Math.round(Math.max(180,Math.min(650,crop.maxHeight))*w/h)+'px)';im.alt=n.title+' — original prototype screenshot';im.loading='lazy';im.src=src;
    Object.assign(im.style,{width:(100*crop.width/w)+'%',left:(-100*x/w)+'%',top:(-100*y/h)+'%'});
    frame.append(im);
-   if(crop.callout==='matteo-sent'){
-    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 624 1280');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','spazi-report-callout');svg.setAttribute('preserveAspectRatio','none');
-    for(const [color,weight] of [['#25342d',12],['#e8c547',7]]){const path=document.createElementNS(ns,'path');path.setAttribute('d','M 472 785 C 460 835 350 849 194 850 M 217 833 L 194 850 L 218 866');path.setAttribute('stroke',color);path.setAttribute('stroke-width',String(weight));path.setAttribute('fill','none');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');svg.append(path)}
+   if(['matteo-sent','nfc-toast'].includes(crop.callout)){
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',crop.callout==='nfc-toast'?'0 0 618 1107':'0 0 624 1280');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','spazi-report-callout');svg.setAttribute('preserveAspectRatio','none');
+    for(const [color,weight] of [['#25342d',12],['#e8c547',7]]){const path=document.createElementNS(ns,'path');path.setAttribute('d',crop.callout==='nfc-toast'?'M 601 294 C 603 332 582 351 545 369 M 562 350 L 545 369 L 571 374':'M 472 785 C 460 835 350 849 194 850 M 217 833 L 194 850 L 218 866');path.setAttribute('stroke',color);path.setAttribute('stroke-width',String(weight));path.setAttribute('fill','none');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');svg.append(path)}
     frame.append(svg);
    }
    button.append(frame,node('span','','Enlarge screenshot ↗'));

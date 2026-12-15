@@ -95,7 +95,7 @@
   if(background){background.className='cms-spazi-bg';stage.append(background)}
   const brand=C.node('div','cms-spazi-brand'),icon=C.mediaElement('image',spec.icon,media,'Spazi:0 app icon');
   if(icon){icon.className='cms-spazi-icon';brand.append(icon)}
-  brand.append(C.node('div','cms-spazi-brand-title',spec.title),C.node('div','cms-spazi-brand-sub',spec.subtitle),C.node('div','cms-spazi-brand-detail',spec.detail),C.node('div','cms-spazi-brand-role',spec.discipline));
+  brand.append(C.node('div','cms-spazi-brand-title',spec.title),C.node('div','cms-spazi-brand-sub',spec.subtitle),C.node('div','cms-spazi-brand-detail',spec.detail));
   const devices=C.node('div','cms-spazi-devices cms-spazi-single-preview'),figure=C.node('figure','cms-spazi-device');
   const preview=C.deviceMockup('mobile-mockup',spec.preview,media,'Spazi:0 guest app · interactive prototype',spec.preview);
   if(preview)figure.append(preview);devices.append(figure);

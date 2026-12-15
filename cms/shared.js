@@ -56,6 +56,7 @@ window.PortfolioCMS=(()=>{
 .cms-device-phone .cms-device-camera{width:28%;height:7px;border-radius:10px;margin:0 auto 5px}
 .cms-device-phone .cms-device-screen{aspect-ratio:390/844;border-radius:19px}
 .cms-device-phone .cms-device-chassis::after{content:'';display:block;height:4px;background:#666;border-radius:4px;width:32%;margin:6px auto 0}
+.cms-spazi-thumbnail .cms-device-chassis::after{display:none}.cms-spazi-thumbnail .cms-device-chassis{padding:5px;border:2px solid #69716c;border-radius:30px;background:#151b18;box-shadow:0 18px 35px #10171382}.cms-spazi-thumbnail .cms-device-screen{border-radius:23px;background:#313d35}
 .cms-device-open{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:zoom-in;display:flex;align-items:flex-end;justify-content:center;padding:0;z-index:1;color:#e8c547;font:600 11px/1.4 'DM Sans',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-sizing:border-box}
 .cms-device-open span{background:#101010ea;border:1px solid #e8c547;padding:7px 12px;border-radius:3px;transition:background .15s}
 .cms-device-open:hover span,.cms-device-open:focus-visible span{background:#e8c547;color:#101010}
@@ -99,9 +100,11 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
  function deviceMockup(type,value,media,label='',previewUrl=''){
   const src=url(value,media);if(!src)return null;ensureDeviceStyles();
   const phone=type==='mobile-mockup',w=phone?390:1680,h=phone?844:1050;
-  const device=node('div','cms-device'+(phone?' cms-device-phone':'')),chassis=node('div','cms-device-chassis'),camera=node('div','cms-device-camera'),screen=node('div','cms-device-screen'),iframe=embedFrame(src,label||'Website mockup',false),open=node('button','cms-device-open');
+  const parsed=new URL(src,location.href),spazi=phone&&parsed.origin===location.origin&&parsed.pathname.replace(/\/$/,'')==='/spazi0-preview';
+  const thumbnail=spazi?'/spazi0-preview/?mockup=1':src;
+  const device=node('div','cms-device'+(phone?' cms-device-phone':'')+(spazi?' cms-spazi-thumbnail':'')),chassis=node('div','cms-device-chassis'),camera=node('div','cms-device-camera'),screen=node('div','cms-device-screen'),iframe=embedFrame(thumbnail,label||'Website mockup',false),open=node('button','cms-device-open');
   iframe.style.width=w+'px';iframe.style.height=h+'px';iframe.style.transform='scale(0)';
-  screen.append(iframe);chassis.append(camera,screen);device.append(chassis);if(!phone)device.append(node('div','cms-device-base'));
+  screen.append(iframe);if(!spazi)chassis.append(camera);chassis.append(screen);device.append(chassis);if(!phone)device.append(node('div','cms-device-base'));
   open.type='button';open.setAttribute('aria-label','Open interactive '+(label||'website')+' preview');open.append(node('span','','Open interactive preview ↗'));open.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openDevicePreview(url(typeof previewUrl==='function'?previewUrl():previewUrl,media)||src,label,phone?'mobile':'desktop',open)});device.append(open);
   // Use the actual viewport width, then scale the full desktop or mobile page to fit the mockup.
   if(typeof ResizeObserver==='function'){

@@ -433,11 +433,11 @@ select{
 @keyframes door-pulse{0%{transform:scale(.55);opacity:.9}85%,100%{transform:scale(1.13);opacity:0}}
 .door-state strong{display:block;font-size:26px;letter-spacing:-.035em}.door-state p{margin:7px auto 19px;font-size:14px;color:#dbe4d8;max-width:245px}.door-action{width:100%;padding:12px;min-height:45px;border-radius:9px;border:1px solid #a3b8a6;background:#f8f8f4;color:#25342d;font-weight:750;cursor:pointer}.door-action:disabled{opacity:.55;cursor:default}.door-demo-note{font-size:11px;color:#c4d0c6;margin:15px 0 0}
 @media(prefers-reduced-motion:reduce){.guest-door-toast,.ring-three{animation:none!important}.door-core{transition:none}}
-</style>
+.demo{justify-content:flex-end}</style>
 </head>
 <body>
 <nav class="demo" aria-label="Prototipo">
-  <span>Prototipo · Dati simulati</span>
+  
   <div><button id="guest-view" type="button" aria-pressed="true">Ospite</button><button id="host-view" type="button" aria-pressed="false">Gestore</button></div>
 </nav>
 <main class="workspace" id="workspace" data-view="guest">
@@ -1147,7 +1147,7 @@ select{
   <div class="guest-door-radar" data-state="closed" aria-hidden="true"><span class="door-ring ring-one"></span><span class="door-ring ring-two"></span><span class="door-ring ring-three"></span><span class="door-core"><svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="16" height="13" rx="3"/><path class="lock-shackle" d="M11 14v-4a5 5 0 0 1 10 0v4"/><path class="unlock-shackle" d="M11 14v-4a5 5 0 0 1 10 0"/><path d="M16 19v3"/></svg></span></div>
   <div class="door-state" role="status" aria-live="polite"><strong id="guest-door-state">Porta chiusa</strong><p id="guest-door-hint">Avvicina il cellulare alla maniglia.</p></div>
   <button class="door-action" type="button" id="guest-door-action">Simula apertura</button>
-  <p class="door-demo-note">Prototipo · Prossimità e apertura simulate</p>
+  
 </dialog>
 <dialog id="door-confirm" aria-labelledby="door-confirm-title" aria-describedby="door-confirm-description">
   <h2 id="door-confirm-title">Apri porta da remoto</h2>

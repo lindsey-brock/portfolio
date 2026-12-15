@@ -4,7 +4,7 @@ window.PortfolioCMS=(()=>{
  const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
  const get=async()=>{if(!payload){const r=await fetch('/api/cms?action=public',{cache:'no-store'});if(!r.ok)throw Error('Portfolio content unavailable');payload=await r.json()}return payload};
  const seed=async()=>{const r=await fetch('/cms/seed.json');if(!r.ok)throw Error('Templates unavailable');return r.json()};
- const url=(value,media)=>{let s=media?.[value]||value||'';return /^(https:\/\/|blob:)/i.test(s)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(s)?s:''};
+ const url=(value,media)=>{let s=media?.[value]||value||'';return s==='/spazi0-preview/'||/^(https:\/\/|blob:)/i.test(s)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(s)?s:''};
  const projectLink=p=>p.legacy&&(p.id==='parlor-case-study'||p.slides.some(s=>Number.isInteger(s.legacyIndex)))?'/'+p.id+'/':'/project/?id='+encodeURIComponent(p.id);
  function setMedia(el,field,media){
   const src=url(field.value,media);if(!src){el.removeAttribute(field.attr||'src');return}
@@ -121,8 +121,11 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
    if(b.type==='text'){const p=node('p','body-text',b.value);p.style.whiteSpace='pre-line';container.append(p);}
    else{const el=mediaElement(b.type,b.value,media,b.caption),f=node('figure','cms-figure');
     if(!el&&!b.placeholder)continue;
-    if(el)f.append(el);else{const holder=node('div','cms-screenshot-pending');holder.append(node('span','cms-pending-label','SCREENSHOT PENDING'),node('p','',b.placeholder));f.append(holder);}
-    if(b.caption)f.append(node('figcaption','body-text',b.caption));container.append(f);
+    if(el&&b.type==='image'&&b.zoom){
+ const zoom=node('button','cms-flow-zoom cms-evidence-zoom');zoom.type='button';zoom.setAttribute('aria-label','Enlarge '+(b.caption||'image'));el.style.height='auto';el.style.maxHeight='60vh';zoom.append(el,node('span','cms-flow-zoom-label','⌕ View full-size image'));zoom.addEventListener('click',()=>zoomFlowImage(el.src,b.caption||'Project visual',zoom));f.append(zoom);
+ }else if(el)f.append(el);else{const holder=node('div','cms-screenshot-pending');holder.append(node('span','cms-pending-label','SCREENSHOT PENDING'),node('p','',b.placeholder));f.append(holder);}
+    if(b.caption)f.append(node('figcaption','body-text',b.caption));
+ if(el&&b.type==='embed'&&b.open){el.style.height='min(790px,75vh)';el.style.maxHeight='none';const a=node('a','project-cta','Open interactive preview ↗');a.href=el.src;a.target='_blank';a.rel='noopener';a.style.cssText='display:inline-flex;margin-top:12px;padding:12px 18px;';f.append(a);}container.append(f);
    }
   }
  }
@@ -253,7 +256,7 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
   el.append(node('div','slide-rule'));
   if(i===0){let back=node('a','back-link','← Back to Digital Products');back.href='/digital-products/';el.append(back);let tags=node('div','case-tags');project.tags.forEach((t,j)=>tags.append(node('span','case-tag'+(project.id==='parlor-case-study'&&j>=2?' muted':''),t)));el.append(tags)}
   if(s.chapter&&nav.back){const back=node('button','cms-chapter-back','← All case studies');back.type='button';back.addEventListener('click',nav.back);el.append(back);}
-  const eyebrowOnly=['parlor-case-study','gb-system-case-study'].includes(project.id);
+  const eyebrowOnly=['parlor-case-study','gb-system-case-study','spazi0-case-study'].includes(project.id);
   if(eyebrowOnly){
    if(typeof s.label==='string'&&s.label.trim())el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+' cms-study-heading cms-eyebrow-heading',s.label));
   }else{

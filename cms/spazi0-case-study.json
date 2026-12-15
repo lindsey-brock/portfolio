@@ -1,0 +1,366 @@
+{
+  "id": "spazi0-case-study",
+  "legacy": false,
+  "title": "SPAZI:0 — DIGITAL HOSPITALITY",
+  "description": "A connected hospitality service designed around the guest journey and host operations, informed by firsthand front-office research at Hotel Castello. Explore the app identity, check-in and support flows, and interactive stay-management prototype.",
+  "tech": "Service Design · UX Engineering · HTML · CSS · JavaScript",
+  "tags": [
+    "Service Design",
+    "UX Engineering",
+    "Integrated Systems"
+  ],
+  "categories": [
+    "platform-architecture",
+    "integrated-systems",
+    "brand-design-system"
+  ],
+  "status": "visible",
+  "layout": "wide",
+  "cardFields": [],
+  "modalFields": [],
+  "cover": {
+    "type": "image",
+    "url": "/cms/assets/spazi0/cover.webp"
+  },
+  "coverArrangement": "grid",
+  "coverItems": [
+    {
+      "type": "image",
+      "value": "/cms/assets/spazi0/cover.webp",
+      "label": "",
+      "fit": "contain",
+      "ratio": "auto"
+    }
+  ],
+  "slides": [
+    {
+      "id": "opening",
+      "label": "SPAZI:0 · DIGITAL HOSPITALITY",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "ROLE: Founder · Product & service design · UX engineering · Brand identity\nSTATUS: Concept and interactive prototypes for a planned hospitality business in Imola, Italy. Not a deployed accommodation or access-control system."
+        },
+        {
+          "type": "text",
+          "value": "Spazi:0 is designed around independent apartments with a connected guest experience and a host workspace. Rather than treating check-in, apartment controls, messages and operational work as separate products, I mapped them as one service with distinct guest and host journeys."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/cover.webp",
+          "caption": "Spazi:0 · Guest and host interfaces",
+          "zoom": true
+        }
+      ],
+      "layout": "split"
+    },
+    {
+      "id": "research-context",
+      "label": "01 · FIELD RESEARCH: HOTEL CASTELLO",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "I worked at Hotel Castello in Castel San Pietro Terme as a receptionist, including overnight shifts. I observed the real front-office workflow across different shifts and documented guest interactions, receptionist tasks, operational friction and potential improvements in a service journey map."
+        },
+        {
+          "type": "text",
+          "value": "This is firsthand qualitative field research, not a formal usability study or a measured evaluation of the hotel. The research informed the Spazi:0 concept: a consistent reservation record, fewer repeated entries and messages, clearer transitions between arrival, stay and departure, and human escalation when automation is insufficient."
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "research-morning",
+      "label": "02 · RESEARCH: MORNING SHIFT",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Departure, payments and handover: the map identifies repeated manual reconciliation, separate room-status records and reservations or messages spread across tools. The design response is a unified operational view and explicit booking/payment status."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/research-morning.webp",
+          "caption": "Original Italian field-research map · 07:00–15:00 · Departures and accounting",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "research-evening",
+      "label": "03 · RESEARCH: EVENING SHIFT",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Arrival and check-in: the map traces room assignment, identity documents, messages and group arrivals. Repeated data entry and waiting at the reception desk informed pre-arrival information collection and a guided check-in appointment."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/research-evening.webp",
+          "caption": "Original Italian field-research map · 15:00–23:00 · Arrivals and check-in",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "research-night",
+      "label": "04 · RESEARCH: NIGHT SHIFT",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Late arrivals, safety and closeout: the map highlights verbal handovers, manual checks and key management. I translated these into traceable handovers, bounded access permissions, clear status and a fallback to human assistance."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/research-night.webp",
+          "caption": "Original Italian field-research map · 23:00–07:00 · Safety and overnight closeout",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "app-identity",
+      "label": "05 · APP IDENTITY",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The app icon reduces the existing Spazi:0 wordmark to its doorway symbol. An off-white rounded tile, charcoal doorway and warm orange accent preserve the visual identity at home-screen scale. In the interface the orange signals primary actions, dark green marks key controls, and neutral surfaces keep booking information readable."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/app-icon.png",
+          "caption": "Spazi:0 app icon · symbol and brand palette",
+          "zoom": true
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/checkin-screen.webp",
+          "caption": "Original app screen · check-in mode selection",
+          "zoom": true
+        }
+      ],
+      "layout": "grid"
+    },
+    {
+      "id": "login-preview",
+      "label": "06 · INTERACTIVE PROTOTYPE: ACCESS YOUR STAY",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Open the Spazi:0 app icon, sign in with the sample reservation, then select Gestisci il soggiorno. The demonstration opens the existing interactive stay-management prototype. Use the Ospite and Lindsey controls to explore guest and host views. All login information, bookings, controls and messages are simulated; nothing is sent or connected to real hardware."
+        },
+        {
+          "type": "embed",
+          "value": "/spazi0-preview/",
+          "caption": "Interactive mobile demo · App launch → sign-in → reservation → manage stay",
+          "open": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "service-blueprint",
+      "label": "07 · SERVICE FLOW: ARRIVAL",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The service links the confirmed booking to the correct apartment and door. A scheduled check-in uses a video appointment and host verification. Flexible check-in is a separate proposed path, subject to verification and applicable requirements. The handoff to access happens after identity verification; failures route to human assistance."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/checkin-service-flow.webp",
+          "caption": "Original flowchart · Reservation, NFC arrival and two verification paths",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "prearrival",
+      "label": "08 · FROM RESERVATION TO CHECK-IN",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Once the booking is confirmed and paid, the guest receives an invitation to the app and chooses a check-in option. The appointment path offers selectable time slots; day-use is appointment-only."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/booking-appointment.webp",
+          "caption": "Original prototype screenshots · Invitation, download, mode selection and appointment confirmation",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "flexible",
+      "label": "09 · FLEXIBLE CHECK-IN",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The flexible path collects the documents of all confirmed guests before arrival. The prototype guides front and back scanning, review and saving, then confirms the selected journey. Automatic verification is a future concept, not a production capability."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/flexible-checkin.webp",
+          "caption": "Original prototype screenshots · Document scanning with simulated documents",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "appointment",
+      "label": "10 · APPOINTMENT CHECK-IN",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "At the entrance, the guest initiates the video appointment through the NFC-enabled entry flow. Guided face and document capture gives the host a structured review sequence. The original screenshots are retained, with the document images covered for privacy."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/video-checkin.webp",
+          "caption": "Original video-verification sequence · Document images redacted",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "guest-host",
+      "label": "11 · ONE SERVICE, TWO INTERFACES",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Guests can see their stay, request help and manage their booking and apartment controls. The host manages the operational response, guest messages, status and settings. The interface differentiates the two actors without splitting the underlying service into unrelated workflows."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/guest-screen.webp",
+          "caption": "Guest view · A report and its status",
+          "zoom": true
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/host-screen.webp",
+          "caption": "Host view · Priority and triage",
+          "zoom": true
+        }
+      ],
+      "layout": "grid"
+    },
+    {
+      "id": "assistance",
+      "label": "12 · ASSISTANCE & ESCALATION",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "A request becomes a structured report with priority, ownership, progress updates and a resolution check. An urgent access issue is handled differently from an ordinary appliance problem, with a path to human support and maintenance."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/assistance-flow.webp",
+          "caption": "Original assistance service flow · Report, triage, intervention and closure",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "ordinary",
+      "label": "13 · NON-URGENT REQUEST",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/nonurgent-flow.webp",
+          "caption": "Original screenshots · Guest report, host prioritization and update",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "urgent",
+      "label": "14 · URGENT ACCESS ISSUE",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/urgent-flow.webp",
+          "caption": "Original screenshots · Guest escalation and host maintenance coordination",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "checkout",
+      "label": "15 · CHECKOUT & TURNOVER",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Checkout closes the access window, then the host checks departure before preparing the apartment. Cleaning, laundry and readiness are explicit operational stages, rather than invisible tasks outside the guest experience."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/checkout-flow.webp",
+          "caption": "Original turnover flow · Departure, cleaning, laundry and readiness",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    },
+    {
+      "id": "compliance",
+      "label": "16 · OPERATIONS & COMPLIANCE",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The service concept separates guest identity review from the host’s operational follow-up and recordkeeping. This diagram describes a planned workflow; it does not represent a functioning integration with government services."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/guest-compliance.webp",
+          "caption": "Original operational flow · Guest verification, reporting and deadlines",
+          "zoom": true
+        }
+      ],
+      "layout": "stack"
+    }
+  ]
+}

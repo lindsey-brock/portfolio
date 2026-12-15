@@ -6,6 +6,14 @@ const env = () => ({url:process.env.SUPABASE_URL?.trim().replace(/\/$/,''), anon
 const fail=(status,message)=>Object.assign(new Error(message),{status});
 const json=(res,status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(data));};
 async function getSeed(){return JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'))}
+async function applySpaziCaseStudy(data){
+ if(data.projects.some(p=>p.id==='spazi0-case-study'||p.spaziCaseStudyInitialized))return data;
+ const project=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/spazi0-case-study.json'),'utf8'));
+ const projects=data.projects.map((p,i)=>i===0?{...p,spaziCaseStudyInitialized:true}:p);
+ const index=projects.findIndex(p=>p.id==='parlor-case-study');
+ projects.splice(index<0?0:index+1,0,project);
+ return {...data,projects};
+}
 async function applyParlorCaseStudy(data){
  const current=data.projects.find(p=>p.id==='parlor-case-study');
  if(!current)return data;
@@ -276,10 +284,10 @@ async function requireAdmin(req,e){
 }
 async function state(e){
  const rows=await request(e,'/rest/v1/portfolio_cms?id=eq.1&select=projects,revision');
- return applyParlorCaseStudy(rows[0]||{projects:await getSeed(),revision:0});
+ return applySpaziCaseStudy(await applyParlorCaseStudy(rows[0]||{projects:await getSeed(),revision:0}));
 }
 function sameOrigin(req){const origin=req.headers.origin; if(origin&&new URL(origin).host!==req.headers.host)throw fail(403,'Invalid origin.')}
-function mediaUrl(v){return typeof v==='string' && (v===''||/^https:\/\//i.test(v)||/^storage:[a-z0-9/_.-]+$/i.test(v)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(v))}
+function mediaUrl(v){return typeof v==='string' && (v==='/spazi0-preview/'||v===''||/^https:\/\//i.test(v)||/^storage:[a-z0-9/_.-]+$/i.test(v)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(v))}
 function validate(projects){
  if(!Array.isArray(projects)||projects.length>100)throw fail(400,'Invalid projects.');
  const ids=new Set();
@@ -312,7 +320,7 @@ module.exports=async(req,res)=>{
   const missing=Object.entries({SUPABASE_URL:e.url,SUPABASE_ANON_KEY:e.anon,SUPABASE_SERVICE_ROLE_KEY:e.key,CMS_ADMIN_EMAIL:e.email}).filter(([,value])=>!value).map(([name])=>name);
   const configured=missing.length===0;
   if(action==='public'&&req.method==='GET'){
-   const data=configured?await state(e):await applyParlorCaseStudy({projects:await getSeed(),revision:0});
+   const data=configured?await state(e):await applySpaziCaseStudy(await applyParlorCaseStudy({projects:await getSeed(),revision:0}));
    const projects=data.projects.filter(p=>p.status==='visible').map(publicProject);
    return json(res,200,{projects,media:configured?await signedAssets(e,projects):{},configured});
   }

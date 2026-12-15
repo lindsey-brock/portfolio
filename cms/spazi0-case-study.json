@@ -882,8 +882,115 @@
       "layout": "split"
     },
     {
+      "id": "host-channels",
+      "label": "03 · Channel management",
+      "title": "",
+      "fields": [],
+      "layout": "stack",
+      "chapter": "host",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Spazi:0 proposes an in-house property management system connected to Channex’s REST API. Mapped booking channels would share availability, rates and booking restrictions, while reservation updates return to the host workspace. A single interface brings channel communication, reputation and listing operations together. The screens are simulated; production connectivity requires Channex onboarding, certification and OTA authorization."
+        }
+      ],
+      "integrationNote": {
+        "title": "Integration scope & limits",
+        "text": "Dayuse is not listed in Channex’s published integrations. Its existing Mews connectivity demonstrates a separate partner route for daytime bookings and inventory, but a direct Spazi:0 connection and messaging access would require confirmation from Dayuse. Mews would require a separate PMS subscription, so it is not part of the proposed Spazi:0 stack. Until a direct connection is confirmed, manage Dayuse in its Partner Portal. Channex cannot currently publish OTA listing descriptions, images or amenities: Booking.com and Airbnb content management is a 2027 roadmap target, not a confirmed release.",
+        "sources": [
+          {
+            "label": "Channex integration scope",
+            "url": "https://channex.io/start-integration"
+          },
+          {
+            "label": "Channel directory",
+            "url": "https://channex.io/integrations"
+          },
+          {
+            "label": "Messages API",
+            "url": "https://docs.channex.io/api-v.1-documentation/messages-collection"
+          },
+          {
+            "label": "Reviews API",
+            "url": "https://docs.channex.io/api-v.1-documentation/reviews-collection"
+          },
+          {
+            "label": "Dayuse / Mews connection",
+            "url": "https://www.mews.com/en/products/marketplace/dayuse"
+          },
+          {
+            "label": "Dayuse partner portal",
+            "url": "https://support.dayuse.com/hc/en-us/articles/31477974661010-How-to-become-a-Dayuse-partner"
+          },
+          {
+            "label": "Mews subscription plans",
+            "url": "https://www.mews.com/en/pricing"
+          }
+        ]
+      },
+      "nativeFlow": [
+        {
+          "label": "One host workspace · three workstreams",
+          "parallel": true,
+          "nodes": [
+            {
+              "title": "Unified inbox",
+              "description": "Read and reply to Booking.com and Airbnb guest messages through Channex’s optional messaging integration; combine these with direct Spazi:0 conversations. The Dayuse thread is a proposed example, not a verified connection.",
+              "actor": "Host",
+              "crop": {
+                "source": "/cms/assets/spazi0/channel-inbox.webp",
+                "box": [
+                  0,
+                  0,
+                  626,
+                  974
+                ],
+                "width": 626,
+                "height": 974,
+                "maxHeight": 450
+              }
+            },
+            {
+              "title": "Guest reviews & responses",
+              "description": "Retrieve and respond to reviews through Channex’s reviews API for Booking.com, Airbnb and Expedia, subject to each channel’s permissions. Direct-site reviews remain in Spazi:0.",
+              "actor": "Host",
+              "crop": {
+                "source": "/cms/assets/spazi0/channel-reviews.webp",
+                "box": [
+                  0,
+                  0,
+                  626,
+                  1219
+                ],
+                "width": 626,
+                "height": 1219,
+                "maxHeight": 450
+              }
+            },
+            {
+              "title": "Website listings & channel distribution",
+              "description": "Manage descriptions, photos and amenities exclusively for the direct Spazi:0 site. Map existing OTA listings and synchronize their availability, rates and restrictions through Channex; edit OTA listing content separately in each extranet.",
+              "actor": "Host",
+              "crop": {
+                "source": "/cms/assets/spazi0/channel-listings.webp",
+                "box": [
+                  0,
+                  0,
+                  626,
+                  1227
+                ],
+                "width": 626,
+                "height": 1227,
+                "maxHeight": 450
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "host-blueprint",
-      "label": "03 · Verification and arrival handoff",
+      "label": "04 · Verification and arrival handoff",
       "title": "",
       "fields": [],
       "blocks": [
@@ -974,7 +1081,7 @@
     },
     {
       "id": "assistance",
-      "label": "04 · Assistance and escalation",
+      "label": "05 · Assistance and escalation",
       "title": "",
       "fields": [],
       "blocks": [
@@ -1125,7 +1232,7 @@
     },
     {
       "id": "checkout",
-      "label": "05 · Checkout and turnover",
+      "label": "06 · Checkout and turnover",
       "title": "",
       "fields": [],
       "blocks": [
@@ -1176,7 +1283,7 @@
     },
     {
       "id": "compliance",
-      "label": "06 · Operations and compliance",
+      "label": "07 · Operations and compliance",
       "title": "",
       "fields": [],
       "blocks": [

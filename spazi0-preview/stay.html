@@ -713,7 +713,7 @@ select{
       </form>
       <form class="device management-card" id="channel-listing-form" hidden>
         <h2>Annunci sui canali</h2>
-        <p class="device-note">Simulazione della gestione degli annunci tramite il channel manager.</p>
+        <p class="device-note">Bozze locali degli annunci. Foto e servizi si gestiscono solo sul sito Spazi:0; i contenuti dei portali si aggiornano nei rispettivi extranet.</p>
         <div class="field">
           <label id="listing-channel-label" for="listing-channel-trigger">Canale</label>
           <div class="presence-picker channel-picker" id="listing-channel-picker">
@@ -733,7 +733,6 @@ select{
         <p class="device-note" id="channel-inherited"></p>
         <div class="actions">
           <button class="primary" type="submit">Salva bozza canale</button>
-          <button class="secondary" id="simulate-channel-sync" type="button">Simula sincronizzazione</button>
         </div>
         <p class="feedback" id="channel-listing-feedback" role="status"></p>
       </form>
@@ -758,6 +757,7 @@ select{
       <div id="property-reviews"></div>
     </div>
     <div data-property-panel="threads" hidden>
+      <p class="device-note">Dayuse: conversazione di esempio; collegamento e messaggistica da verificare.</p>
       <div class="dashboard-menu" id="property-channel-list" aria-label="Conversazioni dell’immobile"></div>
       <p class="device-note" id="property-channel-empty" hidden>Nessuna conversazione per questo immobile.</p>
     </div>
@@ -2315,16 +2315,16 @@ function loadChannelListing() {
   channelListingForm.elements.title.value = draft?.title ?? properties[editedProperty];
   channelListingForm.elements.description.value = draft?.description ?? listing.description;
   channelListingForm.elements.title.setCustomValidity('');
-  el('channel-inherited').textContent = 'Dalla scheda del sito · ' + listing.photos.length + ' foto · ' + (listing.amenities.join(', ') || 'Nessun servizio selezionato');
-  el('channel-listing-feedback').textContent = draft?.synced ? 'Sincronizzazione simulata completata.' : '';
+  el('channel-inherited').textContent = channel === 'Day use' ? 'Dayuse: collegamento da verificare. Gestione delle disponibilità tramite il portale partner.' : 'Il collegamento Channex previsto riguarda disponibilità, tariffe, restrizioni e prenotazioni; non pubblica i contenuti dell’annuncio.';
+  el('channel-listing-feedback').textContent = draft ? 'Bozza locale salvata.' : '';
 }
 
-function saveChannelDraft(synced) {
+function saveChannelDraft() {
   const title = getText(channelListingForm.elements.title);
   if (!title) return;
   const channel = channelListingForm.elements.channel.value;
-  propertyEdit[editedProperty].channels[channel] = {title, description:channelListingForm.elements.description.value.trim(), synced};
-  el('channel-listing-feedback').textContent = synced ? 'Sincronizzazione simulata completata.' : 'Bozza salvata.';
+  propertyEdit[editedProperty].channels[channel] = {title, description:channelListingForm.elements.description.value.trim()};
+  el('channel-listing-feedback').textContent = 'Bozza locale salvata. Nessun contenuto pubblicato sui portali.';
 }
 
 const filterPickers = new Map();
@@ -2505,10 +2505,7 @@ channelListingForm.elements.channel.addEventListener('change', loadChannelListin
 channelListingForm.elements.title.addEventListener('input', event => event.currentTarget.setCustomValidity(''));
 channelListingForm.addEventListener('submit', event => {
   event.preventDefault();
-  saveChannelDraft(false);
-});
-el('simulate-channel-sync').addEventListener('click', () => {
-  if (channelListingForm.reportValidity()) saveChannelDraft(true);
+  saveChannelDraft();
 });
 el('review-channel').addEventListener('change', renderPropertyReviews);
 const reportingGuests = [

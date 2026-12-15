@@ -1251,7 +1251,10 @@ const guestApartment = apartments['02'];
 let selectedApartment = '02';
 const tv = {on:false, channel:1, volume:15, muted:false, app:null, highlight:null};
 const quietVolumeLimit = 65;
-let mobileView = new URLSearchParams(location.search).get('role') === 'host' ? 'host' : 'guest';
+const demoParams = new URLSearchParams(location.search);
+const lockedJourney = ['guest','host'].includes(demoParams.get('journey')) ? demoParams.get('journey') : null;
+let mobileView = lockedJourney || (demoParams.get('role') === 'host' ? 'host' : 'guest');
+if (lockedJourney) document.querySelector('nav.demo').hidden = true;
 const guestBooking = guestApartment.booking;
 let ticket = null;
 let selectedCategory = null;
@@ -1424,6 +1427,7 @@ function markVisibleMessagesRead() {
 }
 
 function openPage(role, destination) {
+  if (lockedJourney && lockedJourney !== role) return;
   mobileView = role;
   pages[role] = destination;
   if (role === 'host' && destination === 'calendar') renderCalendar();

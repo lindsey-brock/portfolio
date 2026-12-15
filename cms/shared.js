@@ -4,7 +4,7 @@ window.PortfolioCMS=(()=>{
  const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
  const get=async()=>{if(!payload){const r=await fetch('/api/cms?action=public',{cache:'no-store'});if(!r.ok)throw Error('Portfolio content unavailable');payload=await r.json()}return payload};
  const seed=async()=>{const r=await fetch('/cms/seed.json');if(!r.ok)throw Error('Templates unavailable');return r.json()};
- const url=(value,media)=>{let s=media?.[value]||value||'';return (s==='/spazi0-preview/'||s==='/spazi0-preview/logo.png')||/^(https:\/\/|blob:)/i.test(s)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(s)?s:''};
+ const url=(value,media)=>{let s=media?.[value]||value||'';return (s==='/spazi0-preview/'||s==='/spazi0-preview/?journey=guest'||s==='/spazi0-preview/?journey=host'||s==='/spazi0-preview/logo.png')||/^(https:\/\/|blob:)/i.test(s)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(s)?s:''};
  const projectLink=p=>p.legacy&&(p.id==='parlor-case-study'||p.slides.some(s=>Number.isInteger(s.legacyIndex)))?'/'+p.id+'/':'/project/?id='+encodeURIComponent(p.id);
  function setMedia(el,field,media){
   const src=url(field.value,media);if(!src){el.removeAttribute(field.attr||'src');return}
@@ -61,6 +61,11 @@ window.PortfolioCMS=(()=>{
 .cms-device-open span{background:#101010ea;border:1px solid #e8c547;padding:7px 12px;border-radius:3px;transition:background .15s}
 .cms-device-open:hover span,.cms-device-open:focus-visible span{background:#e8c547;color:#101010}
 .cms-device-open:focus-visible{outline:2px solid #e8c547;outline-offset:3px}
+.cms-role-journey-mockup{padding:0 0 38px;max-width:390px;margin-inline:auto}
+.cms-role-journey-mockup .cms-device-chassis{max-width:clamp(155px,calc(46vh - 135px),220px)}
+.cms-role-journey-mockup .cms-device-open{inset:0 0 0}
+@media(min-width:901px){.cms-role-journey-mockup{margin-top:-64px}}
+@media(max-width:900px){.cms-role-journey-mockup{max-width:100%;margin-top:0;padding-bottom:42px}.cms-role-journey-mockup .cms-device-chassis{max-width:220px}}
 dialog.cms-device-dialog{position:fixed;inset:0;margin:auto;width:min(96vw,1800px);height:92vh;height:92dvh;max-width:none;max-height:none;box-sizing:border-box;padding:0;background:#151515;border:1px solid #444;color:#f5f0e8;border-radius:8px;overflow:hidden;direction:ltr;z-index:10000}
 dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 .cms-device-dialog::backdrop{background:#000d}
@@ -87,7 +92,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   return iframe;
  }
  function openDevicePreview(src,label,initial,trigger){
-  ensureDeviceStyles();const mobileOnly=new URL(src,location.href).origin===location.origin&&new URL(src,location.href).pathname.replace(/\/$/,'')==='/spazi0-preview';const dialog=node('dialog','cms-device-dialog'+(mobileOnly?' cms-mobile-only':'')),header=node('div','cms-device-dialog-header'),title=node('div','cms-device-dialog-title',mobileOnly?'Spazi:0 app · interactive prototype':(label||'Interactive project preview')),switcher=node('div','cms-device-switch'),stage=node('div','cms-device-stage');
+  ensureDeviceStyles();const mobileOnly=new URL(src,location.href).origin===location.origin&&new URL(src,location.href).pathname.replace(/\/$/,'')==='/spazi0-preview';const dialog=node('dialog','cms-device-dialog'+(mobileOnly?' cms-mobile-only':'')),header=node('div','cms-device-dialog-header'),title=node('div','cms-device-dialog-title',mobileOnly?(new URL(src,location.href).searchParams.has('journey')?label:'Spazi:0 app · interactive prototype'):(label||'Interactive project preview')),switcher=node('div','cms-device-switch'),stage=node('div','cms-device-stage');
   dialog.setAttribute('aria-label',label||'Interactive project preview');switcher.setAttribute('role','group');switcher.setAttribute('aria-label','Preview viewport');
   const mobile=node('button','','Mobile'),desktop=node('button','','Desktop'),close=node('button','','Close ×'),external=node('a','cms-device-newtab','Open site ↗');
   for(const btn of [mobile,desktop,close])btn.type='button';
@@ -101,7 +106,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   const src=url(value,media);if(!src)return null;ensureDeviceStyles();
   const phone=type==='mobile-mockup',w=phone?390:1680,h=phone?844:1050;
   const parsed=new URL(src,location.href),spazi=phone&&parsed.origin===location.origin&&parsed.pathname.replace(/\/$/,'')==='/spazi0-preview';
-  const thumbnail=spazi?'/spazi0-preview/?mockup=1':src;
+  const thumbnail=spazi?parsed.pathname+'?'+new URLSearchParams([...parsed.searchParams,['mockup','1']]).toString():src;
   const device=node('div','cms-device'+(phone?' cms-device-phone':'')+(spazi?' cms-spazi-thumbnail':'')),chassis=node('div','cms-device-chassis'),camera=node('div','cms-device-camera'),screen=node('div','cms-device-screen'),iframe=embedFrame(thumbnail,label||'Website mockup',false),open=node('button','cms-device-open');
   iframe.style.width=w+'px';iframe.style.height=h+'px';iframe.style.transform='scale(0)';
   screen.append(iframe);if(!spazi)chassis.append(camera);chassis.append(screen);device.append(chassis);if(!phone)device.append(node('div','cms-device-base'));
@@ -124,8 +129,10 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   for(const b of arr||[]){
    if(b.type==='text'){const p=node('p','body-text',b.value);p.style.whiteSpace='pre-line';container.append(p);}
    else if(b.type==='embed'&&b.mockup==='mobile'&&b.value==='/spazi0-preview/'){
-    const preview=deviceMockup('mobile-mockup',b.value,media,'Spazi:0 app · interactive prototype',b.value);
-    if(preview){preview.classList.add('cms-opening-mockup');preview.style.padding='8px 0 36px';preview.style.maxWidth='390px';preview.style.marginInline='auto';container.append(preview)}
+    const journey=['guest','host'].includes(options.journeyRole)?options.journeyRole:null;
+    const previewUrl=journey?b.value+'?journey='+journey:b.value;
+    const preview=deviceMockup('mobile-mockup',b.value,media,journey?'Spazi:0 '+journey+' journey · interactive prototype':'Spazi:0 app · interactive prototype',previewUrl);
+    if(preview){preview.classList.add('cms-opening-mockup');if(journey)preview.classList.add('cms-role-journey-mockup');else{preview.style.padding='8px 0 36px';preview.style.maxWidth='390px';preview.style.marginInline='auto'}container.append(preview)}
    }
    else{const el=mediaElement(b.type,b.value,media,b.caption),f=node('figure','cms-figure');
     if(!el&&!b.placeholder)continue;
@@ -389,7 +396,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   if(project.id==='spazi0-case-study'&&s.nativeResearch){blocks(content,s.blocks,media);nativeResearch(content,s.nativeResearch)}else if(project.id==='spazi0-case-study'&&s.nativeFlow){blocks(content,s.blocks,media);
   if(['compliance','host-channels'].includes(s.id)&&s.integrationNote){nativeSpaziStyles();const info=node('aside','spazi-integration-note');info.append(node('strong','spazi-group-label',s.integrationNote.title||'Integration options'),node('p','',s.integrationNote.text));const links=node('div','spazi-integration-sources');for(const source of s.integrationNote.sources||[]){if(!/^https:\/\/(?:alloggiatiweb\.poliziadistato\.it|(?:docs\.)?channex\.io|www\.mews\.com|support\.dayuse\.com)\//i.test(source.url))continue;const a=node('a','',source.label+' ↗');a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}info.append(links);content.append(info)}
   nativeFlow(content,s.nativeFlow,media,{compact:s.compactFlow,title:s.label})}else if((s.layout==='design-system'||project.id==='spazi0-case-study')&&s.designSystem){designSystemBlocks(content,s.blocks,media,s.designSystem)}else if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
-   const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media,{checkoutCallout:project.id==='spazi0-case-study'&&s.id==='guest-departure'});content.append(copy,visual);
+   const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media,{checkoutCallout:project.id==='spazi0-case-study'&&s.id==='guest-departure',journeyRole:project.id==='spazi0-case-study'&&['guest-overview','host-overview'].includes(s.id)?s.chapter:null});content.append(copy,visual);
   }else if(s.layout==='flow')flowBlocks(content,s.blocks,media);else if(s.layout==='tree')treeBlocks(content,s.blocks,media);else if(s.layout==='journey')journeyBlocks(content,s.blocks,media);else blocks(content,s.blocks,media,{chatCallout:project.id==='spazi0-case-study'&&s.id==='guest-host'});
   if((project.id==='parlor-case-study'&&s.id==='parlor-hub')||(project.id==='gb-system-case-study'&&i===0)||(project.id==='spazi0-case-study'&&s.id==='opening')){
    for(const p of content.querySelectorAll('p.body-text')){

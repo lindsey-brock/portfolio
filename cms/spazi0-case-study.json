@@ -1213,21 +1213,35 @@
               "description": "The host reviews stay details and submits the relevant guest reporting information through Alloggiati Web.",
               "actor": "Host",
               "crop": {
-                "source": "/cms/assets/spazi0/alloggiati-dashboard.webp",
+                "source": "/cms/assets/spazi0/alloggiati-review.webp",
                 "box": [
                   0,
                   0,
-                  604,
-                  900
+                  626,
+                  1860
                 ],
-                "width": 604,
-                "height": 900
+                "width": 626,
+                "height": 1860,
+                "maxHeight": 445
               }
             },
             {
               "title": "Check submission outcome",
               "description": "Verify receipt and address missing or rejected entries.",
-              "actor": "Host"
+              "actor": "Host",
+              "crop": {
+                "source": "/cms/assets/spazi0/alloggiati-outcome.webp",
+                "box": [
+                  0,
+                  0,
+                  624,
+                  1280
+                ],
+                "width": 624,
+                "height": 1280,
+                "maxHeight": 445,
+                "callout": "matteo-sent"
+              }
             },
             {
               "title": "Periodic deadlines",

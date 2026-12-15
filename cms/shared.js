@@ -301,6 +301,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   .spazi-node p{font-size:13px;color:#bfb8ab;line-height:1.5;margin:0}
   .spazi-crop-button{padding:0;background:none;border:0;display:grid;gap:8px;width:100%;cursor:zoom-in;justify-items:center;color:#e8c547;text-align:center;font:600 10px/1.5 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}
   .spazi-crop{display:block;width:100%;max-width:245px;position:relative;overflow:hidden;isolation:isolate;border-radius:9px;border:1px solid #514d45;background:#222}
+  .spazi-report-callout{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;filter:drop-shadow(0 1px 2px #0004)}
   .spazi-crop img{position:absolute;display:block;height:auto!important;max-width:none!important;max-height:none!important;object-fit:initial!important}
   .spazi-crop-button:focus-visible{outline:2px solid #e8c547;outline-offset:3px}
   .spazi-connector{color:#e8c547;text-align:center;font-size:25px;line-height:1;margin:-10px 0}
@@ -348,9 +349,15 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   const cropView=(n)=>{
    const crop=n.crop,src=url(crop.source,media);if(!src)return null;
    const [x,y,right,bottom]=crop.box,w=right-x,h=bottom-y,frame=node('span','spazi-crop'),button=node('button','spazi-crop-button'),im=node('img');
-   button.type='button';button.setAttribute('aria-label','Enlarge screenshot: '+n.title);frame.style.aspectRatio=w+'/'+h;frame.style.setProperty('--crop-ratio',String(w/h));im.alt=n.title+' — original prototype screenshot';im.loading='lazy';im.src=src;
+   button.type='button';button.setAttribute('aria-label','Enlarge screenshot: '+n.title);frame.style.aspectRatio=w+'/'+h;frame.style.setProperty('--crop-ratio',String(w/h));if(Number.isFinite(crop.maxHeight))frame.style.maxWidth='min(245px, '+Math.round(Math.max(180,Math.min(650,crop.maxHeight))*w/h)+'px)';im.alt=n.title+' — original prototype screenshot';im.loading='lazy';im.src=src;
    Object.assign(im.style,{width:(100*crop.width/w)+'%',left:(-100*x/w)+'%',top:(-100*y/h)+'%'});
-   frame.append(im);button.append(frame,node('span','','Enlarge screenshot ↗'));
+   frame.append(im);
+   if(crop.callout==='matteo-sent'){
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 624 1280');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','spazi-report-callout');svg.setAttribute('preserveAspectRatio','none');
+    for(const [color,weight] of [['#25342d',12],['#e8c547',7]]){const path=document.createElementNS(ns,'path');path.setAttribute('d','M 472 785 C 460 835 350 849 194 850 M 217 833 L 194 850 L 218 866');path.setAttribute('stroke',color);path.setAttribute('stroke-width',String(weight));path.setAttribute('fill','none');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');svg.append(path)}
+    frame.append(svg);
+   }
+   button.append(frame,node('span','','Enlarge screenshot ↗'));
    button.addEventListener('click',()=>{if(!im.complete||!im.naturalWidth)return;try{const c=document.createElement('canvas'),sx=im.naturalWidth/crop.width,sy=im.naturalHeight/crop.height;c.width=Math.round(w*sx);c.height=Math.round(h*sy);c.getContext('2d').drawImage(im,x*sx,y*sy,w*sx,h*sy,0,0,c.width,c.height);zoomFlowImage(c.toDataURL('image/png'),n.title,button)}catch(e){zoomFlowImage(src,n.title,button)}});
    return button
   };

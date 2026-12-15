@@ -383,7 +383,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
  function slide(project,s,media,i,nav={}){
   let el=node('div','slide'+(i===0?' slide-hero':''));
   el.append(node('div','slide-rule'));
-  if(i===0){let back=node('a','back-link','← Back to Digital Products');back.href='/digital-products/';el.append(back);let tags=node('div','case-tags');project.tags.forEach((t,j)=>tags.append(node('span','case-tag'+(project.id==='parlor-case-study'&&j>=2?' muted':''),t)));el.append(tags)}
+  if(i===0){let back=node('a','back-link','← Back to Digital Products');back.href='/digital-products/';el.append(back);let tags=node('div','case-tags');project.tags.forEach((t,j)=>tags.append(node('span','case-tag'+(['parlor-case-study','spazi0-case-study'].includes(project.id)&&j>=2?' muted':''),t)));el.append(tags)}
   if(s.chapter&&nav.back){const back=node('button','cms-chapter-back',project.id==='spazi0-case-study'?'← Spazi:0 overview':'← All case studies');back.type='button';back.addEventListener('click',nav.back);el.append(back);}
   const eyebrowOnly=['parlor-case-study','gb-system-case-study','spazi0-case-study'].includes(project.id);
   if(eyebrowOnly){

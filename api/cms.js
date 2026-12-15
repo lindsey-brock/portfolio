@@ -6,18 +6,23 @@ const env = () => ({url:process.env.SUPABASE_URL?.trim().replace(/\/$/,''), anon
 const fail=(status,message)=>Object.assign(new Error(message),{status});
 const json=(res,status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(data));};
 async function getSeed(){return JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'))}
+function normalizeSpaziRoles(project){
+ const names=[["Video call with Lindsey","Video call with the host"],["Lindsey verifies","The host verifies"],["awaiting Lindsey","awaiting host"],["Lindsey evaluates","The host evaluates"],["call Lindsey","call the host"],["Lindsey coordinates","The host coordinates"],["notifies Lindsey","notifies the host"],["Lindsey reviews","The host reviews"],["In attesa di Lindsey","In attesa dell’host"],["Lindsey","Host"]];
+ const walk=v=>typeof v==='string'?names.reduce((s,[from,to])=>s.split(from).join(to),v).replace('The host reviews stay details and submits the relevant guest reporting information.','The host reviews stay details and submits the relevant guest reporting information through Alloggiati Web.'):Array.isArray(v)?v.map(walk):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,walk(x)])):v;
+ return {...project,slides:walk(project.slides)};
+}
 async function applySpaziCaseStudy(data){
  const current=data.projects.find(p=>p.id==='spazi0-case-study');
  if(current){
  const previous=["Service Design","UX Engineering","Integrated Systems","Prototyping","User Journey Mapping"],revised=["Service Design","Prototyping","UX Engineering","Integrated Systems","User Journey Mapping"];
  const tags=JSON.stringify(current.tags)===JSON.stringify(previous)?revised:current.tags;
- if(current.spaziCaseStudyVersion===2){const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/spazi0-case-study.json'),'utf8'));const prearrival=template.slides.find(s=>s.id==='prearrival');const appointment=template.slides.find(s=>s.id==='appointment');const numbers={"appointment":"03","guest-host":"04","guest-assistance":"05","guest-departure":"06"};const slides=current.slides.filter(s=>s.id!=='login-preview'&&s.id!=='flexible').map(s=>s.id==='opening'?{...s,layout:'stack',blocks:s.blocks.filter(b=>!(b.type==='embed'&&b.value==='/spazi0-preview/'))}:s.id==='prearrival'&&!s.compactFlow?{...s,blocks:prearrival.blocks,nativeFlow:prearrival.nativeFlow,compactFlow:true}:s.id==='appointment'&&s.nativeFlow?.some(g=>g.nodes?.some(n=>n.crop?.source==='/cms/assets/spazi0/video-checkin.webp'))?{...s,label:appointment.label,blocks:appointment.blocks,nativeFlow:appointment.nativeFlow}:numbers[s.id]?{...s,label:s.label.replace(/^\d+/,numbers[s.id])}:s);return {...data,projects:data.projects.map(p=>p===current?{...p,tags,slides}:p)};}
+ if(current.spaziCaseStudyVersion===2){const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/spazi0-case-study.json'),'utf8'));const prearrival=template.slides.find(s=>s.id==='prearrival');const appointment=template.slides.find(s=>s.id==='appointment');const numbers={"appointment":"03","guest-host":"04","guest-assistance":"05","guest-departure":"06"};const slides=current.slides.filter(s=>s.id!=='login-preview'&&s.id!=='flexible').map(s=>s.id==='opening'?{...s,layout:'stack',blocks:s.blocks.filter(b=>!(b.type==='embed'&&b.value==='/spazi0-preview/'))}:s.id==='prearrival'&&!s.compactFlow?{...s,blocks:prearrival.blocks,nativeFlow:prearrival.nativeFlow,compactFlow:true}:s.id==='appointment'&&s.nativeFlow?.some(g=>g.nodes?.some(n=>n.crop?.source==='/cms/assets/spazi0/video-checkin.webp'))?{...s,label:appointment.label,blocks:appointment.blocks,nativeFlow:appointment.nativeFlow}:numbers[s.id]?{...s,label:s.label.replace(/^\d+/,numbers[s.id])}:s);return {...data,projects:data.projects.map(p=>p===current?normalizeSpaziRoles({...p,tags,slides}):p)};}
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/spazi0-case-study.json'),'utf8'));
  const byId=new Map(current.slides.map(s=>[s.id,s]));
  const rebuilt=new Set(['opening','guest-host','login-preview','prearrival','appointment']);
  const slides=template.slides.map(s=>{const old=byId.get(s.id);if(!old||rebuilt.has(s.id))return s;return {...s,blocks:old.blocks,...(old.nativeFlow?{nativeFlow:old.nativeFlow}:{}),...(old.nativeResearch?{nativeResearch:old.nativeResearch}:{})}});
  const ids=new Set(template.slides.map(s=>s.id));for(const old of current.slides)if(old.id!=='login-preview'&&old.id!=='flexible'&&!ids.has(old.id))slides.push({...old,chapter:old.chapter||'research'});
- return {...data,projects:data.projects.map(p=>p===current?{...p,tags,slides,spaziCaseStudyVersion:2}:p)};
+ return {...data,projects:data.projects.map(p=>p===current?normalizeSpaziRoles({...p,tags,slides,spaziCaseStudyVersion:2}):p)};
  }
  if(data.projects.some(p=>p.spaziCaseStudyInitialized))return data;
  const project=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/spazi0-case-study.json'),'utf8'));

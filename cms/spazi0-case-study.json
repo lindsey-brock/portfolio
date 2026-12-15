@@ -312,7 +312,7 @@
                   "actor": "Guest"
                 },
                 {
-                  "title": "Video call with Lindsey",
+                  "title": "Video call with the host",
                   "description": "Verify the guest and enable access.",
                   "actor": "Host"
                 }
@@ -731,7 +731,7 @@
             },
             {
               "title": "Await host verification",
-              "description": "Lindsey verifies and authorizes access.",
+              "description": "The host verifies and authorizes access.",
               "actor": "Guest / host",
               "crop": {
                 "source": "/cms/assets/spazi0/video-checkin-blurred.webp",
@@ -936,7 +936,7 @@
                   "actor": "Guest"
                 },
                 {
-                  "title": "Video call with Lindsey",
+                  "title": "Video call with the host",
                   "description": "Verify the guest and enable access.",
                   "actor": "Host"
                 }
@@ -1026,7 +1026,7 @@
           "nodes": [
             {
               "title": "Report sent",
-              "description": "Guest sees “awaiting Lindsey.”",
+              "description": "Guest sees “awaiting host.”",
               "actor": "Guest",
               "crop": {
                 "source": "/cms/assets/spazi0/nonurgent-flow.webp",
@@ -1042,7 +1042,7 @@
             },
             {
               "title": "Assign priority",
-              "description": "Lindsey evaluates and takes ownership.",
+              "description": "The host evaluates and takes ownership.",
               "actor": "Host",
               "crop": {
                 "source": "/cms/assets/spazi0/nonurgent-flow.webp",
@@ -1090,7 +1090,7 @@
           "nodes": [
             {
               "title": "Blocked access",
-              "description": "Guest selects inability to enter and can call Lindsey.",
+              "description": "Guest selects inability to enter and can call the host.",
               "actor": "Guest",
               "crop": {
                 "source": "/cms/assets/spazi0/urgent-flow.webp",
@@ -1122,7 +1122,7 @@
             },
             {
               "title": "Maintenance in progress",
-              "description": "Lindsey coordinates repair and updates the guest.",
+              "description": "The host coordinates repair and updates the guest.",
               "actor": "Host",
               "crop": {
                 "source": "/cms/assets/spazi0/urgent-flow.webp",
@@ -1159,7 +1159,7 @@
           "nodes": [
             {
               "title": "Stay expires",
-              "description": "The app notifies Lindsey when access expires.",
+              "description": "The app notifies the host when access expires.",
               "actor": "System"
             },
             {
@@ -1210,7 +1210,7 @@
           "nodes": [
             {
               "title": "Guest verification complete",
-              "description": "Lindsey reviews stay details and submits the relevant guest reporting information.",
+              "description": "The host reviews stay details and submits the relevant guest reporting information through Alloggiati Web.",
               "actor": "Host"
             },
             {
@@ -1409,7 +1409,7 @@
           {
             "label": "Pending",
             "tone": "muted",
-            "title": "In attesa di Lindsey",
+            "title": "In attesa dell’host",
             "message": "Segnalazione ricevuta."
           },
           {

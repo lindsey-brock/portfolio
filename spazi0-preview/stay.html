@@ -987,7 +987,7 @@ select{
       <h2 id="assistance-title">Assistenza durante il soggiorno</h2>
       <p class="chat-status" id="chat-status" role="status"><span class="presence-dot" id="presence-dot" aria-hidden="true" hidden></span><span id="chat-status-label"></span></p>
     </div>
-    <button class="link chat-call" type="button" id="start-call" aria-label="Chiama Lindsey" aria-haspopup="dialog">Chiama</button>
+    <button class="link chat-call" type="button" id="start-call" aria-label="Chiama l’host" aria-haspopup="dialog">Chiama</button>
     <form method="dialog"><button class="close-button" aria-label="Chiudi assistenza">×</button></form>
   </header>
   <section id="guest-messages">
@@ -995,7 +995,7 @@ select{
       <div class="chat-thread">
         <div class="message chat-prompt" id="chat-prompt">
           <div class="chat-prompt-copy">
-            <strong id="chat-prompt-author">Lindsey</strong>
+            <strong id="chat-prompt-author">Host</strong>
             <p id="chat-prompt-text">Ciao Alex, benvenuto a Spazi:0! Scrivimi qui se hai domande sul soggiorno.</p>
           </div>
           <div class="chat-quick-replies" role="group" aria-label="Opzioni di assistenza">
@@ -1007,13 +1007,13 @@ select{
           </div>
         </div>
         <ol class="message-list" id="guest-messages-list" aria-label="Conversazione di assistenza"></ol>
-        <button class="secondary forward-action" type="button" id="forward" hidden>Inoltra a Lindsey</button>
+        <button class="secondary forward-action" type="button" id="forward" hidden>Inoltra all’host</button>
       <div id="report-content" hidden>
         <section id="report" hidden>
           <h3 class="subheading" tabindex="-1" id="selected-issue"></h3>
           <p class="intro">Descrivi il problema nel messaggio qui sotto.</p>
           <label id="urgent-field" class="field" hidden><input id="urgent" type="checkbox"> Il guasto mi impedisce di usare l’alloggio</label>
-          <div id="urgent-note" class="notice" hidden><strong>Richiesta prioritaria</strong><p>Lindsey valuterà l’urgenza appena riceve la segnalazione.</p></div>
+          <div id="urgent-note" class="notice" hidden><strong>Richiesta prioritaria</strong><p>L’host valuterà l’urgenza appena riceve la segnalazione.</p></div>
         </section>
 
         <section id="tracking" hidden>
@@ -1029,7 +1029,7 @@ select{
           <p class="intro" id="report-reply-hint">Il messaggio qui sotto verrà aggiunto alla segnalazione.</p>
           <button id="another" type="button" class="secondary" hidden>Nuova segnalazione</button>
         </section>
-        <button type="button" class="primary access-call phone-link" id="start-access-call" hidden>Chiama Lindsey</button>
+        <button type="button" class="primary access-call phone-link" id="start-access-call" hidden>Chiama l’host</button>
       </div>
       </div>
       <div class="chat-compose">
@@ -1054,7 +1054,7 @@ select{
   </div>
 </dialog>
 <dialog id="call-confirm" aria-labelledby="call-confirm-title" aria-describedby="call-confirm-description">
-  <h2 id="call-confirm-title">Chiamata a Lindsey</h2>
+  <h2 id="call-confirm-title">Chiamata all’host</h2>
   <p class="intro" id="call-confirm-description">La chiamata è simulata in questo prototipo.</p>
   <div class="actions">
     <button type="button" class="primary phone-link" id="proceed-call">Simula chiamata</button>
@@ -1197,7 +1197,7 @@ select{
   </div>
 </dialog>
 <dialog id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">Contatta Lindsey</h2>
+  <h2 id="contact-title">Contatta l’host</h2>
   <p class="intro">Se l’app non è disponibile, usa il recapito alternativo indicato nella conferma della prenotazione. Tieni a portata di mano il codice SZ-024.</p>
   <form method="dialog"><button class="secondary">Chiudi</button></form>
 </dialog>
@@ -1209,11 +1209,11 @@ const hostForm = el('host-form');
 const triageForm = el('triage-form');
 const categories = {access:'Non riesco a entrare',fault:'Guasto nell’alloggio',clean:'Pulizia e biancheria',other:'Altro'};
 const labels = {
-  sent:'In attesa di Lindsey', active:'In gestione', maintenance:'Manutenzione in corso',
+  sent:'In attesa dell’host', active:'In gestione', maintenance:'Manutenzione in corso',
   check:'In attesa di conferma', closed:'Risolta'
 };
 const pages = {guest:'home', host:'home'};
-const roleNames = {guest:'Alex Rossi', host:'Lindsey', assistant:'Assistente AI'};
+const roleNames = {guest:'Alex Rossi', host:'Host', assistant:'Assistente AI'};
 const checkInModes = {automatic:'Check-in automatico', appointment:'Check-in su appuntamento'};
 const messages = [];
 const unread = {guest:1, host:0};
@@ -1353,14 +1353,14 @@ function render(focusRole) {
   const available = presence === 'available';
   const offline = presence === 'offline';
   el('presence-dot').hidden = !available;
-  el('chat-status-label').textContent = available ? 'Lindsey è disponibile' : offline ? 'Lindsey è offline' : 'Lindsey non è disponibile';
+  el('chat-status-label').textContent = available ? 'L’host è disponibile' : offline ? 'L’host è offline' : 'L’host non è disponibile';
   el('chat-prompt').dataset.sender = presence === 'unavailable' ? 'assistant' : 'host';
-  el('chat-prompt-author').textContent = available ? 'Lindsey' : offline ? 'Spazi:0' : 'Assistente AI';
+  el('chat-prompt-author').textContent = available ? 'Host' : offline ? 'Spazi:0' : 'Assistente AI';
   el('chat-prompt-text').textContent = available
     ? 'Ciao Alex, benvenuto a Spazi:0! Scrivimi qui se hai domande sul soggiorno.'
     : offline
-      ? 'Puoi lasciare un messaggio o una segnalazione. Lindsey potrà leggerli quando torna online.'
-      : 'Ciao Alex! Posso rispondere alle domande sul soggiorno o inoltrare il tuo messaggio a Lindsey. Come posso aiutarti oggi?';
+      ? 'Puoi lasciare un messaggio o una segnalazione. L’host potrà leggerli quando torna online.'
+      : 'Ciao Alex! Posso rispondere alle domande sul soggiorno o inoltrare il tuo messaggio all’host. Come posso aiutarti oggi?';
   el('forward').hidden = !pendingForward || offline;
   if (el('assistance').open) renderMessages(el('guest-messages-list'), messages, 'guest');
   const priorityIssue = ticket
@@ -1466,14 +1466,14 @@ function submitReport(description, photo) {
   const suggestedUrgent = isPriorityIssue(category);
   ticket = {category, description, photo, suggestedUrgent, priority:null, status:'sent', events:[], escalated:false};
   triageForm.elements.priority.value = suggestedUrgent ? 'urgent' : 'standard';
-  addEvent('Spazi:0', 'Segnalazione inviata a Lindsey.');
+  addEvent('Spazi:0', 'Segnalazione inviata all’host.');
 }
 triageForm.addEventListener('submit', event => {
   event.preventDefault();
   if (ticket?.status !== 'sent') return;
   ticket.priority = triageForm.elements.priority.value;
   ticket.status = 'active';
-  addEvent('Lindsey', 'Ho preso in carico la segnalazione. Ti aggiorno qui.');
+  addEvent('Host', 'Ho preso in carico la segnalazione. Ti aggiorno qui.');
   render('host');
 });
 hostForm.addEventListener('submit', event => {
@@ -1489,9 +1489,9 @@ hostForm.addEventListener('submit', event => {
   }
   if (action === 'verify' && ticket.status !== 'check') {
     ticket.status = 'check';
-    addEvent('Spazi:0', 'Lindsey ti ha chiesto di verificare che il problema sia risolto.');
+    addEvent('Spazi:0', 'L’host ti ha chiesto di verificare che il problema sia risolto.');
   }
-  addEvent('Lindsey', message);
+  addEvent('Host', message);
   hostForm.reset();
   render('host');
 });
@@ -1615,11 +1615,11 @@ function handleOfflineMessage(text, photo) {
   const answer = photo ? null : simpleAnswer(text);
   if (answer) {
     pendingForward = {role:'guest', text, guestOnly:true};
-    messages.push(pendingForward, {role:'assistant', text:answer + ' Se ti serve ancora aiuto, puoi inoltrare il messaggio a Lindsey.'});
+    messages.push(pendingForward, {role:'assistant', text:answer + ' Se ti serve ancora aiuto, puoi inoltrare il messaggio all’host.'});
     return;
   }
   sendMessage('guest', text, true, photo);
-  messages.push({role:'assistant', text:'Ho inoltrato il tuo messaggio a Lindsey. La sua risposta arriverà in questa conversazione.'});
+  messages.push({role:'assistant', text:'Ho inoltrato il tuo messaggio all’host. La sua risposta arriverà in questa conversazione.'});
 }
 
 el('forward').addEventListener('click', () => {
@@ -1628,7 +1628,7 @@ el('forward').addEventListener('click', () => {
   pendingForward.viaAssistant = true;
   pendingForward = null;
   notifyRecipient('guest');
-  messages.push({role:'assistant', text:'Ho inoltrato il tuo messaggio a Lindsey.'});
+  messages.push({role:'assistant', text:'Ho inoltrato il tuo messaggio all’host.'});
   render();
 });
 
@@ -2033,7 +2033,7 @@ doorConfirm.addEventListener('close', () => {
 });
 const checkoutConfirm = el('checkout-confirm');
 let checkoutSource = '';
-for (const [id, source] of [['guest-checkout', 'Ospite'], ['host-confirm-departure', 'Lindsey']]) {
+for (const [id, source] of [['guest-checkout', 'Ospite'], ['host-confirm-departure', 'Host']]) {
   el(id).addEventListener('click', () => {
     checkoutSource = source;
     const guest = source === 'Ospite';
@@ -2207,11 +2207,11 @@ function renderChannel() {
   const channel = channels[selectedChannel];
   el('channel-heading').textContent = channel.name;
   el('channel-details').textContent = channel.guest + ' · ' + channel.subject;
-  const entries = [{by:channel.guest, body:channel.text}, ...channel.replies.map(body => ({by:'Lindsey', body}))];
+  const entries = [{by:channel.guest, body:channel.text}, ...channel.replies.map(body => ({by:'Host', body}))];
   const thread = el('channel-thread');
   thread.replaceChildren(...entries.map(entry => {
     const row = document.createElement('li');
-    row.className = entry.by === 'Lindsey' ? 'message mine' : 'message';
+    row.className = entry.by === 'Host' ? 'message mine' : 'message';
     const name = document.createElement('strong');
     name.textContent = entry.by;
     const body = document.createElement('p');

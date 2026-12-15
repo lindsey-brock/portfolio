@@ -76,7 +76,7 @@ dialog.cms-device-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr
 .cms-device-stage[data-view=desktop] iframe{min-width:1024px}
 .cms-device-stage[data-view=desktop]{justify-content:flex-start}
 .cms-device-stage[data-view=mobile] iframe{width:390px;max-width:100%}
-dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,900px)}.cms-mobile-only .cms-device-dialog-header{flex-wrap:nowrap}.cms-mobile-only .cms-device-dialog-title{flex-basis:auto}.cms-mobile-only .cms-device-stage iframe{width:100%;max-width:450px}
+dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,900px)}.cms-mobile-only .cms-device-dialog-header{flex-wrap:nowrap}.cms-mobile-only .cms-device-dialog-title{flex-basis:auto}.cms-mobile-only .cms-device-stage iframe{width:100%;max-width:450px;background:#101010}
 @media(max-width:700px){dialog.cms-device-dialog{width:100vw;height:100dvh;border-radius:0}.cms-device-dialog-header{padding:10px;gap:8px}.cms-device-dialog-title{flex-basis:100%}.cms-device-dialog button,.cms-device-newtab{padding:8px}.cms-device-chassis{transform:none}}
 @media(prefers-reduced-motion:reduce){.cms-device-chassis,.cms-device-open span{transition:none}}
 `;document.head.append(style);

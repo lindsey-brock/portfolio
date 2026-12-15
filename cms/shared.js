@@ -123,6 +123,10 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
  function blocks(container,arr,media){
   for(const b of arr||[]){
    if(b.type==='text'){const p=node('p','body-text',b.value);p.style.whiteSpace='pre-line';container.append(p);}
+   else if(b.type==='embed'&&b.mockup==='mobile'&&b.value==='/spazi0-preview/'){
+    const preview=deviceMockup('mobile-mockup',b.value,media,'Spazi:0 app · interactive prototype',b.value);
+    if(preview){preview.classList.add('cms-opening-mockup');preview.style.padding='8px 0 36px';preview.style.maxWidth='390px';preview.style.marginInline='auto';container.append(preview)}
+   }
    else{const el=mediaElement(b.type,b.value,media,b.caption),f=node('figure','cms-figure');
     if(!el&&!b.placeholder)continue;
     if(el&&b.type==='image'&&b.zoom){

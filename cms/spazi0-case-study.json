@@ -51,17 +51,17 @@
       "blocks": [
         {
           "type": "text",
-          "value": "ROLE: Founder · Product & service design · UX engineering · Brand identity\nSTATUS: Concept and interactive prototypes for a planned hospitality business in Imola, Italy. Not a deployed accommodation or access-control system."
+          "value": "ROLE: UX Researcher & Service Designer\nSTATUS: Concept and interactive prototypes for a planned hospitality business in Imola, Italy. Not a deployed accommodation or access-control system."
         },
         {
           "type": "text",
           "value": "Spazi:0 is designed around independent apartments with a connected guest experience and a host workspace. Rather than treating check-in, apartment controls, messages and operational work as separate products, I mapped them as one service with distinct guest and host journeys."
         },
         {
-          "type": "image",
-          "value": "/cms/assets/spazi0/interior-cover.webp",
-          "caption": "Illustrative interior concept · Spazi:0",
-          "zoom": true
+          "type": "embed",
+          "value": "/spazi0-preview/",
+          "mockup": "mobile",
+          "caption": ""
         }
       ],
       "layout": "split"

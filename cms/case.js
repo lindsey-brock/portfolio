@@ -162,6 +162,41 @@
 .spazi-teaser-title{font:750 16px/1.3 system-ui,sans-serif}.spazi-teaser-swatches{display:flex;gap:5px}.spazi-teaser-swatches span{display:block;height:25px;flex:1;border-radius:4px;border:1px solid #cdd2c8}.spazi-teaser-examples{display:flex;gap:8px;flex-wrap:wrap;font:700 12px/1.4 system-ui,sans-serif}.spazi-teaser-primary,.spazi-teaser-secondary{display:inline-block;padding:8px 12px;border-radius:6px}.spazi-teaser-primary{background:#f79965}.spazi-teaser-secondary{border:1px solid #cdd2c8;background:white}.spazi-teaser-status{font:700 11px system-ui,sans-serif;color:#305941;background:#e7eee6;border-radius:40px;padding:6px 10px;justify-self:start}
 .spazi-specimen .cms-spec-heading{color:#25342d!important}.spazi-specimen .cms-spec-button-outline,.spazi-specimen .cms-spec-button-ghost{color:#1c211f}.spazi-specimen .cms-spec-button-primary,.spazi-specimen .cms-spec-button-focus,.spazi-specimen .cms-spec-button-disabled{color:#1c211f}.spazi-specimen .cms-spec-toggle[aria-checked=true]{background:#305941;border-color:#305941}.spazi-specimen .cms-spec-toggle[aria-checked=true] .cms-spec-knob{background:#f8f8f4}
 .spazi-spec-segment,.spazi-spec-stepper{display:flex;gap:6px;align-items:center}.spazi-spec-segment{padding:4px;border-radius:8px;background:#e7eee6}.spazi-spec-segment button,.spazi-spec-stepper button{border:1px solid #cdd2c8;border-radius:7px;background:#fff;padding:8px 11px;color:#1c211f;font:700 13px system-ui,sans-serif;cursor:pointer}.spazi-spec-segment button[aria-pressed=true]{background:#25342d;color:#fff;border-color:#25342d}.spazi-spec-stepper strong{font:800 24px system-ui,sans-serif}.spazi-spec-stepper button:disabled{opacity:.45;cursor:default}.spazi-spec-door{display:flex;align-items:center;gap:12px}.spazi-spec-ring{width:48px;height:48px;border-radius:50%;background:#f79965;display:grid;place-items:center;color:#25342d;font-size:21px;box-shadow:0 0 0 5px #f799653f}.spazi-spec-door[data-open=true] .spazi-spec-ring{background:#9ec7a5;box-shadow:0 0 0 5px #9ec7a53f}
+
+/* Spazi:0 documentation uses the portfolio chrome; product specimens keep their own palette. */
+.spazi-specimen{background:#111;color:#f5f0e8;border:1px solid #34312b;border-radius:8px;padding:clamp(14px,2.1vw,30px);gap:24px;font-family:system-ui,sans-serif}
+.spazi-specimen .cms-spec-section{background:#171717;border:1px solid #35332e;border-radius:7px;padding:clamp(15px,2vw,28px);gap:18px}
+.spazi-specimen .cms-spec-section+.cms-spec-section{border-top:1px solid #35332e;padding-top:clamp(15px,2vw,28px)}
+.spazi-specimen .cms-spec-heading{color:#e8c547!important;letter-spacing:.13em}
+.spazi-specimen .cms-spec-sample{background:#1b1b1b;border-color:#3b3933;border-radius:7px;color:#f5f0e8;padding:16px}
+.spazi-specimen .cms-spec-label{color:#bcb5aa}.spazi-specimen .cms-spec-caption,.spazi-specimen .cms-spec-code,.spazi-specimen .cms-spec-state-message,.spazi-specimen .cms-spec-footnote{color:#bdb7ad}
+.spazi-specimen .cms-spec-logos{grid-template-columns:2fr 1fr;gap:16px}
+.spazi-specimen .cms-spec-logo-frame{min-height:clamp(118px,11vw,170px);border:1px solid #cdd2c8;border-radius:5px}
+.spazi-specimen .cms-spec-logo-wide .cms-spec-logo-frame img{max-width:420px;width:88%;height:auto;max-height:135px}
+.spazi-specimen .cms-spec-logo-icon .cms-spec-logo-frame img{width:94px;height:94px;max-width:100%;max-height:unset}
+.spazi-specimen .cms-spec-logo-description{margin:0!important}
+.spazi-specimen .cms-spec-swatches{grid-template-columns:repeat(auto-fit,minmax(min(100%,124px),1fr))}
+.spazi-specimen .cms-spec-swatch{padding:10px;gap:6px}
+.spazi-specimen .cms-spec-patch{border-color:#77746a}
+.spazi-specimen .cms-spec-facegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.spazi-specimen .cms-spec-face-name{font-size:19px;font-weight:700}
+.spazi-specimen .cms-spec-face-example{font-size:clamp(26px,3.6vw,44px);line-height:1.15;font-weight:700;letter-spacing:-.025em;overflow-wrap:anywhere}
+.spazi-specimen .cms-spec-type-row{border-bottom-color:#37342e;padding:11px 0;gap:6px}
+.spazi-specimen .cms-spec-type-row>span:first-child{overflow-wrap:anywhere;color:#f5f0e8}
+.spazi-specimen .cms-spec-space-item i{background:#f79965}
+.spazi-specimen .cms-spec-radius i{background:#f8f8f4;border-color:#cdd2c8}
+.spazi-specimen .cms-spec-button-outline,.spazi-specimen .cms-spec-button-ghost{background:#f8f8f4;border-color:#cdd2c8;color:#1c211f}
+.spazi-specimen .cms-spec-button-focus{outline-color:#944125;outline-offset:3px}
+.spazi-specimen .cms-spec-button-disabled{opacity:1;background:#f7996599;color:#1c211f}
+.spazi-specimen .cms-spec-toggle{background:#aeb8ac;border-color:#aeb8ac}.spazi-specimen .cms-spec-knob{background:#f8f8f4}
+.spazi-specimen .cms-spec-card{background:#f8f8f4;border-color:#cdd2c8;color:#1c211f}
+.spazi-specimen .cms-spec-card .cms-spec-caption,.spazi-specimen .cms-spec-card p{color:#4e5850}
+.spazi-specimen .cms-spec-tone-muted{background:#e7eee6;color:#4e5850}
+.spazi-specimen .cms-spec-field{color:#bdb7ad}.spazi-specimen .cms-spec-input{background:#f8f8f4;color:#1c211f}.spazi-specimen .cms-spec-error{color:#f79965}
+.spazi-specimen .cms-spec-footnote{padding:0 6px}
+.spazi-specimen .spazi-spec-segment{align-self:flex-start}
+.spazi-specimen .spazi-spec-stepper{flex-wrap:wrap}
+@media(max-width:650px){.spazi-specimen .cms-spec-logos,.spazi-specimen .cms-spec-facegrid{grid-template-columns:1fr}.spazi-specimen .cms-spec-section{padding:14px}.spazi-specimen .cms-spec-sample{padding:12px}.spazi-specimen .cms-spec-swatch{padding:9px}}
 `;document.head.append(style);
 })().catch(console.error);
 

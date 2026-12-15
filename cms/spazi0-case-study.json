@@ -1254,7 +1254,7 @@
       "layout": "stack",
       "designSystem": {
         "theme": "spazi",
-        "fontName": "System UI · interface typography",
+        "fontName": "Interface typography · hierarchy",
         "colors": {
           "base": "#e8e9e3",
           "card": "#f8f8f4",
@@ -1278,9 +1278,18 @@
         },
         "logos": [
           {
+            "label": "Primary logo · symbol + wordmark",
+            "image": "/spazi0-preview/logo.png",
+            "background": "#f8f8f4",
+            "variant": "wordmark",
+            "description": "The doorway symbol and custom Spazi:0 lettering form the primary brand signature."
+          },
+          {
             "label": "App icon · doorway symbol",
             "image": "/cms/assets/spazi0/app-icon.png",
-            "background": "#e8e9e3"
+            "background": "#e8e9e3",
+            "variant": "icon",
+            "description": "A simplified square mark for the mobile home screen."
           }
         ],
         "swatches": [
@@ -1327,28 +1336,73 @@
         ],
         "type": [
           {
-            "label": "Primary heading",
+            "label": "H1 · Screen title",
             "text": "Il tuo soggiorno",
             "size": 35,
-            "weight": 800
+            "weight": 700,
+            "face": "system",
+            "lineHeight": 1.04,
+            "tracking": -0.055,
+            "detail": "29–38 px responsive · 1.04 line height · −0.055 em tracking"
           },
           {
-            "label": "Section heading",
+            "label": "H2 · Dashboard card heading",
+            "text": "Gestione soggiorni",
+            "size": 19,
+            "weight": 700,
+            "face": "system",
+            "lineHeight": 1.35,
+            "tracking": -0.02,
+            "detail": "19 px · −0.02 em tracking"
+          },
+          {
+            "label": "H2 · Section heading",
             "text": "Climatizzazione",
             "size": 16,
-            "weight": 700
+            "weight": 700,
+            "face": "system",
+            "detail": "16 px · bold"
           },
           {
-            "label": "Body / introduction",
-            "text": "Soggiorno in corso",
+            "label": "Body · Standard text",
+            "text": "Il tuo soggiorno è in corso.",
+            "size": 16,
+            "weight": 400,
+            "face": "system",
+            "lineHeight": 1.45,
+            "detail": "16 px · 1.45 line height"
+          },
+          {
+            "label": "Body · Supporting text",
+            "text": "Temperatura impostata",
             "size": 14,
-            "weight": 400
+            "weight": 400,
+            "face": "system",
+            "detail": "14 px · regular"
           },
           {
-            "label": "Status or metadata",
+            "label": "Label · Primary action",
+            "text": "Conferma partenza",
+            "size": 14,
+            "weight": 770,
+            "face": "system",
+            "detail": "14 px · 770 weight"
+          },
+          {
+            "label": "Status · Badge",
+            "text": "In gestione",
+            "size": 12,
+            "weight": 800,
+            "face": "system",
+            "detail": "12 px · 800 weight"
+          },
+          {
+            "label": "Metadata · Booking reference",
             "text": "Prenotazione SZ-024",
             "size": 12,
-            "weight": 700
+            "weight": 700,
+            "face": "mono",
+            "detail": "12 px · monospace / 700"
           }
         ],
         "spacing": [
@@ -1436,7 +1490,25 @@
             "message": "Accesso bloccato: priorità al supporto umano."
           }
         ],
-        "note": "Accessibility approach: visible focus, explicit status labels, named controls, disabled states and reduced-motion handling for the door animation. Full production conformance has not been evaluated."
+        "note": "Accessibility approach: visible focus, explicit status labels, named controls, disabled states and reduced-motion handling for the door animation. Full production conformance has not been evaluated.",
+        "fontFaces": [
+          {
+            "name": "System UI",
+            "family": "system",
+            "role": "Primary interface face",
+            "description": "Native sans-serif stack · system-ui, sans-serif",
+            "text": "Aa Bb 0123",
+            "weights": "400 regular · 700 bold · 770 controls · 800 emphasis"
+          },
+          {
+            "name": "UI Monospace",
+            "family": "mono",
+            "role": "Booking & unit references",
+            "description": "Native monospace stack · ui-monospace, monospace",
+            "text": "SZ-024 / 02",
+            "weights": "700 booking reference · 800 unit tag"
+          }
+        ]
       }
     },
     {

@@ -87,7 +87,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   return iframe;
  }
  function openDevicePreview(src,label,initial,trigger){
-  ensureDeviceStyles();const mobileOnly=new URL(src,location.href).origin===location.origin&&new URL(src,location.href).pathname.replace(/\/$/,'')==='/spazi0-preview';const dialog=node('dialog','cms-device-dialog'+(mobileOnly?' cms-mobile-only':'')),header=node('div','cms-device-dialog-header'),title=node('div','cms-device-dialog-title',label||'Interactive project preview'),switcher=node('div','cms-device-switch'),stage=node('div','cms-device-stage');
+  ensureDeviceStyles();const mobileOnly=new URL(src,location.href).origin===location.origin&&new URL(src,location.href).pathname.replace(/\/$/,'')==='/spazi0-preview';const dialog=node('dialog','cms-device-dialog'+(mobileOnly?' cms-mobile-only':'')),header=node('div','cms-device-dialog-header'),title=node('div','cms-device-dialog-title',mobileOnly?'Spazi:0 app · interactive prototype':(label||'Interactive project preview')),switcher=node('div','cms-device-switch'),stage=node('div','cms-device-stage');
   dialog.setAttribute('aria-label',label||'Interactive project preview');switcher.setAttribute('role','group');switcher.setAttribute('aria-label','Preview viewport');
   const mobile=node('button','','Mobile'),desktop=node('button','','Desktop'),close=node('button','','Close ×'),external=node('a','cms-device-newtab','Open site ↗');
   for(const btn of [mobile,desktop,close])btn.type='button';

@@ -7,7 +7,9 @@ const fail=(status,message)=>Object.assign(new Error(message),{status});
 const json=(res,status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(data));};
 async function getSeed(){return JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'))}
 async function applySpaziCaseStudy(data){
- if(data.projects.some(p=>p.id==='spazi0-case-study'||p.spaziCaseStudyInitialized))return data;
+ const current=data.projects.find(p=>p.id==='spazi0-case-study');
+ if(current){const previous=["Service Design","UX Engineering","Integrated Systems","Prototyping","User Journey Mapping"];const revised=["Service Design","Prototyping","UX Engineering","Integrated Systems","User Journey Mapping"];return JSON.stringify(current.tags)===JSON.stringify(previous)?{...data,projects:data.projects.map(p=>p===current?{...p,tags:revised}:p)}:data;}
+ if(data.projects.some(p=>p.spaziCaseStudyInitialized))return data;
  const project=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/spazi0-case-study.json'),'utf8'));
  const projects=data.projects.map((p,i)=>i===0?{...p,spaziCaseStudyInitialized:true}:p);
  const index=projects.findIndex(p=>p.id==='parlor-case-study');

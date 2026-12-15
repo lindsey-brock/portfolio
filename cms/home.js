@@ -60,10 +60,10 @@
 .cms-spazi-launch{background:#171d19ee;color:#f8c862;font:700 11px 'DM Sans',sans-serif;border:1px solid #e8c547;padding:10px 14px;cursor:pointer;letter-spacing:.06em;text-transform:uppercase}
 .cms-spazi-launch:hover,.cms-spazi-launch:focus-visible{background:#e8c547;color:#111}
 @media(max-width:720px){.cms-spazi-stage{grid-template-columns:1fr;aspect-ratio:auto}.cms-spazi-stage::before{background:linear-gradient(180deg,#25342ded 0%,#25342dbb 24%,transparent 58%)}.cms-spazi-brand{border-bottom:0;padding:25px;gap:7px}.cms-spazi-brand-role{margin-top:4px;padding-top:8px}.cms-spazi-brand>.cms-spazi-icon{margin-bottom:8px}.cms-spazi-devices{padding:15px;gap:12px}.cms-spazi-launch{font-size:9px;padding:9px 6px}.cms-spazi-phone{padding:4px;border-radius:12px}.cms-spazi-device figcaption{font-size:10px}}
-/* Spazi:0: full portrait artwork under the brand on the left, one phone on the right. */
-.cms-spazi-stage{grid-template-columns:minmax(0,40%) minmax(0,60%);background:#25342d}
-.cms-spazi-stage>.cms-spazi-bg{inset:0 auto 0 0;width:40%;height:100%;object-fit:contain;object-position:left center;max-width:none;max-height:none}
-.cms-spazi-stage::before{inset:0 auto 0 0;width:40%;background:linear-gradient(180deg,rgba(25,38,32,.79) 0%,rgba(25,38,32,.62) 35%,rgba(25,38,32,.35) 70%,rgba(25,38,32,.50) 100%)}
+/* Spazi:0: larger artwork panel, with phone centered on the right. */
+.cms-spazi-stage{grid-template-columns:minmax(0,60%) minmax(0,40%);background:#25342d}
+.cms-spazi-stage>.cms-spazi-bg{inset:0 auto 0 0;width:60%;height:100%;object-fit:cover;object-position:center bottom;max-width:none;max-height:none}
+.cms-spazi-stage::before{inset:0 auto 0 0;width:60%;background:linear-gradient(180deg,rgba(25,38,32,.79) 0%,rgba(25,38,32,.62) 35%,rgba(25,38,32,.35) 70%,rgba(25,38,32,.50) 100%)}
 .cms-spazi-brand{padding:clamp(20px,3.4vw,48px);justify-content:flex-start;gap:clamp(6px,1vw,13px);text-shadow:0 2px 8px #17231e80}
 .cms-spazi-brand>.cms-spazi-icon{margin-bottom:clamp(8px,1.25vw,20px)}
 .cms-spazi-brand-role{padding-top:12px;margin-top:auto}
@@ -72,7 +72,7 @@
 .cms-spazi-single-preview .cms-device{width:100%;padding:0 0 32px}
 .cms-spazi-single-preview .cms-device-chassis{max-width:min(275px,21vw)}
 .cms-spazi-single-preview .cms-device-open{padding:0;bottom:0}
-@media(max-width:720px){.cms-spazi-stage{grid-template-columns:1fr;aspect-ratio:auto}.cms-spazi-stage>.cms-spazi-bg{width:100%;height:auto;aspect-ratio:1055/1491;object-position:center top}.cms-spazi-stage::before{width:100%;height:auto;aspect-ratio:1055/1491;bottom:auto}.cms-spazi-brand{aspect-ratio:1055/1491;padding:clamp(24px,6vw,45px);border-bottom:12px solid #f79965}.cms-spazi-brand-title{font-size:clamp(32px,7vw,52px)}.cms-spazi-brand-sub{font-size:clamp(16px,4vw,24px)}.cms-spazi-brand-detail{font-size:clamp(14px,3vw,21px)}.cms-spazi-devices.cms-spazi-single-preview{justify-content:center;padding:24px 16px 28px}.cms-spazi-single-preview .cms-device-chassis{max-width:235px}}
+@media(max-width:720px){.cms-spazi-stage{grid-template-columns:1fr;aspect-ratio:auto}.cms-spazi-stage>.cms-spazi-bg{width:100%;height:auto;aspect-ratio:1055/1491;object-fit:contain;object-position:center top}.cms-spazi-stage::before{width:100%;height:auto;aspect-ratio:1055/1491;bottom:auto}.cms-spazi-brand{aspect-ratio:1055/1491;padding:clamp(24px,6vw,45px);border-bottom:12px solid #f79965}.cms-spazi-brand-title{font-size:clamp(32px,7vw,52px)}.cms-spazi-brand-sub{font-size:clamp(16px,4vw,24px)}.cms-spazi-brand-detail{font-size:clamp(14px,3vw,21px)}.cms-spazi-devices.cms-spazi-single-preview{justify-content:center;padding:24px 16px 28px}.cms-spazi-single-preview .cms-device-chassis{max-width:235px}}
 .cms-expand-media{font:500 11px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid #e8c547;color:#e8c547;background:transparent;padding:10px;cursor:pointer;align-self:center}
 .cms-preview-dialog{position:fixed;inset:0;width:min(95vw,1400px);height:90vh;max-width:none;max-height:none;padding:12px;background:#101010;color:#f5f0e8;border:1px solid #e8c547}
 .cms-preview-dialog[open]{display:grid;grid-template-rows:auto 1fr;gap:10px}.cms-preview-dialog::backdrop{background:#000c}.cms-preview-dialog iframe{width:100%;height:100%;border:0;background:#fff}.cms-preview-dialog button{justify-self:end;cursor:pointer;padding:8px 16px;color:#e8c547;background:#101010;border:1px solid #e8c547}

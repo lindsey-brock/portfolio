@@ -1043,5 +1043,16 @@
         }
       ]
     }
-  ]
+  ],
+  "spaziCover": {
+    "background": "/cms/assets/spazi0/interior-cover.webp",
+    "icon": "/cms/assets/spazi0/app-icon.png",
+    "guest": "/cms/assets/spazi0/guest-screen.webp",
+    "host": "/cms/assets/spazi0/host-screen.webp",
+    "preview": "/spazi0-preview/",
+    "title": "SPAZI:0",
+    "subtitle": "Digital hospitality",
+    "detail": "Guest & host tools",
+    "discipline": "Service design / UX engineering"
+  }
 }

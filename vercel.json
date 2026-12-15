@@ -4,5 +4,32 @@
     "api/cms.js": {
       "includeFiles": "cms/*.json"
     }
-  }
+  },
+  "buildCommand": "node scripts/build.cjs",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "lindseybrockmorales.com"
+        }
+      ],
+      "destination": "https://www.lindseybrockmorales.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "parlor-case-study"
+        }
+      ],
+      "destination": "/parlor-case-study/",
+      "statusCode": 301
+    }
+  ],
+  "outputDirectory": "."
 }

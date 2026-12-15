@@ -938,7 +938,7 @@
               "description": "Read and reply to Booking.com and Airbnb guest messages through Channex’s optional messaging integration; combine these with direct Spazi:0 conversations.",
               "actor": "Host",
               "crop": {
-                "source": "/cms/assets/spazi0/channel-inbox-airbnb-anonymous.webp",
+                "source": "/cms/assets/spazi0/channel-inbox-airbnb.webp",
                 "box": [
                   0,
                   0,

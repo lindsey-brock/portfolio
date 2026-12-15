@@ -29,6 +29,18 @@
       ],
       "destination": "/parlor-case-study/",
       "statusCode": 301
+    },
+    {
+      "source": "/project/",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "parlor-case-study"
+        }
+      ],
+      "destination": "/parlor-case-study/",
+      "statusCode": 301
     }
   ],
   "outputDirectory": "."

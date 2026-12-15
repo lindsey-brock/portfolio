@@ -11,12 +11,12 @@ async function applySpaziCaseStudy(data){
  if(current){
  const previous=["Service Design","UX Engineering","Integrated Systems","Prototyping","User Journey Mapping"],revised=["Service Design","Prototyping","UX Engineering","Integrated Systems","User Journey Mapping"];
  const tags=JSON.stringify(current.tags)===JSON.stringify(previous)?revised:current.tags;
- if(current.spaziCaseStudyVersion===2){const slides=current.slides.filter(s=>s.id!=='login-preview').map(s=>s.id==='opening'?{...s,layout:'stack',blocks:s.blocks.filter(b=>!(b.type==='embed'&&b.value==='/spazi0-preview/'))}:s);return {...data,projects:data.projects.map(p=>p===current?{...p,tags,slides}:p)};}
+ if(current.spaziCaseStudyVersion===2){const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/spazi0-case-study.json'),'utf8'));const prearrival=template.slides.find(s=>s.id==='prearrival');const numbers={"appointment":"03","guest-host":"04","guest-assistance":"05","guest-departure":"06"};const slides=current.slides.filter(s=>s.id!=='login-preview'&&s.id!=='flexible').map(s=>s.id==='opening'?{...s,layout:'stack',blocks:s.blocks.filter(b=>!(b.type==='embed'&&b.value==='/spazi0-preview/'))}:s.id==='prearrival'&&!s.compactFlow?{...s,blocks:prearrival.blocks,nativeFlow:prearrival.nativeFlow,compactFlow:true}:numbers[s.id]?{...s,label:s.label.replace(/^\d+/,numbers[s.id])}:s);return {...data,projects:data.projects.map(p=>p===current?{...p,tags,slides}:p)};}
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/spazi0-case-study.json'),'utf8'));
  const byId=new Map(current.slides.map(s=>[s.id,s]));
- const rebuilt=new Set(['opening','guest-host','login-preview']);
+ const rebuilt=new Set(['opening','guest-host','login-preview','prearrival']);
  const slides=template.slides.map(s=>{const old=byId.get(s.id);if(!old||rebuilt.has(s.id))return s;return {...s,blocks:old.blocks,...(old.nativeFlow?{nativeFlow:old.nativeFlow}:{}),...(old.nativeResearch?{nativeResearch:old.nativeResearch}:{})}});
- const ids=new Set(template.slides.map(s=>s.id));for(const old of current.slides)if(old.id!=='login-preview'&&!ids.has(old.id))slides.push({...old,chapter:old.chapter||'research'});
+ const ids=new Set(template.slides.map(s=>s.id));for(const old of current.slides)if(old.id!=='login-preview'&&old.id!=='flexible'&&!ids.has(old.id))slides.push({...old,chapter:old.chapter||'research'});
  return {...data,projects:data.projects.map(p=>p===current?{...p,tags,slides,spaziCaseStudyVersion:2}:p)};
  }
  if(data.projects.some(p=>p.spaziCaseStudyInitialized))return data;

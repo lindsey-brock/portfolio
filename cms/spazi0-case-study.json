@@ -377,6 +377,10 @@
         {
           "type": "text",
           "value": "Once the booking is confirmed and paid, the guest receives an invitation to the app and chooses a check-in option. The appointment path offers selectable time slots; day-use is appointment-only."
+        },
+        {
+          "type": "text",
+          "value": "The flexible path collects the documents of all confirmed guests before arrival. The prototype guides front and back scanning, review and saving, then confirms the selected journey. Automatic verification is a future concept, not a production capability."
         }
       ],
       "layout": "stack",
@@ -476,144 +480,125 @@
             },
             {
               "label": "Path B · flexible check-in",
-              "nodes": [
+              "description": "All confirmed guests provide documents before arrival.",
+              "subgroups": [
                 {
-                  "title": "Continue to document scanning",
-                  "description": "All confirmed guests provide documents before arrival.",
-                  "actor": "Guest"
+                  "label": "Documents · scan",
+                  "nodes": [
+                    {
+                      "title": "Add document",
+                      "description": "Choose each confirmed guest.",
+                      "actor": "Guest",
+                      "crop": {
+                        "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                        "box": [
+                          133,
+                          129,
+                          300,
+                          391
+                        ],
+                        "width": 1100,
+                        "height": 778
+                      }
+                    },
+                    {
+                      "title": "Scan front",
+                      "description": "Capture the document front.",
+                      "actor": "Guest",
+                      "crop": {
+                        "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                        "box": [
+                          467,
+                          129,
+                          633,
+                          394
+                        ],
+                        "width": 1100,
+                        "height": 778
+                      }
+                    },
+                    {
+                      "title": "Scan back",
+                      "description": "Capture the document back.",
+                      "actor": "Guest",
+                      "crop": {
+                        "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                        "box": [
+                          801,
+                          129,
+                          966,
+                          394
+                        ],
+                        "width": 1100,
+                        "height": 778
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Review and confirm",
+                  "nodes": [
+                    {
+                      "title": "Review and save",
+                      "description": "Check images before saving in the app.",
+                      "actor": "Guest",
+                      "crop": {
+                        "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                        "box": [
+                          148,
+                          438,
+                          284,
+                          714
+                        ],
+                        "width": 1100,
+                        "height": 778
+                      }
+                    },
+                    {
+                      "title": "Documents saved",
+                      "description": "Repeat for every confirmed guest.",
+                      "actor": "Guest",
+                      "crop": {
+                        "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                        "box": [
+                          466,
+                          438,
+                          634,
+                          707
+                        ],
+                        "width": 1100,
+                        "height": 778
+                      }
+                    },
+                    {
+                      "title": "Check-in confirmed",
+                      "description": "Flexible arrival configured.",
+                      "actor": "Guest",
+                      "crop": {
+                        "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                        "box": [
+                          800,
+                          438,
+                          967,
+                          673
+                        ],
+                        "width": 1100,
+                        "height": 778
+                      }
+                    }
+                  ]
                 }
               ]
             }
           ]
         }
       ],
-      "chapter": "guest"
-    },
-    {
-      "id": "flexible",
-      "label": "03 · Flexible check-in",
-      "title": "",
-      "fields": [],
-      "blocks": [
-        {
-          "type": "text",
-          "value": "The flexible path collects the documents of all confirmed guests before arrival. The prototype guides front and back scanning, review and saving, then confirms the selected journey. Automatic verification is a future concept, not a production capability."
-        }
-      ],
-      "layout": "stack",
-      "nativeFlow": [
-        {
-          "label": "Documents · scan",
-          "nodes": [
-            {
-              "title": "Add document",
-              "description": "Choose each confirmed guest.",
-              "actor": "Guest",
-              "crop": {
-                "source": "/cms/assets/spazi0/flexible-checkin.webp",
-                "box": [
-                  133,
-                  129,
-                  300,
-                  391
-                ],
-                "width": 1100,
-                "height": 778
-              }
-            },
-            {
-              "title": "Scan front",
-              "description": "Capture the document front.",
-              "actor": "Guest",
-              "crop": {
-                "source": "/cms/assets/spazi0/flexible-checkin.webp",
-                "box": [
-                  467,
-                  129,
-                  633,
-                  394
-                ],
-                "width": 1100,
-                "height": 778
-              }
-            },
-            {
-              "title": "Scan back",
-              "description": "Capture the document back.",
-              "actor": "Guest",
-              "crop": {
-                "source": "/cms/assets/spazi0/flexible-checkin.webp",
-                "box": [
-                  801,
-                  129,
-                  966,
-                  394
-                ],
-                "width": 1100,
-                "height": 778
-              }
-            }
-          ]
-        },
-        {
-          "label": "Review and confirm",
-          "nodes": [
-            {
-              "title": "Review and save",
-              "description": "Check images before saving in the app.",
-              "actor": "Guest",
-              "crop": {
-                "source": "/cms/assets/spazi0/flexible-checkin.webp",
-                "box": [
-                  148,
-                  438,
-                  284,
-                  714
-                ],
-                "width": 1100,
-                "height": 778
-              }
-            },
-            {
-              "title": "Documents saved",
-              "description": "Repeat for every confirmed guest.",
-              "actor": "Guest",
-              "crop": {
-                "source": "/cms/assets/spazi0/flexible-checkin.webp",
-                "box": [
-                  466,
-                  438,
-                  634,
-                  707
-                ],
-                "width": 1100,
-                "height": 778
-              }
-            },
-            {
-              "title": "Check-in confirmed",
-              "description": "Flexible arrival configured.",
-              "actor": "Guest",
-              "crop": {
-                "source": "/cms/assets/spazi0/flexible-checkin.webp",
-                "box": [
-                  800,
-                  438,
-                  967,
-                  673
-                ],
-                "width": 1100,
-                "height": 778
-              }
-            }
-          ]
-        }
-      ],
-      "chapter": "guest"
+      "chapter": "guest",
+      "compactFlow": true
     },
     {
       "id": "appointment",
-      "label": "04 · Appointment check-in",
+      "label": "03 · Appointment check-in",
       "title": "",
       "fields": [],
       "blocks": [
@@ -767,7 +752,7 @@
     },
     {
       "id": "guest-host",
-      "label": "05 · During the stay",
+      "label": "04 · During the stay",
       "title": "",
       "chapter": "guest",
       "fields": [],
@@ -793,7 +778,7 @@
     },
     {
       "id": "guest-assistance",
-      "label": "06 · Assistance and escalation",
+      "label": "05 · Assistance and escalation",
       "title": "",
       "fields": [],
       "blocks": [
@@ -838,7 +823,7 @@
     },
     {
       "id": "guest-departure",
-      "label": "07 · Checkout and handoff",
+      "label": "06 · Checkout and handoff",
       "title": "",
       "chapter": "guest",
       "fields": [],

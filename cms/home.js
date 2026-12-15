@@ -67,7 +67,7 @@
 .cms-spazi-brand{padding:clamp(20px,3.4vw,48px);justify-content:flex-start;gap:clamp(6px,1vw,13px);text-shadow:0 2px 8px #17231e80}
 .cms-spazi-brand>.cms-spazi-icon{margin-bottom:clamp(8px,1.25vw,20px)}
 .cms-spazi-brand-role{padding-top:12px;margin-top:auto}
-.cms-spazi-devices.cms-spazi-single-preview{display:flex;align-items:center;justify-content:center;padding:clamp(12px,2vw,30px)}
+.cms-spazi-devices.cms-spazi-single-preview{background:#35463d;display:flex;align-items:center;justify-content:center;padding:clamp(12px,2vw,30px)}
 .cms-spazi-single-preview .cms-spazi-device{width:min(100%,330px);justify-items:center}
 .cms-spazi-single-preview .cms-device{width:100%;padding:0 0 32px}
 .cms-spazi-single-preview .cms-device-chassis{max-width:min(275px,21vw)}

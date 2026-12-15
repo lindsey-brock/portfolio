@@ -347,13 +347,13 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   if(project.id==='spazi0-case-study'&&s.nativeResearch){blocks(content,s.blocks,media);nativeResearch(content,s.nativeResearch)}else if(project.id==='spazi0-case-study'&&s.nativeFlow){blocks(content,s.blocks,media);nativeFlow(content,s.nativeFlow,media)}else if((s.layout==='design-system'||project.id==='spazi0-case-study')&&s.designSystem){designSystemBlocks(content,s.blocks,media,s.designSystem)}else if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
    const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media);content.append(copy,visual);
   }else if(s.layout==='flow')flowBlocks(content,s.blocks,media);else if(s.layout==='tree')treeBlocks(content,s.blocks,media);else if(s.layout==='journey')journeyBlocks(content,s.blocks,media);else blocks(content,s.blocks,media);
-  if((project.id==='parlor-case-study'&&s.id==='parlor-hub')||(project.id==='gb-system-case-study'&&i===0)){
+  if((project.id==='parlor-case-study'&&s.id==='parlor-hub')||(project.id==='gb-system-case-study'&&i===0)||(project.id==='spazi0-case-study'&&s.id==='opening')){
    for(const p of content.querySelectorAll('p.body-text')){
     const value=p.textContent;
-    if(!/^ROLE:\s/i.test(value))continue;
-    const parts=value.split(/(ROLE:|STATUS:)/gi);
+    if(!/^(ROLE:|RESEARCH FOUNDATION:)\s/i.test(value))continue;
+    const parts=value.split(/(ROLE:|STATUS:|RESEARCH FOUNDATION:)/gi);
     p.replaceChildren(...parts.map(part=>{
-     if(!/^(ROLE:|STATUS:)$/i.test(part))return document.createTextNode(part);
+     if(!/^(ROLE:|STATUS:|RESEARCH FOUNDATION:)$/i.test(part))return document.createTextNode(part);
      const label=node('span','cms-role-status-label',part);label.style.color='var(--accent,#e8c547)';return label;
     }));
    }

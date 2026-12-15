@@ -11,7 +11,7 @@ async function applySpaziCaseStudy(data){
  if(current){
  const previous=["Service Design","UX Engineering","Integrated Systems","Prototyping","User Journey Mapping"],revised=["Service Design","Prototyping","UX Engineering","Integrated Systems","User Journey Mapping"];
  const tags=JSON.stringify(current.tags)===JSON.stringify(previous)?revised:current.tags;
- if(current.spaziCaseStudyVersion===2)return {...data,projects:data.projects.map(p=>p===current?{...p,tags}:p)};
+ if(current.spaziCaseStudyVersion===2){const slides=current.slides.map(s=>s.id==='opening'?{...s,layout:'stack',blocks:s.blocks.filter(b=>!(b.type==='embed'&&b.value==='/spazi0-preview/'))}:s);return {...data,projects:data.projects.map(p=>p===current?{...p,tags,slides}:p)};}
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/spazi0-case-study.json'),'utf8'));
  const byId=new Map(current.slides.map(s=>[s.id,s]));
  const rebuilt=new Set(['opening','guest-host','login-preview']);

@@ -60,15 +60,9 @@
         {
           "type": "text",
           "value": "RESEARCH FOUNDATION: Firsthand field research at Hotel Castello in Castel San Pietro Terme informed both journeys. I mapped the front-office workflow across morning, evening and overnight shifts, identifying friction and converting observations into opportunities for the guest and the host."
-        },
-        {
-          "type": "embed",
-          "value": "/spazi0-preview/",
-          "mockup": "mobile",
-          "caption": ""
         }
       ],
-      "layout": "split",
+      "layout": "stack",
       "researchTarget": "research-context",
       "choices": [
         {

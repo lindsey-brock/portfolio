@@ -291,6 +291,8 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   .spazi-research-table tr[data-lane=pain] th{background:#35211f;color:#f0a397}
   .spazi-research-table tr[data-lane=response] th{background:#1e3229;color:#a4d2b0}
   .spazi-native-group{min-width:0;display:grid;gap:14px}
+  .spazi-integration-note{padding:13px 17px;border:1px solid #514735;border-left:3px solid #e8c547;background:#171717;display:grid;gap:8px;font:400 13px/1.5 'DM Sans',sans-serif;color:#d1c9bd}
+  .spazi-integration-note p{margin:0}.spazi-integration-sources{display:flex;flex-wrap:wrap;gap:8px 16px}.spazi-integration-sources a{color:#e8c547;text-decoration:underline;text-underline-offset:3px;font-size:12px}.spazi-integration-sources a:focus-visible{outline:2px solid #e8c547;outline-offset:3px}
   .spazi-standalone-example{border-top:1px solid #38352e;padding-top:24px;margin-top:4px}
   .spazi-group-label{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#e8c547;margin:0;font-weight:700}
   .spazi-flow-row{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:25px;align-items:start;min-width:0;list-style:none;padding:0;margin:0;counter-reset:none}
@@ -383,7 +385,9 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
    if(typeof s.title==='string'&&s.title.trim())el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+(s.layout?' cms-study-heading':''),s.title));
   }
   let content=node('div','cms-blocks'+(s.layout?' cms-study-content cms-study-'+s.layout:''));
-  if(project.id==='spazi0-case-study'&&s.nativeResearch){blocks(content,s.blocks,media);nativeResearch(content,s.nativeResearch)}else if(project.id==='spazi0-case-study'&&s.nativeFlow){blocks(content,s.blocks,media);nativeFlow(content,s.nativeFlow,media,{compact:s.compactFlow,title:s.label})}else if((s.layout==='design-system'||project.id==='spazi0-case-study')&&s.designSystem){designSystemBlocks(content,s.blocks,media,s.designSystem)}else if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
+  if(project.id==='spazi0-case-study'&&s.nativeResearch){blocks(content,s.blocks,media);nativeResearch(content,s.nativeResearch)}else if(project.id==='spazi0-case-study'&&s.nativeFlow){blocks(content,s.blocks,media);
+  if(s.id==='compliance'&&s.integrationNote){nativeSpaziStyles();const info=node('aside','spazi-integration-note');info.append(node('strong','spazi-group-label','Integration options'),node('p','',s.integrationNote.text));const links=node('div','spazi-integration-sources');for(const source of s.integrationNote.sources||[]){if(!/^https:\/\/alloggiatiweb\.poliziadistato\.it\//i.test(source.url))continue;const a=node('a','',source.label+' ↗');a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}info.append(links);content.append(info)}
+  nativeFlow(content,s.nativeFlow,media,{compact:s.compactFlow,title:s.label})}else if((s.layout==='design-system'||project.id==='spazi0-case-study')&&s.designSystem){designSystemBlocks(content,s.blocks,media,s.designSystem)}else if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
    const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media,{checkoutCallout:project.id==='spazi0-case-study'&&s.id==='guest-departure'});content.append(copy,visual);
   }else if(s.layout==='flow')flowBlocks(content,s.blocks,media);else if(s.layout==='tree')treeBlocks(content,s.blocks,media);else if(s.layout==='journey')journeyBlocks(content,s.blocks,media);else blocks(content,s.blocks,media,{chatCallout:project.id==='spazi0-case-study'&&s.id==='guest-host'});
   if((project.id==='parlor-case-study'&&s.id==='parlor-hub')||(project.id==='gb-system-case-study'&&i===0)||(project.id==='spazi0-case-study'&&s.id==='opening')){

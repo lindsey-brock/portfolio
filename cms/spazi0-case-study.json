@@ -1182,7 +1182,7 @@
       "blocks": [
         {
           "type": "text",
-          "value": "The service concept separates guest identity review from the host’s operational follow-up and recordkeeping. This diagram describes a planned workflow; it does not represent a functioning integration with government services."
+          "value": "Spazi:0’s planned integration uses the Polizia di Stato’s official Alloggiati Web SOAP/XML service. A server-side connector would authenticate using a WSKEY and temporary token, with host review before submission. This is a simulated workflow, not a live government integration."
         }
       ],
       "layout": "stack",
@@ -1192,7 +1192,7 @@
           "nodes": [
             {
               "title": "Guest verification complete",
-              "description": "The host reviews stay details and submits the relevant guest reporting information through Alloggiati Web.",
+              "description": "Review the guest details, validate the records (Test), and transmit the accepted guest information (Send).",
               "actor": "Host",
               "crop": {
                 "source": "/cms/assets/spazi0/alloggiati-review.webp",
@@ -1209,7 +1209,7 @@
             },
             {
               "title": "Check submission outcome",
-              "description": "Verify receipt and address missing or rejected entries.",
+              "description": "Inspect the result for each record, correct rejected entries, and retrieve the official PDF receipt (Ricevuta) by submission date when available.",
               "actor": "Host",
               "crop": {
                 "source": "/cms/assets/spazi0/alloggiati-outcome.webp",
@@ -1224,16 +1224,28 @@
                 "maxHeight": 445,
                 "callout": "matteo-sent"
               }
-            },
-            {
-              "title": "Periodic deadlines",
-              "description": "Track additional reporting and related obligations where applicable.",
-              "actor": "Host"
             }
           ]
         }
       ],
-      "chapter": "host"
+      "chapter": "host",
+      "integrationNote": {
+        "text": "For eligible Gestione Appartamenti accounts, the service also supports apartment-specific and combined multi-apartment reporting. The portal’s manual file upload remains a fallback.",
+        "sources": [
+          {
+            "label": "Official Web Services manual",
+            "url": "https://alloggiatiweb.poliziadistato.it/PortaleAlloggiati/Download/Manuali/MANUALEWS.pdf"
+          },
+          {
+            "label": "SOAP service operations",
+            "url": "https://alloggiatiweb.poliziadistato.it/service/"
+          },
+          {
+            "label": "Portal user manual",
+            "url": "https://alloggiatiweb.poliziadistato.it/PortaleAlloggiati/Download/Manuali/manuale.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "spazi-design-system",

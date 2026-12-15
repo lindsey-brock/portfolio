@@ -8,9 +8,17 @@ const json=(res,status,data)=>{res.statusCode=status;res.setHeader('Content-Type
 async function getSeed(){return JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'))}
 async function applySpaziCaseStudy(data){
  const current=data.projects.find(p=>p.id==='spazi0-case-study');
- if(current){const previous=["Service Design","UX Engineering","Integrated Systems","Prototyping","User Journey Mapping"];const revised=["Service Design","Prototyping","UX Engineering","Integrated Systems","User Journey Mapping"];const tags=JSON.stringify(current.tags)===JSON.stringify(previous)?revised:current.tags;
- const slides=current.slides.map(s=>s.id==='opening'?{...s,blocks:s.blocks.map(b=>{if(b.type==='text'&&b.value.startsWith("ROLE: Founder · Product & service design · UX engineering · Brand identity"))return {...b,value:b.value.replace("ROLE: Founder · Product & service design · UX engineering · Brand identity","ROLE: UX Researcher & Service Designer")};if(b.type==='image'&&b.value==='/cms/assets/spazi0/interior-cover.webp')return {type:'embed',value:'/spazi0-preview/',mockup:'mobile',caption:''};return b})}:s);
- return {...data,projects:data.projects.map(p=>p===current?{...p,tags,slides}:p)};}
+ if(current){
+ const previous=["Service Design","UX Engineering","Integrated Systems","Prototyping","User Journey Mapping"],revised=["Service Design","Prototyping","UX Engineering","Integrated Systems","User Journey Mapping"];
+ const tags=JSON.stringify(current.tags)===JSON.stringify(previous)?revised:current.tags;
+ if(current.spaziCaseStudyVersion===2)return {...data,projects:data.projects.map(p=>p===current?{...p,tags}:p)};
+ const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/spazi0-case-study.json'),'utf8'));
+ const byId=new Map(current.slides.map(s=>[s.id,s]));
+ const rebuilt=new Set(['opening','guest-host','login-preview']);
+ const slides=template.slides.map(s=>{const old=byId.get(s.id);if(!old||rebuilt.has(s.id))return s;return {...s,blocks:old.blocks,...(old.nativeFlow?{nativeFlow:old.nativeFlow}:{}),...(old.nativeResearch?{nativeResearch:old.nativeResearch}:{})}});
+ const ids=new Set(template.slides.map(s=>s.id));for(const old of current.slides)if(!ids.has(old.id))slides.push({...old,chapter:old.chapter||'research'});
+ return {...data,projects:data.projects.map(p=>p===current?{...p,tags,slides,spaziCaseStudyVersion:2}:p)};
+ }
  if(data.projects.some(p=>p.spaziCaseStudyInitialized))return data;
  const project=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/spazi0-case-study.json'),'utf8'));
  const projects=data.projects.map((p,i)=>i===0?{...p,spaziCaseStudyInitialized:true}:p);

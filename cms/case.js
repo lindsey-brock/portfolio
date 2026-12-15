@@ -23,6 +23,8 @@
    const params=new URLSearchParams(location.search);params.set('chapter','admin');
    footer.href='?'+params.toString();footerTitle.textContent='Continue to the Administrative Product';if(footerLabel)footerLabel.textContent='Next case study';
    footer.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();renderDeck('admin-overview')};
+  }else if(p.id==='spazi0-case-study'&&activeChapter){
+   footer.href='/project/?id=spazi0-case-study';footerTitle.textContent='Back to Spazi:0 overview';if(footerLabel)footerLabel.textContent='Spazi:0';footer.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();renderDeck()};
   }else{
    footer.href=next?C.projectLink(next):'/digital-products/';footerTitle.textContent=next?next.title:'Back to Digital Products';if(footerLabel)footerLabel.textContent=next?'Next case study':'Portfolio';footer.onclick=null;
   }
@@ -30,6 +32,7 @@
  function renderDeck(target){
   const requested=byId.get(target);
   if(hasChapters)activeChapter=requested?.chapter||'';
+  if(p.id==='spazi0-case-study'){const active=new URL(location.href);if(activeChapter)active.searchParams.set('chapter',activeChapter);else active.searchParams.delete('chapter');history.replaceState(null,'',active)}
   const selected=hasChapters?p.slides.filter(s=>!s.chapter||s.chapter===activeChapter):p.slides;
   const navigation={open:renderDeck,back:()=>renderDeck(),hasTarget:target=>byId.has(target)};
   let deck=[];
@@ -41,7 +44,7 @@
   track.replaceChildren(...deck);window.cmsRefreshSlides();updateFooter();
   const idx=target?selected.findIndex(s=>s.id===target):0;if(idx>0&&typeof window.goTo==='function')window.goTo(idx);
  }
- renderDeck(p.id==='parlor-case-study'&&new URLSearchParams(location.search).get('chapter')==='admin'&&byId.has('admin-overview')?'admin-overview':undefined);document.title=p.title+' — Lindsey Brock Morales';
+ const queryChapter=new URLSearchParams(location.search).get('chapter');const spaziTarget={research:'research-context',guest:'guest-overview',host:'host-overview',design:'spazi-design-system'}[queryChapter];renderDeck(p.id==='spazi0-case-study'&&byId.has(spaziTarget)?spaziTarget:p.id==='parlor-case-study'&&queryChapter==='admin'&&byId.has('admin-overview')?'admin-overview':undefined);document.title=p.title+' — Lindsey Brock Morales';
  const style=document.createElement('style');style.textContent='.cms-blocks{display:grid;gap:24px;margin-top:24px}.cms-figure{margin:0;max-width:100%}.cms-media{display:block;max-width:100%;width:100%;max-height:60vh;object-fit:contain;border:0;position:static}.cms-figure iframe{height:55vh}.cms-figure figcaption{margin-top:12px}';style.textContent+=`
 .cms-study-heading{font-size:clamp(32px,4.8vw,64px)!important;line-height:1.02;margin-bottom:22px!important}
 .cms-study-content{margin:8px 0 20px!important;gap:24px!important}
@@ -153,6 +156,12 @@
 @media(max-width:760px){.cms-design-choice{grid-template-columns:1fr}.cms-design-dialog{width:100vw;height:100dvh;border-radius:0}.cms-design-header{padding:10px 8px;font-size:12px}.cms-design-actions{gap:5px}.cms-design-actions a,.cms-design-actions button{font-size:10px;padding:6px}}
 .cms-chapter-back{align-self:flex-start;background:transparent;border:1px solid #665638;color:#e8c547;font:500 12px/1.4 'DM Sans',sans-serif;padding:8px 12px;margin-bottom:16px;cursor:pointer}
 @media(max-width:760px){.cms-study-split,.cms-study-grid,.cms-choice-grid{grid-template-columns:minmax(0,1fr)}.cms-choice-card{padding:12px}.cms-study-heading{font-size:clamp(30px,8vw,50px)!important}}
+
+.spazi-research-link{align-self:flex-start;display:inline-flex;color:#e8c547;background:transparent;border:1px solid #665638;padding:10px 15px;border-radius:4px;font:600 13px/1.5 'DM Sans',sans-serif;cursor:pointer;margin:0 0 8px}.spazi-research-link:hover,.spazi-research-link:focus-visible{outline:2px solid #e8c547;outline-offset:2px}
+.spazi-design-teaser{width:100%;min-height:190px;background:#f8f8f4;border-radius:7px;color:#1c211f;display:grid;align-content:center;gap:12px;padding:18px;box-sizing:border-box}
+.spazi-teaser-title{font:750 16px/1.3 system-ui,sans-serif}.spazi-teaser-swatches{display:flex;gap:5px}.spazi-teaser-swatches span{display:block;height:25px;flex:1;border-radius:4px;border:1px solid #cdd2c8}.spazi-teaser-examples{display:flex;gap:8px;flex-wrap:wrap;font:700 12px/1.4 system-ui,sans-serif}.spazi-teaser-primary,.spazi-teaser-secondary{display:inline-block;padding:8px 12px;border-radius:6px}.spazi-teaser-primary{background:#f79965}.spazi-teaser-secondary{border:1px solid #cdd2c8;background:white}.spazi-teaser-status{font:700 11px system-ui,sans-serif;color:#305941;background:#e7eee6;border-radius:40px;padding:6px 10px;justify-self:start}
+.spazi-specimen .cms-spec-heading{color:#25342d!important}.spazi-specimen .cms-spec-button-outline,.spazi-specimen .cms-spec-button-ghost{color:#1c211f}.spazi-specimen .cms-spec-button-primary,.spazi-specimen .cms-spec-button-focus,.spazi-specimen .cms-spec-button-disabled{color:#1c211f}.spazi-specimen .cms-spec-toggle[aria-checked=true]{background:#305941;border-color:#305941}.spazi-specimen .cms-spec-toggle[aria-checked=true] .cms-spec-knob{background:#f8f8f4}
+.spazi-spec-segment,.spazi-spec-stepper{display:flex;gap:6px;align-items:center}.spazi-spec-segment{padding:4px;border-radius:8px;background:#e7eee6}.spazi-spec-segment button,.spazi-spec-stepper button{border:1px solid #cdd2c8;border-radius:7px;background:#fff;padding:8px 11px;color:#1c211f;font:700 13px system-ui,sans-serif;cursor:pointer}.spazi-spec-segment button[aria-pressed=true]{background:#25342d;color:#fff;border-color:#25342d}.spazi-spec-stepper strong{font:800 24px system-ui,sans-serif}.spazi-spec-stepper button:disabled{opacity:.45;cursor:default}.spazi-spec-door{display:flex;align-items:center;gap:12px}.spazi-spec-ring{width:48px;height:48px;border-radius:50%;background:#f79965;display:grid;place-items:center;color:#25342d;font-size:21px;box-shadow:0 0 0 5px #f799653f}.spazi-spec-door[data-open=true] .spazi-spec-ring{background:#9ec7a5;box-shadow:0 0 0 5px #9ec7a53f}
 `;document.head.append(style);
 })().catch(console.error);
 

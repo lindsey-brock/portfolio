@@ -226,7 +226,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
  }
  function designSystemBlocks(content,items,media,spec){
   blocks(content,items.filter(b=>b.type==='text'),media);
-  const board=node('div','cms-specimen');board.setAttribute('aria-label','Design system component specimens');
+  const board=node('div','cms-specimen'+(spec.theme==='spazi'?' spazi-specimen':''));board.setAttribute('aria-label','Design system component specimens');
   const safeColor=v=>typeof v==='string'&&/^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(v);
   for(const [k,v] of Object.entries(spec.colors||{}))if(/^[a-z-]+$/.test(k)&&safeColor(v))board.style.setProperty?.('--spec-'+k,v);
   if(typeof spec.fontData==='string'&&spec.fontData.length<250000&&/^[A-Za-z0-9+/]+={0,2}$/.test(spec.fontData)&&typeof FontFace!=='undefined'){
@@ -256,6 +256,13 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   const states=grid(section('06 · Feedback, status & error states'),'cms-spec-feedback');
   for(const state of spec.states||[]){const tone=['ok','warn','danger','over','muted','accent'].includes(state.tone)?state.tone:'muted';const el=sample(states,state.label);const status=node('span','cms-spec-status cms-spec-tone-'+tone);status.append(node('i','cms-spec-dot'),node('span','',state.title));el.append(status);if(state.message)el.append(node('p','cms-spec-state-message',state.message));}
   if(spec.input){const el=sample(states,'Form validation');const field=node('label','cms-spec-field');field.append(node('span','',spec.input.label));const input=node('input','cms-spec-input');input.type='text';input.value=spec.input.value||'';input.readOnly=true;input.setAttribute('aria-invalid','true');field.append(input,node('span','cms-spec-error',spec.input.error));el.append(field);}
+  if(spec.theme==='spazi'){
+   const interactions=grid(section('07 · Interactive patterns'),'spazi-patterns');
+   const roles=sample(interactions,'Role switch'),seg=node('div','spazi-spec-segment'),roleStatus=node('p','cms-spec-caption','Vista ospite');seg.setAttribute('role','group');seg.setAttribute('aria-label','Select demo role');
+   const roleButtons=['Ospite','Gestore'].map((name,i)=>{const b=node('button','',name);b.type='button';b.setAttribute('aria-pressed',String(i===0));b.addEventListener('click',()=>{for(const x of roleButtons)x.setAttribute('aria-pressed',String(x===b));roleStatus.textContent=i===0?'Vista ospite':'Vista gestore'});return b});seg.append(...roleButtons);roles.append(seg,roleStatus);
+   const climate=sample(interactions,'Temperature control'),stepper=node('div','spazi-spec-stepper'),minus=node('button','','−'),value=node('strong','','21 °C'),plus=node('button','','+');let temp=21;minus.type=plus.type='button';minus.setAttribute('aria-label','Decrease temperature');plus.setAttribute('aria-label','Increase temperature');value.setAttribute('aria-live','polite');const updateTemp=()=>{value.textContent=temp+' °C';minus.disabled=temp===18;plus.disabled=temp===25};minus.onclick=()=>{temp=Math.max(18,temp-1);updateTemp()};plus.onclick=()=>{temp=Math.min(25,temp+1);updateTemp()};stepper.append(minus,value,plus);climate.append(stepper,node('p','cms-spec-caption','Min 18 °C · Max 25 °C'));
+   const access=sample(interactions,'Door access state'),state=node('div','spazi-spec-door'),readout=node('strong','','Porta chiusa'),action=node('button','cms-spec-button cms-spec-button-outline','Simula apertura');let open=false;state.dataset.open='false';state.append(node('span','spazi-spec-ring','◉'),readout);readout.setAttribute('aria-live','polite');action.type='button';action.onclick=()=>{open=!open;state.dataset.open=String(open);readout.textContent=open?'Porta aperta':'Porta chiusa';action.textContent=open?'Simula chiusura':'Simula apertura'};access.append(state,action);
+  }
   if(spec.note)board.append(node('p','cms-spec-footnote',spec.note));
   content.append(board);
  }
@@ -328,7 +335,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   let el=node('div','slide'+(i===0?' slide-hero':''));
   el.append(node('div','slide-rule'));
   if(i===0){let back=node('a','back-link','← Back to Digital Products');back.href='/digital-products/';el.append(back);let tags=node('div','case-tags');project.tags.forEach((t,j)=>tags.append(node('span','case-tag'+(project.id==='parlor-case-study'&&j>=2?' muted':''),t)));el.append(tags)}
-  if(s.chapter&&nav.back){const back=node('button','cms-chapter-back','← All case studies');back.type='button';back.addEventListener('click',nav.back);el.append(back);}
+  if(s.chapter&&nav.back){const back=node('button','cms-chapter-back',project.id==='spazi0-case-study'?'← Spazi:0 overview':'← All case studies');back.type='button';back.addEventListener('click',nav.back);el.append(back);}
   const eyebrowOnly=['parlor-case-study','gb-system-case-study','spazi0-case-study'].includes(project.id);
   if(eyebrowOnly){
    if(typeof s.label==='string'&&s.label.trim())el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+' cms-study-heading cms-eyebrow-heading',s.label));
@@ -337,7 +344,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
    if(typeof s.title==='string'&&s.title.trim())el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+(s.layout?' cms-study-heading':''),s.title));
   }
   let content=node('div','cms-blocks'+(s.layout?' cms-study-content cms-study-'+s.layout:''));
-  if(project.id==='spazi0-case-study'&&s.nativeResearch){blocks(content,s.blocks,media);nativeResearch(content,s.nativeResearch)}else if(project.id==='spazi0-case-study'&&s.nativeFlow){blocks(content,s.blocks,media);nativeFlow(content,s.nativeFlow,media)}else if(s.layout==='design-system'&&s.designSystem){designSystemBlocks(content,s.blocks,media,s.designSystem)}else if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
+  if(project.id==='spazi0-case-study'&&s.nativeResearch){blocks(content,s.blocks,media);nativeResearch(content,s.nativeResearch)}else if(project.id==='spazi0-case-study'&&s.nativeFlow){blocks(content,s.blocks,media);nativeFlow(content,s.nativeFlow,media)}else if((s.layout==='design-system'||project.id==='spazi0-case-study')&&s.designSystem){designSystemBlocks(content,s.blocks,media,s.designSystem)}else if(s.layout==='split'&&s.blocks.some(b=>b.type==='text')&&s.blocks.some(b=>b.type!=='text')){
    const copy=node('div','cms-study-copy'),visual=node('div','cms-study-visual');blocks(copy,s.blocks.filter(b=>b.type==='text'),media);blocks(visual,s.blocks.filter(b=>b.type!=='text'),media);content.append(copy,visual);
   }else if(s.layout==='flow')flowBlocks(content,s.blocks,media);else if(s.layout==='tree')treeBlocks(content,s.blocks,media);else if(s.layout==='journey')journeyBlocks(content,s.blocks,media);else blocks(content,s.blocks,media);
   if((project.id==='parlor-case-study'&&s.id==='parlor-hub')||(project.id==='gb-system-case-study'&&i===0)){
@@ -360,20 +367,22 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
    }
   }
   el.append(content);
+  if(project.id==='spazi0-case-study'&&s.researchTarget&&nav.hasTarget?.(s.researchTarget)){const research=node('button','spazi-research-link','View the Hotel Castello field research ↗');research.type='button';research.addEventListener('click',()=>nav.open?.(s.researchTarget));el.append(research)}
   if(Array.isArray(s.choices)&&s.choices.length){const grid=node('div','cms-choice-grid');for(const choice of s.choices){
-   const resource=project.id==='parlor-case-study'&&choice.target==='parlor-design-system';
-   const btn=node(resource?'a':'button','cms-choice-card'+(resource?' cms-design-choice':''));
+   const resource=project.id==='parlor-case-study'&&choice.target==='parlor-design-system',spaziDesign=project.id==='spazi0-case-study'&&choice.target==='spazi-design-system',wide=resource||spaziDesign;
+   const btn=node(resource?'a':'button','cms-choice-card'+(wide?' cms-design-choice':''));
    if(resource)btn.href='/parlor-design-system/';else btn.type='button';
    const thumbnail=mediaElement('image',choice.image,media,choice.title);
-   if(thumbnail)btn.append(thumbnail);else btn.append(node('div','cms-choice-placeholder',resource?'Design system':'Case study'));
-   const details=resource?node('div','cms-design-choice-copy'):btn;
+   if(spaziDesign){const teaser=node('div','spazi-design-teaser');teaser.setAttribute('aria-hidden','true');const title=node('div','spazi-teaser-title','Spazi:0 / Design system');const swatches=node('div','spazi-teaser-swatches');for(const color of ['#f8f8f4','#1c211f','#25342d','#f79965','#e7eee6']){const patch=node('span');patch.style.background=color;swatches.append(patch)}const examples=node('div','spazi-teaser-examples');examples.append(node('span','spazi-teaser-primary','Accedi'),node('span','spazi-teaser-secondary','Gestisci prenotazione'));const status=node('span','spazi-teaser-status','● Porta aperta');teaser.append(title,swatches,examples,status);btn.append(teaser)}
+   else if(thumbnail)btn.append(thumbnail);else btn.append(node('div','cms-choice-placeholder',resource?'Design system':'Case study'));
+   const details=wide?node('div','cms-design-choice-copy'):btn;
    if(eyebrowOnly){
     if(choice.eyebrow?.trim())details.append(node('strong','cms-choice-title cms-choice-eyebrow-title',choice.eyebrow));
     else btn.setAttribute('aria-label',choice.title||'Explore case study');
    }else details.append(node('span','cms-choice-eyebrow',choice.eyebrow),node('strong','cms-choice-title',choice.title));
-   details.append(node('span','cms-choice-description',choice.description),node('span','cms-choice-link',resource?'Explore interactive design system ↗':'Explore case study ↗'));
-   if(resource){btn.append(details);}
-   else{btn.disabled=!nav.hasTarget?.(choice.target);btn.addEventListener('click',()=>nav.open?.(choice.target));}grid.append(btn);
+   details.append(node('span','cms-choice-description',choice.description),node('span','cms-choice-link',wide?'Explore interactive design system ↗':'Explore case study ↗'));
+   if(wide)btn.append(details);
+   if(!resource){btn.disabled=!nav.hasTarget?.(choice.target);btn.addEventListener('click',()=>nav.open?.(choice.target));}grid.append(btn);
   }el.append(grid);}
   return el;
  }

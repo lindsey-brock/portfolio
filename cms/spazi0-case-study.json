@@ -58,17 +58,46 @@
           "value": "Spazi:0 is designed around independent apartments with a connected guest experience and a host workspace. Rather than treating check-in, apartment controls, messages and operational work as separate products, I mapped them as one service with distinct guest and host journeys."
         },
         {
+          "type": "text",
+          "value": "RESEARCH FOUNDATION: Firsthand field research at Hotel Castello in Castel San Pietro Terme informed both journeys. I mapped the front-office workflow across morning, evening and overnight shifts, identifying friction and converting observations into opportunities for the guest and the host."
+        },
+        {
           "type": "embed",
           "value": "/spazi0-preview/",
           "mockup": "mobile",
           "caption": ""
         }
       ],
-      "layout": "split"
+      "layout": "split",
+      "researchTarget": "research-context",
+      "choices": [
+        {
+          "title": "Guest user journey",
+          "eyebrow": "01 · Guest user journey",
+          "description": "Booking · Onboarding · Check-in · Apartment access · Stay management · Assistance · Checkout",
+          "image": "/cms/assets/spazi0/guest-dashboard.webp",
+          "target": "guest-overview"
+        },
+        {
+          "title": "Host user journey",
+          "eyebrow": "02 · Host user journey",
+          "description": "Reservations · Verification · Apartment supervision · Triage · Maintenance · Turnover · Compliance",
+          "image": "/cms/assets/spazi0/host-screen.webp",
+          "target": "host-overview"
+        },
+        {
+          "title": "Shared design system",
+          "eyebrow": "03 · Shared design system",
+          "description": "Brand identity · Color and typography · Components · Interaction patterns · Device and feedback states · Accessibility",
+          "image": "/cms/assets/spazi0/app-icon.png",
+          "target": "spazi-design-system",
+          "wide": true
+        }
+      ]
     },
     {
       "id": "research-context",
-      "label": "01 · FIELD RESEARCH & USER JOURNEY MAPPING",
+      "label": "Field research · Hotel Castello",
       "title": "",
       "fields": [],
       "blocks": [
@@ -231,55 +260,12 @@
             }
           ]
         }
-      ]
-    },
-    {
-      "id": "app-identity",
-      "label": "02 · APP IDENTITY",
-      "title": "",
-      "fields": [],
-      "blocks": [
-        {
-          "type": "text",
-          "value": "The app icon reduces the existing Spazi:0 wordmark to its doorway symbol. An off-white rounded tile, charcoal doorway and warm orange accent preserve the visual identity at home-screen scale. In the interface the orange signals primary actions, dark green marks key controls, and neutral surfaces keep booking information readable."
-        },
-        {
-          "type": "image",
-          "value": "/cms/assets/spazi0/app-icon.png",
-          "caption": "Spazi:0 app icon · symbol and brand palette",
-          "zoom": true
-        },
-        {
-          "type": "image",
-          "value": "/cms/assets/spazi0/checkin-screen.webp",
-          "caption": "Original app screen · check-in mode selection",
-          "zoom": true
-        }
       ],
-      "layout": "grid"
-    },
-    {
-      "id": "login-preview",
-      "label": "03 · INTERACTIVE PROTOTYPE: ACCESS YOUR STAY",
-      "title": "",
-      "fields": [],
-      "blocks": [
-        {
-          "type": "text",
-          "value": "Open the Spazi:0 app icon, sign in with the sample reservation, then select Gestisci il soggiorno. The demonstration opens the existing interactive stay-management prototype. Use the Ospite and Lindsey controls to explore guest and host views. All login information, bookings, controls and messages are simulated; nothing is sent or connected to real hardware."
-        },
-        {
-          "type": "embed",
-          "value": "/spazi0-preview/",
-          "caption": "Interactive mobile demo · App launch → sign-in → reservation → manage stay",
-          "open": true
-        }
-      ],
-      "layout": "stack"
+      "chapter": "research"
     },
     {
       "id": "service-blueprint",
-      "label": "04 · SERVICE FLOW: ARRIVAL",
+      "label": "Shared service blueprint · Arrival",
       "title": "",
       "fields": [],
       "blocks": [
@@ -365,11 +351,32 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "research"
+    },
+    {
+      "id": "guest-overview",
+      "label": "01 · Guest user journey",
+      "title": "",
+      "chapter": "guest",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The guest journey begins once a reservation is confirmed and paid. The app provides a single place to prepare for arrival, enter the apartment, control the stay, request support and confirm departure. The design prioritizes clear status, fewer repeated interactions and access to a person when help is needed."
+        },
+        {
+          "type": "embed",
+          "value": "/spazi0-preview/",
+          "mockup": "mobile",
+          "caption": ""
+        }
+      ],
+      "layout": "split"
     },
     {
       "id": "prearrival",
-      "label": "05 · FROM RESERVATION TO CHECK-IN",
+      "label": "02 · Reservation and pre-arrival",
       "title": "",
       "fields": [],
       "blocks": [
@@ -485,11 +492,12 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "guest"
     },
     {
       "id": "flexible",
-      "label": "06 · FLEXIBLE CHECK-IN",
+      "label": "03 · Flexible check-in",
       "title": "",
       "fields": [],
       "blocks": [
@@ -606,11 +614,12 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "guest"
     },
     {
       "id": "appointment",
-      "label": "07 · APPOINTMENT CHECK-IN",
+      "label": "04 · Appointment check-in",
       "title": "",
       "fields": [],
       "blocks": [
@@ -759,17 +768,19 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "guest"
     },
     {
       "id": "guest-host",
-      "label": "08 · ONE SERVICE, TWO INTERFACES",
+      "label": "05 · During the stay",
       "title": "",
+      "chapter": "guest",
       "fields": [],
       "blocks": [
         {
           "type": "text",
-          "value": "Guests can see their stay, request help and manage their booking and apartment controls. The host manages the operational response, guest messages, status and settings. The interface differentiates the two actors without splitting the underlying service into unrelated workflows."
+          "value": "From the guest dashboard, the resident can manage the reservation, lights, climate and TV, receive an entrance proximity prompt, request assistance and confirm departure. This interface makes the state of the apartment and the stay visible to the guest."
         },
         {
           "type": "image",
@@ -782,6 +793,125 @@
           "value": "/cms/assets/spazi0/guest-screen.webp",
           "caption": "Guest view · A report and its status",
           "zoom": true
+        }
+      ],
+      "layout": "grid"
+    },
+    {
+      "id": "guest-assistance",
+      "label": "06 · Assistance and escalation",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Guests can describe a problem, attach a photo, see when the host takes ownership and receive updates. Urgent access issues follow a priority path with human assistance; ordinary requests remain visible until resolved."
+        },
+        {
+          "type": "text",
+          "value": "A request becomes a structured report with priority, ownership, progress updates and a resolution check. An urgent access issue is handled differently from an ordinary appliance problem, with a path to human support and maintenance."
+        }
+      ],
+      "layout": "stack",
+      "nativeFlow": [
+        {
+          "label": "Report → triage → intervention → closure",
+          "nodes": [
+            {
+              "title": "Report a problem",
+              "description": "Guest reports via Spazi:0 or the fallback contact.",
+              "actor": "Guest"
+            },
+            {
+              "title": "Assess urgency",
+              "description": "Prioritize blocked access and urgent faults.",
+              "actor": "Host"
+            },
+            {
+              "title": "Intervene & update",
+              "description": "Resolve directly or coordinate a technician; update the guest.",
+              "actor": "Host"
+            },
+            {
+              "title": "Verify & close",
+              "description": "Check outcome with guest; route further repairs to maintenance.",
+              "actor": "Host"
+            }
+          ]
+        }
+      ],
+      "chapter": "guest"
+    },
+    {
+      "id": "guest-departure",
+      "label": "07 · Checkout and handoff",
+      "title": "",
+      "chapter": "guest",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The guest confirms departure in the app. Access ends at checkout, and the host verifies that the apartment is free before turnover. If the guest requests a late checkout or an extension, the revised departure is reflected in the reservation."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/guest-dashboard.webp",
+          "caption": "Guest dashboard · checkout and stay controls",
+          "zoom": true
+        }
+      ],
+      "layout": "split"
+    },
+    {
+      "id": "login-preview",
+      "label": "08 · Interactive guest prototype",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Open the Spazi:0 app icon and select Ospite or Gestore. Sign in with the example credentials, then explore the corresponding dashboard. The guest and host views share the same simulated stay, so support and operational changes can be followed across both roles."
+        },
+        {
+          "type": "embed",
+          "value": "/spazi0-preview/",
+          "mockup": "mobile",
+          "caption": ""
+        }
+      ],
+      "layout": "stack",
+      "chapter": "guest"
+    },
+    {
+      "id": "host-overview",
+      "label": "01 · Host user journey",
+      "title": "",
+      "chapter": "host",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The host interface brings stay information, apartment readiness, guest messages and service requests into a single operational workspace. The aim is to reduce repeated data entry and make ownership, urgency and next actions visible, informed by the front-office research."
+        },
+        {
+          "type": "embed",
+          "value": "/spazi0-preview/",
+          "mockup": "mobile",
+          "caption": ""
+        }
+      ],
+      "layout": "split"
+    },
+    {
+      "id": "host-stay",
+      "label": "02 · Operational workspace",
+      "title": "",
+      "chapter": "host",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The host manages ongoing reservations, apartment controls and availability, and responds to guest issues. Guest and host views share the underlying simulated booking and request state so that operational updates are reflected across the service."
         },
         {
           "type": "image",
@@ -790,11 +920,102 @@
           "zoom": true
         }
       ],
-      "layout": "grid"
+      "layout": "split"
+    },
+    {
+      "id": "host-blueprint",
+      "label": "03 · Verification and arrival handoff",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The service links the confirmed booking to the correct apartment and door. A scheduled check-in uses a video appointment and host verification. Flexible check-in is a separate proposed path, subject to verification and applicable requirements. The handoff to access happens after identity verification; failures route to human assistance."
+        }
+      ],
+      "layout": "stack",
+      "nativeFlow": [
+        {
+          "label": "Before arrival",
+          "nodes": [
+            {
+              "title": "Reservation & documents",
+              "description": "Associate the confirmed booking with the apartment and door.",
+              "actor": "Guest / system"
+            },
+            {
+              "title": "Arrival · NFC tap",
+              "description": "Open the check-in route selected before arrival.",
+              "actor": "Guest"
+            }
+          ]
+        },
+        {
+          "label": "Two possible check-in routes",
+          "branches": [
+            {
+              "label": "Flexible · future option",
+              "nodes": [
+                {
+                  "title": "Flexible check-in",
+                  "description": "Overnight guests only, when available.",
+                  "actor": "Guest"
+                },
+                {
+                  "title": "Automatic verification",
+                  "description": "Compare live image with the document; enable access if verified.",
+                  "actor": "App"
+                }
+              ]
+            },
+            {
+              "label": "Scheduled appointment",
+              "nodes": [
+                {
+                  "title": "Check-in appointment",
+                  "description": "At the chosen time; required for day-use.",
+                  "actor": "Guest"
+                },
+                {
+                  "title": "Video call with Lindsey",
+                  "description": "Verify the guest and enable access.",
+                  "actor": "Host"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Verification result",
+          "branches": [
+            {
+              "label": "After successful verification",
+              "nodes": [
+                {
+                  "title": "Enter apartment",
+                  "description": "Open from the app. Access expires at checkout or end of day-use.",
+                  "actor": "Guest"
+                }
+              ]
+            },
+            {
+              "label": "Alternative · verification failed",
+              "nodes": [
+                {
+                  "title": "Human fallback",
+                  "description": "If verification or connection fails, arrange a new video or in-person verification.",
+                  "actor": "Host"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "chapter": "host"
     },
     {
       "id": "assistance",
-      "label": "09 · ASSISTANCE & ESCALATION",
+      "label": "04 · Assistance and escalation",
       "title": "",
       "fields": [],
       "blocks": [
@@ -830,11 +1051,12 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "host"
     },
     {
       "id": "ordinary",
-      "label": "10 · NON-URGENT REQUEST",
+      "label": "05 · Non-urgent request",
       "title": "",
       "fields": [],
       "blocks": [],
@@ -893,11 +1115,12 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "host"
     },
     {
       "id": "urgent",
-      "label": "11 · URGENT ACCESS ISSUE",
+      "label": "06 · Urgent access issue",
       "title": "",
       "fields": [],
       "blocks": [],
@@ -956,11 +1179,12 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "host"
     },
     {
       "id": "checkout",
-      "label": "12 · CHECKOUT & TURNOVER",
+      "label": "07 · Checkout and turnover",
       "title": "",
       "fields": [],
       "blocks": [
@@ -1006,11 +1230,12 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "host"
     },
     {
       "id": "compliance",
-      "label": "13 · OPERATIONS & COMPLIANCE",
+      "label": "08 · Operations and compliance",
       "title": "",
       "fields": [],
       "blocks": [
@@ -1041,7 +1266,234 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "host"
+    },
+    {
+      "id": "spazi-design-system",
+      "label": "Shared design system",
+      "title": "",
+      "chapter": "design",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Spazi:0 uses a shared visual language for guest and host journeys. The component specimens below are derived from the existing interactive prototypes: neutral surfaces, warm orange for primary guest actions, dark green for operational actions, and textual status cues. These are prototype design patterns, not a claim of production accessibility certification."
+        }
+      ],
+      "layout": "stack",
+      "designSystem": {
+        "theme": "spazi",
+        "fontName": "System UI · interface typography",
+        "colors": {
+          "base": "#e8e9e3",
+          "card": "#f8f8f4",
+          "raised": "#ffffff",
+          "border": "#cdd2c8",
+          "primary": "#f79965",
+          "hover": "#f6a87f",
+          "accent": "#25342d",
+          "white": "#1c211f",
+          "muted": "#4e5850",
+          "ok": "#305941",
+          "warn": "#944125",
+          "over": "#944125",
+          "danger": "#944125",
+          "ok-text": "#305941",
+          "danger-text": "#944125",
+          "tint-ok": "#e7eee6",
+          "tint-amber": "#f5e8de",
+          "tint-danger": "#f5e8de",
+          "tint-violet": "#e7eee6"
+        },
+        "logos": [
+          {
+            "label": "App icon · doorway symbol",
+            "image": "/cms/assets/spazi0/app-icon.png",
+            "background": "#e8e9e3"
+          }
+        ],
+        "swatches": [
+          {
+            "name": "Paper",
+            "hex": "#f8f8f4",
+            "use": "App surfaces"
+          },
+          {
+            "name": "Background",
+            "hex": "#e8e9e3",
+            "use": "Outside app panels"
+          },
+          {
+            "name": "Charcoal",
+            "hex": "#1c211f",
+            "use": "Text & wordmark"
+          },
+          {
+            "name": "Forest",
+            "hex": "#25342d",
+            "use": "Operational controls"
+          },
+          {
+            "name": "Orange",
+            "hex": "#f79965",
+            "use": "Primary actions & access"
+          },
+          {
+            "name": "Pale green",
+            "hex": "#e7eee6",
+            "use": "Status and booking context"
+          },
+          {
+            "name": "Border",
+            "hex": "#cdd2c8",
+            "use": "Card and field boundaries"
+          },
+          {
+            "name": "Brick",
+            "hex": "#944125",
+            "use": "Urgency and validation"
+          }
+        ],
+        "type": [
+          {
+            "label": "Primary heading",
+            "text": "Il tuo soggiorno",
+            "size": 35,
+            "weight": 800
+          },
+          {
+            "label": "Section heading",
+            "text": "Climatizzazione",
+            "size": 16,
+            "weight": 700
+          },
+          {
+            "label": "Body / introduction",
+            "text": "Soggiorno in corso",
+            "size": 14,
+            "weight": 400
+          },
+          {
+            "label": "Status or metadata",
+            "text": "Prenotazione SZ-024",
+            "size": 12,
+            "weight": 700
+          }
+        ],
+        "spacing": [
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "radii": [
+          6,
+          9,
+          13,
+          26,
+          999
+        ],
+        "buttons": [
+          {
+            "state": "Guest primary",
+            "text": "Accedi",
+            "variant": "primary"
+          },
+          {
+            "state": "Secondary",
+            "text": "Gestisci prenotazione",
+            "variant": "outline"
+          },
+          {
+            "state": "Focused",
+            "text": "Conferma partenza",
+            "variant": "focus"
+          },
+          {
+            "state": "Disabled",
+            "text": "Conferma",
+            "variant": "disabled"
+          }
+        ],
+        "cards": [
+          {
+            "label": "Booking context",
+            "kind": "service",
+            "title": "Appartamento 02",
+            "description": "Prenotazione SZ-024 · Soggiorno in corso",
+            "action": "Gestisci prenotazione"
+          },
+          {
+            "label": "Temperature",
+            "kind": "metric",
+            "title": "Climatizzazione",
+            "value": "21 °C",
+            "description": "Min 18 °C · Max 25 °C"
+          },
+          {
+            "label": "Host task",
+            "kind": "service",
+            "title": "Segnalazioni",
+            "description": "Guasto nell’alloggio · Priorità ordinaria",
+            "action": "Prendi in carico"
+          }
+        ],
+        "states": [
+          {
+            "label": "Access success",
+            "tone": "ok",
+            "title": "Porta aperta",
+            "message": "Puoi entrare nel tuo appartamento."
+          },
+          {
+            "label": "Pending",
+            "tone": "muted",
+            "title": "In attesa di Lindsey",
+            "message": "Segnalazione ricevuta."
+          },
+          {
+            "label": "In progress",
+            "tone": "accent",
+            "title": "In gestione",
+            "message": "La richiesta è stata presa in carico."
+          },
+          {
+            "label": "Urgent",
+            "tone": "warn",
+            "title": "Urgente",
+            "message": "Accesso bloccato: priorità al supporto umano."
+          }
+        ],
+        "note": "Accessibility approach: visible focus, explicit status labels, named controls, disabled states and reduced-motion handling for the door animation. Full production conformance has not been evaluated."
+      }
+    },
+    {
+      "id": "app-identity",
+      "label": "App identity",
+      "title": "",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The app icon reduces the existing Spazi:0 wordmark to its doorway symbol. An off-white rounded tile, charcoal doorway and warm orange accent preserve the visual identity at home-screen scale. In the interface the orange signals primary actions, dark green marks key controls, and neutral surfaces keep booking information readable."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/app-icon.png",
+          "caption": "Spazi:0 app icon · symbol and brand palette",
+          "zoom": true
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/checkin-screen.webp",
+          "caption": "Original app screen · check-in mode selection",
+          "zoom": true
+        }
+      ],
+      "layout": "grid",
+      "chapter": "design"
     }
   ],
   "spaziCover": {
@@ -1054,5 +1506,6 @@
     "subtitle": "Digital hospitality",
     "detail": "Guest & host tools",
     "discipline": "Service design / UX engineering"
-  }
+  },
+  "spaziCaseStudyVersion": 2
 }

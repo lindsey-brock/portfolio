@@ -60,6 +60,17 @@
 .cms-spazi-launch{background:#171d19ee;color:#f8c862;font:700 11px 'DM Sans',sans-serif;border:1px solid #e8c547;padding:10px 14px;cursor:pointer;letter-spacing:.06em;text-transform:uppercase}
 .cms-spazi-launch:hover,.cms-spazi-launch:focus-visible{background:#e8c547;color:#111}
 @media(max-width:720px){.cms-spazi-stage{grid-template-columns:1fr;aspect-ratio:auto}.cms-spazi-stage::before{background:linear-gradient(180deg,#25342ded 0%,#25342dbb 24%,transparent 58%)}.cms-spazi-brand{border-bottom:0;padding:25px;gap:7px}.cms-spazi-brand-role{margin-top:4px;padding-top:8px}.cms-spazi-brand>.cms-spazi-icon{margin-bottom:8px}.cms-spazi-devices{padding:15px;gap:12px}.cms-spazi-launch{font-size:9px;padding:9px 6px}.cms-spazi-phone{padding:4px;border-radius:12px}.cms-spazi-device figcaption{font-size:10px}}
+/* Preserve the portrait interior at full aspect ratio. The app preview overlaps its left edge without magnifying or cropping the artwork. */
+.cms-spazi-stage{background:linear-gradient(90deg,#25342d 0%,#25342d 28%,#656d60 50%,#c58a63 74%,#cb7b4c 100%)}
+.cms-spazi-stage>.cms-spazi-bg{width:100%;height:100%;object-fit:contain;object-position:right center;max-width:none;max-height:none}
+.cms-spazi-stage::before{background:linear-gradient(90deg,#25342d 0%,rgba(37,52,45,.97) 29%,rgba(37,52,45,.52) 44%,rgba(37,52,45,0) 65%)}
+.cms-spazi-devices.cms-spazi-single-preview{display:flex;align-items:center;justify-content:flex-start;padding:clamp(12px,2.2vw,32px) clamp(15px,3vw,42px) clamp(12px,2.2vw,32px) clamp(22px,5vw,80px)}
+.cms-spazi-single-preview .cms-spazi-device{width:min(100%,330px);justify-items:center}
+.cms-spazi-single-preview .cms-device{width:100%;padding:0}
+.cms-spazi-single-preview .cms-device-chassis{max-width:290px}
+.cms-spazi-single-preview .cms-device-open{padding:0;bottom:-8px}
+@media(min-width:721px) and (max-width:1020px){.cms-spazi-single-preview .cms-device-chassis{max-width:20vw}.cms-spazi-single-preview .cms-spazi-device{width:24vw}}
+@media(max-width:720px){.cms-spazi-stage{background:linear-gradient(180deg,#25342d 0%,#25342d 35%,#b87e57 100%)}.cms-spazi-stage>.cms-spazi-bg{object-position:right bottom;object-fit:contain}.cms-spazi-stage::before{background:linear-gradient(180deg,#25342d 0%,rgba(37,52,45,.95) 30%,rgba(37,52,45,.35) 50%,transparent 73%)}.cms-spazi-devices.cms-spazi-single-preview{justify-content:center;padding:20px 16px 28px}.cms-spazi-single-preview .cms-device-chassis{max-width:210px}}
 .cms-expand-media{font:500 11px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid #e8c547;color:#e8c547;background:transparent;padding:10px;cursor:pointer;align-self:center}
 .cms-preview-dialog{position:fixed;inset:0;width:min(95vw,1400px);height:90vh;max-width:none;max-height:none;padding:12px;background:#101010;color:#f5f0e8;border:1px solid #e8c547}
 .cms-preview-dialog[open]{display:grid;grid-template-rows:auto 1fr;gap:10px}.cms-preview-dialog::backdrop{background:#000c}.cms-preview-dialog iframe{width:100%;height:100%;border:0;background:#fff}.cms-preview-dialog button{justify-self:end;cursor:pointer;padding:8px 16px;color:#e8c547;background:#101010;border:1px solid #e8c547}
@@ -83,16 +94,9 @@
   const brand=C.node('div','cms-spazi-brand'),icon=C.mediaElement('image',spec.icon,media,'Spazi:0 app icon');
   if(icon){icon.className='cms-spazi-icon';brand.append(icon)}
   brand.append(C.node('div','cms-spazi-brand-title',spec.title),C.node('div','cms-spazi-brand-sub',spec.subtitle),C.node('div','cms-spazi-brand-detail',spec.detail),C.node('div','cms-spazi-brand-role',spec.discipline));
-  const devices=C.node('div','cms-spazi-devices');
-  for(const [key,label] of [['guest','Guest view'],['host','Host view']]){
-   const figure=C.node('figure','cms-spazi-device'),phone=C.node('div','cms-spazi-phone'),image=C.mediaElement('image',spec[key],media,label+' — original prototype screenshot');
-   if(image)phone.append(image);figure.append(phone,C.node('figcaption','',label));
-   if(key==='guest'){
-    const launch=C.node('button','cms-spazi-launch','Open interactive preview ↗');launch.type='button';launch.setAttribute('aria-label','Open Spazi:0 mobile interactive preview');
-    const openPreview=e=>{e.preventDefault();e.stopPropagation();const src=C.url(spec.preview,media);if(src)C.openDevicePreview(src,'Spazi:0 guest app · interactive prototype','mobile',launch)};launch.addEventListener('click',openPreview);phone.addEventListener('click',openPreview);phone.style.cursor='pointer';figure.append(launch);
-   }
-   devices.append(figure)
-  }
+  const devices=C.node('div','cms-spazi-devices cms-spazi-single-preview'),figure=C.node('figure','cms-spazi-device');
+  const preview=C.deviceMockup('mobile-mockup',spec.preview,media,'Spazi:0 guest app · interactive prototype',spec.preview);
+  if(preview)figure.append(preview);devices.append(figure);
   stage.addEventListener('click',()=>location.href=C.projectLink(p));stage.style.cursor='pointer';stage.append(brand,devices);visual.append(stage)
  }
  function renderCoverItems(p,visual){

@@ -935,10 +935,10 @@
           "nodes": [
             {
               "title": "Unified inbox",
-              "description": "Read and reply to Booking.com and Airbnb guest messages through Channex’s optional messaging integration; combine these with direct Spazi:0 conversations. The Dayuse thread is a proposed example, not a verified connection.",
+              "description": "Read and reply to Booking.com and Airbnb guest messages through Channex’s optional messaging integration; combine these with direct Spazi:0 conversations.",
               "actor": "Host",
               "crop": {
-                "source": "/cms/assets/spazi0/channel-inbox.webp",
+                "source": "/cms/assets/spazi0/channel-inbox-airbnb-anonymous.webp",
                 "box": [
                   0,
                   0,

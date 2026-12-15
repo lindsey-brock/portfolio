@@ -42,6 +42,37 @@
 .cms-gb-screen .cms-gb-phone img{aspect-ratio:390/844;border-radius:clamp(4px,.7vw,10px)}
 .cms-gb-launch{cursor:pointer;position:relative;border:1px solid #e8c547;background:transparent;color:#e8c547;padding:10px 16px;justify-self:center;font:500 11px/1.4 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.1em}.cms-gb-launch:hover{background:#e8c547;color:#111}.cms-gb-launch:focus-visible,.cms-gb-screen[role=button]:focus-visible{outline:2px solid #e8c547;outline-offset:4px}.cms-gb-screen[role=button]{cursor:pointer}.cms-gb-screen[role=button]:hover{border-color:#e8c547}.cms-gb-preview-pending{font:500 12px/1.5 'DM Sans',sans-serif;color:#9d9182;letter-spacing:.1em;text-transform:uppercase}
 .cms-media-item figcaption{font:500 10px/1.5 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,232,.65);text-align:center;overflow-wrap:anywhere}
+.project.wide .project-visual.cms-spazi-cover{display:block;min-height:0;height:auto;padding:0;background:#101010;overflow:hidden}
+.cms-spazi-stage{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,32%) minmax(0,68%);width:min(100%,1300px);min-height:0;aspect-ratio:16/9;margin:0 auto;overflow:hidden;background:#26372e}
+.cms-spazi-stage>.cms-spazi-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 82%;z-index:-2;max-width:none;max-height:none;pointer-events:none}
+.cms-spazi-stage::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(36,52,45,.96) 0%,rgba(36,52,45,.83) 30%,rgba(36,52,45,.18) 46%,rgba(20,20,20,.08) 100%);pointer-events:none}
+.cms-spazi-brand{padding:clamp(22px,4vw,60px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(6px,1vw,13px);min-width:0;border-bottom:clamp(12px,2vw,40px) solid #f79965}
+.cms-spazi-brand>.cms-spazi-icon{display:block;position:static;width:clamp(60px,9vw,125px);max-width:60%;height:auto;aspect-ratio:1;border-radius:22%;object-fit:contain;box-shadow:0 8px 24px #141b1666;margin-bottom:clamp(12px,2vw,30px)}
+.cms-spazi-brand-title{font:700 clamp(24px,4.1vw,65px)/1.05 'DM Sans',Arial,sans-serif;letter-spacing:-.035em;color:#f8f8f4;margin:0}
+.cms-spazi-brand-sub{font:700 clamp(14px,1.8vw,28px)/1.2 'DM Sans',Arial,sans-serif;color:#f8f8f4}
+.cms-spazi-brand-detail{font:600 clamp(12px,1.6vw,23px)/1.3 'DM Sans',Arial,sans-serif;color:#d4ded5}
+.cms-spazi-brand-role{font:700 clamp(9px,1vw,16px)/1.4 'DM Sans',Arial,sans-serif;color:#f79965;text-transform:uppercase;letter-spacing:.04em;margin-top:auto;padding-top:clamp(16px,4vw,62px)}
+.cms-spazi-devices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(15px,3vw,42px);padding:clamp(15px,3vw,42px);min-width:0}
+.cms-spazi-device{display:grid;justify-items:center;gap:10px;min-width:0;width:100%;margin:0}
+.cms-spazi-phone{width:100%;max-width:255px;padding:6px;background:#1c211f;border:2px solid #3b413b;border-radius:17px;box-shadow:0 12px 36px #1c211f66;overflow:hidden;display:block}
+.cms-spazi-phone img{width:100%;height:auto;max-height:none;position:static;object-fit:contain;display:block;border-radius:9px}
+.cms-spazi-device figcaption{color:#fff;font:700 11px 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.08em;text-shadow:0 2px 5px #000}
+.cms-spazi-launch{background:#171d19ee;color:#f8c862;font:700 11px 'DM Sans',sans-serif;border:1px solid #e8c547;padding:10px 14px;cursor:pointer;letter-spacing:.06em;text-transform:uppercase}
+.cms-spazi-launch:hover,.cms-spazi-launch:focus-visible{background:#e8c547;color:#111}
+@media(max-width:720px){.cms-spazi-stage{grid-template-columns:1fr;aspect-ratio:auto}.cms-spazi-stage::before{background:linear-gradient(180deg,#25342ded 0%,#25342dbb 24%,transparent 58%)}.cms-spazi-brand{border-bottom:0;padding:25px;gap:7px}.cms-spazi-brand-role{margin-top:4px;padding-top:8px}.cms-spazi-brand>.cms-spazi-icon{margin-bottom:8px}.cms-spazi-devices{padding:15px;gap:12px}.cms-spazi-launch{font-size:9px;padding:9px 6px}.cms-spazi-phone{padding:4px;border-radius:12px}.cms-spazi-device figcaption{font-size:10px}}
+/* Spazi:0: larger artwork panel, with phone centered on the right. */
+.cms-spazi-stage{grid-template-columns:minmax(0,60%) minmax(0,40%);background:#25342d}
+.cms-spazi-stage>.cms-spazi-bg{inset:0 auto 0 0;width:60%;height:100%;object-fit:cover;object-position:center bottom;max-width:none;max-height:none}
+.cms-spazi-stage::before{inset:0 auto 0 0;width:60%;background:linear-gradient(180deg,rgba(25,38,32,.79) 0%,rgba(25,38,32,.62) 35%,rgba(25,38,32,.35) 70%,rgba(25,38,32,.50) 100%)}
+.cms-spazi-brand{padding:clamp(20px,3.4vw,48px);justify-content:flex-start;gap:clamp(6px,1vw,13px);text-shadow:0 2px 8px #17231e80}
+.cms-spazi-brand>.cms-spazi-icon{margin-bottom:clamp(8px,1.25vw,20px)}
+.cms-spazi-brand-role{padding-top:12px;margin-top:auto}
+.cms-spazi-devices.cms-spazi-single-preview{background:#35463d;display:flex;align-items:center;justify-content:center;padding:clamp(12px,2vw,30px)}
+.cms-spazi-single-preview .cms-spazi-device{width:min(100%,330px);justify-items:center}
+.cms-spazi-single-preview .cms-device{width:100%;padding:0 0 32px}
+.cms-spazi-single-preview .cms-device-chassis{max-width:min(275px,21vw)}
+.cms-spazi-single-preview .cms-device-open{padding:0;bottom:0}
+@media(max-width:720px){.cms-spazi-stage{grid-template-columns:1fr;aspect-ratio:auto}.cms-spazi-stage>.cms-spazi-bg{width:100%;height:auto;aspect-ratio:1055/1491;object-fit:contain;object-position:center top}.cms-spazi-stage::before{width:100%;height:auto;aspect-ratio:1055/1491;bottom:auto}.cms-spazi-brand{aspect-ratio:1055/1491;padding:clamp(24px,6vw,45px);border-bottom:12px solid #f79965}.cms-spazi-brand-title{font-size:clamp(32px,7vw,52px)}.cms-spazi-brand-sub{font-size:clamp(16px,4vw,24px)}.cms-spazi-brand-detail{font-size:clamp(14px,3vw,21px)}.cms-spazi-devices.cms-spazi-single-preview{justify-content:center;padding:24px 16px 28px}.cms-spazi-single-preview .cms-device-chassis{max-width:235px}}
 .cms-expand-media{font:500 11px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid #e8c547;color:#e8c547;background:transparent;padding:10px;cursor:pointer;align-self:center}
 .cms-preview-dialog{position:fixed;inset:0;width:min(95vw,1400px);height:90vh;max-width:none;max-height:none;padding:12px;background:#101010;color:#f5f0e8;border:1px solid #e8c547}
 .cms-preview-dialog[open]{display:grid;grid-template-rows:auto 1fr;gap:10px}.cms-preview-dialog::backdrop{background:#000c}.cms-preview-dialog iframe{width:100%;height:100%;border:0;background:#fff}.cms-preview-dialog button{justify-self:end;cursor:pointer;padding:8px 16px;color:#e8c547;background:#101010;border:1px solid #e8c547}
@@ -57,6 +88,18 @@
   const dialog=C.node('dialog','cms-preview-dialog'),close=C.node('button','','Close ×'),frame=C.node('iframe');
   close.type='button';frame.title=label||'Expanded project preview';frame.src=src;frame.allowFullscreen=true;frame.referrerPolicy='no-referrer';dialog.setAttribute('aria-label',frame.title);
   close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>dialog.remove());dialog.append(close,frame);document.body.append(dialog);dialog.showModal();close.focus();
+ }
+ function renderSpaziCover(p,visual){
+  const spec=p.spaziCover;visual.replaceChildren();visual.classList.add('cms-spazi-cover');
+  const stage=C.node('div','cms-spazi-stage'),background=C.mediaElement('image',spec.background,media,'Illustrative Spazi:0 interior concept');
+  if(background){background.className='cms-spazi-bg';stage.append(background)}
+  const brand=C.node('div','cms-spazi-brand'),icon=C.mediaElement('image',spec.icon,media,'Spazi:0 app icon');
+  if(icon){icon.className='cms-spazi-icon';brand.append(icon)}
+  brand.append(C.node('div','cms-spazi-brand-title',spec.title),C.node('div','cms-spazi-brand-sub',spec.subtitle),C.node('div','cms-spazi-brand-detail',spec.detail));
+  const devices=C.node('div','cms-spazi-devices cms-spazi-single-preview'),figure=C.node('figure','cms-spazi-device');
+  const preview=C.deviceMockup('mobile-mockup',spec.preview,media,'Spazi:0 guest app · interactive prototype',spec.preview);
+  if(preview)figure.append(preview);devices.append(figure);
+  stage.addEventListener('click',()=>location.href=C.projectLink(p));stage.style.cursor='pointer';stage.append(brand,devices);visual.append(stage)
  }
  function renderCoverItems(p,visual){
   for(const attr of ['style','onmouseenter','onmouseleave','ontouchstart','ontouchend'])visual.removeAttribute(attr);
@@ -102,13 +145,14 @@
   }
  }
  function renderCard(p,base,card){
-  if(!card){const gb=p.id===PortfolioGBGate.id;card=C.node(gb?'article':'a','project work-card cms-new-card visible in-view');if(!gb)card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(gb?'a':'div','project-cta','Read More ↗');if(gb)cta.href=C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
+  if(!card){const gb=p.id===PortfolioGBGate.id,spazi=p.id==='spazi0-case-study'&&p.spaziCover;card=C.node(gb||spazi?'article':'a','project work-card cms-new-card visible in-view');if(!gb&&!spazi)card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(gb||spazi?'a':'div','project-cta','Read More ↗');if(gb||spazi)cta.href=C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
   card.classList.toggle('wide',p.layout==='wide');card.dataset.category=PortfolioWorkFilter.categories(p).join(' ');
   const visual=card.querySelector('.project-visual');
   if(base){if(!Array.isArray(p.coverItems)){C.applyFields(visual,base.cardFields,p.cardFields,media,removeCoverMedia);
    }
    if(p.slides.length&&!base.slides.length){card.tabIndex=0;card.setAttribute('role','link');card.onclick=()=>location.href=C.projectLink(p);card.onkeydown=e=>{if(e.key==='Enter'&&e.target===card)location.href=C.projectLink(p)};replaceText(card.querySelector('.project-cta'),'Read More ↗')}}
-  if(p.id===PortfolioGBGate.id&&Array.isArray(p.gbPreviews))renderGBPreviews(p,visual);
+  if(p.id==='spazi0-case-study'&&p.spaziCover)renderSpaziCover(p,visual);
+  else if(p.id===PortfolioGBGate.id&&Array.isArray(p.gbPreviews))renderGBPreviews(p,visual);
   else if(Array.isArray(p.coverItems))renderCoverItems(p,visual);
   else if(p.cover.type!=='none'){const v=card.querySelector('.project-visual');const cover=C.mediaElement(p.cover.type,p.cover.url,media);if(cover){for(const attr of ['onmouseenter','onmouseleave','ontouchstart','ontouchend'])v.removeAttribute(attr);const wrapper=C.node('div','cms-cover');wrapper.append(cover);v.replaceChildren(wrapper)}}
   if(p.id!==PortfolioGBGate.id&&![...visual.querySelectorAll('img, iframe, video')].some(el=>!el.hidden)){visual.hidden=true;card.classList.add('cms-text-only');}

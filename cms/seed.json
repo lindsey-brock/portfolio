@@ -3,920 +3,602 @@
     "id": "parlor-case-study",
     "legacy": true,
     "title": "THE PARLOR MAGAZINE",
-    "description": "An independent intersectional print and digital magazine covering labor, politics, culture, and community. Built the full editorial identity, member portal with custom authentication, threaded community platform, and complete submission infrastructure from scratch — alone.",
-    "tech": "Wix Velo · Serverless APIs · Custom AuthAirtable · Editorial Design · Print Production",
+    "description": "An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.",
+    "tech": "Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify",
     "tags": [
-      "Editorial Design",
-      "Publishing",
+      "Product Design",
       "Platform Architecture",
-      "Journalism"
+      "Creative Direction",
+      "Full-Stack Development",
+      "E-mail Automations",
+      "E-Commerce",
+      "Custom CMS"
     ],
     "categories": [
+      "platform",
       "editorial",
-      "journalism",
-      "platform"
+      "civic"
     ],
     "status": "visible",
     "layout": "wide",
-    "cardFields": [
-      {
-        "kind": "media",
-        "tag": "img",
-        "attr": "src",
-        "value": "https://res.cloudinary.com/dmegrbq5k/image/upload/v1778518454/Untitled_design_-_2026-05-11T185358.044_h6sjjw.png",
-        "label": "img ",
-        "id": "0"
-      },
-      {
-        "kind": "media",
-        "tag": "img",
-        "attr": "src",
-        "value": "https://res.cloudinary.com/dmegrbq5k/image/upload/c_crop,g_north_west,h_1003,w_703,x_607,y_19/Untitled_design_-_2026-05-11T185311.878_jjnyet.png",
-        "label": "img ",
-        "id": "1"
-      }
-    ],
+    "cardFields": [],
     "cover": {
       "type": "none",
       "url": ""
     },
     "slides": [
       {
-        "id": "legacy-0",
-        "legacyIndex": 0,
-        "label": "Opening slide",
-        "fields": [
+        "id": "parlor-hub",
+        "chapter": "",
+        "label": "The Parlor Magazine · 2025–present",
+        "title": "ONE PLATFORM. TWO CONNECTED EXPERIENCES.",
+        "layout": "stack",
+        "fields": [],
+        "blocks": [
           {
-            "kind": "text",
-            "tag": "span",
-            "value": "Editorial Design",
-            "label": "case tag",
-            "id": "0"
+            "type": "text",
+            "value": "I founded The Parlor and designed and engineered a connected digital publishing, membership and operations ecosystem. The platform serves two distinct audiences: readers and the team that manages the publication.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "span",
-            "value": "Platform Architecture",
-            "label": "case tag",
-            "id": "1"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "UX Design",
-            "label": "case tag",
-            "id": "2"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "Independent Publishing",
-            "label": "case tag muted",
-            "id": "3"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "Product Strategy",
-            "label": "case tag muted",
-            "id": "4"
-          },
-          {
-            "kind": "text",
-            "tag": "h1",
-            "value": "THEPARLORMAGAZINE",
-            "label": "case title",
-            "id": "5"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "The Parlor needed to exist, and it needed to get out there fast. When I started it I just had a background in design — no technical knowledge, no frontend, no backend. Since then I've harnessed Wix Velo's serverless functions and grown into full custom API endpoints and web applications that I've integrated into the basic foundation of what I built through Wix. It's still evolving.",
-            "label": "case intro text",
-            "id": "6"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Role",
-            "label": "case meta label",
-            "id": "7"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Founder · Creative Director · Product Designer · Developer",
-            "label": "case meta value",
-            "id": "8"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Platform",
-            "label": "case meta label",
-            "id": "9"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Custom-built on Wix Velo · Supabase (migrating)",
-            "label": "case meta value",
-            "id": "10"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Status",
-            "label": "case meta label",
-            "id": "11"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Live & evolving — theparlormagazine.com",
-            "label": "case meta value",
-            "id": "12"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Year",
-            "label": "case meta label",
-            "id": "13"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "October 2025 — present",
-            "label": "case meta value",
-            "id": "14"
+            "type": "text",
+            "value": "ROLE: Founder · Product Designer & Engineer   |   STATUS: Live product · ongoing development",
+            "caption": ""
           }
         ],
-        "blocks": []
+        "choices": [
+          {
+            "title": "Reader Experience & Membership",
+            "eyebrow": "01 · Reader-facing product",
+            "description": "Website · Accounts · Subscription · Community · Events",
+            "image": "/cms/assets/parlor/home.webp",
+            "target": "reader-overview"
+          },
+          {
+            "title": "Publishing & Operations",
+            "eyebrow": "02 · Administrative product",
+            "description": "Custom CMS · Members · Events · Email automation",
+            "image": "/cms/assets/parlor/admin-dashboard-redacted.webp",
+            "target": "admin-overview"
+          },
+          {
+            "title": "The Parlor Design System",
+            "eyebrow": "03 · Cross-product design system",
+            "description": "Foundations · Components · Error states · Interaction patterns · Accessibility · Ownership",
+            "image": "/cms/assets/parlor/design-system.webp",
+            "target": "parlor-design-system"
+          }
+        ]
       },
       {
-        "id": "legacy-1",
-        "legacyIndex": 1,
-        "label": "01 — The Platform Decision",
-        "fields": [
+        "id": "reader-overview",
+        "chapter": "reader",
+        "label": "01 · Product overview",
+        "title": "FROM READER TO PARTICIPANT",
+        "layout": "split",
+        "fields": [],
+        "blocks": [
           {
-            "kind": "text",
-            "tag": "span",
-            "value": "01 — The Platform Decision",
-            "label": "slide label",
-            "id": "0"
+            "type": "text",
+            "value": "The challenge\nIndependent publications often fragment reading, registration, payment and community participation across services. I designed a unified reader journey that starts with editorial discovery and extends into membership and active participation.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "h2",
-            "value": "SHIP FAST.FIGURE ITOUT LATER.",
-            "label": "slide heading",
-            "id": "1"
+            "type": "text",
+            "value": "Design priorities\nContinuity across public and authenticated experiences; a clear path to membership; accessible navigation; transparent account and payment states.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "The conventional wisdom says don't build on Wix if you're serious. The conventional wisdom hasn't tried to solo-found a feminist media platform while also editing, writing, designing, and running the business.",
-            "label": "body text",
-            "id": "2"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "The Parlor needed to exist. Not in six months after a perfect technical spec — now. Wix offered something no other platform could at that moment: a full editorial CMS, hosting, payments infrastructure, and a serverless backend I could bend to my will, all without an engineering team.",
-            "label": "body text",
-            "id": "3"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "The workarounds became features. The constraints became architecture decisions. What started as a fast launch became a fully custom platform — one that no template could have produced.",
-            "label": "callout text",
-            "id": "4"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "Wix Velo — the platform's serverless layer — gives you backend JavaScript files that run server-side, HTTP functions that expose real API endpoints, a live database, and a secrets manager. It's comparable to Netlify Functions or Vercel Edge Functions. Most Wix users never touch it. I built my entire platform on top of it.",
-            "label": "body text",
-            "id": "5"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "Over time I built custom-coded elements across the site — authentication systems, subscription flows, paywalls, interactive embeds — using Velo to bridge gaps the platform wasn't designed to fill. Each constraint I engineered around is now a documented capability.",
-            "label": "body text",
-            "id": "6"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "Wix Velo",
-            "label": "tech pill",
-            "id": "7"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "Serverless Functions",
-            "label": "tech pill",
-            "id": "8"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "HTTP API Endpoints",
-            "label": "tech pill",
-            "id": "9"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "Wix Plans",
-            "label": "tech pill",
-            "id": "10"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "Custom Auth",
-            "label": "tech pill",
-            "id": "11"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "GitHub",
-            "label": "tech pill",
-            "id": "12"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "Vercel",
-            "label": "tech pill",
-            "id": "13"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "Supabase (migrating)",
-            "label": "tech pill",
-            "id": "14"
+            "type": "image",
+            "value": "/cms/assets/parlor/home.webp",
+            "caption": "Live public homepage · captured December 2026"
           }
-        ],
-        "blocks": []
+        ]
       },
       {
-        "id": "legacy-2",
-        "legacyIndex": 2,
-        "label": "02 — Authentication Architecture",
-        "fields": [
+        "id": "reader-membership",
+        "chapter": "reader",
+        "label": "02 · Membership journey",
+        "title": "A CONNECTED READER LIFECYCLE",
+        "layout": "split",
+        "fields": [],
+        "blocks": [
           {
-            "kind": "text",
-            "tag": "span",
-            "value": "02 — Authentication Architecture",
-            "label": "slide label",
-            "id": "0"
+            "type": "text",
+            "value": "A single account connects authentication, newsletter consent, a member profile and content access. Stripe subscription events can update membership entitlements, rather than requiring readers to manage independent accounts across services.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "h2",
-            "value": "A LOGIN SYSTEMBUILT FROM SCRATCH",
-            "label": "slide heading",
-            "id": "1"
+            "type": "text",
+            "value": "The membership journey accounts for existing accounts, duplicate email addresses, identity verification, payment failures and subscription cancellation. Each state requires distinct feedback, recovery pathways and access rules.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "Wix provides authentication out of the box. What it doesn't provide is a system that bridges that authentication with a separate member portal, a living database, and persistent session state across custom-coded features. So I built one.",
-            "label": "body text",
-            "id": "2"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "The authentication layer bridges Wix Auth with proprietary portal logic. When a member logs in, their session propagates through the portal, connects to the database, and determines what they can access based on their membership tier. It's not a plugin — it's custom architecture that happens to run on Wix infrastructure.",
-            "label": "body text",
-            "id": "3"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "The member portal is a separate application entirely — its own codebase, hosted on GitHub and deployed on Vercel, then embedded back into the Wix site via iframe. This is a micro-frontend architecture: the portal is an independent app that lives inside the Wix shell, bridging back to Wix Auth and the live database through the custom authentication layer.",
-            "label": "body text",
-            "id": "4"
-          },
-          {
-            "kind": "media",
-            "tag": "source",
-            "attr": "src",
-            "value": "https://res.cloudinary.com/dmegrbq5k/video/upload/v1778706533/Untitled_design_55_ra0oeo.mp4",
-            "label": "source ",
-            "id": "5"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "AUTH FLOW",
-            "label": "arch title",
-            "id": "6"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→User login triggers Wix Auth session creation",
-            "label": "arch item",
-            "id": "7"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Custom Velo backend intercepts session, queries member database",
-            "label": "arch item",
-            "id": "8"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Member tier determined — subscriber, contributor, or community member",
-            "label": "arch item",
-            "id": "9"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Portal access granted based on tier — different views, features, and content for each",
-            "label": "arch item",
-            "id": "10"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Session state persists across portal navigation and all custom-coded components",
-            "label": "arch item",
-            "id": "11"
+            "type": "image",
+            "value": "/cms/assets/parlor/membership-journey.png",
+            "caption": ""
           }
-        ],
-        "blocks": []
+        ]
       },
       {
-        "id": "legacy-3",
-        "legacyIndex": 3,
-        "label": "03 — The Member Portal",
-        "fields": [
+        "id": "reader-signup",
+        "chapter": "reader",
+        "label": "03 · Identity & consent",
+        "title": "FROM ARTICLE TO FREE ACCOUNT",
+        "layout": "flow",
+        "fields": [],
+        "blocks": [
           {
-            "kind": "text",
-            "tag": "span",
-            "value": "03 — The Member Portal",
-            "label": "slide label",
-            "id": "0"
+            "type": "text",
+            "value": "A reader discovers an article and encounters the “Subscribe to Keep Reading” gate. Entering an email identifies a new reader and routes them to free account creation; existing subscribers can sign in.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "h2",
-            "value": "A PUBLICATIONTHAT LIVESFROM THE INSIDE.",
-            "label": "slide heading",
-            "id": "1"
+            "type": "text",
+            "value": "The registration page explains newsletter enrollment and supports email/password or Google. The article return destination is preserved so authentication serves the original reading task.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "The Parlor isn't just a magazine you read. It's a platform you inhabit. The member portal is a separate application — its own codebase, deployed on Vercel, embedded back into the Wix shell — that gives subscribers a completely different experience of the publication from the inside.",
-            "label": "body text",
-            "id": "2"
+            "type": "image",
+            "value": "/cms/assets/parlor/article-free-gate.webp",
+            "caption": "Article gate · enter email or sign in"
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "The portal has its own navigation, identity, and logic. It knows who you are, what tier you're on, what you've saved, what you've read, and what's new since you last logged in. It's built to feel like a room, not a dashboard.",
-            "label": "body text",
-            "id": "3"
+            "type": "image",
+            "value": "/cms/assets/parlor/signup-form-detail.webp",
+            "caption": "New reader · create a free account"
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "The goal was never a paywall with a members page bolted on. The goal was a community platform that happens to also be how you access the magazine.",
-            "label": "callout text",
-            "id": "4"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "Vercel Serverless",
-            "label": "tech pill",
-            "id": "5"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "Airtable (migrating)",
-            "label": "tech pill",
-            "id": "6"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "Supabase",
-            "label": "tech pill",
-            "id": "7"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "REST APIs",
-            "label": "tech pill",
-            "id": "8"
-          },
-          {
-            "kind": "text",
-            "tag": "span",
-            "value": "GitHub",
-            "label": "tech pill",
-            "id": "9"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "WHAT THE PORTAL DOES",
-            "label": "arch title",
-            "id": "10"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Reading Room — threaded forum with categories, upvoting, nested replies, library linking, and writer Q&As. All live via Airtable API, migrating to Supabase.",
-            "label": "arch item",
-            "id": "11"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→The Library — curated content drops per theme: essays, books, audio, film, protest posters. Filtered by type, month, or theme. Member activity tracked (saves, reads, history).",
-            "label": "arch item",
-            "id": "12"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Events calendar — weekly view with community-proposed events, RSVP logic, and type filtering. Members can propose roundtables, book clubs, writing workshops, organizing sessions.",
-            "label": "arch item",
-            "id": "13"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Member inbox — direct messaging between members and editors, with threaded conversations, compose, and admin broadcast capability.",
-            "label": "arch item",
-            "id": "14"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Notifications — reply alerts, library drops, event confirmations, editor messages. Panel and full page view.",
-            "label": "arch item",
-            "id": "15"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "The backend started on Airtable — the right call for speed. Each feature is a serverless Vercel function querying Airtable's REST API: filtered reads, PATCH updates for upvote counts and reply tallies, relational lookups across tables. It worked. As the platform grows in complexity — relational joins, real-time events, row-level security, performance at scale — Supabase is the natural next layer. The migration is underway, designed to be invisible to members.",
-            "label": "body text",
-            "id": "16"
+            "type": "image",
+            "value": "/cms/assets/parlor/article-return.webp",
+            "caption": "Continue reading"
           }
-        ],
-        "blocks": []
+        ]
       },
       {
-        "id": "legacy-4",
-        "legacyIndex": 4,
-        "label": "04 — Content Architecture & Monetization",
-        "fields": [
+        "id": "reader-plans",
+        "chapter": "reader",
+        "label": "04 · Conversion",
+        "title": "FROM READING TO PAID MEMBERSHIP",
+        "layout": "flow",
+        "fields": [],
+        "blocks": [
           {
-            "kind": "text",
-            "tag": "span",
-            "value": "04 — Content Architecture & Monetization",
-            "label": "slide label",
-            "id": "0"
+            "type": "text",
+            "value": "An embedded invitation appears within an article, after the reader has engaged with the content. The “Become a paid subscriber” action leads to the Reader’s Circle membership offer.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "h2",
-            "value": "BUILD THE AUDIENCE.THEN MONETIZE DEPTH.",
-            "label": "slide heading",
-            "id": "1"
+            "type": "text",
+            "value": "The plan page clarifies the price and digital access benefits before payment, separating a free account from paid membership. Checkout and payment events then determine account entitlements.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "Free editorial is how The Parlor grows. Readers find the reporting through search, through sharing, through organic trust that only comes from journalism that doesn't ask for anything before it gives. The Parlor's audience was built on free content — and that audience is the foundation everything else sits on.",
-            "label": "body text",
-            "id": "2"
+            "type": "image",
+            "value": "/cms/assets/parlor/article-paid-cta.webp",
+            "caption": "In-article CTA · become a paid subscriber"
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "Microtransactions exist because depth has value without making access a barrier. The $2.50 price point is deliberate — low enough to be an impulse decision, high enough to be meaningful at scale. Each tier serves a different reader relationship.",
-            "label": "body text",
-            "id": "3"
+            "type": "image",
+            "value": "/cms/assets/parlor/membership-offer-detail.webp",
+            "caption": "Reader’s Circle · membership offer (top of plan card)"
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "The print magazine is a fully designed artifact — full color throughout, with original commissioned illustration as a core part of the visual identity.",
-            "label": "body text",
-            "id": "4"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "Print fulfillment runs through Peecho — a print-on-demand service. At current scale, inventory risk doesn't make sense. POD means print runs scale with demand, overhead stays low, focus stays on the editorial product.",
-            "label": "body text",
-            "id": "5"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "FREE EDITORIAL",
-            "label": "tier name",
-            "id": "6"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "Original reporting, essays, and human interest journalism. Always fully accessible — but not to everyone. Anonymous users must sign up for a free membership before accessing any content. The sign-up flow calls Wix Auth directly to create a session and assign the free tier. Once a member, all editorial is fully accessible with no gates.",
-            "label": "body text",
-            "id": "7"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "Some articles carry premium media accompaniments — custom audio and video players with microtransactions built in. The reporting is free. Going deeper costs $2.50.",
-            "label": "body text",
-            "id": "8"
-          },
-          {
-            "kind": "media",
-            "tag": "iframe",
-            "attr": "src",
-            "value": "https://www.loom.com/embed/cbc963d74e854f3b8637aba5c97c5a59",
-            "label": "iframe ",
-            "id": "9"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "DIGITAL ISSUE",
-            "label": "tier name",
-            "id": "10"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "The same articles contained in the print magazine, presented as a fully designed digital experience. Always fully paywalled — free members hit the paywall at 10 seconds. Audio plays during the preview window, then the paywall interrupts both audio and scroll simultaneously.",
-            "label": "body text",
-            "id": "11"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "Two paths forward: upgrade to a digital subscription for full access, or purchase the single article for $2.50. Neither path redirects away from the page.",
-            "label": "body text",
-            "id": "12"
-          },
-          {
-            "kind": "media",
-            "tag": "iframe",
-            "attr": "src",
-            "value": "https://www.loom.com/embed/40decca26c784b9aa4b67bbde2575faa",
-            "label": "iframe ",
-            "id": "13"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "PRINT",
-            "label": "tier name",
-            "id": "14"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "The physical magazine. Full color throughout, with original commissioned illustration as a core part of the visual identity.",
-            "label": "body text",
-            "id": "15"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "Fulfilled through Peecho on demand — no inventory risk, print runs scale with demand. A flipbook reader lets readers browse before committing. Print subscribers get everything in digital plus the physical artifact.",
-            "label": "body text",
-            "id": "16"
-          },
-          {
-            "kind": "media",
-            "tag": "source",
-            "attr": "src",
-            "value": "https://res.cloudinary.com/dmegrbq5k/video/upload/v1778705210/The_Parlor_Borderlands_of_Identity_q6u9wo.mp4",
-            "label": "source ",
-            "id": "17"
+            "type": "image",
+            "value": "/cms/assets/parlor/stripe-checkout-redacted.webp",
+            "caption": "Stripe checkout · payment"
           }
-        ],
-        "blocks": []
+        ]
       },
       {
-        "id": "legacy-5",
-        "legacyIndex": 5,
-        "label": "05 — The Digital Issue Paywall",
-        "fields": [
+        "id": "reader-community",
+        "chapter": "reader",
+        "label": "05 · Member portal",
+        "title": "BEYOND THE ARTICLE",
+        "layout": "tree",
+        "fields": [],
+        "blocks": [
           {
-            "kind": "text",
-            "tag": "span",
-            "value": "05 — The Digital Issue Paywall",
-            "label": "slide label",
-            "id": "0"
+            "type": "text",
+            "value": "The authenticated portal brings together the member’s library, reading room, events, discussions and account settings. The goal is to make participation a continuation of the reading experience rather than a separate product.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "h2",
-            "value": "10 SECONDS.THEN THEWALL HITS.",
-            "label": "slide heading",
-            "id": "1"
+            "type": "text",
+            "value": "Design considerations: navigation hierarchy, role and membership-dependent access, empty and loading states, and continuity between content and discussion.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "When a reader lands on a digital issue article, the audio — many recorded by the writers themselves — begins playing. They can read and listen freely for 10 seconds. Then the paywall fires.",
-            "label": "body text",
-            "id": "2"
+            "type": "image",
+            "value": "/cms/assets/parlor/portal-dashboard-full-redacted.webp",
+            "caption": "Member dashboard",
+            "treeBranch": ""
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "It doesn't just block the content — it interrupts the audio and locks the scroll simultaneously. Both sensory channels cut off at once. The reader feels the absence of something they were already experiencing.",
-            "label": "body text",
-            "id": "3"
+            "type": "image",
+            "value": "/cms/assets/parlor/portal-inbox-safe.webp",
+            "caption": "Inbox",
+            "treeBranch": "Personal space"
           },
           {
-            "kind": "media",
-            "tag": "source",
-            "attr": "src",
-            "value": "https://res.cloudinary.com/dmegrbq5k/video/upload/v1778709581/Untitled_design_56_zm5dgy.mp4",
-            "label": "source ",
-            "id": "4"
+            "type": "image",
+            "value": "/cms/assets/parlor/portal-notifications-safe.webp",
+            "caption": "Notifications",
+            "treeBranch": "Personal space"
           },
           {
-            "kind": "text",
-            "tag": "div",
-            "value": "PAYWALL SEQUENCE",
-            "label": "arch title",
-            "id": "5"
+            "type": "image",
+            "value": "/cms/assets/parlor/portal-forums-safe.webp",
+            "caption": "Forums",
+            "treeBranch": "Explore"
           },
           {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Page load — article visible, audio begins",
-            "label": "arch item",
-            "id": "6"
+            "type": "image",
+            "value": "/cms/assets/parlor/portal-film-club-safe.webp",
+            "caption": "Film Club",
+            "treeBranch": "Explore"
           },
           {
-            "kind": "text",
-            "tag": "li",
-            "value": "→10s timer fires — paywall overlay renders",
-            "label": "arch item",
-            "id": "7"
+            "type": "image",
+            "value": "/cms/assets/parlor/portal-archive-safe.webp",
+            "caption": "The Archive",
+            "treeBranch": "Explore"
           },
           {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Audio interrupted + scroll locked simultaneously",
-            "label": "arch item",
-            "id": "8"
+            "type": "image",
+            "value": "/cms/assets/parlor/portal-events-safe.webp",
+            "caption": "Events",
+            "treeBranch": "Explore"
           },
           {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Two options — digital subscription or $2.50 single article",
-            "label": "arch item",
-            "id": "9"
+            "type": "image",
+            "value": "/cms/assets/parlor/portal-profile-safe.webp",
+            "caption": "My profile",
+            "treeBranch": "Account"
           },
           {
-            "kind": "text",
-            "tag": "li",
-            "value": "→On purchase — paywall dismisses, audio resumes, scroll unlocks",
-            "label": "arch item",
-            "id": "10"
+            "type": "image",
+            "value": "/cms/assets/parlor/portal-settings-safe.webp",
+            "caption": "Settings",
+            "treeBranch": "Account"
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/portal-orders-safe.webp",
+            "caption": "Orders",
+            "treeBranch": "Account"
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/portal-subscription-safe.webp",
+            "caption": "Manage subscription",
+            "treeBranch": "Account"
           }
-        ],
-        "blocks": []
+        ]
       },
       {
-        "id": "legacy-6",
-        "legacyIndex": 6,
-        "label": "06 — Print Purchase Flow",
-        "fields": [
+        "id": "reader-events",
+        "chapter": "reader",
+        "label": "06 · Service design",
+        "title": "EVENTS ARE A SERVICE, NOT A SCREEN",
+        "layout": "journey",
+        "fields": [],
+        "blocks": [
           {
-            "kind": "text",
-            "tag": "span",
-            "value": "06 — Print Purchase Flow",
-            "label": "slide label",
-            "id": "0"
+            "type": "text",
+            "value": "The event journey starts with discovery and eligibility. The public registration page explicitly separates existing members from new users, and requires email confirmation for new-account registration. Ticketed screenings add a separate purchase and fulfillment pathway.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "h2",
-            "value": "BROWSE.THEN BUY.",
-            "label": "slide heading",
-            "id": "1"
+            "type": "image",
+            "value": "/cms/assets/parlor/event.webp",
+            "caption": "Public event detail",
+            "journeyStage": "Discover event",
+            "placeholder": "Public listing and event detail"
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "The print magazine needed to sell itself. So I built a complete conversion experience — preview, decision, payment — without the reader ever leaving the page.",
-            "label": "body text",
-            "id": "2"
+            "type": "image",
+            "value": "/cms/assets/parlor/registration.webp",
+            "caption": "Registration entry point",
+            "journeyStage": "Identify attendee",
+            "placeholder": "Existing member signs in; new reader creates an account."
           },
           {
-            "kind": "text",
-            "tag": "div",
-            "value": "01",
-            "label": "flow num",
-            "id": "3"
+            "type": "image",
+            "value": "",
+            "caption": "Eligibility decision",
+            "journeyStage": "Check eligibility",
+            "placeholder": "Free, paid membership or ticketed pathway."
           },
           {
-            "kind": "text",
-            "tag": "div",
-            "value": "Custom Button",
-            "label": "flow label",
-            "id": "4"
+            "type": "image",
+            "value": "/cms/assets/parlor/event-registration-confirmed.webp",
+            "caption": "Confirmed RSVP · calendar options",
+            "journeyStage": "Complete registration",
+            "placeholder": "RSVP, waitlist or external ticket purchase, depending on the event."
           },
           {
-            "kind": "text",
-            "tag": "div",
-            "value": "Embedded in editorial pages — triggers the preview",
-            "label": "flow desc",
-            "id": "5"
+            "type": "image",
+            "value": "/cms/assets/parlor/event-rsvp-email.webp",
+            "caption": "RSVP confirmation · email template",
+            "journeyStage": "Confirm and remind",
+            "placeholder": "Confirmation and pre-event reminder emails."
           },
           {
-            "kind": "text",
-            "tag": "div",
-            "value": "02",
-            "label": "flow num",
-            "id": "6"
+            "type": "image",
+            "value": "/cms/assets/parlor/event-reminder-email.webp",
+            "caption": "Reminder · email template",
+            "journeyStage": "Confirm and remind"
           },
           {
-            "kind": "text",
-            "tag": "div",
-            "value": "Flipbook Reader",
-            "label": "flow label",
-            "id": "7"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Custom iframe — browse the print magazine before committing",
-            "label": "flow desc",
-            "id": "8"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "03",
-            "label": "flow num",
-            "id": "9"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Decision Point",
-            "label": "flow label",
-            "id": "10"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Two exit paths — subscribe or buy single issue",
-            "label": "flow desc",
-            "id": "11"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "04",
-            "label": "flow num",
-            "id": "12"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Payment",
-            "label": "flow label",
-            "id": "13"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "Wix Plans (recurring) · direct purchase link (one-time)",
-            "label": "flow desc",
-            "id": "14"
-          },
-          {
-            "kind": "media",
-            "tag": "iframe",
-            "attr": "src",
-            "value": "https://www.loom.com/embed/b5cd3258c19947509ea994c719ffef9d",
-            "label": "iframe ",
-            "id": "15"
+            "type": "image",
+            "value": "/cms/assets/parlor/event-discussion-email.webp",
+            "caption": "Post-screening · email template",
+            "journeyStage": "Continue discussion",
+            "placeholder": "Event-related forum or screening room."
           }
-        ],
-        "blocks": []
+        ]
       },
       {
-        "id": "legacy-7",
-        "legacyIndex": 7,
-        "label": "07 — Still Building",
-        "fields": [
+        "id": "admin-overview",
+        "chapter": "admin",
+        "label": "01 · Product overview",
+        "title": "THE OPERATIONS BEHIND THE EXPERIENCE",
+        "layout": "split",
+        "fields": [],
+        "blocks": [
           {
-            "kind": "text",
-            "tag": "span",
-            "value": "07 — Still Building",
-            "label": "slide label",
-            "id": "0"
+            "type": "text",
+            "value": "Independent publishing requires more than an article editor. Editors and administrators need connected workflows for content, membership, communications, community and events. I built a custom administration system to consolidate these responsibilities.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "h2",
-            "value": "BUILT SOLO.STILL BUILDING.",
-            "label": "slide heading",
-            "id": "1"
+            "type": "text",
+            "value": "Users: master admins, editors and contributors. The experience distinguishes their operational needs and permissions from the public reader experience.",
+            "caption": ""
           },
           {
-            "kind": "text",
-            "tag": "p",
-            "value": "The Parlor is not a finished product. It's a living platform that evolves with the publication's needs and my own technical growth. Parts of the site are still under construction — intentionally. Each rebuild is better than the last.",
-            "label": "body text",
-            "id": "2"
-          },
-          {
-            "kind": "text",
-            "tag": "p",
-            "value": "The current migration from Airtable to Supabase is underway — moving the backend infrastructure to a more robust, scalable foundation while keeping the frontend experience continuous for existing members.",
-            "label": "body text",
-            "id": "3"
-          },
-          {
-            "kind": "text",
-            "tag": "div",
-            "value": "IN DEVELOPMENT",
-            "label": "arch title",
-            "id": "4"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Supabase migration — replacing Airtable with scalable relational database",
-            "label": "arch item",
-            "id": "5"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Custom audio/video players — with microtransactions built in",
-            "label": "arch item",
-            "id": "6"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Submission management — expanded contributor portal with editorial workflow",
-            "label": "arch item",
-            "id": "7"
-          },
-          {
-            "kind": "text",
-            "tag": "li",
-            "value": "→Issue 2 infrastructure — open call platform and competition management",
-            "label": "arch item",
-            "id": "8"
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-dashboard-redacted.webp",
+            "caption": "Live administration overview · aggregate metrics and recent activity; subscriber identities obscured."
           }
-        ],
-        "blocks": []
+        ]
+      },
+      {
+        "id": "admin-publishing",
+        "chapter": "admin",
+        "label": "02 · Editorial workflow",
+        "title": "FROM DRAFT TO PUBLICATION",
+        "layout": "split",
+        "fields": [],
+        "blocks": [
+          {
+            "type": "text",
+            "value": "A custom CMS supports structured content production: drafts, rich-text editing, media, metadata, review, preview, scheduling and publication. The workflow connects editorial management to the public article experience.",
+            "caption": ""
+          },
+          {
+            "type": "text",
+            "value": "Key states to showcase: incomplete draft, missing required information, review, scheduled and published content.",
+            "caption": ""
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/publishing.png",
+            "caption": "Conceptual editorial workflow · six stages"
+          }
+        ]
+      },
+      {
+        "id": "admin-editor",
+        "chapter": "admin",
+        "label": "03 · Custom CMS",
+        "title": "DESIGNING FOR EDITORS",
+        "layout": "flow",
+        "fields": [],
+        "blocks": [
+          {
+            "type": "text",
+            "value": "The editor brings writing and page composition into one environment. Rich-text editing, media handling and publication settings are tools for producing consistent content, while leaving editorial decisions with the people who publish it.",
+            "caption": ""
+          },
+          {
+            "type": "text",
+            "value": "TipTap provides the rich-text writing surface, with inline formatting, links and media embeds. A reusable Cloudinary-backed media picker organizes body, cover and author imagery and allows editors to select or upload assets without leaving the article.",
+            "caption": ""
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-article-list.webp",
+            "caption": "Article index · open or create an article"
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-article-editor.webp",
+            "caption": "TipTap editor · write, format and preview"
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-media-picker.webp",
+            "caption": "Media library · select or upload assets"
+          }
+        ]
+      },
+      {
+        "id": "admin-controls",
+        "chapter": "admin",
+        "label": "04 · Editorial controls",
+        "title": "CONTROL WHAT GOES LIVE — AND HOW",
+        "layout": "grid",
+        "fields": [],
+        "blocks": [
+          {
+            "type": "text",
+            "value": "Editorial settings sit outside the writing canvas: publication status, featured placement, scheduling, template and access level; separate taxonomy and SEO controls connect each story to discovery, the member library and social distribution.",
+            "caption": ""
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/editorial-publish-controls.webp",
+            "caption": "Publishing & access · featured status, schedule, standard/custom React template and free/paywalled access."
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/editorial-metadata-controls.webp",
+            "caption": "Classification & distribution · vertical, category, theme, tags, member-library inclusion, SEO and downloadable share card."
+          }
+        ]
+      },
+      {
+        "id": "admin-members",
+        "chapter": "admin",
+        "label": "05 · Membership operations",
+        "title": "MANAGING THE MEMBER LIFECYCLE",
+        "layout": "split",
+        "fields": [],
+        "blocks": [
+          {
+            "type": "text",
+            "value": "The member model connects identity, profile, subscription status, newsletter preferences and permissions. Administrators need clear operational states to understand access and resolve discrepancies without treating the subscriber list as an isolated spreadsheet.",
+            "caption": ""
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/member-admin.png",
+            "caption": "Conceptual member lifecycle and administrative exception handling"
+          }
+        ]
+      },
+      {
+        "id": "admin-member-detail",
+        "chapter": "admin",
+        "label": "06 · Subscriber management",
+        "title": "FROM A DIRECTORY TO AN ACCOUNT VIEW",
+        "layout": "flow",
+        "fields": [],
+        "blocks": [
+          {
+            "type": "text",
+            "value": "The subscriber detail drawer provides a focused view of an individual account without taking the administrator away from the directory. Overview, timeline and print tabs organize different aspects of the member relationship.",
+            "caption": ""
+          },
+          {
+            "type": "text",
+            "value": "Account actions, administrative notes, and engagement indicators are grouped in one interface. This supports subscriber service and operational follow-up without requiring staff to switch between disconnected tools.",
+            "caption": ""
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-subscribers-redacted.webp",
+            "caption": "Subscriber directory · select View"
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-subscriber-drawer-overlay.webp",
+            "caption": "Account detail drawer · reconstructed from redacted screens"
+          }
+        ]
+      },
+      {
+        "id": "admin-comms",
+        "chapter": "admin",
+        "label": "07 · Integrations",
+        "title": "EMAIL AS PART OF THE PRODUCT",
+        "layout": "tree",
+        "fields": [],
+        "blocks": [
+          {
+            "type": "text",
+            "value": "Resend and backend automation support transactional and editorial communications, including account confirmation, welcome messages, event reminders and scheduled newsletter or digest workflows. Email is an extension of the product journey, not just an external marketing channel.",
+            "caption": ""
+          },
+          {
+            "type": "text",
+            "value": "The technical challenge is coordinating event triggers, recipient preferences and delivery states without creating duplicate or inconsistent communications.",
+            "caption": ""
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-email-overview.webp",
+            "caption": "Email Management · campaigns & delivery tracking"
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-email-campaign-editor.webp",
+            "caption": "New campaign · compose and schedule",
+            "treeBranch": "Campaigns"
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-email-newsletter.webp",
+            "caption": "Newsletter editor",
+            "treeBranch": "Newsletter"
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-email-newsletter-preview.webp",
+            "caption": "Live preview · desktop and mobile",
+            "treeBranch": "Newsletter"
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-email-templates.webp",
+            "caption": "Transactional email templates",
+            "treeBranch": "Templates & automation"
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/admin-email-automations.webp",
+            "caption": "Automation management",
+            "treeBranch": "Templates & automation"
+          }
+        ]
+      },
+      {
+        "id": "admin-architecture",
+        "chapter": "admin",
+        "label": "08 · Technical architecture",
+        "title": "BUILT FROM CONCEPT TO SYSTEM",
+        "layout": "split",
+        "fields": [],
+        "blocks": [
+          {
+            "type": "text",
+            "value": "Next.js and React provide the public and administrative experiences on a Node.js application deployed to Netlify. Supabase/PostgreSQL provide data and authentication; Stripe supports commerce and subscription events; Resend supports automated email; Cloudinary and TipTap support content creation.",
+            "caption": ""
+          },
+          {
+            "type": "text",
+            "value": "Approach: connect product strategy, interaction design, data modeling and software implementation.",
+            "caption": ""
+          },
+          {
+            "type": "image",
+            "value": "/cms/assets/parlor/architecture.png",
+            "caption": "Simplified architecture — hosted on Netlify"
+          }
+        ]
       }
     ],
-    "modalFields": [
+    "modalFields": [],
+    "parlorCaseStudyVersion": 24,
+    "coverItems": [
       {
-        "id": "0",
-        "modalId": "parlorModal",
-        "value": "https://www.loom.com/embed/a5a647c2d2cd43dd8ed4bb38450af5d3",
-        "label": "Website preview video"
+        "type": "image",
+        "value": "/cms/assets/parlor/home.webp",
+        "label": "Reader experience",
+        "fit": "contain",
+        "ratio": "auto"
       },
       {
-        "id": "1",
-        "modalId": "flipbookModal",
-        "value": "https://lindsey-brock.github.io/flipbook/",
-        "label": "Print magazine preview"
+        "type": "image",
+        "value": "/cms/assets/parlor/admin-dashboard-redacted.webp",
+        "label": "Publishing & operations",
+        "fit": "contain",
+        "ratio": "auto"
       }
-    ]
+    ],
+    "coverArrangement": "grid"
   },
   {
     "id": "foreign-regime-changes",

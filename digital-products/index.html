@@ -31,6 +31,7 @@
 <script defer src="/cms/cursor.js"></script>
 <link rel="canonical" href="https://www.lindseybrockmorales.com/digital-products/"/>
 
+<link rel="stylesheet" href="/cms/loading.css?v=1"/>
 </head>
 <body class="portfolio-inner">
 <nav class="visible">
@@ -58,7 +59,7 @@
     </select>
   </div>
 </div>
- <p id="cms-work-status" role="status" aria-live="polite">Loading digital products…</p>
+ <div id="cms-work-status" role="status" aria-label="Loading digital products" aria-busy="true"><div class="cms-skeleton" aria-hidden="true"><div class="cms-skeleton-tags"><div class="cms-skeleton-tag"></div><div class="cms-skeleton-tag"></div><div class="cms-skeleton-tag"></div></div><div class="cms-skeleton-bar cms-skeleton-title"></div><div class="cms-skeleton-bar cms-skeleton-line"></div><div class="cms-skeleton-bar cms-skeleton-line short"></div><div class="cms-skeleton-grid"><div class="cms-skeleton-card"></div><div class="cms-skeleton-card"></div></div></div></div>
  <div data-separator="true" style="padding:24px 48px;display:flex;align-items:center;gap:16px;border-top:2px solid transparent;border-image:linear-gradient(90deg,#c94040,#e8c547,transparent) 1;">
   <span style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:0.15em;line-height:1;background:linear-gradient(90deg,#c94040,#e8c547);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">01</span>
   <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(201,64,64,0.4),rgba(232,197,71,0.4),transparent);"></div>
@@ -637,8 +638,8 @@ document.getElementById('twitchClose').addEventListener('click', () => {
   projects.forEach(p => focusObserver.observe(p));
 })();
 </script>
-<script src="/cms/shared.js?v=spazi0-14"></script><script src="/cms/gb-gate.js?v=3"></script>
+<script src="/cms/shared.js?v=static-1"></script><script src="/cms/gb-gate.js?v=3"></script>
 <script src="/cms/work-filter.js?v=1"></script>
-<script src="/cms/home.js?v=spazi0-8"></script>
+<script src="/cms/home.js?v=static-1"></script>
 </body>
 </html>

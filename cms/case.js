@@ -1,15 +1,24 @@
 (async()=>{
- const C=PortfolioCMS;const id=new URLSearchParams(location.search).get('id')||location.pathname.split('/').filter(Boolean)[0];
+ const C=PortfolioCMS;const route=location.pathname.split('/').filter(Boolean)[0];const id=route==='project'?new URLSearchParams(location.search).get('id'):route;
  function returnToProducts(){const link=document.querySelector('.next-project-footer');link.href='/digital-products/';link.querySelector('.next-footer-title').textContent='Back to Digital Products';const label=link.querySelector('.next-footer-label');if(label)label.textContent='Portfolio';}
  const track=document.getElementById('track');const original=[...track.querySelectorAll('.slide')];
+ function refreshError(message){
+  const staticStudy=track.querySelector('[data-static-case-study]');
+  const box=C.node('div','cms-load-error');box.setAttribute('role','status');
+  box.append(C.node('p','',staticStudy?'Live updates are temporarily unavailable. You can still read the published case study below.':message));
+  const retry=C.node('button','cms-retry','Retry');retry.type='button';retry.addEventListener('click',()=>{retry.disabled=true;box.setAttribute('aria-busy','true');const pulse=C.node('div','cms-skeleton-bar cms-skeleton-line');pulse.setAttribute('aria-hidden','true');box.append(pulse);location.reload()});box.append(retry);
+  if(staticStudy){staticStudy.querySelector('.cms-choice-grid').before(box);return}
+  const fallback=C.node('div','slide cms-case-loading');const back=C.node('a','back-link','← Back to Digital Products');back.href='/digital-products/';fallback.append(back,box);
+  track.replaceChildren(fallback);window.cmsRefreshSlides();returnToProducts();
+ }
  let data;try{
   if(id===window.PortfolioGBGate?.id){
    document.title='GB System — Case study';
    try{data=await PortfolioGBGate.load()}catch(error){if(error.status!==401)throw error;if(!await PortfolioGBGate.prompt()){location.assign('/digital-products/');return;}data=await PortfolioGBGate.load()}
   }else data=await C.get()
- }catch(error){track.replaceChildren(C.node('div','slide',id===window.PortfolioGBGate?.id?error.message:'Project temporarily unavailable.'));window.cmsRefreshSlides();returnToProducts();return}
- const p=data.projects.find(x=>x.id===id);if(!p){track.replaceChildren(C.node('div','slide','This project is not available.'));window.cmsRefreshSlides();returnToProducts();return}
- const baseline=id==='parlor-case-study'?null:(await C.seed()).find(x=>x.id===id);
+ }catch(error){refreshError(id===window.PortfolioGBGate?.id?error.message:'Project temporarily unavailable.');return}
+ const p=data.projects.find(x=>x.id===id);if(!p){track.querySelector('[data-static-case-study]')?.remove();refreshError('This project is not available.');return}
+ const baseline=id==='parlor-case-study'?null:(await C.seed().catch(()=>[])).find(x=>x.id===id);
  const byId=new Map(p.slides.map(s=>[s.id,s]));
  const hasChapters=p.slides.some(s=>Array.isArray(s.choices)&&s.choices.length)&&p.slides.some(s=>s.chapter);
  let activeChapter='';
@@ -44,7 +53,7 @@
   track.replaceChildren(...deck);window.cmsRefreshSlides();updateFooter();
   const idx=target?selected.findIndex(s=>s.id===target):0;if(idx>0&&typeof window.goTo==='function')window.goTo(idx);
  }
- const queryChapter=new URLSearchParams(location.search).get('chapter');const spaziTarget={research:'research-context',guest:'guest-overview',host:'host-overview',design:'spazi-design-system'}[queryChapter];renderDeck(p.id==='spazi0-case-study'&&byId.has(spaziTarget)?spaziTarget:p.id==='parlor-case-study'&&queryChapter==='admin'&&byId.has('admin-overview')?'admin-overview':undefined);document.title=p.title+' — Lindsey Brock Morales';
+ const queryChapter=new URLSearchParams(location.search).get('chapter');const spaziTarget={research:'research-context',guest:'guest-overview',host:'host-overview',design:'spazi-design-system'}[queryChapter];renderDeck(p.id==='spazi0-case-study'&&byId.has(spaziTarget)?spaziTarget:p.id==='parlor-case-study'&&['admin','reader'].includes(queryChapter)&&byId.has(queryChapter+'-overview')?queryChapter+'-overview':undefined);if(p.id!=='parlor-case-study')document.title=p.title+' — Lindsey Brock Morales';
  const style=document.createElement('style');style.textContent='.cms-blocks{display:grid;gap:24px;margin-top:24px}.cms-figure{margin:0;max-width:100%}.cms-media{display:block;max-width:100%;width:100%;max-height:60vh;object-fit:contain;border:0;position:static}.cms-figure iframe{height:55vh}.cms-figure figcaption{margin-top:12px}';style.textContent+=`
 .cms-study-heading{font-size:clamp(32px,4.8vw,64px)!important;line-height:1.02;margin-bottom:22px!important}
 .cms-study-content{margin:8px 0 20px!important;gap:24px!important}
@@ -198,6 +207,6 @@
 .spazi-specimen .spazi-spec-stepper{flex-wrap:wrap}
 @media(max-width:650px){.spazi-specimen .cms-spec-logos,.spazi-specimen .cms-spec-facegrid{grid-template-columns:1fr}.spazi-specimen .cms-spec-section{padding:14px}.spazi-specimen .cms-spec-sample{padding:12px}.spazi-specimen .cms-spec-swatch{padding:9px}}
 `;document.head.append(style);
-})().catch(console.error);
+})().catch(error=>{console.error(error);const track=document.getElementById('track');if(!track)return;const staticStudy=track.querySelector('[data-static-case-study]');const box=document.createElement('div');box.className='cms-load-error';box.setAttribute('role','status');box.textContent=staticStudy?'Live updates are temporarily unavailable.':'Project temporarily unavailable.';const retry=document.createElement('button');retry.type='button';retry.className='cms-retry';retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(retry);if(staticStudy)staticStudy.prepend(box);else{const slide=document.createElement('div');slide.className='slide';slide.append(box);track.replaceChildren(slide);window.cmsRefreshSlides?.();}});
 
 

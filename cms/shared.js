@@ -417,6 +417,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
     p.replaceChildren(label,document.createTextNode(match[2]+match[3]));
    }
   }
+  if(project.id==='parlor-case-study'&&s.id==='parlor-hub'){const stack=node('p','static-tech');stack.append(node('strong','','Technology stack: '),document.createTextNode(project.tech||''));content.append(stack);}
   el.append(content);
   if(project.id==='spazi0-case-study'&&s.researchTarget&&nav.hasTarget?.(s.researchTarget)){const research=node('button','spazi-research-link','View the Hotel Castello field research ↗');research.type='button';research.addEventListener('click',()=>nav.open?.(s.researchTarget));el.append(research)}
   if(Array.isArray(s.choices)&&s.choices.length){const grid=node('div','cms-choice-grid');for(const choice of s.choices){

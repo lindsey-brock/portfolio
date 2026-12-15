@@ -3,7 +3,7 @@
  const cards=[...document.querySelectorAll('.work-card')],separators=cards.map(c=>c.previousElementSibling),directions=cards.map(c=>getComputedStyle(c).direction);
  const separatorTemplate=separators[0]?.cloneNode(true);
  const status=document.getElementById('cms-work-status');
- const unavailable=()=>{if(status)status.textContent='Projects temporarily unavailable. Please refresh.';for(let i=0;i<cards.length;i++){cards[i].hidden=true;if(separators[i])separators[i].hidden=true}};
+ const unavailable=()=>{if(status){status.hidden=false;status.removeAttribute('aria-busy');status.removeAttribute('aria-label');const box=C.node('div','cms-load-error','Projects temporarily unavailable.');const retry=C.node('button','cms-retry','Retry');retry.type='button';retry.onclick=()=>location.reload();box.append(retry);status.replaceChildren(box)};for(let i=0;i<cards.length;i++){cards[i].hidden=true;if(separators[i])separators[i].hidden=true}};
  const baseline=await C.seed().catch(()=>null);if(!baseline){unavailable();return;}
  let data;try{data=await C.get()}catch{unavailable();return}
  const {media}=data;const projects=[...data.projects.filter(p=>p.id!==PortfolioGBGate.id),PortfolioGBGate.card];
@@ -178,5 +178,5 @@
  const filter=document.getElementById('workFilter');
  const renumber=()=>{let n=0;for(const {card,sep} of live.values()){const match=filter.value==='all'||card.dataset.category.split(' ').includes(filter.value);card.hidden=!match;sep.hidden=!match;if(match){sep.querySelector('span').textContent=String(++n).padStart(2,'0');card.classList.add('visible')}}};
  document.documentElement.dataset.cmsWorkReady='true';filter.addEventListener('change',renumber);renumber();if(status)status.hidden=true;
-})().catch(error=>{console.error(error);const status=document.getElementById('cms-work-status');if(status){status.hidden=false;status.textContent='Projects temporarily unavailable. Please refresh.'}});
+})().catch(error=>{console.error(error);const status=document.getElementById('cms-work-status');if(status){status.hidden=false;status.removeAttribute('aria-busy');status.removeAttribute('aria-label');status.replaceChildren();const box=document.createElement('div');box.className='cms-load-error';box.textContent='Projects temporarily unavailable.';const retry=document.createElement('button');retry.className='cms-retry';retry.type='button';retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(retry);status.append(box)}});
 

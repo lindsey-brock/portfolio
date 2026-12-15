@@ -7,7 +7,9 @@
   "tags": [
     "Service Design",
     "UX Engineering",
-    "Integrated Systems"
+    "Integrated Systems",
+    "Prototyping",
+    "User Journey Mapping"
   ],
   "categories": [
     "platform-architecture",
@@ -20,22 +22,30 @@
   "modalFields": [],
   "cover": {
     "type": "image",
-    "url": "/cms/assets/spazi0/cover.webp"
+    "url": "/cms/assets/spazi0/interior-cover.webp"
   },
   "coverArrangement": "grid",
   "coverItems": [
     {
       "type": "image",
-      "value": "/cms/assets/spazi0/cover.webp",
-      "label": "",
+      "value": "/cms/assets/spazi0/interior-cover.webp",
+      "label": "Illustrative interior concept",
       "fit": "contain",
-      "ratio": "auto"
+      "ratio": "portrait"
+    },
+    {
+      "type": "mobile-mockup",
+      "value": "/spazi0-preview/",
+      "previewUrl": "/spazi0-preview/",
+      "label": "Spazi:0 guest app · interactive prototype",
+      "fit": "contain",
+      "ratio": "portrait"
     }
   ],
   "slides": [
     {
       "id": "opening",
-      "label": "SPAZI:0 · DIGITAL HOSPITALITY",
+      "label": "SPAZI:0",
       "title": "",
       "fields": [],
       "blocks": [
@@ -49,8 +59,8 @@
         },
         {
           "type": "image",
-          "value": "/cms/assets/spazi0/cover.webp",
-          "caption": "Spazi:0 · Guest and host interfaces",
+          "value": "/cms/assets/spazi0/interior-cover.webp",
+          "caption": "Illustrative interior concept · Spazi:0",
           "zoom": true
         }
       ],
@@ -58,7 +68,7 @@
     },
     {
       "id": "research-context",
-      "label": "01 · FIELD RESEARCH: HOTEL CASTELLO",
+      "label": "01 · FIELD RESEARCH & USER JOURNEY MAPPING",
       "title": "",
       "fields": [],
       "blocks": [
@@ -69,70 +79,163 @@
         {
           "type": "text",
           "value": "This is firsthand qualitative field research, not a formal usability study or a measured evaluation of the hotel. The research informed the Spazi:0 concept: a consistent reservation record, fewer repeated entries and messages, clearer transitions between arrival, stay and departure, and human escalation when automation is insufficient."
-        }
-      ],
-      "layout": "stack"
-    },
-    {
-      "id": "research-morning",
-      "label": "02 · RESEARCH: MORNING SHIFT",
-      "title": "",
-      "fields": [],
-      "blocks": [
-        {
-          "type": "text",
-          "value": "Departure, payments and handover: the map identifies repeated manual reconciliation, separate room-status records and reservations or messages spread across tools. The design response is a unified operational view and explicit booking/payment status."
         },
         {
-          "type": "image",
-          "value": "/cms/assets/spazi0/research-morning.webp",
-          "caption": "Original Italian field-research map · 07:00–15:00 · Departures and accounting",
-          "zoom": true
+          "type": "text",
+          "value": "Recurring observation across all shifts: a fragmented interface, extensive manual data entry and function-key-driven operations made errors easy to introduce and difficult to reverse. The maps below translate those observations into design opportunities."
         }
       ],
-      "layout": "stack"
-    },
-    {
-      "id": "research-evening",
-      "label": "03 · RESEARCH: EVENING SHIFT",
-      "title": "",
-      "fields": [],
-      "blocks": [
+      "layout": "stack",
+      "nativeResearch": [
         {
-          "type": "text",
-          "value": "Arrival and check-in: the map traces room assignment, identity documents, messages and group arrivals. Repeated data entry and waiting at the reception desk informed pre-arrival information collection and a guided check-in appointment."
+          "label": "Morning · departures & accounts",
+          "period": "07:00–15:00",
+          "stages": [
+            {
+              "name": "Night handover",
+              "guest": "Internal phase; guest experiences any downstream errors.",
+              "staff": "Read overnight notes; verify till, arrivals and departures.",
+              "pain": "Verbal or paper handovers; reports to print.",
+              "response": "Structured digital handover and ready daily dashboard."
+            },
+            {
+              "name": "Individual checkout",
+              "guest": "Waits as the account is reconstructed; may discover extras.",
+              "staff": "Close account, enter minibar and city tax, collect payment.",
+              "pain": "Manual minibar/tax; previously paid balances reconstructed.",
+              "response": "Automatic outstanding balance and linked minibar charges."
+            },
+            {
+              "name": "Group checkout",
+              "guest": "Queues while extras and each room are handled.",
+              "staff": "Close rooms separately and split group/personal extras.",
+              "pain": "One room at a time; manual account split.",
+              "response": "Group checkout with shared and personal charges separated."
+            },
+            {
+              "name": "Invoices & receipts",
+              "guest": "Repeats company data and clarifies billing.",
+              "staff": "Find requests in notes; collect data and issue invoices/receipts.",
+              "pain": "Invoice notes unclear; manual receipt entry.",
+              "response": "Billing preference captured at booking; structured invoicing fields."
+            },
+            {
+              "name": "Reservations & quotes",
+              "guest": "Books online or by phone; waits for confirmation.",
+              "staff": "Re-enter web and phone reservations, assign rooms, handle quotes.",
+              "pain": "Manual re-entry; spreadsheet-like room list; separate pricing tools.",
+              "response": "Automatic booking import and assignment; synchronized availability and rates."
+            },
+            {
+              "name": "Messages & confirmations",
+              "guest": "Uses channel chat, phone or email; may lack written confirmation.",
+              "staff": "Answer channel chat and confirm telephone/site bookings.",
+              "pain": "Multiple channel inboxes; manual confirmation and templates.",
+              "response": "Unified inbox, automated confirmation and scheduled messages."
+            },
+            {
+              "name": "Room readiness",
+              "guest": "May wait for room preparation.",
+              "staff": "Update room status; check with cleaning team.",
+              "pain": "Separate rooming list; calls to verify room condition.",
+              "response": "Shared live room-readiness status, updated by housekeeping."
+            },
+            {
+              "name": "Pre-authorizations & virtual cards",
+              "guest": "Card may fail; guest is contacted later.",
+              "staff": "Manually enter card in POS and charge virtual cards on scheduled dates.",
+              "pain": "Re-enter card; failed payments and missed virtual-card deadlines.",
+              "response": "Structured payment status and scheduled alerts/charges."
+            }
+          ]
         },
         {
-          "type": "image",
-          "value": "/cms/assets/spazi0/research-evening.webp",
-          "caption": "Original Italian field-research map · 15:00–23:00 · Arrivals and check-in",
-          "zoom": true
-        }
-      ],
-      "layout": "stack"
-    },
-    {
-      "id": "research-night",
-      "label": "04 · RESEARCH: NIGHT SHIFT",
-      "title": "",
-      "fields": [],
-      "blocks": [
-        {
-          "type": "text",
-          "value": "Late arrivals, safety and closeout: the map highlights verbal handovers, manual checks and key management. I translated these into traceable handovers, bounded access permissions, clear status and a fallback to human assistance."
+          "label": "Evening · arrivals & check-in",
+          "period": "15:00–23:00",
+          "stages": [
+            {
+              "name": "Morning handover",
+              "guest": "Internal phase; guest experiences any downstream errors.",
+              "staff": "Check today's arrivals, ready rooms, requests and groups.",
+              "pain": "Information spread across management system, email and slips.",
+              "response": "One arrivals list with notes and preferences."
+            },
+            {
+              "name": "Individual arrivals",
+              "guest": "Waits at reception during document reading.",
+              "staff": "Scan documents, mark arrival, check payment and room type, issue key.",
+              "pain": "Slow scanning, coded notes and unclear payment or room type.",
+              "response": "Guided reader and structured payment/room status."
+            },
+            {
+              "name": "Documents & guest reporting",
+              "guest": "Provides documents for self and additional guests.",
+              "staff": "Add accompanying guests separately and send guest records.",
+              "pain": "Many clicks; document collection at the counter.",
+              "response": "Pre-arrival link where appropriate; mobile or desktop capture and review."
+            },
+            {
+              "name": "Group arrivals",
+              "guest": "Group queues together.",
+              "staff": "Register group, prepare rooming list, assign rooms and hand out keys.",
+              "pain": "Manual rooming list, document collection and unclear meal allocation.",
+              "response": "Group information prepared ahead of arrival and structured room assignment."
+            },
+            {
+              "name": "Evening charges",
+              "guest": "Asks for information, orders from bar or restaurant.",
+              "staff": "Add extras, answer messages and manage late arrivals.",
+              "pain": "Function-key errors, messages sent manually across channels.",
+              "response": "Clear service catalog and automated messages with unified channel inbox."
+            },
+            {
+              "name": "Walk-in accounts & payments",
+              "guest": "External guest pays for bar or services; guest pays extras.",
+              "staff": "Open walk-in accounts and reconcile city tax and extras with prepaid stays.",
+              "pain": "Manual receipts and memorized service prices; double-payment risk.",
+              "response": "One-click walk-in accounts and catalog with prices and paid status."
+            }
+          ]
         },
         {
-          "type": "image",
-          "value": "/cms/assets/spazi0/research-night.webp",
-          "caption": "Original Italian field-research map · 23:00–07:00 · Safety and overnight closeout",
-          "zoom": true
+          "label": "Overnight · safety & closeout",
+          "period": "23:00–07:00",
+          "stages": [
+            {
+              "name": "Evening handover",
+              "guest": "Internal phase; guest experiences any downstream errors.",
+              "staff": "Receive expected arrivals, guest needs and till information.",
+              "pain": "Details lost in verbal handover.",
+              "response": "Structured notes for late arrivals and guest needs."
+            },
+            {
+              "name": "Late arrival & safety",
+              "guest": "Arrives late and receives a physical key.",
+              "staff": "Check in late arrivals, answer calls and carry out safety rounds.",
+              "pain": "Keys must be handed over and recovered; no clear round record.",
+              "response": "Time-bounded mobile access and digital record, with human fallback."
+            },
+            {
+              "name": "Night audit",
+              "guest": "Internal phase; guest experiences any downstream errors.",
+              "staff": "Close day, reconcile cash/POS, check guest reporting and statistics.",
+              "pain": "Manual audit, slips and receipts; multiple payment checks.",
+              "response": "Guided audit checklist and integrated reconciliation."
+            },
+            {
+              "name": "Morning preparation",
+              "guest": "Internal phase; guest experiences any downstream errors.",
+              "staff": "Prepare arrivals/departures report for day shift.",
+              "pain": "Reports reconstructed and printed manually.",
+              "response": "Ready-to-use arrivals/departures dashboard."
+            }
+          ]
         }
-      ],
-      "layout": "stack"
+      ]
     },
     {
       "id": "app-identity",
-      "label": "05 · APP IDENTITY",
+      "label": "02 · APP IDENTITY",
       "title": "",
       "fields": [],
       "blocks": [
@@ -157,7 +260,7 @@
     },
     {
       "id": "login-preview",
-      "label": "06 · INTERACTIVE PROTOTYPE: ACCESS YOUR STAY",
+      "label": "03 · INTERACTIVE PROTOTYPE: ACCESS YOUR STAY",
       "title": "",
       "fields": [],
       "blocks": [
@@ -176,89 +279,503 @@
     },
     {
       "id": "service-blueprint",
-      "label": "07 · SERVICE FLOW: ARRIVAL",
+      "label": "04 · SERVICE FLOW: ARRIVAL",
       "title": "",
       "fields": [],
       "blocks": [
         {
           "type": "text",
           "value": "The service links the confirmed booking to the correct apartment and door. A scheduled check-in uses a video appointment and host verification. Flexible check-in is a separate proposed path, subject to verification and applicable requirements. The handoff to access happens after identity verification; failures route to human assistance."
-        },
-        {
-          "type": "image",
-          "value": "/cms/assets/spazi0/checkin-service-flow.webp",
-          "caption": "Original flowchart · Reservation, NFC arrival and two verification paths",
-          "zoom": true
         }
       ],
-      "layout": "stack"
+      "layout": "stack",
+      "nativeFlow": [
+        {
+          "label": "Before arrival",
+          "nodes": [
+            {
+              "title": "Reservation & documents",
+              "description": "Associate the confirmed booking with the apartment and door.",
+              "actor": "Guest / system"
+            },
+            {
+              "title": "Arrival · NFC tap",
+              "description": "Open the check-in route selected before arrival.",
+              "actor": "Guest"
+            }
+          ]
+        },
+        {
+          "label": "Two possible check-in routes",
+          "branches": [
+            {
+              "label": "Flexible · future option",
+              "nodes": [
+                {
+                  "title": "Flexible check-in",
+                  "description": "Overnight guests only, when available.",
+                  "actor": "Guest"
+                },
+                {
+                  "title": "Automatic verification",
+                  "description": "Compare live image with the document; enable access if verified.",
+                  "actor": "App"
+                }
+              ]
+            },
+            {
+              "label": "Scheduled appointment",
+              "nodes": [
+                {
+                  "title": "Check-in appointment",
+                  "description": "At the chosen time; required for day-use.",
+                  "actor": "Guest"
+                },
+                {
+                  "title": "Video call with Lindsey",
+                  "description": "Verify the guest and enable access.",
+                  "actor": "Host"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Verification result",
+          "branches": [
+            {
+              "label": "After successful verification",
+              "nodes": [
+                {
+                  "title": "Enter apartment",
+                  "description": "Open from the app. Access expires at checkout or end of day-use.",
+                  "actor": "Guest"
+                }
+              ]
+            },
+            {
+              "label": "Alternative · verification failed",
+              "nodes": [
+                {
+                  "title": "Human fallback",
+                  "description": "If verification or connection fails, arrange a new video or in-person verification.",
+                  "actor": "Host"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "prearrival",
-      "label": "08 · FROM RESERVATION TO CHECK-IN",
+      "label": "05 · FROM RESERVATION TO CHECK-IN",
       "title": "",
       "fields": [],
       "blocks": [
         {
           "type": "text",
           "value": "Once the booking is confirmed and paid, the guest receives an invitation to the app and chooses a check-in option. The appointment path offers selectable time slots; day-use is appointment-only."
-        },
-        {
-          "type": "image",
-          "value": "/cms/assets/spazi0/booking-appointment.webp",
-          "caption": "Original prototype screenshots · Invitation, download, mode selection and appointment confirmation",
-          "zoom": true
         }
       ],
-      "layout": "stack"
+      "layout": "stack",
+      "nativeFlow": [
+        {
+          "label": "Invitation and check-in choice",
+          "nodes": [
+            {
+              "title": "Inbox",
+              "description": "Guest receives an invitation after booking confirmation.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/booking-appointment.webp",
+                "box": [
+                  52,
+                  200,
+                  227,
+                  529
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            },
+            {
+              "title": "Invitation email",
+              "description": "Download the Spazi:0 app.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/booking-appointment.webp",
+                "box": [
+                  257,
+                  200,
+                  433,
+                  477
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            },
+            {
+              "title": "Choose check-in",
+              "description": "Select an appointment or, if available, flexible check-in.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/booking-appointment.webp",
+                "box": [
+                  462,
+                  200,
+                  638,
+                  475
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            }
+          ]
+        },
+        {
+          "label": "Choose one available route",
+          "branches": [
+            {
+              "label": "Path A · scheduled appointment",
+              "nodes": [
+                {
+                  "title": "Choose a time slot",
+                  "description": "Select an available appointment window.",
+                  "actor": "Guest",
+                  "crop": {
+                    "source": "/cms/assets/spazi0/booking-appointment.webp",
+                    "box": [
+                      668,
+                      200,
+                      844,
+                      406
+                    ],
+                    "width": 1100,
+                    "height": 778
+                  }
+                },
+                {
+                  "title": "Confirm appointment",
+                  "description": "Review the check-in arrangement.",
+                  "actor": "Guest",
+                  "crop": {
+                    "source": "/cms/assets/spazi0/booking-appointment.webp",
+                    "box": [
+                      873,
+                      200,
+                      1049,
+                      446
+                    ],
+                    "width": 1100,
+                    "height": 778
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Path B · flexible check-in",
+              "nodes": [
+                {
+                  "title": "Continue to document scanning",
+                  "description": "All confirmed guests provide documents before arrival.",
+                  "actor": "Guest"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "flexible",
-      "label": "09 · FLEXIBLE CHECK-IN",
+      "label": "06 · FLEXIBLE CHECK-IN",
       "title": "",
       "fields": [],
       "blocks": [
         {
           "type": "text",
           "value": "The flexible path collects the documents of all confirmed guests before arrival. The prototype guides front and back scanning, review and saving, then confirms the selected journey. Automatic verification is a future concept, not a production capability."
-        },
-        {
-          "type": "image",
-          "value": "/cms/assets/spazi0/flexible-checkin.webp",
-          "caption": "Original prototype screenshots · Document scanning with simulated documents",
-          "zoom": true
         }
       ],
-      "layout": "stack"
+      "layout": "stack",
+      "nativeFlow": [
+        {
+          "label": "Documents · scan",
+          "nodes": [
+            {
+              "title": "Add document",
+              "description": "Choose each confirmed guest.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                "box": [
+                  133,
+                  129,
+                  300,
+                  391
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            },
+            {
+              "title": "Scan front",
+              "description": "Capture the document front.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                "box": [
+                  467,
+                  129,
+                  633,
+                  394
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            },
+            {
+              "title": "Scan back",
+              "description": "Capture the document back.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                "box": [
+                  801,
+                  129,
+                  966,
+                  394
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            }
+          ]
+        },
+        {
+          "label": "Review and confirm",
+          "nodes": [
+            {
+              "title": "Review and save",
+              "description": "Check images before saving in the app.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                "box": [
+                  148,
+                  438,
+                  284,
+                  714
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            },
+            {
+              "title": "Documents saved",
+              "description": "Repeat for every confirmed guest.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                "box": [
+                  466,
+                  438,
+                  634,
+                  707
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            },
+            {
+              "title": "Check-in confirmed",
+              "description": "Flexible arrival configured.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/flexible-checkin.webp",
+                "box": [
+                  800,
+                  438,
+                  967,
+                  673
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "appointment",
-      "label": "10 · APPOINTMENT CHECK-IN",
+      "label": "07 · APPOINTMENT CHECK-IN",
       "title": "",
       "fields": [],
       "blocks": [
         {
           "type": "text",
           "value": "At the entrance, the guest initiates the video appointment through the NFC-enabled entry flow. Guided face and document capture gives the host a structured review sequence. The original screenshots are retained, with the document images covered for privacy."
-        },
-        {
-          "type": "image",
-          "value": "/cms/assets/spazi0/video-checkin.webp",
-          "caption": "Original video-verification sequence · Document images redacted",
-          "zoom": true
         }
       ],
-      "layout": "stack"
+      "layout": "stack",
+      "nativeFlow": [
+        {
+          "label": "At the entrance · start video verification",
+          "nodes": [
+            {
+              "title": "NFC entrance",
+              "description": "Open the appointment check-in.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "box": [
+                  110,
+                  65,
+                  266,
+                  299
+                ],
+                "width": 1024,
+                "height": 724
+              }
+            },
+            {
+              "title": "Waiting room",
+              "description": "Check microphone and camera.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "box": [
+                  326,
+                  65,
+                  481,
+                  310
+                ],
+                "width": 1024,
+                "height": 724
+              }
+            },
+            {
+              "title": "Capture face",
+              "description": "Frame the face in the live call.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "box": [
+                  541,
+                  65,
+                  698,
+                  320
+                ],
+                "width": 1024,
+                "height": 724
+              }
+            },
+            {
+              "title": "Confirm face photo",
+              "description": "Review the capture.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "box": [
+                  757,
+                  65,
+                  914,
+                  329
+                ],
+                "width": 1024,
+                "height": 724
+              }
+            }
+          ]
+        },
+        {
+          "label": "Document verification · privacy redacted",
+          "nodes": [
+            {
+              "title": "Show document front",
+              "description": "Original document capture is redacted.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "box": [
+                  109,
+                  382,
+                  266,
+                  665
+                ],
+                "width": 1024,
+                "height": 724
+              }
+            },
+            {
+              "title": "Review document front",
+              "description": "Confirm the image before continuing.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "box": [
+                  326,
+                  382,
+                  482,
+                  680
+                ],
+                "width": 1024,
+                "height": 724
+              }
+            },
+            {
+              "title": "Show document back",
+              "description": "Capture and confirm the reverse.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "box": [
+                  541,
+                  382,
+                  698,
+                  659
+                ],
+                "width": 1024,
+                "height": 724
+              }
+            },
+            {
+              "title": "Await host verification",
+              "description": "Lindsey verifies and authorizes access.",
+              "actor": "Guest / host",
+              "crop": {
+                "source": "/cms/assets/spazi0/video-checkin.webp",
+                "box": [
+                  757,
+                  382,
+                  914,
+                  631
+                ],
+                "width": 1024,
+                "height": 724
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "guest-host",
-      "label": "11 · ONE SERVICE, TWO INTERFACES",
+      "label": "08 · ONE SERVICE, TWO INTERFACES",
       "title": "",
       "fields": [],
       "blocks": [
         {
           "type": "text",
           "value": "Guests can see their stay, request help and manage their booking and apartment controls. The host manages the operational response, guest messages, status and settings. The interface differentiates the two actors without splitting the underlying service into unrelated workflows."
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/spazi0/guest-dashboard.webp",
+          "caption": "Guest dashboard · lights, climate, TV, checkout and assistance",
+          "zoom": true
         },
         {
           "type": "image",
@@ -277,90 +794,254 @@
     },
     {
       "id": "assistance",
-      "label": "12 · ASSISTANCE & ESCALATION",
+      "label": "09 · ASSISTANCE & ESCALATION",
       "title": "",
       "fields": [],
       "blocks": [
         {
           "type": "text",
           "value": "A request becomes a structured report with priority, ownership, progress updates and a resolution check. An urgent access issue is handled differently from an ordinary appliance problem, with a path to human support and maintenance."
-        },
-        {
-          "type": "image",
-          "value": "/cms/assets/spazi0/assistance-flow.webp",
-          "caption": "Original assistance service flow · Report, triage, intervention and closure",
-          "zoom": true
         }
       ],
-      "layout": "stack"
+      "layout": "stack",
+      "nativeFlow": [
+        {
+          "label": "Report → triage → intervention → closure",
+          "nodes": [
+            {
+              "title": "Report a problem",
+              "description": "Guest reports via Spazi:0 or the fallback contact.",
+              "actor": "Guest"
+            },
+            {
+              "title": "Assess urgency",
+              "description": "Prioritize blocked access and urgent faults.",
+              "actor": "Host"
+            },
+            {
+              "title": "Intervene & update",
+              "description": "Resolve directly or coordinate a technician; update the guest.",
+              "actor": "Host"
+            },
+            {
+              "title": "Verify & close",
+              "description": "Check outcome with guest; route further repairs to maintenance.",
+              "actor": "Host"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ordinary",
-      "label": "13 · NON-URGENT REQUEST",
+      "label": "10 · NON-URGENT REQUEST",
       "title": "",
       "fields": [],
-      "blocks": [
+      "blocks": [],
+      "layout": "stack",
+      "nativeFlow": [
         {
-          "type": "image",
-          "value": "/cms/assets/spazi0/nonurgent-flow.webp",
-          "caption": "Original screenshots · Guest report, host prioritization and update",
-          "zoom": true
+          "label": "Ordinary request",
+          "nodes": [
+            {
+              "title": "Report sent",
+              "description": "Guest sees “awaiting Lindsey.”",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/nonurgent-flow.webp",
+                "box": [
+                  92,
+                  172,
+                  343,
+                  709
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            },
+            {
+              "title": "Assign priority",
+              "description": "Lindsey evaluates and takes ownership.",
+              "actor": "Host",
+              "crop": {
+                "source": "/cms/assets/spazi0/nonurgent-flow.webp",
+                "box": [
+                  424,
+                  172,
+                  675,
+                  647
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            },
+            {
+              "title": "Guest update",
+              "description": "Send progress and expected intervention time.",
+              "actor": "Host",
+              "crop": {
+                "source": "/cms/assets/spazi0/nonurgent-flow.webp",
+                "box": [
+                  757,
+                  172,
+                  1009,
+                  653
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            }
+          ]
         }
-      ],
-      "layout": "stack"
+      ]
     },
     {
       "id": "urgent",
-      "label": "14 · URGENT ACCESS ISSUE",
+      "label": "11 · URGENT ACCESS ISSUE",
       "title": "",
       "fields": [],
-      "blocks": [
+      "blocks": [],
+      "layout": "stack",
+      "nativeFlow": [
         {
-          "type": "image",
-          "value": "/cms/assets/spazi0/urgent-flow.webp",
-          "caption": "Original screenshots · Guest escalation and host maintenance coordination",
-          "zoom": true
+          "label": "Urgent access issue",
+          "nodes": [
+            {
+              "title": "Blocked access",
+              "description": "Guest selects inability to enter and can call Lindsey.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/urgent-flow.webp",
+                "box": [
+                  92,
+                  172,
+                  343,
+                  656
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            },
+            {
+              "title": "Urgent request sent",
+              "description": "Guest sees urgent status and pending ownership.",
+              "actor": "Guest",
+              "crop": {
+                "source": "/cms/assets/spazi0/urgent-flow.webp",
+                "box": [
+                  424,
+                  172,
+                  675,
+                  683
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            },
+            {
+              "title": "Maintenance in progress",
+              "description": "Lindsey coordinates repair and updates the guest.",
+              "actor": "Host",
+              "crop": {
+                "source": "/cms/assets/spazi0/urgent-flow.webp",
+                "box": [
+                  757,
+                  172,
+                  1009,
+                  657
+                ],
+                "width": 1100,
+                "height": 778
+              }
+            }
+          ]
         }
-      ],
-      "layout": "stack"
+      ]
     },
     {
       "id": "checkout",
-      "label": "15 · CHECKOUT & TURNOVER",
+      "label": "12 · CHECKOUT & TURNOVER",
       "title": "",
       "fields": [],
       "blocks": [
         {
           "type": "text",
           "value": "Checkout closes the access window, then the host checks departure before preparing the apartment. Cleaning, laundry and readiness are explicit operational stages, rather than invisible tasks outside the guest experience."
-        },
-        {
-          "type": "image",
-          "value": "/cms/assets/spazi0/checkout-flow.webp",
-          "caption": "Original turnover flow · Departure, cleaning, laundry and readiness",
-          "zoom": true
         }
       ],
-      "layout": "stack"
+      "layout": "stack",
+      "nativeFlow": [
+        {
+          "label": "Departure and reset",
+          "nodes": [
+            {
+              "title": "Stay expires",
+              "description": "The app notifies Lindsey when access expires.",
+              "actor": "System"
+            },
+            {
+              "title": "Verify departure",
+              "description": "Check that the apartment is empty; contact guest if uncertain.",
+              "actor": "Host"
+            },
+            {
+              "title": "Clean and change linen",
+              "description": "Prepare apartment using spare clean linen.",
+              "actor": "Host"
+            }
+          ]
+        },
+        {
+          "label": "Laundry and next arrival",
+          "nodes": [
+            {
+              "title": "Laundry",
+              "description": "Wash and dry linen, replenish stock for next turnover.",
+              "actor": "Host"
+            },
+            {
+              "title": "Apartment ready",
+              "description": "Update readiness; address any fault before next arrival.",
+              "actor": "Host"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "compliance",
-      "label": "16 · OPERATIONS & COMPLIANCE",
+      "label": "13 · OPERATIONS & COMPLIANCE",
       "title": "",
       "fields": [],
       "blocks": [
         {
           "type": "text",
           "value": "The service concept separates guest identity review from the host’s operational follow-up and recordkeeping. This diagram describes a planned workflow; it does not represent a functioning integration with government services."
-        },
-        {
-          "type": "image",
-          "value": "/cms/assets/spazi0/guest-compliance.webp",
-          "caption": "Original operational flow · Guest verification, reporting and deadlines",
-          "zoom": true
         }
       ],
-      "layout": "stack"
+      "layout": "stack",
+      "nativeFlow": [
+        {
+          "label": "Review and reporting",
+          "nodes": [
+            {
+              "title": "Guest verification complete",
+              "description": "Lindsey reviews stay details and submits the relevant guest reporting information.",
+              "actor": "Host"
+            },
+            {
+              "title": "Check submission outcome",
+              "description": "Verify receipt and address missing or rejected entries.",
+              "actor": "Host"
+            },
+            {
+              "title": "Periodic deadlines",
+              "description": "Track additional reporting and related obligations where applicable.",
+              "actor": "Host"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

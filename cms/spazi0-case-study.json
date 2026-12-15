@@ -1009,18 +1009,7 @@
               "actor": "Host"
             }
           ]
-        }
-      ],
-      "chapter": "host"
-    },
-    {
-      "id": "ordinary",
-      "label": "05 · Non-urgent request",
-      "title": "",
-      "fields": [],
-      "blocks": [],
-      "layout": "stack",
-      "nativeFlow": [
+        },
         {
           "label": "Ordinary request",
           "nodes": [
@@ -1072,19 +1061,10 @@
                 "height": 778
               }
             }
-          ]
-        }
-      ],
-      "chapter": "host"
-    },
-    {
-      "id": "urgent",
-      "label": "06 · Urgent access issue",
-      "title": "",
-      "fields": [],
-      "blocks": [],
-      "layout": "stack",
-      "nativeFlow": [
+          ],
+          "restartNumbering": true,
+          "standalone": true
+        },
         {
           "label": "Urgent access issue",
           "nodes": [
@@ -1136,14 +1116,16 @@
                 "height": 778
               }
             }
-          ]
+          ],
+          "restartNumbering": true,
+          "standalone": true
         }
       ],
       "chapter": "host"
     },
     {
       "id": "checkout",
-      "label": "07 · Checkout and turnover",
+      "label": "05 · Checkout and turnover",
       "title": "",
       "fields": [],
       "blocks": [
@@ -1194,7 +1176,7 @@
     },
     {
       "id": "compliance",
-      "label": "08 · Operations and compliance",
+      "label": "06 · Operations and compliance",
       "title": "",
       "fields": [],
       "blocks": [

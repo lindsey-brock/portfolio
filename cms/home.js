@@ -81,7 +81,7 @@
  const live=new Map();const work=document.getElementById('work');
  const marker=document.createComment('CMS projects');work.after(marker);
  function replaceText(el,text){if(el&&el.textContent.trim()!==text)el.textContent=text;}
- const previewOverlays={parlorModal:'parlorOverlay',flipbookModal:'parlorMagOverlay',regimeModal:'regimeOverlay',immigModal:'immigOverlay',twitchModal:'twitchOverlay'};
+ const previewOverlays={parlorModal:'parlorOverlay',flipbookModal:'parlorMagOverlay',regimeModal:'regimeOverlay',immigModal:'immigOverlay'};
  function disablePreview(overlay){if(!overlay)return;overlay.hidden=true;const host=overlay.parentElement.closest('[ontouchend]');if(host)for(const attr of ['onmouseenter','onmouseleave','ontouchstart','ontouchend'])host.removeAttribute(attr);}
  function removeCoverMedia(el){el.hidden=true;if(el.tagName==='IFRAME'){el.setAttribute('data-src','about:blank');el.src='about:blank'}else{el.removeAttribute('data-src');el.removeAttribute('src');}if(el.tagName==='SOURCE'){const video=el.parentElement;video.hidden=true;video.load();}}
  function showPreview(src,label){
@@ -165,7 +165,7 @@
  const fragments=[];
  for(const p of projects){
   const idx=baseline.findIndex(b=>b.id===p.id);const base=baseline[idx];const sep=idx>=0?separators[idx]:separatorTemplate.cloneNode(true);
-  const cmsOnly=p.id==='parlor-case-study';
+  const cmsOnly=p.id==='parlor-case-study'||p.id==='twitch-case-study';
   const model=cmsOnly&&!Array.isArray(p.coverItems)?{...p,coverItems:C.coverItems(p)}:p;
   const card=renderCard(model,cmsOnly?null:base,cmsOnly?null:idx>=0?cards[idx]:null);if(idx>=0)card.style.direction=directions[idx];if(p.layout==='wide')layoutWideCard(card,sep,p);
   if(cmsOnly&&idx>=0)cards[idx].remove();

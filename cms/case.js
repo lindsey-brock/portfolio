@@ -18,7 +18,32 @@
   }else data=await C.get()
  }catch(error){refreshError(id===window.PortfolioGBGate?.id?error.message:'Project temporarily unavailable.');return}
  const p=data.projects.find(x=>x.id===id);if(!p){track.querySelector('[data-static-case-study]')?.remove();refreshError('This project is not available.');return}
- const baseline=id==='parlor-case-study'?null:(await C.seed().catch(()=>[])).find(x=>x.id===id);
+ // Legacy slides store their copy as editable fields. Render them only after
+ // the public API has included this project, without a static slide template.
+ if(id==='twitch-case-study'){
+  document.title=p.title+' — Case Study — Lindsey Brock Morales';
+  for(const slide of p.slides){
+   if(!slide.fields?.length||slide.layout)continue;
+   const content=[];
+   for(const field of slide.fields){
+    const value=field.value?.trim();
+    if(!value)continue;
+    if(field.label==='slide label'){slide.label=value;continue}
+    if(field.label.startsWith('case tag'))continue;
+    if(field.tag==='h1'||field.tag==='h2'){
+     // Old exports omitted whitespace at line breaks.
+     slide.title=value.replace(/([a-zA-Z])([.])(?=[A-Z])/g,'$1$2 ').replace(/(STREAMING|HARD|TWITCH'S|ANIMATION)(?=[A-Z])/g,'$1 ');
+     continue;
+    }
+    if(field.kind==='media'){content.push({type:field.tag==='iframe'?'embed':'image',value});continue}
+    if(['case meta value','stat label'].includes(field.label)&&content.at(-1)?.type==='text'){
+     content.at(-1).value+=' · '+value;
+    }else content.push({type:'text',value});
+   }
+   slide.blocks=[...content,...(slide.blocks||[])];
+  }
+ }
+ const baseline=['parlor-case-study','twitch-case-study'].includes(id)?null:(await C.seed().catch(()=>[])).find(x=>x.id===id);
  const byId=new Map(p.slides.map(s=>[s.id,s]));
  const hasChapters=p.slides.some(s=>Array.isArray(s.choices)&&s.choices.length)&&p.slides.some(s=>s.chapter);
  let activeChapter='';

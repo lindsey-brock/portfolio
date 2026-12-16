@@ -3,7 +3,7 @@ window.PortfolioCMS=(()=>{
  const node=(tag,cls,txt)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
  const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
  const get=async()=>{if(!payload){const r=await fetch('/api/cms?action=public',{cache:'no-store'});if(!r.ok)throw Error('Portfolio content unavailable');payload=await r.json()}return payload};
- const seed=async()=>{const r=await fetch('/cms/seed.json');if(!r.ok)throw Error('Templates unavailable');return r.json()};
+ const seed=async()=>{const r=await fetch('/cms/seed.json?v=2');if(!r.ok)throw Error('Templates unavailable');return r.json()};
  const url=(value,media)=>{let s=media?.[value]||value||'';return (s==='/spazi0-preview/'||s==='/spazi0-preview/?journey=guest'||s==='/spazi0-preview/?journey=host'||s==='/spazi0-preview/logo.png')||/^(https:\/\/|blob:)/i.test(s)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(s)?s:''};
  const projectLink=p=>p.legacy&&(p.id==='parlor-case-study'||p.slides.some(s=>Number.isInteger(s.legacyIndex)))?'/'+p.id+'/':'/project/?id='+encodeURIComponent(p.id);
  function setMedia(el,field,media){

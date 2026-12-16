@@ -5,7 +5,11 @@ const bucket = 'portfolio-media';
 const env = () => ({url:process.env.SUPABASE_URL?.trim().replace(/\/$/,''), anon:process.env.SUPABASE_ANON_KEY?.trim(), key:process.env.SUPABASE_SERVICE_ROLE_KEY?.trim(), email:process.env.CMS_ADMIN_EMAIL?.trim().toLowerCase()});
 const fail=(status,message)=>Object.assign(new Error(message),{status});
 const json=(res,status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(data));};
-async function getSeed(){return JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'))}
+async function getSeed(){
+ const projects=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/seed.json'),'utf8'));
+ projects.splice(3,0,structuredClone(require('./_twitch.js')));
+ return projects;
+}
 function normalizeSpaziRoles(project){
  const names=[["Video call with Lindsey","Video call with the host"],["Lindsey verifies","The host verifies"],["awaiting Lindsey","awaiting host"],["Lindsey evaluates","The host evaluates"],["call Lindsey","call the host"],["Lindsey coordinates","The host coordinates"],["notifies Lindsey","notifies the host"],["Lindsey reviews","The host reviews"],["In attesa di Lindsey","In attesa dell’host"],["Lindsey","Host"]];
  const assets={"/cms/assets/spazi0/booking-appointment.webp":"/cms/assets/spazi0/booking-appointment-host.webp","/cms/assets/spazi0/checkin-screen.webp":"/cms/assets/spazi0/checkin-screen-host.webp","/cms/assets/spazi0/guest-screen.webp":"/cms/assets/spazi0/guest-screen-host.webp","/cms/assets/spazi0/host-screen.webp":"/cms/assets/spazi0/host-screen-host.webp","/cms/assets/spazi0/nonurgent-flow.webp":"/cms/assets/spazi0/nonurgent-flow-host.webp","/cms/assets/spazi0/urgent-flow.webp":"/cms/assets/spazi0/urgent-flow-host.webp","/cms/assets/spazi0/video-checkin-blurred.webp":"/cms/assets/spazi0/video-checkin-blurred-host.webp","/cms/assets/spazi0/video-checkin.webp":"/cms/assets/spazi0/video-checkin-blurred-host.webp"};

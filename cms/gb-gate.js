@@ -61,6 +61,22 @@ window.PortfolioGBGate=(()=>{
   const script='<script>('+enhancement.toString()+')();<'+ '/script>';
   return html.replace(/<\/style>/i,m=>m+toolbarStyle).replace(/<\/html>\s*$/i,m=>script+m);
  }
+ // The offline Connect prototype handles submit in JavaScript. Dispatch it
+ // locally because the sandbox blocks native submissions before that event.
+ function connectPreview(){
+  document.addEventListener('click',event=>{
+   const button=event.target.closest?.('button,input');
+   if(event.defaultPrevented||button?.type!=='submit'||!button.form||button.disabled)return;
+   const form=button.form;
+   if(!form.querySelector('input[type="password"]'))return;
+   event.preventDefault();
+   if(form.reportValidity())form.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true,submitter:button}));
+  });
+ }
+ function prepareConnect(html){
+  const script='<script>('+connectPreview.toString()+')();<'+ '/script>';
+  return html.replace(/<!doctype html>/i,m=>m+script);
+ }
  async function previewContent(kind){
   if(!['website','connect'].includes(kind))throw Error('Unknown preview.');
   // The Vercel preview deployment authentication cookie must travel on same-origin requests.
@@ -68,7 +84,7 @@ window.PortfolioGBGate=(()=>{
   const r=await fetch('/api/gb-preview?view='+kind,{cache:'no-store',credentials:'same-origin'});
   const result=await r.json();
   if(!r.ok||typeof result.html!=='string')throw Error(result.error||'Interactive preview unavailable.');
-  return kind==='website'?styleWebsitePreview(result.html):result.html;
+  return kind==='website'?styleWebsitePreview(result.html):prepareConnect(result.html);
  }
  async function openPreview(kind,label,trigger){
   if(trigger.disabled)return;trigger.disabled=true;

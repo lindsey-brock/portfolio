@@ -1,7 +1,21 @@
 window.PortfolioGBGate=(()=>{
  const id='gb-system-case-study',link='/project/?id='+id;
  const card={id,title:'GB SYSTEM',description:'Corporate website and smart building management platform for building automation, industrial monitoring and energy efficiency. Design and engineering from concept through interactive prototyping.',tech:'HTML · CSS · JavaScript · TypeScript · React · Node.js · Vite · Supabase · PostgreSQL · Docker · Modbus / MQTT (simulation) · KNX (planned integration)',tags:['Product Design','UX Engineering','Integrated Systems'],categories:['integrated-systems','web-design','brand-design-system'],status:'visible',layout:'wide',cover:{type:'none',url:''},gbPreviews:[{label:'Corporate website · desktop & mobile',preview:'website',value:'/cms/assets/gb/website-desktop.webp',mobile:'/cms/assets/gb/website-mobile.webp'},{label:'GB System Connect · smart building management app',preview:'connect',value:'/cms/assets/gb/connect-demo.webp'}],cardFields:[],slides:[]};
- const style=document.createElement('style');style.textContent='.gb-gate{box-sizing:border-box;width:min(92vw,480px);max-width:480px;border:1px solid #e8c547;background:#151515;color:#f5f0e8;padding:32px;position:fixed;inset:0;margin:auto;font:15px/1.6 "DM Sans",sans-serif;border-radius:6px}.gb-gate::backdrop{background:#000c}.gb-gate h2{font-size:30px;line-height:1.15;margin:0 0 14px}.gb-gate p{margin:0 0 18px;color:#c9c0b2}.gb-gate label{display:block;margin-bottom:6px;font-size:13px;color:#e8c547}.gb-gate input{background:#0c0c0c;color:#f5f0e8;border:1px solid #777;width:100%;padding:12px;font:inherit;margin-bottom:15px}.gb-gate input:focus-visible,.gb-gate button:focus-visible{outline:2px solid #e8c547;outline-offset:3px}.gb-actions{display:flex;justify-content:flex-end;gap:12px}.gb-gate button{padding:10px 16px;border:1px solid #e8c547;background:transparent;color:#e8c547;font:inherit;cursor:pointer}.gb-gate button[type=submit]{background:#e8c547;color:#111}.gb-gate .gb-error{color:#f5a5a5;font-size:13px;min-height:1.2em;margin:0 0 14px}';style.textContent+=` .gb-preview-dialog{position:fixed;inset:0;margin:auto;width:min(96vw,1500px);height:92dvh;max-width:none;max-height:none;padding:0;background:#101010;color:#f5f0e8;border:1px solid #e8c547;border-radius:7px;overflow:hidden}.gb-preview-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}.gb-preview-dialog::backdrop{background:#000d}.gb-preview-header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:12px;border-bottom:1px solid #444;font:500 14px/1.4 'DM Sans',sans-serif}.gb-preview-header button{background:transparent;color:#e8c547;border:1px solid #e8c547;padding:8px 14px;cursor:pointer;font:inherit}.gb-preview-header button:focus-visible{outline:2px solid #e8c547;outline-offset:3px}.gb-preview-dialog iframe{width:100%;height:100%;min-height:0;border:0;background:#090611}.gb-preview-note{align-self:center;text-align:center;padding:24px;color:#c9c0b2}@media(max-width:700px){.gb-preview-dialog{width:100vw;height:100dvh;border-radius:0}}`;document.head.append(style);
+ const style=document.createElement('style');style.textContent='.gb-gate{box-sizing:border-box;width:min(92vw,480px);max-width:480px;border:1px solid #e8c547;background:#151515;color:#f5f0e8;padding:32px;position:fixed;inset:0;margin:auto;font:15px/1.6 "DM Sans",sans-serif;border-radius:6px}.gb-gate::backdrop{background:#000c}.gb-gate h2{font-size:30px;line-height:1.15;margin:0 0 14px}.gb-gate p{margin:0 0 18px;color:#c9c0b2}.gb-gate label{display:block;margin-bottom:6px;font-size:13px;color:#e8c547}.gb-gate input{background:#0c0c0c;color:#f5f0e8;border:1px solid #777;width:100%;padding:12px;font:inherit;margin-bottom:15px}.gb-gate input:focus-visible,.gb-gate button:focus-visible{outline:2px solid #e8c547;outline-offset:3px}.gb-actions{display:flex;justify-content:flex-end;gap:12px}.gb-gate button{padding:10px 16px;border:1px solid #e8c547;background:transparent;color:#e8c547;font:inherit;cursor:pointer}.gb-gate button[type=submit]{background:#e8c547;color:#111}.gb-gate .gb-error{color:#f5a5a5;font-size:13px;min-height:1.2em;margin:0 0 14px}';style.textContent+=` .gb-preview-dialog{position:fixed;inset:0;margin:auto;width:min(96vw,1500px);height:92dvh;max-width:none;max-height:none;padding:0;background:#101010;color:#f5f0e8;border:1px solid #e8c547;border-radius:7px;overflow:hidden}.gb-preview-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}.gb-preview-dialog::backdrop{background:#000d}.gb-preview-header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:12px;border-bottom:1px solid #444;font:500 14px/1.4 'DM Sans',sans-serif}.gb-preview-header button{background:transparent;color:#e8c547;border:1px solid #e8c547;padding:8px 14px;cursor:pointer;font:inherit}.gb-preview-header button:focus-visible{outline:2px solid #e8c547;outline-offset:3px}.gb-preview-dialog iframe{width:100%;height:100%;min-height:0;border:0;background:#090611}
+.gb-preview-dialog iframe,.gb-preview-loading{grid-area:2/1;min-width:0}
+.gb-preview-loading{display:grid;align-content:safe center;padding:5%;overflow:auto;min-height:0}
+.gb-preview-loading .gb-wire{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.gb-wire>div{display:grid;gap:clamp(10px,1.5vw,24px)}
+.gb-wire .cms-skeleton-bar{height:clamp(10px,1vw,16px)}
+.gb-wire .gb-big{height:clamp(32px,4vw,64px)}
+.gb-wire .gb-short{width:46%}
+.gb-wire .gb-form{border:1px solid #303030;border-radius:12px;padding:8%}
+.gb-form .cms-skeleton-bar{height:clamp(28px,3vw,46px)}
+.gb-wire .cms-skeleton-card{aspect-ratio:auto;min-height:0}.gb-wire .gb-monitor{height:clamp(160px,35dvh,440px);border:8px solid #303030;border-radius:9px}
+.gb-wire .gb-phone{position:absolute;bottom:0;right:0;width:28%;height:80%;background:#232323;border:5px solid #393939;border-radius:14px}
+.gb-wire .gb-devices{position:relative;padding:0 12% 6% 0}
+@media(max-width:700px){.gb-preview-loading .gb-wire{grid-template-columns:1fr;gap:24px}.gb-wire .gb-monitor{height:26dvh}}
+.gb-preview-note{align-self:center;text-align:center;padding:24px;color:#c9c0b2}@media(max-width:700px){.gb-preview-dialog{width:100vw;height:100dvh;border-radius:0}}`;document.head.append(style);
  async function load(){const r=await fetch('/api/gb-study',{cache:'no-store',credentials:'same-origin'});if(!r.ok){const e=Error((await r.json().catch(()=>({}))).error||'Private case study unavailable.');e.status=r.status;throw e;}const data=await r.json();for(const name of Object.keys(data.media||{}))data.media[name]=new URL(data.media[name],location.origin).href;return data;}
  function prompt(){return new Promise(resolve=>{
   const dialog=document.createElement('dialog');dialog.className='gb-gate';dialog.setAttribute('aria-labelledby','gb-gate-title');
@@ -91,7 +105,14 @@ window.PortfolioGBGate=(()=>{
   const dialog=document.createElement('dialog');dialog.className='gb-preview-dialog';dialog.setAttribute('aria-label',label);
   const top=document.createElement('div');top.className='gb-preview-header';const title=document.createElement('strong');title.textContent=label;
   const close=document.createElement('button');close.type='button';close.textContent='Close ×';top.append(title,close);
-  const note=document.createElement('p');note.className='gb-preview-note';note.setAttribute('role','status');note.textContent='Loading interactive preview…';
+  const note=document.createElement('div');
+  note.className='gb-preview-loading';note.setAttribute('role','status');
+  note.setAttribute('aria-label','Loading '+label);note.setAttribute('aria-busy','true');
+  const bar='<div class="cms-skeleton-bar"></div>';
+  const intro='<div><div class="cms-skeleton-bar gb-short"></div><div class="cms-skeleton-bar gb-big"></div>'+bar+bar+'</div>';
+  const form='<div class="gb-form"><div class="cms-skeleton-bar gb-short"></div>'+bar.repeat(4)+'</div>';
+  const devices='<div class="gb-devices"><div class="cms-skeleton-card gb-monitor"></div><div class="cms-skeleton-card gb-phone"></div></div>';
+  note.innerHTML='<div class="gb-wire" aria-hidden="true">'+(kind==='connect'?intro+form:devices+intro)+'</div>';
   dialog.append(top,note);
   close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{dialog.remove();trigger.focus();});
   document.body.append(dialog);dialog.showModal();close.focus();
@@ -100,8 +121,18 @@ window.PortfolioGBGate=(()=>{
    const frame=document.createElement('iframe');frame.title=label;frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts allow-modals');
    // Sandbox has an opaque origin; the nested demo cannot access portfolio cookies or APIs.
    const policy='<meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; script-src &apos;unsafe-inline&apos; blob:; style-src &apos;unsafe-inline&apos;; img-src data: blob:; font-src data:; frame-src about: blob: data:; connect-src &apos;none&apos;; form-action &apos;none&apos;; object-src &apos;none&apos;; base-uri &apos;none&apos;">';
-   frame.srcdoc=html.replace(/<!doctype html>/i,m=>m+policy);note.replaceWith(frame);
-  }catch(err){note.textContent=err.message;}
+   frame.srcdoc=html.replace(/<!doctype html>/i,m=>m+policy);
+   frame.style.visibility='hidden';
+   frame.addEventListener('load',()=>{
+    if(!dialog.open)return;
+    frame.style.visibility='visible';
+    note.remove();
+   },{once:true});
+   dialog.append(frame);
+  }catch(err){
+   note.className='gb-preview-note';note.removeAttribute('aria-label');
+   note.removeAttribute('aria-busy');note.textContent=err.message;
+  }
   finally{trigger.disabled=false;}
  }
  document.addEventListener('click',async e=>{const anchor=e.target.closest?.('a');if(!anchor||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const u=new URL(anchor.href,location.href);if(u.origin!==location.origin||u.pathname!=='/project/'||u.searchParams.get('id')!==id||location.pathname==='/project/')return;e.preventDefault();try{await load();location.assign(link);}catch(err){if(err.status!==401&&err.status!==503&&err.status!==404)return; if(await prompt())location.assign(link);}});

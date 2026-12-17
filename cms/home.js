@@ -81,12 +81,18 @@
 .cms-preview-dialog[open]{display:grid;grid-template-rows:auto 1fr;gap:10px}.cms-preview-dialog::backdrop{background:#000c}.cms-preview-dialog iframe{width:100%;height:100%;border:0;background:#fff}.cms-preview-dialog button{justify-self:end;cursor:pointer;padding:8px 16px;color:#e8c547;background:#101010;border:1px solid #e8c547}
 @media(max-width:768px){.project .project-visual.cms-media-grid{grid-template-columns:minmax(0,1fr)!important;padding:16px!important;min-height:0!important}.project.wide .project-visual.cms-media-grid>.cms-media-item{padding:0!important;height:auto!important;width:100%!important}}
 .project#neapstate{cursor:default;scroll-margin-top:70px}
-.project#neapstate .ns-desktop{display:block;direction:ltr;min-height:0;background:#101010;padding:0 clamp(16px,4vw,56px);width:100%}
-.ns-desktop .ns-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;color:#e9e5db;font-size:12px;letter-spacing:.04em}
-.ns-desktop .ns-start{background:#e8c547;color:#0c0c0c;text-decoration:none;padding:12px 17px;font-size:13px;font-weight:600;white-space:nowrap;letter-spacing:0}
-.ns-desktop .ns-start:hover{background:#ffdf71}
-.project#neapstate .ns-desktop iframe{display:block;width:100%;height:clamp(470px,57vw,78vh);max-height:900px;border:1px solid #ffffff35;border-radius:12px;pointer-events:auto}
-@media(max-width:600px){.ns-desktop .ns-tools{font-size:11px}.project#neapstate .ns-desktop iframe{height:475px}}
+.project#neapstate .ns-desktop{display:grid;grid-template-columns:1fr;justify-items:center;gap:14px;min-height:0;background:#101010;padding:0 clamp(16px,4vw,56px) 20px;width:100%}
+.ns-desktop .ns-image{width:100%;display:block;border:0;background:none;cursor:pointer;border-radius:10px;overflow:hidden;padding:0}
+.ns-desktop .ns-image img{display:block;width:100%;height:auto;pointer-events:none}
+.ns-desktop button:focus-visible,.ns-full button:focus-visible{outline:3px solid #e8c547;outline-offset:3px}
+dialog.ns-full{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:0;border-radius:0;background:#111;overflow:hidden}
+dialog.ns-full::backdrop{background:#000}
+html:has(dialog.ns-full[open]){overflow:hidden}
+.ns-full iframe{display:block;width:100%;height:100%;border:0;background:#101a24}
+.ns-full .ns-close{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;cursor:pointer;background:#101010;color:#fff;border:1.5px solid #e8c547;border-radius:50%;box-shadow:0 3px 14px #0006}
+.ns-close:before,.ns-close:after{content:"";position:absolute;width:21px;height:2.5px;border-radius:3px;background:currentColor;transform:rotate(45deg)}
+.ns-close:after{transform:rotate(-45deg)}
+.ns-full .ns-close:hover{color:#111;background:#e8c547}
 `;document.head.append(styles);
  const live=new Map();const work=document.getElementById('work');
  const marker=document.createComment('CMS projects');work.after(marker);
@@ -163,12 +169,23 @@
    if(p.slides.length&&!base.slides.length){card.tabIndex=0;card.setAttribute('role','link');card.onclick=()=>location.href=C.projectLink(p);card.onkeydown=e=>{if(e.key==='Enter'&&e.target===card)location.href=C.projectLink(p)};replaceText(card.querySelector('.project-cta'),'Read More ↗')}}
   if(p.id===neap.id){
    card.id='neapstate';
-   const toolbar=C.node('header','ns-tools'),start=C.node('a','ns-start','Try NeapState ↗');
-   start.href='/neapstate-demo/';start.target='_blank';start.rel='noopener';
-   const label=C.node('span','','Interactive desktop demo');
-   toolbar.append(label,start);
-   const frame=C.node('iframe');frame.title='NeapState draggable desktop prototype';frame.loading='lazy';frame.allow='fullscreen';frame.src='/neapstate-demo/';
-   visual.classList.add('ns-desktop');visual.replaceChildren(toolbar,frame);
+   const cover=C.node('button','ns-image'),image=C.node('img'),launch=C.node('button','cms-gb-launch','Open interactive preview ↗');
+   cover.type=launch.type='button';
+   image.src='/cms/assets/neapstate/desk.webp';image.alt='NeapState collapsed on a Mac desktop';image.width=1600;image.height=900;
+   cover.setAttribute('aria-label','Open NeapState desktop preview');cover.append(image);
+   for(const trigger of [cover,launch]){
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.addEventListener('click',()=>{
+     const dialog=C.node('dialog','ns-full'),close=C.node('button','ns-close'),frame=C.node('iframe');
+     dialog.setAttribute('aria-label','NeapState interactive preview');
+     close.type='button';close.title='Close preview (Esc)';close.setAttribute('aria-label','Close preview');
+     frame.title='NeapState desktop prototype';frame.allowFullscreen=true;frame.src='/neapstate-demo/?preview=modal';
+     close.onclick=()=>dialog.close();
+     dialog.addEventListener('close',()=>{dialog.remove();trigger.focus({preventScroll:true})},{once:true});
+     dialog.append(close,frame);document.body.append(dialog);dialog.showModal();close.focus();
+    });
+   }
+   visual.classList.add('ns-desktop');visual.replaceChildren(cover,launch);
    card.querySelector('.project-cta').textContent='Read case study ↗';
   }
   else if(p.id==='spazi0-case-study'&&p.spaziCover)renderSpaziCover(p,visual);

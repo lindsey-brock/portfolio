@@ -7,6 +7,9 @@
  const baseline=await C.seed().catch(()=>null);if(!baseline){unavailable();return;}
  let data;try{data=await C.get()}catch{unavailable();return}
  const {media}=data;const projects=[...data.projects.filter(p=>p.id!==PortfolioGBGate.id),PortfolioGBGate.card];
+ // Static case study with a standalone interactive preview.
+ const neap={"id": "neapstate-case-study", "title": "NEAPSTATE", "description": "I built a desktop planner to turn starred emails into tasks, find time for them on my calendar and make space for breaks. Try the interactive demo with a sample inbox and schedule.", "tech": "React · TypeScript · Tauri · Rust · Supabase · Gmail & Google Calendar APIs", "tags": ["Product design", "UX engineering", "Integrated systems"], "categories": ["integrated-systems", "platform-architecture", "brand-design-system"], "layout": "wide", "coverItems": [{"type": "image", "value": "/cms/assets/neapstate/board.webp", "label": "NeapState  ·  Calendar and Kanban", "ratio": "auto", "fit": "contain"}], "slides": []};
+ if(!projects.some(p=>p.id===neap.id))projects.splice(Math.min(1,projects.length),0,neap);
  const styles=document.createElement('style');styles.textContent='[hidden]{display:none!important}.cms-cover{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#0c0c0c}.cms-cover video,.cms-cover iframe,.cms-cover img{width:100%;height:100%;object-fit:contain;border:0;position:static}.cms-cover video{object-fit:cover}.cms-new-card{min-height:420px}.project.cms-text-only{grid-template-columns:1fr;min-height:0}';styles.textContent+=`
 .project .project-visual.cms-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;align-items:start;gap:16px;padding:24px;min-width:0;min-height:0;height:auto;background:#0c0c0c}
 .project .project-visual.cms-media-grid.cms-single,.project .project-visual.cms-media-grid.cms-stack{grid-template-columns:minmax(0,1fr)}
@@ -145,7 +148,7 @@
   }
  }
  function renderCard(p,base,card){
-  if(!card){const gb=p.id===PortfolioGBGate.id,spazi=p.id==='spazi0-case-study'&&p.spaziCover;card=C.node(gb||spazi?'article':'a','project work-card cms-new-card visible in-view');if(!gb&&!spazi)card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(gb||spazi?'a':'div','project-cta','Read More ↗');if(gb||spazi)cta.href=C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
+  if(!card){const gb=p.id===PortfolioGBGate.id,spazi=p.id==='spazi0-case-study'&&p.spaziCover;card=C.node(gb||spazi?'article':'a','project work-card cms-new-card visible in-view');if(!gb&&!spazi)card.href=p.id===neap.id?'/neapstate-case-study/':C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(gb||spazi?'a':'div','project-cta','Read More ↗');if(gb||spazi)cta.href=C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
   card.classList.toggle('wide',p.layout==='wide');card.dataset.category=PortfolioWorkFilter.categories(p).join(' ');
   const visual=card.querySelector('.project-visual');
   if(base){if(!Array.isArray(p.coverItems)){C.applyFields(visual,base.cardFields,p.cardFields,media,removeCoverMedia);

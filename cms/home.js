@@ -7,6 +7,9 @@
  const baseline=await C.seed().catch(()=>null);if(!baseline){unavailable();return;}
  let data;try{data=await C.get()}catch{unavailable();return}
  const {media}=data;const projects=[...data.projects.filter(p=>p.id!==PortfolioGBGate.id),PortfolioGBGate.card];
+ // Static case study with a standalone interactive preview.
+ const neap={"id": "neapstate-case-study", "title": "NEAPSTATE", "description": "I built NeapState this past summer when I felt overwhelmed by how often I had to switch gears. I’d go from editing a story to reviewing a prototype to booking a doctor’s appointment. Just figuring out what came next meant checking multiple inboxes and hunting through open tabs.\n\nI also tend to hyperfocus, which makes it hard to take breaks and stick to healthy routines. Between Google Calendar, Notion, Google Sheets, phone alarms and an exercise reminder app, I had app fatigue. NeapState brings my work, personal commitments and routines together so I don’t have to keep it all in my head.", "tech": "React · TypeScript · Tauri · Rust · Supabase · Gmail & Google Calendar APIs", "tags": ["Product design", "UX engineering", "Integrated systems"], "categories": ["integrated-systems", "platform-architecture", "brand-design-system"], "layout": "wide", "coverItems": [{"type": "image", "value": "/cms/assets/neapstate/board.webp", "label": "NeapState  ·  Calendar and Kanban", "ratio": "auto", "fit": "contain"}], "slides": []};
+ if(!projects.some(p=>p.id===neap.id))projects.splice(Math.min(1,projects.length),0,neap);
  const styles=document.createElement('style');styles.textContent='[hidden]{display:none!important}.cms-cover{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#0c0c0c}.cms-cover video,.cms-cover iframe,.cms-cover img{width:100%;height:100%;object-fit:contain;border:0;position:static}.cms-cover video{object-fit:cover}.cms-new-card{min-height:420px}.project.cms-text-only{grid-template-columns:1fr;min-height:0}';styles.textContent+=`
 .project .project-visual.cms-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;align-items:start;gap:16px;padding:24px;min-width:0;min-height:0;height:auto;background:#0c0c0c}
 .project .project-visual.cms-media-grid.cms-single,.project .project-visual.cms-media-grid.cms-stack{grid-template-columns:minmax(0,1fr)}
@@ -77,6 +80,20 @@
 .cms-preview-dialog{position:fixed;inset:0;width:min(95vw,1400px);height:90vh;max-width:none;max-height:none;padding:12px;background:#101010;color:#f5f0e8;border:1px solid #e8c547}
 .cms-preview-dialog[open]{display:grid;grid-template-rows:auto 1fr;gap:10px}.cms-preview-dialog::backdrop{background:#000c}.cms-preview-dialog iframe{width:100%;height:100%;border:0;background:#fff}.cms-preview-dialog button{justify-self:end;cursor:pointer;padding:8px 16px;color:#e8c547;background:#101010;border:1px solid #e8c547}
 @media(max-width:768px){.project .project-visual.cms-media-grid{grid-template-columns:minmax(0,1fr)!important;padding:16px!important;min-height:0!important}.project.wide .project-visual.cms-media-grid>.cms-media-item{padding:0!important;height:auto!important;width:100%!important}}
+.project#neapstate .project-desc{white-space:pre-line}
+.project#neapstate{cursor:default;scroll-margin-top:70px}
+.project#neapstate .ns-desktop{display:grid;grid-template-columns:1fr;justify-items:center;gap:14px;min-height:0;background:#101010;padding:0 clamp(16px,4vw,56px) 20px;width:100%}
+.ns-desktop .ns-image{width:100%;display:block;border:0;background:none;cursor:pointer;border-radius:10px;overflow:hidden;padding:0}
+.ns-desktop .ns-image img{display:block;width:100%;height:auto;pointer-events:none}
+.ns-desktop button:focus-visible,.ns-full button:focus-visible{outline:3px solid #e8c547;outline-offset:3px}
+dialog.ns-full{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:0;border-radius:0;background:#111;overflow:hidden}
+dialog.ns-full::backdrop{background:#000}
+html:has(dialog.ns-full[open]){overflow:hidden}
+.ns-full iframe{display:block;width:100%;height:100%;border:0;background:#101a24}
+.ns-full .ns-close{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;cursor:pointer;background:#101010;color:#fff;border:1.5px solid #e8c547;border-radius:50%;box-shadow:0 3px 14px #0006}
+.ns-close:before,.ns-close:after{content:"";position:absolute;width:21px;height:2.5px;border-radius:3px;background:currentColor;transform:rotate(45deg)}
+.ns-close:after{transform:rotate(-45deg)}
+.ns-full .ns-close:hover{color:#111;background:#e8c547}
 `;document.head.append(styles);
  const live=new Map();const work=document.getElementById('work');
  const marker=document.createComment('CMS projects');work.after(marker);
@@ -122,7 +139,7 @@
   const heading=C.node('div','cms-project-heading'),number=sep.firstElementChild,rule=sep.lastElementChild;
   if(number)number.classList.add('cms-project-number');if(rule)rule.classList.add('cms-heading-rule');
   // Keep the title navigable even though it is now outside the main card link.
-  const href=card.tagName==='A'?card.href:(p.slides.length||p.id==='gb-system-case-study')?C.projectLink(p):'';
+  const href=p.id===neap.id?'/neapstate-case-study/':card.tagName==='A'?card.href:(p.slides.length||p.id==='gb-system-case-study')?C.projectLink(p):'';
   if(href){const link=C.node('a','',title.textContent);link.href=href;title.replaceChildren(link);card.setAttribute('aria-label',p.title);}
   heading.append(title,tags);sep.insertBefore(heading,rule);sep.classList.add('cms-wide-heading');
   const details=C.node('div','cms-wide-details'),action=C.node('div','cms-wide-action');details.append(desc,tech);action.append(cta);info.replaceChildren(details,action);card.classList.add('cms-wide-layout');
@@ -145,13 +162,34 @@
   }
  }
  function renderCard(p,base,card){
-  if(!card){const gb=p.id===PortfolioGBGate.id,spazi=p.id==='spazi0-case-study'&&p.spaziCover;card=C.node(gb||spazi?'article':'a','project work-card cms-new-card visible in-view');if(!gb&&!spazi)card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(gb||spazi?'a':'div','project-cta','Read More ↗');if(gb||spazi)cta.href=C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
+  if(!card){const gb=p.id===PortfolioGBGate.id,ns=p.id===neap.id,spazi=p.id==='spazi0-case-study'&&p.spaziCover;card=C.node(gb||spazi||ns?'article':'a','project work-card cms-new-card visible in-view');if(!gb&&!spazi&&!ns)card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(gb||spazi||ns?'a':'div','project-cta','Read More ↗');if(gb||spazi||ns)cta.href=ns?'/neapstate-case-study/':C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
   card.classList.toggle('wide',p.layout==='wide');card.dataset.category=PortfolioWorkFilter.categories(p).join(' ');
   const visual=card.querySelector('.project-visual');
   if(base){if(!Array.isArray(p.coverItems)){C.applyFields(visual,base.cardFields,p.cardFields,media,removeCoverMedia);
    }
    if(p.slides.length&&!base.slides.length){card.tabIndex=0;card.setAttribute('role','link');card.onclick=()=>location.href=C.projectLink(p);card.onkeydown=e=>{if(e.key==='Enter'&&e.target===card)location.href=C.projectLink(p)};replaceText(card.querySelector('.project-cta'),'Read More ↗')}}
-  if(p.id==='spazi0-case-study'&&p.spaziCover)renderSpaziCover(p,visual);
+  if(p.id===neap.id){
+   card.id='neapstate';
+   const cover=C.node('button','ns-image'),image=C.node('img'),launch=C.node('button','cms-gb-launch','Open interactive preview ↗');
+   cover.type=launch.type='button';
+   image.src='/cms/assets/neapstate/desk.webp';image.alt='NeapState collapsed on a Mac desktop';image.width=1600;image.height=900;
+   cover.setAttribute('aria-label','Open NeapState desktop preview');cover.append(image);
+   for(const trigger of [cover,launch]){
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.addEventListener('click',()=>{
+     const dialog=C.node('dialog','ns-full'),close=C.node('button','ns-close'),frame=C.node('iframe');
+     dialog.setAttribute('aria-label','NeapState interactive preview');
+     close.type='button';close.title='Close preview (Esc)';close.setAttribute('aria-label','Close preview');
+     frame.title='NeapState desktop prototype';frame.allowFullscreen=true;frame.src='/neapstate-demo/?preview=modal';
+     close.onclick=()=>dialog.close();
+     dialog.addEventListener('close',()=>{dialog.remove();trigger.focus({preventScroll:true})},{once:true});
+     dialog.append(close,frame);document.body.append(dialog);dialog.showModal();close.focus();
+    });
+   }
+   visual.classList.add('ns-desktop');visual.replaceChildren(cover,launch);
+   card.querySelector('.project-cta').textContent='Read case study ↗';
+  }
+  else if(p.id==='spazi0-case-study'&&p.spaziCover)renderSpaziCover(p,visual);
   else if(p.id===PortfolioGBGate.id&&Array.isArray(p.gbPreviews))renderGBPreviews(p,visual);
   else if(Array.isArray(p.coverItems))renderCoverItems(p,visual);
   else if(p.cover.type!=='none'){const v=card.querySelector('.project-visual');const cover=C.mediaElement(p.cover.type,p.cover.url,media);if(cover){for(const attr of ['onmouseenter','onmouseleave','ontouchstart','ontouchend'])v.removeAttribute(attr);const wrapper=C.node('div','cms-cover');wrapper.append(cover);v.replaceChildren(wrapper)}}
@@ -178,5 +216,6 @@
  const filter=document.getElementById('workFilter');
  const renumber=()=>{let n=0;for(const {card,sep} of live.values()){const match=filter.value==='all'||card.dataset.category.split(' ').includes(filter.value);card.hidden=!match;sep.hidden=!match;if(match){sep.querySelector('span').textContent=String(++n).padStart(2,'0');card.classList.add('visible')}}};
  document.documentElement.dataset.cmsWorkReady='true';filter.addEventListener('change',renumber);renumber();if(status)status.hidden=true;
+ if(location.hash==="#neapstate")requestAnimationFrame(()=>document.getElementById("neapstate")?.scrollIntoView({block:"start"}));
 })().catch(error=>{console.error(error);const status=document.getElementById('cms-work-status');if(status){status.hidden=false;status.removeAttribute('aria-busy');status.removeAttribute('aria-label');status.replaceChildren();const box=document.createElement('div');box.className='cms-load-error';box.textContent='Projects temporarily unavailable.';const retry=document.createElement('button');retry.className='cms-retry';retry.type='button';retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(retry);status.append(box)}});
 

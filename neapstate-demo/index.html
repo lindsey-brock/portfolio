@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeapState</title>
+    <script type="module" crossorigin src="/neapstate-demo/assets/index-coP0xkkq.js"></script>
+    <link rel="stylesheet" crossorigin href="/neapstate-demo/assets/index-BgIajMkT.css">
+    <style>.nlib,.nlib *{transition-property:transform,box-shadow}.nlib h1,.nlib h2,.nl-logo,.nl-font,.nl-palette{color:var(--ink)}</style>
+    <style>
+      html.modal-demo .neap-bar{padding-right:70px}
+      html.modal-demo .mac-menu{padding-right:74px}
+      @media(prefers-reduced-motion:no-preference){
+        html.modal-demo .mac-tip{animation:neap-hint 1.9s ease-in-out infinite}
+        @keyframes neap-hint{
+          0%,100%{transform:translateY(-50%);box-shadow:0 0 0 0 #79e0c940}
+          50%{transform:translate(5px,-50%) scale(1.045);box-shadow:0 0 0 7px #79e0c91c,0 0 22px #79e0c966}
+        }
+      }
+      .nlib footer a[href="/neapstate-case-study/"]{display:none}
+    </style>
+    <script>
+      if(window.parent!==window && new URLSearchParams(location.search).get('preview')==='modal'){
+        document.documentElement.classList.add('modal-demo');
+        document.addEventListener('keydown',e=>{
+          if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector(':popover-open,dialog[open],.fixed.inset-0.z-50')){
+            window.frameElement?.closest('dialog.ns-full')?.close()
+          }
+        })
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"><div role="status" aria-label="Opening NeapState" style="background:linear-gradient(140deg,#172551,#46334b);height:100vh;display:grid;place-items:center"><div style="width:55%;height:50%;border:1px solid #ffffff30;background:#ffffff20;border-radius:16px"></div></div></div>
+  </body>
+</html>

@@ -264,25 +264,31 @@ nav{
  
 .carousel-outer{bottom:111px}.next-project-footer{height:69px}.progress{bottom:69px}
 .slide{padding:32px max(86px,7vw) 44px}
-.n-wrap{margin:auto 0;display:grid;grid-template-columns: minmax(0, .8fr) minmax(0,1.35fr);align-items:center;gap:4vw}
-.n-wrap h1,.n-wrap h2{font:400 clamp(40px,4.6vw,84px)/.98 var(--display);letter-spacing:.015em;text-transform:uppercase;overflow-wrap:anywhere;margin:16px 0}
-.n-wrap h1{font-size:clamp(44px,5.9vw,108px);color:var(--accent)}
-.n-wrap .lead{font:normal clamp(17px,1.45vw,26px)/1.44 var(--serif);margin-bottom:16px}
-.n-wrap p{font-size:clamp(14px,1.05vw,19px);line-height:1.6;color:#d4cfc5}
-.n-wrap small{display:block;color:#b8b2a7;line-height:1.55;font-size:13px;border-top:1px solid var(--border);padding-top:14px;margin:18px 0}
-.n-wrap figure button{display:block;cursor:zoom-in;background:none;border:0;width:100%}
-.n-wrap img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #ffffff20;box-shadow:0 12px 45px #0005}
-.n-wrap figcaption{font-size:11px;color:#b8b2a7;letter-spacing:.07em;margin-top:12px}
-.n-demo{display:inline-flex;align-items:center;background:var(--accent);color:#101010;padding:13px 19px;text-decoration:none;font-size:13px;font-weight:600;gap:16px}
-.n-demo:hover{background:#ffdf71}
-.n-note{display:block;color:#bbb5aa;font-size:12px;line-height:1.5;margin-top:10px}
+
+.slide{display:block;padding:36px max(94px,8.33vw) 60px;scrollbar-color:var(--accent) transparent}
+.slide-hero{padding-top:24px}
+.slide h1,.slide h2{color:var(--text);font:700 clamp(38px,3.8vw,56px)/1.08 var(--display);text-transform:uppercase;letter-spacing:.015em;margin:0 0 30px}
+.slide p{font:400 clamp(15px,1.3vw,19px)/1.6 var(--serif);color:#aaa399;margin:0 0 24px}
+.slide p strong{color:var(--accent);font-weight:400;text-transform:uppercase}
+.ns-link{padding:10px 14px;display:inline-block;background:transparent;color:var(--accent);font:600 12px var(--sans);border:1px solid #e8c54766;text-decoration:none;cursor:pointer;margin:0 0 20px}
+.ns-link:hover{border-color:var(--accent)}
+.ns-gallery,.ns-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:20px;margin-top:8px}
+.ns-gallery figure{margin:0;border:1px solid #635e4c;background:#171717;border-radius:6px;padding:15px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.ns-gallery button{cursor:zoom-in;border:none;background:#0b0b0b;width:100%;flex:1}
+.ns-gallery img{width:100%;display:block;max-height:62vh;object-fit:contain}
+.ns-gallery figcaption{font-size:13px;font-weight:500;line-height:1.55;color:#d9d4c9;padding-top:12px}
+.ns-steps{grid-template-columns:repeat(3,1fr);margin:20px 0}
+.ns-steps div{background:#171717;border:1px solid var(--border);border-top:2px solid var(--accent);padding:16px;font-size:14px;line-height:1.55;color:#ccc6bd}
+.ns-steps b,.ns-heading{display:block;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font:600 12px/1.5 var(--sans);margin-bottom:10px}
+.ns-identity{display:flex;gap:20px;margin:14px 0 28px}.ns-identity div{display:flex;align-items:center;justify-content:center;gap:12px;background:#f8f6ea;color:#14352e;flex:1;border-radius:8px;padding:36px 8px;font:500 clamp(26px,3.3vw,52px) Newsreader,Georgia,serif}.ns-identity div+div{background:#1b3d37;color:#f5faf8}.ns-identity svg{width:1.55em;height:1.55em}
+@font-face{font-family:Newsreader;src:url('/cms/assets/neapstate/newsreader.woff2');font-weight:200 800}
 dialog{background:var(--bg);color:var(--text);border:1px solid var(--accent);width:96vw;height:94dvh;max-width:none;max-height:none;margin:auto;border-radius:8px;overflow:hidden}
 dialog::backdrop{background:#000c}dialog header{display:flex;align-items:center;gap:14px;height:50px;padding:0 15px;font-size:13px}
 dialog header a{margin-left:auto;color:var(--accent)}dialog button{color:inherit;background:transparent;cursor:pointer;padding:6px;border:1px solid var(--border)}
 dialog iframe,dialog img{width:100%;height:calc(100% - 50px);border:0;object-fit:contain}
 .progress-dot{border:0;cursor:pointer;width:10px;height:10px}.progress-dots{gap:12px}
-@media(max-width:960px){.n-wrap{grid-template-columns:1fr;gap:24px}.slide{padding:28px 62px 52px}.n-wrap figure{margin-bottom:14px}.chevron{width:38px;height:42px}.chevron-left{left:5px}.chevron-right{right:5px}}
-@media(max-width:650px){.slide{padding:22px 22px 36px}.chevron{top:auto;bottom:69px;transform:none}.next-project-footer{padding:0 22px}.n-wrap h1{font-size:14vw}.n-wrap h2{font-size:10vw}.n-wrap .slide-label{letter-spacing:.15em}.n-wrap p{font-size:15px}.progress{height:42px;z-index:150}}
+@media(max-width:900px){.slide{padding:28px 75px 50px}.ns-identity{flex-direction:column}.ns-steps{grid-template-columns:1fr}}
+@media(max-width:768px){.slide{padding:22px 22px 36px}.chevron{top:auto;bottom:69px;transform:none}.next-project-footer{padding:0 22px}.progress{height:42px;z-index:150}.slide h1,.slide h2{font-size:34px}.progress-dots{gap:9px}}
 @media(prefers-reduced-motion:reduce){.carousel-track{transition:none}.chevron{animation:none}}
 </style>
 <link rel="stylesheet" href="/cms/cursor.css">
@@ -304,32 +310,45 @@ dialog iframe,dialog img{width:100%;height:calc(100% - 50px);border:0;object-fit
 
 <div class="carousel-outer">
   <div class="carousel-track" id="track">
-<section class="slide" aria-label="NeapState"><div class="slide-rule"></div>
- <div class="n-wrap"><div><span class="slide-label">Desktop application  /  Personal project</span>
- <h1>NeapState</h1><div class="lead">A place to decide what fits today.</div><p>Running The Parlor, I could star a message, add a task to my board and still have no idea when I’d get to it. I designed and built NeapState so I could see my commitments while deciding what to take on.</p><small>Product design & engineering · React, TypeScript, Tauri, Rust and Supabase</small>
- <a class="n-demo" href="/neapstate-demo/">Try NeapState <span aria-hidden="true">↗</span></a><span class="n-note">Desktop browser · Sample data · No sign-in<br>Calendar and email actions are simulated.</span></div>
- <figure><button aria-label="Enlarge screenshot of NeapState"><img src="/cms/assets/neapstate/board.webp" alt="A split view of the day’s schedule and Kanban board with Work, Parlor and Personal tasks"></button><figcaption>View full size ↗</figcaption></figure></div></section>
-<section class="slide" aria-label="From a star to a task"><div class="slide-rule"></div>
- <div class="n-wrap"><div><span class="slide-label">01   /   Inbox automation</span>
- <h2>From a star to a task</h2><div class="lead">I wanted to decide which emails deserved a place on my board.</div><p>In the desktop app, I star a Gmail thread. NeapState imports it, checks the message ID to avoid duplicates and can use AI to suggest a title and action items. I can check the original email, correct the project or edit a reply before sending.</p><small>In the demo, watch the mobile handoff request arrive. The newsletter stays in the sample inbox.</small>
- <a class="n-demo" href="/neapstate-demo/">Try NeapState <span aria-hidden="true">↗</span></a></div>
- <figure><button aria-label="Enlarge screenshot of From a star to a task"><img src="/cms/assets/neapstate/mail.webp" alt="Demo inbox showing an important handoff request and a newsletter alongside the board"></button><figcaption>View full size ↗</figcaption></figure></div></section>
-<section class="slide" aria-label="A deadline is only half the plan"><div class="slide-rule"></div>
- <div class="n-wrap"><div><span class="slide-label">02   /   Interaction design</span>
- <h2>A deadline is only half the plan</h2><div class="lead">When is this due? When will I work on it?</div><p>I separated the due date from the time block. Dragging a card onto the calendar moves it off the board. If I leave it unfinished, it returns to the board after that day. I can resize the split or pull the whole panel back to the edge of my screen.</p><small>A doctor’s appointment belongs on the calendar. Preparing questions for it belongs on the board.</small>
- <a class="n-demo" href="/neapstate-demo/">Try NeapState <span aria-hidden="true">↗</span></a></div>
- <figure><button aria-label="Enlarge screenshot of A deadline is only half the plan"><img src="/cms/assets/neapstate/time.webp" alt="A card with separate controls for its deadline and the start and end of a work session"></button><figcaption>View full size ↗</figcaption></figure></div></section>
-<section class="slide" aria-label="What’s left this week?"><div class="slide-rule"></div>
- <div class="n-wrap"><div><span class="slide-label">03   /   Wellness</span>
- <h2>What’s left this week?</h2><div class="lead">A list of workout categories couldn’t answer that question.</div><p>I replaced the category breakdown with a seven-day grid. Each session shows its time and the routine’s weekly progress. Alongside the percentage, a count tells me whether I’ve completed one of two sessions or three of six.</p><small>Choose Remaining to see unfinished sessions. Open a workout to watch the video inside NeapState.</small>
- <a class="n-demo" href="/neapstate-demo/">Try NeapState <span aria-hidden="true">↗</span></a></div>
- <figure><button aria-label="Enlarge screenshot of What’s left this week?"><img src="/cms/assets/neapstate/week.webp" alt="Weekly routine cards with dates, completion counts and a Remaining filter"></button><figcaption>View full size ↗</figcaption></figure></div></section>
-<section class="slide" aria-label="Making room for a pause"><div class="slide-rule"></div>
- <div class="n-wrap"><div><span class="slide-label">04   /   Voice and sound</span>
- <h2>Making room for a pause</h2><div class="lead">I tried a computer voice first. Then I recorded the prompts myself.</div><p>I wanted a break to feel different from a task alert. The board fades behind a breathing cue, the focus audio pauses and a short recording plays over ambient sound. I can return to work or take more time.</p><small>In Settings, choose Preview break to hear one of six recordings.</small>
- <a class="n-demo" href="/neapstate-demo/">Try NeapState <span aria-hidden="true">↗</span></a></div>
- <figure><button aria-label="Enlarge screenshot of Making room for a pause"><img src="/cms/assets/neapstate/rest.webp" alt="A breathing cue and a short spoken prompt over a dimmed workspace"></button><figcaption>View full size ↗</figcaption></figure></div></section>
-  </div><!-- end track -->
+<section class="slide slide-hero" aria-label="NeapState"><div class="slide-rule"></div>
+<a class="back-link" href="/digital-products/#neapstate">← Back to Digital Products</a>
+<div class="case-tags"><span class="case-tag">Product design</span><span class="case-tag">UX engineering</span><span class="case-tag muted">Integrated systems</span><span class="case-tag muted">Design system</span><span class="case-tag muted">Desktop application</span></div>
+<h1>NeapState</h1>
+<p><strong>Role</strong> · Product Designer &amp; Engineer<br><strong>Status</strong> · I use NeapState every day and continue to add features. I’ve started sharing the desktop app with friends and family who asked to try it. This case study covers the features I’ve validated in my daily routine.</p>
+<p>While running The Parlor, I’d flag an email, copy the request into a task board and open my calendar to see when I could do it. My personal commitments lived elsewhere. I built NeapState to make those decisions in one place, without losing sight of the work already on my screen.</p>
+<p><strong>Implementation</strong> · I built the desktop panel with React, TypeScript, Tauri and Rust, using Supabase for storage and the Gmail and Google Calendar APIs for sync. The browser preview uses sample data and keeps changes local.</p>
+<a class="ns-link" href="/neapstate-demo/?view=components">View component library ↗</a><div class="ns-gallery"><figure><button aria-label="Enlarge Collapsed desktop panel and Dock icon"><img src="/cms/assets/neapstate/desk.webp" alt="Collapsed desktop panel and Dock icon"></button><figcaption>Collapsed desktop panel and Dock icon ↗</figcaption></figure><figure><button aria-label="Enlarge NeapState open over the current workspace"><img src="/cms/assets/neapstate/panel.webp" alt="NeapState open over the current workspace"></button><figcaption>NeapState open over the current workspace ↗</figcaption></figure></div></section><section class="slide" aria-label="Inbox automation"><div class="slide-rule"></div>
+ <button class="ns-link" onclick="goTo(0)">← NeapState overview</button>
+ <h2>01 · Inbox automation</h2><p>I use a Gmail star to decide which messages need action. The desktop app checks for starred mail, identifies the project and checks the message ID before creating a card. That keeps the same request from appearing twice when the inbox syncs again.</p>
+<p>AI can suggest a task title and action items from the thread. I kept the original message on the card so I can check the details, change the project and edit a response before sending it.</p><div class="ns-steps"><div><b>01 · Select</b>Star an email that needs follow-up.</div><div><b>02 · Import</b>Add it to Backlog with the sender and original message.</div><div><b>03 · Review</b>Check the suggested task, then schedule it or draft a reply.</div></div><div class="ns-gallery"><figure><button aria-label="Enlarge Sample inbox and the imported Work card"><img src="/cms/assets/neapstate/mail.webp" alt="Sample inbox and the imported Work card"></button><figcaption>Sample inbox and the imported Work card ↗</figcaption></figure><figure><button aria-label="Enlarge Original request, due date and time block"><img src="/cms/assets/neapstate/time.webp" alt="Original request, due date and time block"></button><figcaption>Original request, due date and time block ↗</figcaption></figure></div></section><section class="slide" aria-label="Interaction design"><div class="slide-rule"></div>
+ <button class="ns-link" onclick="goTo(0)">← NeapState overview</button>
+ <h2>02 · Interaction design</h2><p>NeapState stays on the left edge of the desktop. I can drag the tab out just far enough to check my day, pull it across the screen to plan the week or slide it back to keep working.</p>
+<p>The calendar and Kanban share a resizable panel. A due date tells me when a task needs to be finished. A time block tells me when I plan to work on it. Dragging a card onto the calendar takes it off the board. If I leave it unfinished, it returns to the board after that day.</p><div class="ns-gallery"><figure><button aria-label="Enlarge Adjustable panel over open windows"><img src="/cms/assets/neapstate/panel.webp" alt="Adjustable panel over open windows"></button><figcaption>Adjustable panel over open windows ↗</figcaption></figure><figure><button aria-label="Enlarge Mobile handoff moved from Backlog to the calendar"><img src="/cms/assets/neapstate/board.webp" alt="Mobile handoff moved from Backlog to the calendar"></button><figcaption>Mobile handoff moved from Backlog to the calendar ↗</figcaption></figure></div></section><section class="slide" aria-label="Wellness"><div class="slide-rule"></div>
+ <button class="ns-link" onclick="goTo(0)">← NeapState overview</button>
+ <h2>03 · Wellness</h2><p>My first version grouped sessions by activity. It told me how many yoga sessions I’d logged, but I still had to work out what was left this week. I replaced the list with a seven-day grid that pairs each routine with its date, time and weekly completion count.</p>
+<p>The Remaining filter hides finished sessions. I can start a scheduled workout inside the app or browse videos by activity and difficulty.</p><div class="ns-gallery"><figure><button aria-label="Enlarge Weekly schedule, completion and remaining sessions"><img src="/cms/assets/neapstate/week.webp" alt="Weekly schedule, completion and remaining sessions"></button><figcaption>Weekly schedule, completion and remaining sessions ↗</figcaption></figure></div></section><section class="slide" aria-label="Voice and sound"><div class="slide-rule"></div>
+ <button class="ns-link" onclick="goTo(0)">← NeapState overview</button>
+ <h2>04 · Voice and sound</h2><p>When I’m concentrating, I can work straight through a break. I designed a timed pause that dims the board, pauses the focus audio and brings a breathing cue forward.</p>
+<p>After trying a computer voice, I recorded six short prompts myself. One says, “You don’t have to earn your rest.” I can pair the voice with ocean sounds, turn it off or postpone the break.</p><div class="ns-gallery"><figure><button aria-label="Enlarge Guided pause with breathing cue and recorded voice"><img src="/cms/assets/neapstate/rest.webp" alt="Guided pause with breathing cue and recorded voice"></button><figcaption>Guided pause with breathing cue and recorded voice ↗</figcaption></figure></div></section><section class="slide" aria-label="Brand identity and component library"><div class="slide-rule"></div>
+ <button class="ns-link" onclick="goTo(0)">← NeapState overview</button>
+ <h2>05 · Brand identity and component library</h2><p><strong>Name</strong> · I named NeapState after the neap tide, when the difference between high and low water is at its smallest. That smaller distance between extremes is what balance means to me.</p>
+<p><strong>Logo</strong> · The crescent moon reflects the moon’s influence on the tides. Together, the sun and moon also represent the transition from day to night. I kept the mark consistent across both themes so I can always find it in the Dock or on the edge of my screen.</p><div class="ns-identity"><div><svg viewBox="0 0 100 100" aria-hidden="true" >
+      <circle cx="50" cy="50" r="49" fill="#0f2a25" />
+      <path d="M60 26a26 26 0 1 0 0 48 30 30 0 0 1 0-48z" fill="#79e0c9" />
+      <circle cx="63" cy="50" r="10" fill="#e3b491" />
+      <g stroke="#e3b491" stroke-width="2.4" stroke-linecap="round">
+        <line x1="63" y1="34" x2="63" y2="37.5" /><line x1="63" y1="62.5" x2="63" y2="66" />
+        <line x1="79" y1="50" x2="75.5" y2="50" /><line x1="74.5" y1="39" x2="72.5" y2="41" /><line x1="74.5" y1="61" x2="72.5" y2="59" />
+      </g>
+    </svg>NeapState</div><div><svg viewBox="0 0 100 100" aria-hidden="true" >
+      <circle cx="50" cy="50" r="49" fill="#0f2a25" />
+      <path d="M60 26a26 26 0 1 0 0 48 30 30 0 0 1 0-48z" fill="#79e0c9" />
+      <circle cx="63" cy="50" r="10" fill="#e3b491" />
+      <g stroke="#e3b491" stroke-width="2.4" stroke-linecap="round">
+        <line x1="63" y1="34" x2="63" y2="37.5" /><line x1="63" y1="62.5" x2="63" y2="66" />
+        <line x1="79" y1="50" x2="75.5" y2="50" /><line x1="74.5" y1="39" x2="72.5" y2="41" /><line x1="74.5" y1="61" x2="72.5" y2="59" />
+      </g>
+    </svg>NeapState</div></div><p><strong>Components</strong> · Newsreader sets the column headings. Instrument Sans carries the tasks, labels and controls. Project tags pair color with text, while a mint edge distinguishes priority cards and violet marks wellness sessions.</p><a class="ns-link" href="/neapstate-demo/?view=components">View component library ↗</a><div class="ns-gallery"><figure><button aria-label="Enlarge Day theme and component states"><img src="/cms/assets/neapstate/lib.webp" alt="Day theme and component states"></button><figcaption>Day theme and component states ↗</figcaption></figure><figure><button aria-label="Enlarge Night theme and component states"><img src="/cms/assets/neapstate/library-night.webp" alt="Night theme and component states"></button><figcaption>Night theme and component states ↗</figcaption></figure></div></section>  </div><!-- end track -->
 </div>
 
 <!-- CHEVRONS -->
@@ -344,11 +363,11 @@ dialog iframe,dialog img{width:100%;height:calc(100% - 50px);border:0;object-fit
 <div class="progress" id="progress">
   <span class="progress-num current" id="progressCurrent">01</span>
   <div class="progress-dots" id="progressDots"></div>
-  <span class="progress-num" id="progressTotal">05</span>
+  <span class="progress-num" id="progressTotal">06</span>
 </div>
 
 <!-- NEXT PROJECT -->
-<a class="next-project-footer" href="/digital-products/">
+<a class="next-project-footer" href="/digital-products/#neapstate">
   <div class="next-footer-left">
     <div class="next-footer-label">Portfolio</div>
     <div class="next-footer-title">Back to Digital Products</div>
@@ -377,7 +396,7 @@ function goTo(n){
   track.style.transform=`translateX(-${current*100}vw)`;
   chevLeft.classList.toggle('hidden',current===0);
   chevRight.classList.toggle('hidden',current===total-1);
-  slides.forEach((s,i)=>s.inert=i!==current);
+  slides.forEach((s,i)=>s.inert=i!==current);slides[current].scrollTop=0;
   chevLeft.disabled=current===0;chevRight.disabled=current===total-1;
   progressCurrent.textContent=String(current+1).padStart(2,'0');
   document.querySelectorAll('.progress-dot').forEach((d,i)=>{
@@ -390,8 +409,8 @@ chevLeft.addEventListener('click',()=>goTo(current-1));
 
 document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]'))return;
-  if(e.key==='ArrowRight'||e.key==='ArrowDown') goTo(current+1);
-  if(e.key==='ArrowLeft'||e.key==='ArrowUp') goTo(current-1);
+  if(e.key==='ArrowRight') goTo(current+1);
+  if(e.key==='ArrowLeft') goTo(current-1);
 });
 
 let touchStartX=0,touchStartY=0;
@@ -421,16 +440,12 @@ goTo(0);
   }
 })();
 </script>
-<dialog aria-label="NeapState preview"><header>NeapState<a target="_blank" rel="noopener" href="/neapstate-demo/">Open demo in new tab ↗</a><button type="button">Close ×</button></header></dialog>
+<dialog aria-label="Screenshot"><header><span style="margin-right:auto">NeapState</span><button type="button">Close ×</button></header></dialog>
 <script>
 const preview=document.querySelector('dialog');
 preview.querySelector('button').onclick=()=>preview.close();
-preview.onclose=()=>preview.querySelector('iframe,img')?.remove();
-document.querySelectorAll('.n-demo,figure button').forEach(el=>el.onclick=e=>{
- if(e.ctrlKey||e.metaKey||e.shiftKey)return;
- e.preventDefault();
- const media=el.href?document.createElement('iframe'):el.querySelector('img').cloneNode();
- if(el.href){media.title='NeapState interactive desktop demo';media.allow='fullscreen; autoplay';media.src=el.href}
- preview.append(media);preview.showModal();
+preview.onclose=()=>preview.querySelector('img')?.remove();
+document.querySelectorAll('figure button').forEach(el=>el.onclick=()=>{
+ preview.append(el.querySelector('img').cloneNode());preview.showModal();
 });
 </script></body></html>

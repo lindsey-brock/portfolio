@@ -255,14 +255,13 @@
 .cms-design-actions a,.cms-design-actions button{background:transparent;color:#e8c547;text-decoration:none;border:1px solid #67583d;padding:7px 12px;font:500 12px/1.4 'DM Sans',sans-serif;cursor:pointer;border-radius:3px;white-space:nowrap}
 .cms-design-frame{width:100%;flex:1;min-height:0;border:0;background:#101010}
 @media(max-width:760px){.cms-design-choice{grid-template-columns:1fr}.cms-design-dialog{width:100vw;height:100dvh;border-radius:0}.cms-design-header{padding:10px 8px;font-size:12px}.cms-design-actions{gap:5px}.cms-design-actions a,.cms-design-actions button{font-size:10px;padding:6px}}
-.gb-library-choices .gb-library-teaser{display:grid;align-content:center;gap:8px;padding:clamp(10px,2vw,24px);background:#0a0414;color:white;font:400 clamp(10px,1vw,13px)/1.35 system-ui,sans-serif}
+.cms-design-choice .gb-library-teaser{display:grid;align-content:center;gap:8px;padding:clamp(10px,2vw,24px);background:#0a0414;color:white;font:400 clamp(10px,1vw,13px)/1.35 system-ui,sans-serif}
 .gb-library-teaser-metric,.gb-library-teaser-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .gb-library-teaser-metric{align-items:flex-start;flex-direction:column;background:#140c20;border:1px solid #ffffff1a;border-radius:8px;padding:clamp(8px,1.1vw,16px);color:#94a3b8}
 .gb-library-teaser-metric strong{color:white;font-size:clamp(19px,2.4vw,36px);font-variant-numeric:tabular-nums}
 .gb-library-teaser-switch{background:#5b1fbf;border-radius:999px;width:34px;height:18px;padding:3px;flex:none}
 .gb-library-teaser-switch::after{content:'';display:block;width:12px;height:12px;border-radius:50%;background:white;margin-left:auto}
 .gb-library-teaser-status{border-radius:999px;padding:4px 8px;color:#6ee79a;background:#22c55e26}
-@media(min-width:1000px){.gb-library-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @font-face{font-family:Sora;src:url('/cms/assets/gb/sora-latin-ext.woff2') format('woff2');font-style:normal;font-weight:100 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Sora;src:url('/cms/assets/gb/sora-latin.woff2') format('woff2');font-style:normal;font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 .gb-specimen,.gb-specimen .cms-spec-caption,.gb-specimen .cms-spec-state-message{font-family:Sora,system-ui,sans-serif}

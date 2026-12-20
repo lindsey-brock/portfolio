@@ -551,13 +551,13 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
    el.append(preview);
   }
   if(project.id==='spazi0-case-study'&&s.researchTarget&&nav.hasTarget?.(s.researchTarget)){const research=node('button','spazi-research-link','View the Hotel Castello field research ↗');research.type='button';research.addEventListener('click',()=>nav.open?.(s.researchTarget));el.append(research)}
-  if(Array.isArray(s.choices)&&s.choices.length){const grid=node('div','cms-choice-grid');if(s.choices.some(choice=>choice.target==='gb-component-library'))grid.classList.add('gb-library-choices');for(const choice of s.choices){
-   const resource=project.id==='parlor-case-study'&&choice.target==='parlor-design-system',spaziDesign=project.id==='spazi0-case-study'&&choice.target==='spazi-design-system',wide=resource||spaziDesign;
+  if(Array.isArray(s.choices)&&s.choices.length){const grid=node('div','cms-choice-grid');for(const choice of s.choices){
+   const resource=project.id==='parlor-case-study'&&choice.target==='parlor-design-system',spaziDesign=project.id==='spazi0-case-study'&&choice.target==='spazi-design-system',gbDesign=project.id==='gb-system-case-study'&&choice.target==='gb-component-library',wide=resource||spaziDesign||gbDesign;
    const btn=node(resource?'a':'button','cms-choice-card'+(wide?' cms-design-choice':''));
    if(resource)btn.href='/parlor-design-system/';else btn.type='button';
    const thumbnail=mediaElement('image',choice.image,media,choice.title);
    if(spaziDesign){const teaser=node('div','spazi-design-teaser');teaser.setAttribute('aria-hidden','true');const title=node('div','spazi-teaser-title','Spazi:0 / Design system');const swatches=node('div','spazi-teaser-swatches');for(const color of ['#f8f8f4','#1c211f','#25342d','#f79965','#e7eee6']){const patch=node('span');patch.style.background=color;swatches.append(patch)}const examples=node('div','spazi-teaser-examples');examples.append(node('span','spazi-teaser-primary','Accedi'),node('span','spazi-teaser-secondary','Gestisci prenotazione'));const status=node('span','spazi-teaser-status','● Porta aperta');teaser.append(title,swatches,examples,status);btn.append(teaser)}
-   else if(choice.target==='gb-component-library'){
+   else if(gbDesign){
     const teaser=node('div','cms-media gb-library-teaser');teaser.setAttribute('aria-hidden','true');
     const metric=node('div','gb-library-teaser-metric');metric.append(node('span','','Temperatura attuale'),node('strong','','21,6 °C'));
     const devices=node('div','gb-library-teaser-controls');devices.append(node('span','gb-library-teaser-switch'),node('span','gb-library-teaser-status','Entro i limiti'));teaser.append(metric,devices);btn.append(teaser);
@@ -568,7 +568,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
     if(choice.eyebrow?.trim())details.append(node('strong','cms-choice-title cms-choice-eyebrow-title',choice.eyebrow));
     else btn.setAttribute('aria-label',choice.title||'Explore case study');
    }else details.append(node('span','cms-choice-eyebrow',choice.eyebrow),node('strong','cms-choice-title',choice.title));
-   details.append(node('span','cms-choice-description',choice.description),node('span','cms-choice-link',choice.target==='gb-component-library'?'Explore design system ↗':wide?'Explore interactive design system ↗':'Explore case study ↗'));
+   details.append(node('span','cms-choice-description',choice.description),node('span','cms-choice-link',gbDesign?'Explore design system ↗':wide?'Explore interactive design system ↗':'Explore case study ↗'));
    if(wide)btn.append(details);
    if(!resource){btn.disabled=!nav.hasTarget?.(choice.target);btn.addEventListener('click',()=>nav.open?.(choice.target));}grid.append(btn);
   }el.append(grid);}

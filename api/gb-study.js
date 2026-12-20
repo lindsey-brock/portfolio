@@ -106,4 +106,11 @@ function addConnectHub(project,{choice:connectChoice,clientSlide},supplement){
     description:'Import an ETS6 project, configure the client dashboard, and verify the site before handoff.'}
   ]
  },...installerSlides.map(slide=>({...slide,chapter:installerChapter})));
+ const closingSlide=supplement?.closingSlide;
+ if(closingSlide?.label&&Array.isArray(closingSlide.blocks)){
+  project.slides.push(
+   {...closingSlide,id:'gb-client-mvp-architecture',chapter:clientSlide.chapter},
+   {...closingSlide,id:'gb-installer-mvp-architecture',chapter:installerChapter}
+  );
+ }
 }

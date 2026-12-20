@@ -35,8 +35,8 @@ module.exports=async(req,res)=>{
   if(!authorized(req,pw))return json(res,401,{error:'Password required.'});
   if(asset!==null&&!assetPath(asset))return json(res,404,{error:'Not found.'});
   if(asset?.startsWith('media/gb-connect-')){
-   const supplement=await loadConnectSupplement(url,key);
-   const encoded=supplement?.media?.[asset];
+   const source=asset===architectureAsset?await loadConnectArchitecture(url,key):await loadConnectSupplement(url,key);
+   const encoded=source?.media?.[asset];
    if(typeof encoded!=='string')return json(res,404,{error:'Media unavailable.'});
    res.statusCode=200;
    res.setHeader('Content-Type',contentType(asset));
@@ -50,23 +50,36 @@ module.exports=async(req,res)=>{
   if(project.id!=='gb-system-case-study'||!Array.isArray(project.slides)||!Array.isArray(project.tags))return json(res,503,{error:'Private case study content is invalid.'});
   project.tags=project.tags.filter(tag=>String(tag).trim().toLowerCase()!=='creative direction');
   const connect=findConnectChoice(project);
-  if(connect)addConnectHub(project,connect,await loadConnectSupplement(url,key));
+  if(connect){
+   const [supplement,architecture]=await Promise.all([loadConnectSupplement(url,key),loadConnectArchitecture(url,key)]);
+   addConnectHub(project,connect,supplement,architecture?.closingSlide);
+  }
   const media={};function scan(v){if(typeof v==='string'&&v.startsWith('private:')&&assetPath(v.slice(8)))media[v]='/api/gb-study?asset='+encodeURIComponent(v.slice(8));else if(v&&typeof v==='object')Object.values(v).forEach(scan)}scan(project);
   return json(res,200,{projects:[project],media});
  }catch{return json(res,503,{error:'Private case study temporarily unavailable.'});}
 };
 
 
-async function loadConnectSupplement(url,key){
+const architectureAsset='media/gb-connect-mvp-architecture.webp';
+
+async function readConnectContent(url,key,filename){
  try{
-  const result=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/gb-connect-preview.json',{
+  const result=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/'+filename,{
    headers:{Authorization:'Bearer '+key,apikey:key},cache:'no-store'
   });
-  if(!result.ok)return null;
-  const data=await result.json();
-  if(!Array.isArray(data.installerSlides)||!data.media||typeof data.media!=='object')return null;
-  return data;
+  return result.ok?await result.json():null;
  }catch{return null;}
+}
+
+async function loadConnectSupplement(url,key){
+ const data=await readConnectContent(url,key,'gb-connect-preview.json');
+ return Array.isArray(data?.installerSlides)&&data.media&&typeof data.media==='object'?data:null;
+}
+
+async function loadConnectArchitecture(url,key){
+ const data=await readConnectContent(url,key,'gb-connect-architecture.json');
+ const slide=data?.closingSlide;
+ return slide?.label&&Array.isArray(slide.blocks)&&typeof data.media?.[architectureAsset]==='string'?data:null;
 }
 
 function findConnectChoice(project){
@@ -79,7 +92,7 @@ function findConnectChoice(project){
  return choice?{choice,clientSlide:slidesById.get(choice.target)}:null;
 }
 
-function addConnectHub(project,{choice:connectChoice,clientSlide},supplement){
+function addConnectHub(project,{choice:connectChoice,clientSlide},supplement,closingSlide){
  const hub='gb-connect-hub',installer='gb-installer-overview',installerChapter='gb-connect-installer';
  const client=clientSlide.id;
  const installerImage='/cms/assets/gb/installer-demo.webp';
@@ -106,8 +119,7 @@ function addConnectHub(project,{choice:connectChoice,clientSlide},supplement){
     description:'Import an ETS6 project, configure the client dashboard, and verify the site before handoff.'}
   ]
  },...installerSlides.map(slide=>({...slide,chapter:installerChapter})));
- const closingSlide=supplement?.closingSlide;
- if(closingSlide?.label&&Array.isArray(closingSlide.blocks)){
+ if(closingSlide){
   project.slides.push(
    {...closingSlide,id:'gb-client-mvp-architecture',chapter:clientSlide.chapter},
    {...closingSlide,id:'gb-installer-mvp-architecture',chapter:installerChapter}

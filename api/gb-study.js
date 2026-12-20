@@ -134,13 +134,34 @@ function addComponentLibrary(project){
  if(!hub)return;
  hub.choices.push({
   target:id,eyebrow:'03 · Component Library',title:'Component Library',
-  description:'Color, typography, device controls, telemetry and diagnostic states.'
+  description:'Brand assets, typography, icons, controls, telemetry and loading states.'
  });
  project.slides.push({
   id,chapter:'components',label:'Component Library',layout:'design-system',preview:'connect',
   blocks:[{type:'text',value:'A shared visual language for the client and installer apps. The client sees device states and controls, while the installer uses the same visual cues to configure and verify the site.'}],
   designSystem:{
-   theme:'gb',fontName:'Product type scale · Sora',
+   theme:'gb',fontName:'Sora · Variable, 100–800',
+   logos:[
+    {label:'Primary wordmark',variant:'wordmark',image:'/cms/assets/gb/wordmark.svg',background:'#0a0414',description:'Original GB System lettering for sign-in and product navigation.'},
+    {label:'Favicon',variant:'icon',image:'/cms/assets/gb/bolt-icon.svg',background:'#140c20',description:'The purple bolt on black, shown at 16 and 32 px.'},
+    {label:'App icon',variant:'icon',image:'/cms/assets/gb/bolt-icon.svg',background:'#140c20',description:'The same mark in the rounded-square app tile.'}
+   ],
+   icons:[
+    ["Panoramica","M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z"],
+    ["Illuminazione","M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"],
+    ["Clima","M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0zM12 9v6"],
+    ["Scenari","M12 8v4l3 2M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"],
+    ["Videosorveglianza","M3 7h11v10H3zM14 10l7-3v10l-7-3"],
+    ["Allarme","M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"],
+    ["Accessi","M6 11h12v10H6zM8 11V7a4 4 0 1 1 8 0v4"],
+    ["Supervisione","M3 21V10l6 4V10l6 4V6l6 4v11zM7 17h2M12 17h2M17 17h2"],
+    ["Consumo","M13 2L4 14h7l-1 8 9-12h-7z"],
+    ["Produzione solare","M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"],
+    ["Batteria","M3 8h15v8H3zM21 11v2"],
+    ["Prelievo dalla rete","M12 2l4 6h-3v14h-2V8H8zM5 22l3-8M19 22l-3-8"],
+    ["Conferma","M5 12l5 5L20 7"],
+    ["Avviso","M12 3l10 18H2zM12 10v5M12 18h.01"]
+   ],
    colors:{base:'#0a0414',card:'#140c20',raised:'#1b1130',primary:'#5b1fbf',hover:'#7b35e0',accent:'#9b55f5',muted:'#94a3b8'},
    swatches:[
     {name:'Background',hex:'#0a0414',use:'App canvas'},
@@ -152,16 +173,22 @@ function addComponentLibrary(project){
     {name:'Red',hex:'#ef4444',use:'Active alarms'}
    ],
    type:[
-    {text:'21,6 °C',label:'Telemetry',size:32,weight:600},
-    {text:'Climatizzazione',label:'Section title',size:20,weight:600},
-    {text:'Temperatura attuale',label:'Reading label',size:14,weight:400}
+    {text:'GB System Connect',label:'Sign-in heading',size:48,weight:700,detail:'35.2–57.6 px / 700 · 48 px shown'},
+    {text:'21,6 °C',label:'Dashboard reading',size:32,weight:600},
+    {text:'Climatizzazione',label:'Page title',size:20,weight:600},
+    {text:'Imposta',label:'Standard button',size:13.6,weight:600},
+    {text:'Temperatura attuale',label:'Supporting label',size:12,weight:400},
+    {text:'IN LINEA',label:'Status pill',size:10.88,weight:600}
    ],
    spacing:[4,8,12,16,24,32],radii:[8,12,16,999],
    buttons:[
-    {state:'Primary',variant:'primary',text:'Imposta'},
+    {state:'Default',variant:'primary',text:'Imposta'},
+    {state:'Hover',variant:'hover',text:'Imposta'},
+    {state:'Pressed',variant:'pressed',text:'Imposta'},
+    {state:'Keyboard focus',variant:'focus',text:'Imposta'},
     {state:'Secondary',variant:'outline',text:'Annulla'},
-    {state:'Keyboard focus',variant:'focus',text:'Riconosci'},
-    {state:'Disabled',variant:'disabled',text:'Continua alla consegna'}
+    {state:'Disabled',variant:'disabled',text:'Continua alla consegna'},
+    {state:'Loading',variant:'loading',text:'Verifica in corso…'}
    ],
    cards:[
     {label:'Power telemetry',kind:'metric',title:'Consumo',value:'12,4 kW',description:'Potenza attiva del contatore principale'},

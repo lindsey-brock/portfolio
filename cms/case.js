@@ -263,6 +263,34 @@
 .gb-library-teaser-switch::after{content:'';display:block;width:12px;height:12px;border-radius:50%;background:white;margin-left:auto}
 .gb-library-teaser-status{border-radius:999px;padding:4px 8px;color:#6ee79a;background:#22c55e26}
 @media(min-width:1000px){.gb-library-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@font-face{font-family:Sora;src:url('/cms/assets/gb/sora-latin-ext.woff2') format('woff2');font-style:normal;font-weight:100 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Sora;src:url('/cms/assets/gb/sora-latin.woff2') format('woff2');font-style:normal;font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.gb-specimen,.gb-specimen .cms-spec-caption,.gb-specimen .cms-spec-state-message{font-family:Sora,system-ui,sans-serif}
+.gb-specimen .cms-spec-logos{grid-template-columns:2fr 1fr 1fr}
+.gb-specimen .cms-spec-logo-frame{min-height:124px;gap:14px}
+.gb-specimen .cms-spec-logo-wide img{width:min(92%,320px);max-width:320px;height:auto}
+.gb-specimen .cms-spec-logo-icon img{width:72px;height:72px}
+.gb-favicon-size{display:grid;justify-items:center;gap:6px;min-width:0}
+.gb-specimen .gb-favicon-size img{width:auto;height:auto}
+.gb-specimen .cms-spec-logo-description{margin:0}
+.gb-specimen .cms-spec-type-row>span:first-child{overflow-wrap:anywhere}
+.gb-spec-icons{grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr))}
+.gb-spec-icon{align-items:center;text-align:center;padding:12px 8px;overflow-wrap:anywhere}
+.gb-spec-icon svg{width:24px;height:24px;color:#c69af8}
+.gb-specimen .cms-spec-button-pressed{background:#491799;transform:translateY(1px)}
+.gb-specimen .cms-spec-button-loading{display:inline-flex;align-items:center;gap:8px;background:var(--spec-primary)}
+.gb-specimen .cms-spec-buttons .cms-spec-button{cursor:default}
+.gb-spec-spinner{width:14px;height:14px;flex:none;border:2px solid #fff5;border-top-color:white;border-radius:50%;animation:gb-spec-spin .85s linear infinite}
+@keyframes gb-spec-spin{to{transform:rotate(360deg)}}
+.gb-spec-skeleton{width:100%;display:grid;gap:9px;padding:12px;border:1px solid var(--spec-border);border-radius:8px}
+.gb-spec-skeleton i{height:11px;width:88%;background:var(--spec-raised);border-radius:4px;animation:gb-spec-pulse 1.8s ease-in-out infinite alternate}
+.gb-spec-skeleton i:first-child{width:43%}.gb-spec-skeleton i:last-child{width:65%}
+@keyframes gb-spec-pulse{to{background:#382657}}
+.gb-spec-progress{width:100%;accent-color:var(--spec-accent)}
+.gb-spec-waiting{font-size:28px;line-height:1;color:var(--spec-muted)}
+@media(max-width:700px){.gb-specimen .cms-spec-logos{grid-template-columns:repeat(2,minmax(0,1fr))}.gb-specimen .cms-spec-logo-wide{grid-column:1/-1}}
+@media(max-width:380px){.gb-specimen .cms-spec-logos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.gb-spec-spinner,.gb-spec-skeleton i{animation:none}}
 .gb-specimen .cms-spec-value,.gb-spec-control output,.gb-spec-actions output{font-variant-numeric:tabular-nums}
 .gb-spec-control{display:grid;gap:8px;width:100%;color:var(--spec-muted)}
 .gb-spec-control input{width:100%;margin:0;accent-color:var(--spec-accent)}

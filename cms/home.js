@@ -51,7 +51,7 @@
 .cms-spazi-stage::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(36,52,45,.96) 0%,rgba(36,52,45,.83) 30%,rgba(36,52,45,.18) 46%,rgba(20,20,20,.08) 100%);pointer-events:none}
 .cms-spazi-brand{padding:clamp(22px,4vw,60px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(6px,1vw,13px);min-width:0;border-bottom:clamp(12px,2vw,40px) solid #f79965}
 .cms-spazi-brand>.cms-spazi-icon{display:block;position:static;width:clamp(60px,9vw,125px);max-width:60%;height:auto;aspect-ratio:1;border-radius:22%;object-fit:contain;box-shadow:0 8px 24px #141b1666;margin-bottom:clamp(12px,2vw,30px)}
-.cms-spazi-brand>.cms-spazi-wordmark{display:block;position:static;width:clamp(150px,17vw,235px);max-width:100%;height:auto;max-height:none;box-sizing:border-box;padding:8px 12px;background:#fff;border-radius:6px;object-fit:contain}
+.cms-spazi-brand>.cms-spazi-wordmark{display:block;position:static;width:clamp(150px,17vw,235px);max-width:100%;height:auto;max-height:none;box-sizing:border-box;padding:8px 12px;object-fit:contain;filter:url(#spazi-wordmark-transparent)}
 .cms-spazi-brand-sub{font:700 clamp(14px,1.8vw,28px)/1.2 'DM Sans',Arial,sans-serif;color:#f8f8f4}
 .cms-spazi-brand-detail{font:600 clamp(12px,1.6vw,23px)/1.3 'DM Sans',Arial,sans-serif;color:#d4ded5}
 .cms-spazi-brand-role{font:700 clamp(9px,1vw,16px)/1.4 'DM Sans',Arial,sans-serif;color:#f79965;text-transform:uppercase;letter-spacing:.04em;margin-top:auto;padding-top:clamp(16px,4vw,62px)}

@@ -557,11 +557,6 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
    if(resource)btn.href='/parlor-design-system/';else btn.type='button';
    const thumbnail=mediaElement('image',choice.image,media,choice.title);
    if(spaziDesign){const teaser=node('div','spazi-design-teaser');teaser.setAttribute('aria-hidden','true');const title=node('div','spazi-teaser-title','Spazi:0 / Design system');const swatches=node('div','spazi-teaser-swatches');for(const color of ['#f8f8f4','#1c211f','#25342d','#f79965','#e7eee6']){const patch=node('span');patch.style.background=color;swatches.append(patch)}const examples=node('div','spazi-teaser-examples');examples.append(node('span','spazi-teaser-primary','Accedi'),node('span','spazi-teaser-secondary','Gestisci prenotazione'));const status=node('span','spazi-teaser-status','● Porta aperta');teaser.append(title,swatches,examples,status);btn.append(teaser)}
-   else if(gbDesign){
-    const teaser=node('div','cms-media gb-library-teaser');teaser.setAttribute('aria-hidden','true');
-    const metric=node('div','gb-library-teaser-metric');metric.append(node('span','','Temperatura attuale'),node('strong','','21,6 °C'));
-    const devices=node('div','gb-library-teaser-controls');devices.append(node('span','gb-library-teaser-switch'),node('span','gb-library-teaser-status','Entro i limiti'));teaser.append(metric,devices);btn.append(teaser);
-   }
    else if(thumbnail)btn.append(thumbnail);else btn.append(node('div','cms-choice-placeholder',resource?'Design system':'Case study'));
    const details=wide?node('div','cms-design-choice-copy'):btn;
    if(eyebrowOnly){

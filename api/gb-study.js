@@ -133,7 +133,7 @@ function addComponentLibrary(project){
  const id='gb-component-library',hub=project.slides.find(slide=>!slide.chapter&&slide.choices?.some(choice=>choice.target===project.connectHub.hub));
  if(!hub)return;
  hub.choices.push({
-  target:id,eyebrow:'03 · Design System',title:'Design System',
+  target:id,eyebrow:'03 · Design System',title:'Design System',image:'private:media/design-system-preview.webp',
   description:'Brand assets, typography, icons, controls, telemetry and loading states.'
  });
  project.slides.push({

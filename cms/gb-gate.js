@@ -149,8 +149,9 @@ window.PortfolioGBGate=(()=>{
    try{
     const html=await previewContent(view);if(!dialog.open)return;
     const frame=document.createElement('iframe');frame.title=name;frame.referrerPolicy='no-referrer';
-    frame.setAttribute('sandbox','allow-scripts allow-modals');
-    // Keep each standalone demo isolated from the portfolio and the other view.
+    // The installer needs native validation and submit events for its simulated forms.
+    // The CSP below still blocks form navigation and network requests.
+    frame.setAttribute('sandbox',view==='installer'?'allow-scripts allow-modals allow-forms':'allow-scripts allow-modals');
    const policy='<meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; script-src &apos;unsafe-inline&apos; blob:; style-src &apos;unsafe-inline&apos;; img-src data: blob:; font-src data:; frame-src about: blob: data:; connect-src &apos;none&apos;; form-action &apos;none&apos;; object-src &apos;none&apos;; base-uri &apos;none&apos;">';
     frame.srcdoc=html.replace(/<!doctype html>/i,m=>m+policy);
     frame.hidden=true;

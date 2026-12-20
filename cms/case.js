@@ -88,7 +88,11 @@
    if(key)url.searchParams.set('chapter',key);else url.searchParams.delete('chapter');
    if(url.href!==location.href)history.pushState(null,'',url);
   }
-  const selected=hasChapters?p.slides.filter(s=>connectHub?(s.chapter||'')===activeChapter:!s.chapter||s.chapter===activeChapter):p.slides;
+  const chapterSlides=hasChapters?p.slides.filter(s=>connectHub?(s.chapter||'')===activeChapter:!s.chapter||s.chapter===activeChapter):p.slides;
+  const selected=withinConnect()?chapterSlides.map((slide,index)=>{
+   const label=typeof slide.label==='string'?slide.label.trim().replace(/^\d+\s*·\s*/,''):'';
+   return label?{...slide,label:String(index+1).padStart(2,'0')+' · '+label}:slide;
+  }):chapterSlides;
   const navigation={open:renderDeck,back:goToParent,hasTarget:target=>byId.has(target),
    backLabel:connectHub?(withinConnect()?'← GB System Connect':'← GB System'):null};
   let deck=[];

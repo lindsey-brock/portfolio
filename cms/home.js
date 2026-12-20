@@ -51,9 +51,10 @@
 .cms-spazi-stage::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(36,52,45,.96) 0%,rgba(36,52,45,.83) 30%,rgba(36,52,45,.18) 46%,rgba(20,20,20,.08) 100%);pointer-events:none}
 .cms-spazi-brand{padding:clamp(22px,4vw,60px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(6px,1vw,13px);min-width:0;border-bottom:clamp(12px,2vw,40px) solid #f79965}
 .cms-spazi-brand>.cms-spazi-icon{display:block;position:static;width:clamp(60px,9vw,125px);max-width:60%;height:auto;aspect-ratio:1;border-radius:22%;object-fit:contain;box-shadow:0 8px 24px #141b1666;margin-bottom:clamp(12px,2vw,30px)}
-.cms-spazi-brand-title{font:700 clamp(24px,4.1vw,65px)/1.05 'DM Sans',Arial,sans-serif;letter-spacing:-.035em;color:#f8f8f4;margin:0}
-.cms-spazi-brand-sub{font:700 clamp(14px,1.8vw,28px)/1.2 'DM Sans',Arial,sans-serif;color:#f8f8f4}
-.cms-spazi-brand-detail{font:600 clamp(12px,1.6vw,23px)/1.3 'DM Sans',Arial,sans-serif;color:#d4ded5}
+.cms-spazi-lockup{display:grid;gap:clamp(5px,.6vw,9px);width:clamp(150px,17vw,235px);max-width:100%;text-align:center}
+.cms-spazi-lockup>.cms-spazi-wordmark{display:block;position:static;width:100%;height:auto;max-height:none;box-sizing:border-box;padding:8px 12px;object-fit:contain;filter:url(#spazi-wordmark-transparent)}
+.cms-spazi-brand-sub{font:700 clamp(13px,1.3vw,19px)/1.2 'DM Sans',Arial,sans-serif;color:#f8f8f4}
+.cms-spazi-brand-detail{font:600 clamp(12px,1.1vw,16px)/1.3 'DM Sans',Arial,sans-serif;color:#d4ded5}
 .cms-spazi-brand-role{font:700 clamp(9px,1vw,16px)/1.4 'DM Sans',Arial,sans-serif;color:#f79965;text-transform:uppercase;letter-spacing:.04em;margin-top:auto;padding-top:clamp(16px,4vw,62px)}
 .cms-spazi-devices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(15px,3vw,42px);padding:clamp(15px,3vw,42px);min-width:0}
 .cms-spazi-device{display:grid;justify-items:center;gap:10px;min-width:0;width:100%;margin:0}
@@ -75,7 +76,7 @@
 .cms-spazi-single-preview .cms-device{width:100%;padding:0 0 32px}
 .cms-spazi-single-preview .cms-device-chassis{max-width:min(275px,21vw)}
 .cms-spazi-single-preview .cms-device-open{padding:0;bottom:0}
-@media(max-width:720px){.cms-spazi-stage{grid-template-columns:1fr;aspect-ratio:auto}.cms-spazi-stage>.cms-spazi-bg{width:100%;height:auto;aspect-ratio:1055/1491;object-fit:contain;object-position:center top}.cms-spazi-stage::before{width:100%;height:auto;aspect-ratio:1055/1491;bottom:auto}.cms-spazi-brand{aspect-ratio:1055/1491;padding:clamp(24px,6vw,45px);border-bottom:12px solid #f79965}.cms-spazi-brand-title{font-size:clamp(32px,7vw,52px)}.cms-spazi-brand-sub{font-size:clamp(16px,4vw,24px)}.cms-spazi-brand-detail{font-size:clamp(14px,3vw,21px)}.cms-spazi-devices.cms-spazi-single-preview{justify-content:center;padding:24px 16px 28px}.cms-spazi-single-preview .cms-device-chassis{max-width:235px}}
+@media(max-width:720px){.cms-spazi-stage{grid-template-columns:1fr;aspect-ratio:auto}.cms-spazi-stage>.cms-spazi-bg{width:100%;height:auto;aspect-ratio:1055/1491;object-fit:contain;object-position:center top}.cms-spazi-stage::before{width:100%;height:auto;aspect-ratio:1055/1491;bottom:auto}.cms-spazi-brand{aspect-ratio:1055/1491;padding:clamp(24px,6vw,45px);border-bottom:12px solid #f79965}.cms-spazi-devices.cms-spazi-single-preview{justify-content:center;padding:24px 16px 28px}.cms-spazi-single-preview .cms-device-chassis{max-width:235px}}
 .cms-expand-media{font:500 11px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid #e8c547;color:#e8c547;background:transparent;padding:10px;cursor:pointer;align-self:center}
 .cms-preview-dialog{position:fixed;inset:0;width:min(95vw,1400px);height:90vh;max-width:none;max-height:none;padding:12px;background:#101010;color:#f5f0e8;border:1px solid #e8c547}
 .cms-preview-dialog[open]{display:grid;grid-template-rows:auto 1fr;gap:10px}.cms-preview-dialog::backdrop{background:#000c}.cms-preview-dialog iframe{width:100%;height:100%;border:0;background:#fff}.cms-preview-dialog button{justify-self:end;cursor:pointer;padding:8px 16px;color:#e8c547;background:#101010;border:1px solid #e8c547}
@@ -112,7 +113,11 @@ html:has(dialog.ns-full[open]){overflow:hidden}
   if(background){background.className='cms-spazi-bg';stage.append(background)}
   const brand=C.node('div','cms-spazi-brand'),icon=C.mediaElement('image',spec.icon,media,'Spazi:0 app icon');
   if(icon){icon.className='cms-spazi-icon';brand.append(icon)}
-  brand.append(C.node('div','cms-spazi-brand-title',spec.title),C.node('div','cms-spazi-brand-sub',spec.subtitle),C.node('div','cms-spazi-brand-detail',spec.detail));
+  const lockup=C.node('div','cms-spazi-lockup');
+  const wordmark=C.mediaElement('image','/cms/assets/spazi0/wordmark.webp',media,'Spazi:0');
+  if(wordmark){wordmark.className='cms-spazi-wordmark';lockup.append(wordmark)}
+  lockup.append(C.node('div','cms-spazi-brand-sub',spec.subtitle),C.node('div','cms-spazi-brand-detail',spec.detail));
+  brand.append(lockup);
   const devices=C.node('div','cms-spazi-devices cms-spazi-single-preview'),figure=C.node('figure','cms-spazi-device');
   const preview=C.deviceMockup('mobile-mockup',spec.preview,media,'Spazi:0 guest app · interactive prototype',spec.preview);
   if(preview)figure.append(preview);devices.append(figure);

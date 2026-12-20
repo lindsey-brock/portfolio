@@ -1,5 +1,5 @@
-// Public access is limited to these two reviewed, offline prototype documents.
-const previewPaths=Object.freeze({website:'previews/website.json',connect:'previews/connect.json'});
+// Public access is limited to the offline portfolio prototypes.
+const previewPaths=Object.freeze({website:'previews/website.json',connect:'previews/connect.json',installer:'previews/installer.json'});
 function json(res,status,body){res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(body));}
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','private, no-store, max-age=0');

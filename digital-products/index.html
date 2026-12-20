@@ -567,8 +567,15 @@ document.getElementById('immigClose').addEventListener('click', () => {
   projects.forEach(p => focusObserver.observe(p));
 })();
 </script>
-<script src="/cms/shared.js?v=cms-2"></script><script src="/cms/gb-gate.js?v=3"></script>
+<script src="/cms/shared.js?v=cms-2"></script><script src="/cms/gb-gate.js?v=gb-hub-2"></script>
 <script src="/cms/work-filter.js?v=1"></script>
-<script src="/cms/home.js?v=cms-2"></script>
+<!-- The original two-color wordmark is on white. Use its blue channel to mask the paper. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="spazi-wordmark-transparent" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 -1.2 0 1.2" result="ink"/>
+    <feComposite in="SourceGraphic" in2="ink" operator="in"/>
+  </filter>
+</svg>
+<script src="/cms/home.js?v=spazi-wordmark-3"></script>
 </body>
 </html>

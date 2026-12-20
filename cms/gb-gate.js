@@ -2,7 +2,11 @@ window.PortfolioGBGate=(()=>{
  const id='gb-system-case-study',link='/project/?id='+id;
  const card={id,title:'GB SYSTEM',description:'Corporate website and smart building management platform for building automation, industrial monitoring and energy efficiency. Design and engineering from concept through interactive prototyping.',tech:'HTML · CSS · JavaScript · TypeScript · React · Node.js · Vite · Supabase · PostgreSQL · Docker · Modbus / MQTT (simulation) · KNX (planned integration)',tags:['Product Design','UX Engineering','Integrated Systems'],categories:['integrated-systems','web-design','brand-design-system'],status:'visible',layout:'wide',cover:{type:'none',url:''},gbPreviews:[{label:'Corporate website · desktop & mobile',preview:'website',value:'/cms/assets/gb/website-desktop.webp',mobile:'/cms/assets/gb/website-mobile.webp'},{label:'GB System Connect · smart building management app',preview:'connect',value:'/cms/assets/gb/connect-demo.webp'}],cardFields:[],slides:[]};
  const style=document.createElement('style');style.textContent='.gb-gate{box-sizing:border-box;width:min(92vw,480px);max-width:480px;border:1px solid #e8c547;background:#151515;color:#f5f0e8;padding:32px;position:fixed;inset:0;margin:auto;font:15px/1.6 "DM Sans",sans-serif;border-radius:6px}.gb-gate::backdrop{background:#000c}.gb-gate h2{font-size:30px;line-height:1.15;margin:0 0 14px}.gb-gate p{margin:0 0 18px;color:#c9c0b2}.gb-gate label{display:block;margin-bottom:6px;font-size:13px;color:#e8c547}.gb-gate input{background:#0c0c0c;color:#f5f0e8;border:1px solid #777;width:100%;padding:12px;font:inherit;margin-bottom:15px}.gb-gate input:focus-visible,.gb-gate button:focus-visible{outline:2px solid #e8c547;outline-offset:3px}.gb-actions{display:flex;justify-content:flex-end;gap:12px}.gb-gate button{padding:10px 16px;border:1px solid #e8c547;background:transparent;color:#e8c547;font:inherit;cursor:pointer}.gb-gate button[type=submit]{background:#e8c547;color:#111}.gb-gate .gb-error{color:#f5a5a5;font-size:13px;min-height:1.2em;margin:0 0 14px}';style.textContent+=` .gb-preview-dialog{position:fixed;inset:0;margin:auto;width:min(96vw,1500px);height:92dvh;max-width:none;max-height:none;padding:0;background:#101010;color:#f5f0e8;border:1px solid #e8c547;border-radius:7px;overflow:hidden}.gb-preview-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}.gb-preview-dialog::backdrop{background:#000d}.gb-preview-header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:12px;border-bottom:1px solid #444;font:500 14px/1.4 'DM Sans',sans-serif}.gb-preview-header button{background:transparent;color:#e8c547;border:1px solid #e8c547;padding:8px 14px;cursor:pointer;font:inherit}.gb-preview-header button:focus-visible{outline:2px solid #e8c547;outline-offset:3px}.gb-preview-dialog iframe{width:100%;height:100%;min-height:0;border:0;background:#090611}
-.gb-preview-dialog iframe,.gb-preview-loading{grid-area:2/1;min-width:0}
+.gb-preview-stage,.gb-preview-panel{min-height:0;min-width:0;height:100%}.gb-preview-panel{display:grid;grid-template-rows:minmax(0,1fr)}.gb-preview-panel[hidden],.gb-preview-panel iframe[hidden]{display:none}
+.gb-preview-views{display:flex;flex-wrap:wrap;gap:8px}.gb-preview-header .gb-preview-views button{border-color:#665a33}.gb-preview-header .gb-preview-views button[aria-pressed=true]{background:#e8c547;border-color:#e8c547;color:#101010}.gb-preview-header>button{flex:none}
+@media(max-width:680px){.gb-preview-header{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 12px}.gb-preview-views{grid-column:1/-1;grid-row:2}.gb-preview-header>button{grid-column:2;grid-row:1}}
+
+.gb-preview-dialog iframe,.gb-preview-loading{grid-area:1/1;min-width:0}
 .gb-preview-loading{display:grid;align-content:safe center;padding:5%;overflow:auto;min-height:0}
 .gb-preview-loading .gb-wire{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
 .gb-wire>div{display:grid;gap:clamp(10px,1.5vw,24px)}
@@ -92,48 +96,77 @@ window.PortfolioGBGate=(()=>{
   return html.replace(/<!doctype html>/i,m=>m+script);
  }
  async function previewContent(kind){
-  if(!['website','connect'].includes(kind))throw Error('Unknown preview.');
+  if(!['website','connect','installer'].includes(kind))throw Error('Unknown preview.');
   // The Vercel preview deployment authentication cookie must travel on same-origin requests.
   // This does not require or test the separate GB case-study password.
   const r=await fetch('/api/gb-preview?view='+kind,{cache:'no-store',credentials:'same-origin'});
   const result=await r.json();
   if(!r.ok||typeof result.html!=='string')throw Error(result.error||'Interactive preview unavailable.');
-  return kind==='website'?styleWebsitePreview(result.html):prepareConnect(result.html);
+  if(kind==='website')return styleWebsitePreview(result.html);
+  return kind==='connect'?prepareConnect(result.html):result.html;
  }
  async function openPreview(kind,label,trigger){
   if(trigger.disabled)return;trigger.disabled=true;
   const dialog=document.createElement('dialog');dialog.className='gb-preview-dialog';dialog.setAttribute('aria-label',label);
-  const top=document.createElement('div');top.className='gb-preview-header';const title=document.createElement('strong');title.textContent=label;
-  const close=document.createElement('button');close.type='button';close.textContent='Close ×';top.append(title,close);
-  const note=document.createElement('div');
-  note.className='gb-preview-loading';note.setAttribute('role','status');
-  note.setAttribute('aria-label','Loading '+label);note.setAttribute('aria-busy','true');
+  const top=document.createElement('div');top.className='gb-preview-header';
+  const title=document.createElement('strong');title.textContent=label;
+  const close=document.createElement('button');close.type='button';close.textContent='Close ×';
+  const views=document.createElement('div');views.className='gb-preview-views';views.setAttribute('role','group');views.setAttribute('aria-label','Prototype view');
+  const viewLabels={connect:'Client view',installer:'Installer view'};
+  const controls={};
+  if(kind!=='website'){
+   for(const [view,name] of Object.entries(viewLabels)){
+    const button=document.createElement('button');button.type='button';button.textContent=name;
+    button.addEventListener('click',()=>select(view));controls[view]=button;views.append(button);
+   }
+  }
+  top.append(title);if(views.childElementCount)top.append(views);top.append(close);
+  const stage=document.createElement('div');stage.className='gb-preview-stage';
+  dialog.append(top,stage);
+  const panels=new Map();
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{dialog.remove();trigger.disabled=false;trigger.focus();},{once:true});
+  document.body.append(dialog);dialog.showModal();close.focus();
+  select(kind);
+
+  function select(view){
+   for(const [name,button] of Object.entries(controls))button.setAttribute('aria-pressed',String(name===view));
+   for(const [name,panel] of panels)panel.hidden=name!==view;
+   if(panels.has(view))return;
+   const panel=document.createElement('div');panel.className='gb-preview-panel';panels.set(view,panel);stage.append(panel);
+   loadView(view,panel);
+  }
+  async function loadView(view,panel){
+   const note=document.createElement('div');note.className='gb-preview-loading';note.setAttribute('role','status');
+   const name=viewLabels[view]||label;
+   note.setAttribute('aria-label','Loading '+name);note.setAttribute('aria-busy','true');
   const bar='<div class="cms-skeleton-bar"></div>';
   const intro='<div><div class="cms-skeleton-bar gb-short"></div><div class="cms-skeleton-bar gb-big"></div>'+bar+bar+'</div>';
   const form='<div class="gb-form"><div class="cms-skeleton-bar gb-short"></div>'+bar.repeat(4)+'</div>';
   const devices='<div class="gb-devices"><div class="cms-skeleton-card gb-monitor"></div><div class="cms-skeleton-card gb-phone"></div></div>';
-  note.innerHTML='<div class="gb-wire" aria-hidden="true">'+(kind==='connect'?intro+form:devices+intro)+'</div>';
-  dialog.append(top,note);
-  close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{dialog.remove();trigger.focus();});
-  document.body.append(dialog);dialog.showModal();close.focus();
-  try{
-   const html=await previewContent(kind);if(!dialog.open)return;
-   const frame=document.createElement('iframe');frame.title=label;frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts allow-modals');
-   // Sandbox has an opaque origin; the nested demo cannot access portfolio cookies or APIs.
+   note.innerHTML='<div class="gb-wire" aria-hidden="true">'+(view==='website'?devices+intro:intro+form)+'</div>';
+   panel.append(note);
+   try{
+    const html=await previewContent(view);if(!dialog.open)return;
+    const frame=document.createElement('iframe');frame.title=name;frame.referrerPolicy='no-referrer';
+    // The installer needs native validation and submit events for its simulated forms.
+    // The CSP below still blocks form navigation and network requests.
+    frame.setAttribute('sandbox',view==='installer'?'allow-scripts allow-modals allow-forms':'allow-scripts allow-modals');
    const policy='<meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; script-src &apos;unsafe-inline&apos; blob:; style-src &apos;unsafe-inline&apos;; img-src data: blob:; font-src data:; frame-src about: blob: data:; connect-src &apos;none&apos;; form-action &apos;none&apos;; object-src &apos;none&apos;; base-uri &apos;none&apos;">';
-   frame.srcdoc=html.replace(/<!doctype html>/i,m=>m+policy);
-   frame.style.visibility='hidden';
-   frame.addEventListener('load',()=>{
+    frame.srcdoc=html.replace(/<!doctype html>/i,m=>m+policy);
+    frame.hidden=true;
+    frame.addEventListener('load',()=>{
+     if(!dialog.open)return;
+     frame.hidden=false;note.remove();
+    },{once:true});
+    panel.append(frame);
+   }catch(err){
     if(!dialog.open)return;
-    frame.style.visibility='visible';
-    note.remove();
-   },{once:true});
-   dialog.append(frame);
-  }catch(err){
-   note.className='gb-preview-note';note.removeAttribute('aria-label');
-   note.removeAttribute('aria-busy');note.textContent=err.message;
+    note.className='gb-preview-note';note.removeAttribute('aria-label');note.removeAttribute('aria-busy');note.textContent=err.message;
+    const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';
+    retry.addEventListener('click',()=>{note.remove();loadView(view,panel);},{once:true});note.append(' ',retry);
+   }
   }
-  finally{trigger.disabled=false;}
  }
  document.addEventListener('click',async e=>{const anchor=e.target.closest?.('a');if(!anchor||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const u=new URL(anchor.href,location.href);if(u.origin!==location.origin||u.pathname!=='/project/'||u.searchParams.get('id')!==id||location.pathname==='/project/')return;e.preventDefault();try{await load();location.assign(link);}catch(err){if(err.status!==401&&err.status!==503&&err.status!==404)return; if(await prompt())location.assign(link);}});
  return {id,card,load,prompt,previewContent,openPreview};

@@ -291,7 +291,8 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
  }
  function designSystemBlocks(content,items,media,spec){
   blocks(content,items.filter(b=>b.type==='text'),media);
-  const board=node('div','cms-specimen'+(spec.theme==='spazi'?' spazi-specimen':''));board.setAttribute('aria-label','Design system component specimens');
+  const gb=spec.theme==='gb';
+  const board=node('div','cms-specimen'+(spec.theme==='spazi'?' spazi-specimen':gb?' gb-specimen':''));board.setAttribute('aria-label','Design system component specimens');
   const safeColor=v=>typeof v==='string'&&/^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(v);
   for(const [k,v] of Object.entries(spec.colors||{}))if(/^[a-z-]+$/.test(k)&&safeColor(v))board.style.setProperty?.('--spec-'+k,v);
   if(typeof spec.fontData==='string'&&spec.fontData.length<250000&&/^[A-Za-z0-9+/]+={0,2}$/.test(spec.fontData)&&typeof FontFace!=='undefined'){
@@ -300,11 +301,14 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   const section=(title,cls='')=>{const el=node('section','cms-spec-section '+cls);el.append(node('h3','cms-spec-heading',title));board.append(el);return el};
   const grid=(parent,cls='')=>{const el=node('div','cms-spec-grid '+cls);parent.append(el);return el};
   const sample=(parent,label,cls='')=>{const el=node('div','cms-spec-sample '+cls);if(label)el.append(node('span','cms-spec-label',label));parent.append(el);return el};
-  const logos=grid(section('01 · Brand identity'),'cms-spec-logos');
-  for(const l of spec.logos||[]){const el=sample(logos,l.label,l.variant==='wordmark'?'cms-spec-logo-wide':l.variant==='icon'?'cms-spec-logo-icon':''),frame=node('div','cms-spec-logo-frame');if(safeColor(l.background))frame.style.background=l.background;const logo=mediaElement('image',l.image,media,l.label);if(logo)frame.append(logo);if(l.lockup)frame.append(node('span','cms-spec-lockup',l.lockup));el.append(frame);if(l.description)el.append(node('p','cms-spec-caption cms-spec-logo-description',l.description));}
-  const swatches=grid(section('02 · Color tokens'),'cms-spec-swatches');
+  const heading=(n,title)=>String(n-(gb?1:0)).padStart(2,'0')+' · '+title;
+  if(!gb){
+   const logos=grid(section(heading(1,'Brand identity')),'cms-spec-logos');
+   for(const l of spec.logos||[]){const el=sample(logos,l.label,l.variant==='wordmark'?'cms-spec-logo-wide':l.variant==='icon'?'cms-spec-logo-icon':''),frame=node('div','cms-spec-logo-frame');if(safeColor(l.background))frame.style.background=l.background;const logo=mediaElement('image',l.image,media,l.label);if(logo)frame.append(logo);if(l.lockup)frame.append(node('span','cms-spec-lockup',l.lockup));el.append(frame);if(l.description)el.append(node('p','cms-spec-caption cms-spec-logo-description',l.description));}
+  }
+  const swatches=grid(section(heading(2,'Color tokens')),'cms-spec-swatches');
   for(const c of spec.swatches||[]){if(!safeColor(c.hex))continue;const el=sample(swatches,'','cms-spec-swatch');const patch=node('div','cms-spec-patch');patch.style.background=c.hex;el.append(patch,node('strong','',c.name),node('span','cms-spec-code',c.hex.toUpperCase()),node('span','cms-spec-caption',c.use));}
-  const typeSection=section('03 · Typography & spacing');
+  const typeSection=section(heading(3,'Typography & spacing'));
   if(Array.isArray(spec.fontFaces)&&spec.fontFaces.length){const faceGrid=grid(typeSection,'cms-spec-facegrid');for(const face of spec.fontFaces){const el=sample(faceGrid,face.role,'cms-spec-face');const title=node('strong','cms-spec-face-name',face.name),example=node('div','cms-spec-face-example',face.text);if(face.family==='mono')example.style.fontFamily='ui-monospace, monospace';else example.style.fontFamily='system-ui, sans-serif';el.append(title,example,node('span','cms-spec-caption',face.description),node('span','cms-spec-code',face.weights));}}
   const typography=grid(typeSection,'cms-spec-typegrid');
   const type=sample(typography,spec.fontName||'Type scale');
@@ -312,15 +316,15 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   const space=sample(typography,'Spacing scale (px)'),bars=node('div','cms-spec-space');
   for(const n of spec.spacing||[]){if(typeof n!=='number'||n<4||n>64)continue;const bar=node('div','cms-spec-space-item'),ink=node('i');ink.style.width=n*2+'px';bar.append(ink,node('span','cms-spec-code',String(n)));bars.append(bar);}space.append(bars);
   const radii=node('div','cms-spec-radius');for(const n of spec.radii||[]){if(typeof n!=='number'||n<0||n>999)continue;const x=node('div','');const rect=node('i');rect.style.borderRadius=n+'px';x.append(rect,node('span','cms-spec-code',n===999?'Pill':n+' px'));radii.append(x);}space.append(node('span','cms-spec-label','Corner radii'),radii);
-  const buttons=grid(section('04 · Buttons & controls'),'cms-spec-buttons');
+  const buttons=grid(section(heading(4,'Buttons & controls')),'cms-spec-buttons');
   for(const b of spec.buttons||[]){const el=sample(buttons,b.state),button=node('button','cms-spec-button cms-spec-button-'+(['primary','hover','outline','ghost','focus','disabled'].includes(b.variant)?b.variant:'outline'),b.text);button.type='button';button.disabled=b.variant==='disabled';el.append(button);}
-  const control=sample(buttons,'Toggle · simulated');const row=node('div','cms-spec-toggle-row'),toggle=node('button','cms-spec-toggle');toggle.type='button';toggle.setAttribute('role','switch');toggle.setAttribute('aria-checked','false');toggle.setAttribute('aria-label','Toggle preview');const knob=node('span','cms-spec-knob');toggle.append(knob);const label=node('span','cms-spec-caption','Off');let active=false;toggle.addEventListener('click',()=>{active=!active;toggle.setAttribute('aria-checked',String(active));label.textContent=active?'On':'Off';});row.append(toggle,label);control.append(row);
-  const cards=grid(section('05 · Cards & data display'),'cms-spec-cards');
+  const control=sample(buttons,gb?'Lighting switch':'Toggle · simulated');const row=node('div','cms-spec-toggle-row'),toggle=node('button','cms-spec-toggle');toggle.type='button';toggle.setAttribute('role','switch');toggle.setAttribute('aria-checked','false');toggle.setAttribute('aria-label',gb?'Luci reparto':'Toggle preview');const knob=node('span','cms-spec-knob');toggle.append(knob);const label=node('span','cms-spec-caption',gb?'Spento':'Off');let active=false;toggle.addEventListener('click',()=>{active=!active;toggle.setAttribute('aria-checked',String(active));label.textContent=gb?(active?'Acceso':'Spento'):(active?'On':'Off');});row.append(toggle,label);control.append(row);
+  const cards=grid(section(heading(5,'Cards & data display')),'cms-spec-cards');
   for(const c of spec.cards||[]){const el=sample(cards,c.label),card=node('div','cms-spec-card cms-spec-card-'+(c.kind==='metric'?'metric':'service'));
    if(c.kind==='metric'){card.append(node('span','cms-spec-caption',c.title),node('strong','cms-spec-value',c.value),node('span','cms-spec-caption',c.description));}
    else{card.append(node('strong','',c.title),node('p','',c.description));if(c.action)card.append(node('span','cms-spec-action',c.action));}
    el.append(card);}
-  const states=grid(section('06 · Feedback, status & error states'),'cms-spec-feedback');
+  const states=grid(section(heading(6,'Feedback, status & error states')),'cms-spec-feedback');
   for(const state of spec.states||[]){const tone=['ok','warn','danger','over','muted','accent'].includes(state.tone)?state.tone:'muted';const el=sample(states,state.label);const status=node('span','cms-spec-status cms-spec-tone-'+tone);status.append(node('i','cms-spec-dot'),node('span','',state.title));el.append(status);if(state.message)el.append(node('p','cms-spec-state-message',state.message));}
   if(spec.input){const el=sample(states,'Form validation');const field=node('label','cms-spec-field');field.append(node('span','',spec.input.label));const input=node('input','cms-spec-input');input.type='text';input.value=spec.input.value||'';input.readOnly=true;input.setAttribute('aria-invalid','true');field.append(input,node('span','cms-spec-error',spec.input.error));el.append(field);}
   if(spec.theme==='spazi'){
@@ -329,6 +333,34 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
    const roleButtons=['Ospite','Gestore'].map((name,i)=>{const b=node('button','',name);b.type='button';b.setAttribute('aria-pressed',String(i===0));b.addEventListener('click',()=>{for(const x of roleButtons)x.setAttribute('aria-pressed',String(x===b));roleStatus.textContent=i===0?'Vista ospite':'Vista gestore'});return b});seg.append(...roleButtons);roles.append(seg,roleStatus);
    const climate=sample(interactions,'Temperature control'),stepper=node('div','spazi-spec-stepper'),minus=node('button','','−'),value=node('strong','','21 °C'),plus=node('button','','+');let temp=21;minus.type=plus.type='button';minus.setAttribute('aria-label','Decrease temperature');plus.setAttribute('aria-label','Increase temperature');value.setAttribute('aria-live','polite');const updateTemp=()=>{value.textContent=temp+' °C';minus.disabled=temp===18;plus.disabled=temp===25};minus.onclick=()=>{temp=Math.max(18,temp-1);updateTemp()};plus.onclick=()=>{temp=Math.min(25,temp+1);updateTemp()};stepper.append(minus,value,plus);climate.append(stepper,node('p','cms-spec-caption','Min 18 °C · Max 25 °C'));
    const access=sample(interactions,'Door access state'),state=node('div','spazi-spec-door'),readout=node('strong','','Porta chiusa'),action=node('button','cms-spec-button cms-spec-button-outline','Simula apertura');let open=false;state.dataset.open='false';state.append(node('span','spazi-spec-ring','◉'),readout);readout.setAttribute('aria-live','polite');action.type='button';action.onclick=()=>{open=!open;state.dataset.open=String(open);readout.textContent=open?'Porta aperta':'Porta chiusa';action.textContent=open?'Simula chiusura':'Simula apertura'};access.append(state,action);
+  }
+  if(gb){
+   const interactions=grid(section(heading(7,'Interactive patterns')));
+   const lighting=sample(interactions,'Lighting dimmer');
+   const field=node('label','gb-spec-control','Intensità plafoniere');
+   const dimmer=node('input'),percent=node('output','','80%');
+   dimmer.type='range';dimmer.min='0';dimmer.max='100';dimmer.value='80';
+   dimmer.addEventListener('input',()=>{percent.value=dimmer.value+'%'});
+   field.append(dimmer,percent);lighting.append(field);
+   const climate=sample(interactions,'Setpoint confirmation');
+   const applied=node('p','cms-spec-caption','Impostata · 22 °C');
+   applied.setAttribute('aria-live','polite');
+   const controls=node('div','gb-spec-actions'),confirm=node('div','gb-spec-control');
+   const button=(name,variant='outline')=>{const el=node('button','cms-spec-button cms-spec-button-'+variant,name);el.type='button';return el};
+   const edit=button('Modifica setpoint'),minus=button('−'),plus=button('+'),apply=button('Imposta','primary');
+   const value=node('output','','22 °C'),question=node('p','cms-spec-caption'),no=button('No'),yes=button('Sì','primary');
+   minus.setAttribute('aria-label','Riduci setpoint');plus.setAttribute('aria-label','Aumenta setpoint');
+   controls.append(minus,value,plus,apply);const choices=node('div','gb-spec-actions');choices.append(no,yes);confirm.append(question,choices);
+   let setpoint=22,draft=setpoint;
+   const update=()=>{value.value=draft+' °C';minus.disabled=draft<=16;plus.disabled=draft>=30;apply.disabled=draft===setpoint};
+   function show(active,next){for(const part of [edit,controls,confirm])part.hidden=part!==active;if(next)next.focus();}
+   edit.onclick=()=>{draft=setpoint;update();show(controls,plus.disabled?minus:plus)};
+   minus.onclick=()=>{draft--;update();if(minus.disabled)plus.focus()};
+   plus.onclick=()=>{draft++;update();if(plus.disabled)minus.focus()};
+   apply.onclick=()=>{question.textContent='Impostare a '+draft+' °C?';show(confirm,no)};
+   no.onclick=()=>show(controls,apply);
+   yes.onclick=()=>{setpoint=draft;applied.textContent='Impostata · '+setpoint+' °C';show(edit,edit)};
+   climate.append(applied,edit,controls,confirm);show(edit);
   }
   if(spec.note)board.append(node('p','cms-spec-footnote',spec.note));
   content.append(board);
@@ -477,19 +509,24 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
    el.append(preview);
   }
   if(project.id==='spazi0-case-study'&&s.researchTarget&&nav.hasTarget?.(s.researchTarget)){const research=node('button','spazi-research-link','View the Hotel Castello field research ↗');research.type='button';research.addEventListener('click',()=>nav.open?.(s.researchTarget));el.append(research)}
-  if(Array.isArray(s.choices)&&s.choices.length){const grid=node('div','cms-choice-grid');for(const choice of s.choices){
+  if(Array.isArray(s.choices)&&s.choices.length){const grid=node('div','cms-choice-grid');if(s.choices.some(choice=>choice.target==='gb-component-library'))grid.classList.add('gb-library-choices');for(const choice of s.choices){
    const resource=project.id==='parlor-case-study'&&choice.target==='parlor-design-system',spaziDesign=project.id==='spazi0-case-study'&&choice.target==='spazi-design-system',wide=resource||spaziDesign;
    const btn=node(resource?'a':'button','cms-choice-card'+(wide?' cms-design-choice':''));
    if(resource)btn.href='/parlor-design-system/';else btn.type='button';
    const thumbnail=mediaElement('image',choice.image,media,choice.title);
    if(spaziDesign){const teaser=node('div','spazi-design-teaser');teaser.setAttribute('aria-hidden','true');const title=node('div','spazi-teaser-title','Spazi:0 / Design system');const swatches=node('div','spazi-teaser-swatches');for(const color of ['#f8f8f4','#1c211f','#25342d','#f79965','#e7eee6']){const patch=node('span');patch.style.background=color;swatches.append(patch)}const examples=node('div','spazi-teaser-examples');examples.append(node('span','spazi-teaser-primary','Accedi'),node('span','spazi-teaser-secondary','Gestisci prenotazione'));const status=node('span','spazi-teaser-status','● Porta aperta');teaser.append(title,swatches,examples,status);btn.append(teaser)}
+   else if(choice.target==='gb-component-library'){
+    const teaser=node('div','cms-media gb-library-teaser');teaser.setAttribute('aria-hidden','true');
+    const metric=node('div','gb-library-teaser-metric');metric.append(node('span','','Temperatura attuale'),node('strong','','21,6 °C'));
+    const devices=node('div','gb-library-teaser-controls');devices.append(node('span','gb-library-teaser-switch'),node('span','gb-library-teaser-status','Entro i limiti'));teaser.append(metric,devices);btn.append(teaser);
+   }
    else if(thumbnail)btn.append(thumbnail);else btn.append(node('div','cms-choice-placeholder',resource?'Design system':'Case study'));
    const details=wide?node('div','cms-design-choice-copy'):btn;
    if(eyebrowOnly){
     if(choice.eyebrow?.trim())details.append(node('strong','cms-choice-title cms-choice-eyebrow-title',choice.eyebrow));
     else btn.setAttribute('aria-label',choice.title||'Explore case study');
    }else details.append(node('span','cms-choice-eyebrow',choice.eyebrow),node('strong','cms-choice-title',choice.title));
-   details.append(node('span','cms-choice-description',choice.description),node('span','cms-choice-link',wide?'Explore interactive design system ↗':'Explore case study ↗'));
+   details.append(node('span','cms-choice-description',choice.description),node('span','cms-choice-link',choice.target==='gb-component-library'?'Explore component library ↗':wide?'Explore interactive design system ↗':'Explore case study ↗'));
    if(wide)btn.append(details);
    if(!resource){btn.disabled=!nav.hasTarget?.(choice.target);btn.addEventListener('click',()=>nav.open?.(choice.target));}grid.append(btn);
   }el.append(grid);}

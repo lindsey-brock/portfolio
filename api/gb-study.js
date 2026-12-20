@@ -53,6 +53,7 @@ module.exports=async(req,res)=>{
   if(connect){
    const [supplement,architecture]=await Promise.all([loadConnectSupplement(url,key),loadConnectArchitecture(url,key)]);
    addConnectHub(project,connect,supplement,architecture?.closingSlide);
+   addComponentLibrary(project);
   }
   const media={};function scan(v){if(typeof v==='string'&&v.startsWith('private:')&&assetPath(v.slice(8)))media[v]='/api/gb-study?asset='+encodeURIComponent(v.slice(8));else if(v&&typeof v==='object')Object.values(v).forEach(scan)}scan(project);
   return json(res,200,{projects:[project],media});
@@ -126,4 +127,55 @@ function addConnectHub(project,{choice:connectChoice,clientSlide},supplement,clo
    {...closingSlide,id:'gb-installer-mvp-architecture',chapter:installerChapter}
   );
  }
+}
+
+function addComponentLibrary(project){
+ const id='gb-component-library',hub=project.slides.find(slide=>!slide.chapter&&slide.choices?.some(choice=>choice.target===project.connectHub.hub));
+ if(!hub)return;
+ hub.choices.push({
+  target:id,eyebrow:'03 · Component Library',title:'Component Library',
+  description:'Color, typography, device controls, telemetry and diagnostic states.'
+ });
+ project.slides.push({
+  id,chapter:'components',label:'Component Library',layout:'design-system',preview:'connect',
+  blocks:[{type:'text',value:'A shared visual language for the client and installer apps. The client sees device states and controls, while the installer uses the same visual cues to configure and verify the site.'}],
+  designSystem:{
+   theme:'gb',fontName:'Product type scale · Sora',
+   colors:{base:'#0a0414',card:'#140c20',raised:'#1b1130',primary:'#5b1fbf',hover:'#7b35e0',accent:'#9b55f5',muted:'#94a3b8'},
+   swatches:[
+    {name:'Background',hex:'#0a0414',use:'App canvas'},
+    {name:'Card',hex:'#140c20',use:'Readings and controls'},
+    {name:'Violet',hex:'#5b1fbf',use:'Primary actions and selected controls'},
+    {name:'Muted text',hex:'#94a3b8',use:'Units and supporting labels'},
+    {name:'Green',hex:'#22c55e',use:'Online and within limits'},
+    {name:'Amber',hex:'#f5a623',use:'Warnings and solar production'},
+    {name:'Red',hex:'#ef4444',use:'Active alarms'}
+   ],
+   type:[
+    {text:'21,6 °C',label:'Telemetry',size:32,weight:600},
+    {text:'Climatizzazione',label:'Section title',size:20,weight:600},
+    {text:'Temperatura attuale',label:'Reading label',size:14,weight:400}
+   ],
+   spacing:[4,8,12,16,24,32],radii:[8,12,16,999],
+   buttons:[
+    {state:'Primary',variant:'primary',text:'Imposta'},
+    {state:'Secondary',variant:'outline',text:'Annulla'},
+    {state:'Keyboard focus',variant:'focus',text:'Riconosci'},
+    {state:'Disabled',variant:'disabled',text:'Continua alla consegna'}
+   ],
+   cards:[
+    {label:'Power telemetry',kind:'metric',title:'Consumo',value:'12,4 kW',description:'Potenza attiva del contatore principale'},
+    {label:'Zone telemetry',kind:'metric',title:'Temperatura attuale',value:'21,6 °C',description:'Reparto assemblaggio'},
+    {label:'Requested setpoint',kind:'metric',title:'Temperatura impostata',value:'22,0 °C',description:'Setpoint del reparto assemblaggio'}
+   ],
+   states:[
+    {label:'Normal operation',tone:'ok',title:'Entro i limiti',message:'Il prelievo è entro la potenza impegnata.'},
+    {label:'Attention',tone:'warn',title:'Da riconoscere',message:'Un allarme tecnico richiede attenzione.'},
+    {label:'Active alarm',tone:'danger',title:'Sopra soglia',message:'Temperatura sala server oltre il limite.'},
+    {label:'Command check',tone:'accent',title:'Provato in simulazione',message:'Esito di prova del comando KNX.'},
+    {label:'Pending check',tone:'muted',title:'Da testare',message:'In attesa della verifica del comando.'}
+   ],
+   note:'Interactive examples use sample values and run locally in the page.'
+  }
+ });
 }

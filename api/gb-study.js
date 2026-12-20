@@ -116,7 +116,10 @@ function addConnectHub(project,{choice:connectChoice,clientSlide},supplement,clo
    {target:installer,eyebrow:'Installer experience',title:'Installer experience',image:installerImage,
     description:'Import an ETS6 project, configure the client dashboard, and verify the site before handoff.'}
   ]
- },...installerSlides.map(slide=>({...slide,chapter:installerChapter})));
+ },...installerSlides.map(slide=>({
+  ...slide,chapter:installerChapter,
+  label:slide.id==='gb-installer-knx'?'Mapping ETS6 Data':slide.label
+ })));
  if(closingSlide){
   project.slides.push(
    {...closingSlide,id:'gb-client-mvp-architecture',chapter:clientSlide.chapter},

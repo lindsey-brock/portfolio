@@ -4,7 +4,8 @@ window.PortfolioCMS=(()=>{
  const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
  const get=async()=>{if(!payload){const r=await fetch('/api/cms?action=public',{cache:'no-store'});if(!r.ok)throw Error('Portfolio content unavailable');payload=await r.json()}return payload};
  const seed=async()=>{const r=await fetch('/cms/seed.json?v=2');if(!r.ok)throw Error('Templates unavailable');return r.json()};
- const url=(value,media)=>{let s=media?.[value]||value||'';return (s==='/spazi0-preview/'||s==='/spazi0-preview/?journey=guest'||s==='/spazi0-preview/?journey=host'||s==='/spazi0-preview/logo.png')||/^(https:\/\/|blob:)/i.test(s)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(s)?s:''};
+ const gbBrandAssets=new Set(['/cms/assets/gb/wordmark.svg','/cms/assets/gb/bolt-icon.svg']);
+ const url=(value,media)=>{let s=media?.[value]||value||'';return (s==='/spazi0-preview/'||s==='/spazi0-preview/?journey=guest'||s==='/spazi0-preview/?journey=host'||s==='/spazi0-preview/logo.png')||gbBrandAssets.has(s)||/^(https:\/\/|blob:)/i.test(s)||/^\/cms\/assets\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|webp|jpg|jpeg)$/i.test(s)?s:''};
  const projectLink=p=>p.legacy&&(p.id==='parlor-case-study'||p.slides.some(s=>Number.isInteger(s.legacyIndex)))?'/'+p.id+'/':'/project/?id='+encodeURIComponent(p.id);
  function setMedia(el,field,media){
   const src=url(field.value,media);if(!src){el.removeAttribute(field.attr||'src');return}
@@ -307,6 +308,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
    const el=sample(logos,l.label,l.variant==='wordmark'?'cms-spec-logo-wide':l.variant==='icon'?'cms-spec-logo-icon':'');
    const frame=node('div','cms-spec-logo-frame');if(safeColor(l.background))frame.style.background=l.background;
    const logo=mediaElement('image',l.image,media,l.label);
+   if(logo&&gb)logo.loading='eager';
    if(logo&&gb&&index===1){
     for(const size of [16,32]){
      const specimen=node('div','gb-favicon-size'),icon=logo.cloneNode();icon.style.width=size+'px';icon.style.height=size+'px';icon.alt=size+' px favicon';
@@ -566,7 +568,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
     if(choice.eyebrow?.trim())details.append(node('strong','cms-choice-title cms-choice-eyebrow-title',choice.eyebrow));
     else btn.setAttribute('aria-label',choice.title||'Explore case study');
    }else details.append(node('span','cms-choice-eyebrow',choice.eyebrow),node('strong','cms-choice-title',choice.title));
-   details.append(node('span','cms-choice-description',choice.description),node('span','cms-choice-link',choice.target==='gb-component-library'?'Explore component library ↗':wide?'Explore interactive design system ↗':'Explore case study ↗'));
+   details.append(node('span','cms-choice-description',choice.description),node('span','cms-choice-link',choice.target==='gb-component-library'?'Explore design system ↗':wide?'Explore interactive design system ↗':'Explore case study ↗'));
    if(wide)btn.append(details);
    if(!resource){btn.disabled=!nav.hasTarget?.(choice.target);btn.addEventListener('click',()=>nav.open?.(choice.target));}grid.append(btn);
   }el.append(grid);}

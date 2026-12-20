@@ -133,11 +133,11 @@ function addComponentLibrary(project){
  const id='gb-component-library',hub=project.slides.find(slide=>!slide.chapter&&slide.choices?.some(choice=>choice.target===project.connectHub.hub));
  if(!hub)return;
  hub.choices.push({
-  target:id,eyebrow:'03 · Component Library',title:'Component Library',
+  target:id,eyebrow:'03 · Design System',title:'Design System',
   description:'Brand assets, typography, icons, controls, telemetry and loading states.'
  });
  project.slides.push({
-  id,chapter:'components',label:'Component Library',layout:'design-system',preview:'connect',
+  id,chapter:'components',label:'Design System',layout:'design-system',preview:'connect',
   blocks:[{type:'text',value:'A shared visual language for the client and installer apps. The client sees device states and controls, while the installer uses the same visual cues to configure and verify the site.'}],
   designSystem:{
    theme:'gb',fontName:'Sora · Variable, 100–800',

@@ -47,6 +47,15 @@
  const byId=new Map(p.slides.map(s=>[s.id,s]));
  const hasChapters=p.slides.some(s=>Array.isArray(s.choices)&&s.choices.length)&&p.slides.some(s=>s.chapter);
  let activeChapter='';
+ const connectHub=p.id==='gb-system-case-study'?p.connectHub:null;
+ const connectRoutes=connectHub?{
+  connect:connectHub.hub,client:connectHub.client,installer:connectHub.installer,
+  ...Object.fromEntries(p.slides.filter(slide=>slide.chapter && ![connectHub.hub,connectHub.client,connectHub.installer].some(id=>byId.get(id)?.chapter===slide.chapter)).map(slide=>[slide.chapter,slide.id]).reverse())
+ }:null;
+ const connectChapterKey=()=>Object.keys(connectRoutes||{}).find(key=>byId.get(connectRoutes[key])?.chapter===activeChapter);
+ const withinConnect=()=>['client','installer'].includes(connectChapterKey());
+ function goToParent(){renderDeck(withinConnect()?connectHub.hub:undefined);}
+
  const next=data.projects.slice(data.projects.indexOf(p)+1).find(x=>x.slides.length);
  const footer=document.querySelector('.next-project-footer');
  const footerTitle=footer.querySelector('.next-footer-title');
@@ -57,18 +66,31 @@
    const params=new URLSearchParams(location.search);params.set('chapter','admin');
    footer.href='?'+params.toString();footerTitle.textContent='Continue to the Administrative Product';if(footerLabel)footerLabel.textContent='Next case study';
    footer.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();renderDeck('admin-overview')};
+  }else if(connectHub&&activeChapter){
+   const url=new URL(location.href);
+   if(withinConnect())url.searchParams.set('chapter','connect');else url.searchParams.delete('chapter');
+   footer.href=url.href;
+   footerTitle.textContent=withinConnect()?'Back to GB System Connect':'Back to GB System';
+   if(footerLabel)footerLabel.textContent='Case study';
+   footer.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();goToParent();};
   }else if(p.id==='spazi0-case-study'&&activeChapter){
    footer.href='/project/?id=spazi0-case-study';footerTitle.textContent='Back to Spazi:0 overview';if(footerLabel)footerLabel.textContent='Spazi:0';footer.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();renderDeck()};
   }else{
    footer.href=next?C.projectLink(next):'/digital-products/';footerTitle.textContent=next?next.title:'Back to Digital Products';if(footerLabel)footerLabel.textContent=next?'Next case study':'Portfolio';footer.onclick=null;
   }
  }
- function renderDeck(target){
+ function renderDeck(target,updateHistory=true){
   const requested=byId.get(target);
   if(hasChapters)activeChapter=requested?.chapter||'';
   if(p.id==='spazi0-case-study'){const active=new URL(location.href);if(activeChapter)active.searchParams.set('chapter',activeChapter);else active.searchParams.delete('chapter');history.replaceState(null,'',active)}
-  const selected=hasChapters?p.slides.filter(s=>!s.chapter||s.chapter===activeChapter):p.slides;
-  const navigation={open:renderDeck,back:()=>renderDeck(),hasTarget:target=>byId.has(target)};
+  if(connectHub&&updateHistory){
+   const url=new URL(location.href),key=connectChapterKey();
+   if(key)url.searchParams.set('chapter',key);else url.searchParams.delete('chapter');
+   if(url.href!==location.href)history.pushState(null,'',url);
+  }
+  const selected=hasChapters?p.slides.filter(s=>connectHub?(s.chapter||'')===activeChapter:!s.chapter||s.chapter===activeChapter):p.slides;
+  const navigation={open:renderDeck,back:goToParent,hasTarget:target=>byId.has(target),
+   backLabel:connectHub?(withinConnect()?'← GB System Connect':'← GB System'):null};
   let deck=[];
   for(let i=0;i<selected.length;i++){const s=selected[i];const b=baseline?.slides.find(x=>x.legacyIndex===s.legacyIndex);
    if(p.id!=='parlor-case-study'&&b&&original[s.legacyIndex]&&!s.choices&&!s.layout){let el=original[s.legacyIndex];C.applyFields(el,b.fields,s.fields,data.media);if(s.blocks.length&&!el.querySelector('.cms-blocks')){const extra=C.node('div','cms-blocks');C.blocks(extra,s.blocks,data.media);el.append(extra)}deck.push(el)}
@@ -78,8 +100,16 @@
   track.replaceChildren(...deck);window.cmsRefreshSlides();updateFooter();
   const idx=target?selected.findIndex(s=>s.id===target):0;if(idx>0&&typeof window.goTo==='function')window.goTo(idx);
  }
- const queryChapter=new URLSearchParams(location.search).get('chapter');const spaziTarget={research:'research-context',guest:'guest-overview',host:'host-overview',design:'spazi-design-system'}[queryChapter];renderDeck(p.id==='spazi0-case-study'&&byId.has(spaziTarget)?spaziTarget:p.id==='parlor-case-study'&&['admin','reader'].includes(queryChapter)&&byId.has(queryChapter+'-overview')?queryChapter+'-overview':undefined);if(p.id!=='parlor-case-study')document.title=p.title+' — Lindsey Brock Morales';
+ if(connectHub)window.addEventListener('popstate',()=>renderDeck(connectRoutes[new URLSearchParams(location.search).get('chapter')],false));
+ const queryChapter=new URLSearchParams(location.search).get('chapter');const spaziTarget={research:'research-context',guest:'guest-overview',host:'host-overview',design:'spazi-design-system'}[queryChapter];renderDeck(connectHub?connectRoutes[queryChapter]:p.id==='spazi0-case-study'&&byId.has(spaziTarget)?spaziTarget:p.id==='parlor-case-study'&&['admin','reader'].includes(queryChapter)&&byId.has(queryChapter+'-overview')?queryChapter+'-overview':undefined,false);if(p.id!=='parlor-case-study')document.title=p.title+' — Lindsey Brock Morales';
  const style=document.createElement('style');style.textContent='.cms-blocks{display:grid;gap:24px;margin-top:24px}.cms-figure{margin:0;max-width:100%}.cms-media{display:block;max-width:100%;width:100%;max-height:60vh;object-fit:contain;border:0;position:static}.cms-figure iframe{height:55vh}.cms-figure figcaption{margin-top:12px}';style.textContent+=`
+.gb-case-preview-link{margin:0 0 16px}
+.cms-study-hub{margin:0 0 14px!important}
+.gb-signal-table{width:100%;border:1px solid #534932;border-collapse:collapse;background:#171717;color:#f5f0e8;font:clamp(12px,1.15vw,16px)/1.5 'DM Sans',sans-serif;text-align:left}
+.gb-signal-table caption{color:#e8c547;text-align:left;margin-bottom:12px}
+.gb-signal-table th,.gb-signal-table td{border-bottom:1px solid #38342d;padding:clamp(8px,1.2vw,16px);vertical-align:top}
+.gb-signal-table thead th{color:#e8c547;background:#201d17}
+.gb-signal-table tbody th{font-weight:500}
 .cms-study-heading{font-size:clamp(32px,4.8vw,64px)!important;line-height:1.02;margin-bottom:22px!important}
 .cms-study-content{margin:8px 0 20px!important;gap:24px!important}
 .cms-study-content .body-text{font-size:clamp(14px,1.2vw,18px);line-height:1.65;max-width:none;margin:0}

@@ -1,4 +1,4 @@
-// Content and media live in a dedicated private storage bucket, never in Git.
+// Case study content and figures are fetched from the private storage bucket.
 const crypto=require('node:crypto');
 const bucket='portfolio-private';
 const cookieName='gb_study_session';
@@ -34,6 +34,14 @@ module.exports=async(req,res)=>{
   if(req.method!=='GET')return json(res,405,{error:'Method not allowed.'});
   if(!authorized(req,pw))return json(res,401,{error:'Password required.'});
   if(asset!==null&&!assetPath(asset))return json(res,404,{error:'Not found.'});
+  if(asset?.startsWith('media/gb-connect-')){
+   const supplement=await loadConnectSupplement(url,key);
+   const encoded=supplement?.media?.[asset];
+   if(typeof encoded!=='string')return json(res,404,{error:'Media unavailable.'});
+   res.statusCode=200;
+   res.setHeader('Content-Type',contentType(asset));
+   return res.end(Buffer.from(encoded,'base64'));
+  }
   const path=asset||'case-study.json';
   const result=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/'+path,{headers:{Authorization:'Bearer '+key,apikey:key},cache:'no-store'});
   if(!result.ok)return json(res,result.status===404?404:503,{error:asset?'Media unavailable.':'Private case study content is not available yet.'});
@@ -41,7 +49,61 @@ module.exports=async(req,res)=>{
   const project=await result.json();
   if(project.id!=='gb-system-case-study'||!Array.isArray(project.slides)||!Array.isArray(project.tags))return json(res,503,{error:'Private case study content is invalid.'});
   project.tags=project.tags.filter(tag=>String(tag).trim().toLowerCase()!=='creative direction');
+  const connect=findConnectChoice(project);
+  if(connect)addConnectHub(project,connect,await loadConnectSupplement(url,key));
   const media={};function scan(v){if(typeof v==='string'&&v.startsWith('private:')&&assetPath(v.slice(8)))media[v]='/api/gb-study?asset='+encodeURIComponent(v.slice(8));else if(v&&typeof v==='object')Object.values(v).forEach(scan)}scan(project);
   return json(res,200,{projects:[project],media});
  }catch{return json(res,503,{error:'Private case study temporarily unavailable.'});}
 };
+
+
+async function loadConnectSupplement(url,key){
+ try{
+  const result=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/gb-connect-preview.json',{
+   headers:{Authorization:'Bearer '+key,apikey:key},cache:'no-store'
+  });
+  if(!result.ok)return null;
+  const data=await result.json();
+  if(!Array.isArray(data.installerSlides)||!data.media||typeof data.media!=='object')return null;
+  return data;
+ }catch{return null;}
+}
+
+function findConnectChoice(project){
+ const slidesById=new Map(project.slides.map(slide=>[slide.id,slide]));
+ if(slidesById.has('gb-connect-hub'))return null;
+ const choice=project.slides.filter(slide=>!slide.chapter).flatMap(slide=>slide.choices||[]).find(choice=>{
+  const destination=slidesById.get(choice.target);
+  return destination?.chapter&&(/GB System Connect/i.test([choice.title,choice.eyebrow].join(' '))||/connect/i.test(choice.target));
+ });
+ return choice?{choice,clientSlide:slidesById.get(choice.target)}:null;
+}
+
+function addConnectHub(project,{choice:connectChoice,clientSlide},supplement){
+ const hub='gb-connect-hub',installer='gb-installer-overview',installerChapter='gb-connect-installer';
+ const client=clientSlide.id;
+ const installerImage='/cms/assets/gb/installer-demo.webp';
+ const label=value=>({type:'text',value});
+ const installerSlides=supplement?.installerSlides[0]?.id===installer?supplement.installerSlides:[{
+  id:installer,label:'Installer experience',layout:'split',preview:'installer',
+  blocks:[label('Configure a sample installation, choose the controls the client will see, then verify the setup and prepare it for handoff.'),{
+   type:'image',value:installerImage,caption:'Installer dashboard · simulated installation',zoom:true
+  }]
+ }];
+ const clientSlides=Array.isArray(supplement?.clientSlides)?supplement.clientSlides:[];
+ connectChoice.target=hub;
+ connectChoice.description='Explore how installers configure and verify a site, and how clients operate it after handoff.';
+ project.connectHub={hub,client,installer};
+ clientSlide.preview='connect';
+ project.slides.splice(project.slides.indexOf(clientSlide)+1,0,...clientSlides.map(slide=>({...slide,chapter:clientSlide.chapter})));
+ project.slides.push({
+  id:hub,chapter:hub,label:'GB System Connect',layout:'hub',preview:'connect',
+  blocks:[label('Follow one installation from ETS6 configuration and verification to day-to-day building control.')],
+  choices:[
+   {target:client,eyebrow:'Client experience',title:'Client experience',image:connectChoice.image||'/cms/assets/gb/connect-demo.webp',
+    description:'Monitor energy and building systems, operate permitted controls and manage routines.'},
+   {target:installer,eyebrow:'Installer experience',title:'Installer experience',image:installerImage,
+    description:'Import an ETS6 project, configure the client dashboard, and verify the site before handoff.'}
+  ]
+ },...installerSlides.map(slide=>({...slide,chapter:installerChapter})));
+}

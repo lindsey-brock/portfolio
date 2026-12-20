@@ -128,6 +128,16 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
  function blocks(container,arr,media,options={}){
   for(const b of arr||[]){
    if(b.type==='text'){const p=node('p','body-text',b.value);p.style.whiteSpace='pre-line';container.append(p);}
+   else if(b.type==='gb-signal-table'){
+    const table=node('table','gb-signal-table'),head=node('thead'),header=node('tr'),body=node('tbody');
+    table.append(node('caption','',b.caption),head,body);head.append(header);
+    for(const label of ['KNX signal','Direction','Client interface']){const cell=node('th','',label);cell.scope='col';header.append(cell)}
+    for(const [name,direction,display] of b.rows){
+     const row=node('tr'),signal=node('th','',name);signal.scope='row';
+     row.append(signal,node('td','',direction),node('td','',display));body.append(row);
+    }
+    container.append(table);
+   }
    else if(b.type==='embed'&&b.mockup==='mobile'&&b.value==='/spazi0-preview/'){
     const journey=['guest','host'].includes(options.journeyRole)?options.journeyRole:null;
     const previewUrl=journey?b.value+'?journey='+journey:b.value;
@@ -383,8 +393,8 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
  function slide(project,s,media,i,nav={}){
   let el=node('div','slide'+(i===0?' slide-hero':''));
   el.append(node('div','slide-rule'));
-  if(i===0){let back=node('a','back-link','← Back to Digital Products');back.href='/digital-products/';el.append(back);let tags=node('div','case-tags');project.tags.forEach((t,j)=>tags.append(node('span','case-tag'+(['parlor-case-study','spazi0-case-study'].includes(project.id)&&j>=2?' muted':''),t)));el.append(tags)}
-  if(s.chapter&&nav.back){const back=node('button','cms-chapter-back',project.id==='spazi0-case-study'?'← Spazi:0 overview':'← All case studies');back.type='button';back.addEventListener('click',nav.back);el.append(back);}
+  if(i===0&&!(project.connectHub&&s.chapter)){let back=node('a','back-link','← Back to Digital Products');back.href='/digital-products/';el.append(back);let tags=node('div','case-tags');project.tags.forEach((t,j)=>tags.append(node('span','case-tag'+(['parlor-case-study','spazi0-case-study'].includes(project.id)&&j>=2?' muted':''),t)));el.append(tags)}
+  if(s.chapter&&nav.back){const back=node('button','cms-chapter-back',nav.backLabel||(project.id==='spazi0-case-study'?'← Spazi:0 overview':'← All case studies'));back.type='button';back.addEventListener('click',nav.back);el.append(back);}
   const eyebrowOnly=['parlor-case-study','gb-system-case-study','spazi0-case-study'].includes(project.id);
   if(eyebrowOnly){
    if(typeof s.label==='string'&&s.label.trim())el.append(node(i===0?'h1':'h2',(i===0?'case-title':'slide-heading')+' cms-study-heading cms-eyebrow-heading',s.label));
@@ -419,6 +429,11 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   }
   if(project.id==='parlor-case-study'&&s.id==='parlor-hub'){const stack=node('p','static-tech');stack.append(node('strong','','Technology stack: '),document.createTextNode(project.tech||''));content.append(stack);}
   el.append(content);
+  if(project.id==='gb-system-case-study'&&s.preview&&window.PortfolioGBGate){
+   const preview=node('button','cms-chapter-back gb-case-preview-link','Open interactive preview ↗');
+   preview.type='button';preview.addEventListener('click',()=>window.PortfolioGBGate.openPreview(s.preview,'GB System Connect',preview));
+   el.append(preview);
+  }
   if(project.id==='spazi0-case-study'&&s.researchTarget&&nav.hasTarget?.(s.researchTarget)){const research=node('button','spazi-research-link','View the Hotel Castello field research ↗');research.type='button';research.addEventListener('click',()=>nav.open?.(s.researchTarget));el.append(research)}
   if(Array.isArray(s.choices)&&s.choices.length){const grid=node('div','cms-choice-grid');for(const choice of s.choices){
    const resource=project.id==='parlor-case-study'&&choice.target==='parlor-design-system',spaziDesign=project.id==='spazi0-case-study'&&choice.target==='spazi-design-system',wide=resource||spaziDesign;

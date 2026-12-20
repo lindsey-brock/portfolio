@@ -339,7 +339,7 @@ chevRight.addEventListener('click',()=>goTo(current+1));
 chevLeft.addEventListener('click',()=>goTo(current-1));
 
 document.addEventListener('keydown',e=>{
-  if(document.querySelector('.cms-image-zoom[open]'))return;
+  if(document.querySelector('.cms-image-zoom[open],.gb-preview-dialog[open]'))return;
   if(e.key==='ArrowRight'||e.key==='ArrowDown') goTo(current+1);
   if(e.key==='ArrowLeft'||e.key==='ArrowUp') goTo(current-1);
 });
@@ -350,7 +350,7 @@ document.addEventListener('touchstart',e=>{
   touchStartY=e.touches[0].clientY;
 },{passive:true});
 document.addEventListener('touchend',e=>{
-  if(document.querySelector('.cms-image-zoom[open]'))return;
+  if(document.querySelector('.cms-image-zoom[open],.gb-preview-dialog[open]'))return;
   const dx=e.changedTouches[0].clientX-touchStartX;
   const dy=e.changedTouches[0].clientY-touchStartY;
   if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>40){
@@ -374,7 +374,7 @@ goTo(0);
 <script>
 window.cmsRefreshSlides=()=>{slides=track.querySelectorAll('.slide');total=slides.length;progressDots.replaceChildren();for(let i=0;i<total;i++){const d=document.createElement('div');d.className='progress-dot';progressDots.appendChild(d);}document.getElementById('progressTotal').textContent=String(total).padStart(2,'0');goTo(0);};
 </script>
-<script src="/cms/shared.js?v=static-1"></script><script src="/cms/gb-gate.js?v=3"></script><script src="/cms/case.js?v=cms-2"></script>
+<script src="/cms/shared.js?v=gb-hub-1"></script><script src="/cms/gb-gate.js?v=gb-hub-1"></script><script src="/cms/case.js?v=gb-hub-1"></script>
 </body>
 </html>
 

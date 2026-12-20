@@ -17,6 +17,7 @@ const previewPresentation={
  installer:[
   ["['automations','Automazioni']", "['automations','Scenari']"],
   ["dashboardAccordion('Cosa può controllare il cliente',", "dashboardAccordion('Controlli',"],
+  ["dashboardAccordion('Cosa vede il cliente',displays+group('readings')", "dashboardAccordion('Visualizzazione stato impianto',displays+group('readings')"],
   ["dashboardAccordion('Cosa vede il cliente',dashboardPointsByRoom(points)", "dashboardAccordion(({hvac:'Visualizzazione stato set point',lighting:'Visualizzazione stato luci'}[clientSection]??'Cosa vede il cliente'),dashboardPointsByRoom(points)"],
   ["Automazione salvata.", "Scenario salvato."],
   ["Crea automazione", "Crea scenario"],

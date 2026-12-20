@@ -35,7 +35,7 @@ module.exports=async(req,res)=>{
   if(!authorized(req,pw))return json(res,401,{error:'Password required.'});
   if(asset!==null&&!assetPath(asset))return json(res,404,{error:'Not found.'});
   if(asset?.startsWith('media/gb-connect-')){
-   const source=asset===architectureAsset?await loadConnectArchitecture(url,key):await loadConnectSupplement(url,key);
+   const source=await loadConnectSupplement(url,key);
    const encoded=source?.media?.[asset];
    if(typeof encoded!=='string')return json(res,404,{error:'Media unavailable.'});
    res.statusCode=200;
@@ -60,8 +60,6 @@ module.exports=async(req,res)=>{
 };
 
 
-const architectureAsset='media/gb-connect-mvp-architecture.webp';
-
 async function readConnectContent(url,key,filename){
  try{
   const result=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/'+filename,{
@@ -77,9 +75,9 @@ async function loadConnectSupplement(url,key){
 }
 
 async function loadConnectArchitecture(url,key){
- const data=await readConnectContent(url,key,'gb-connect-architecture.json');
+ const data=await readConnectContent(url,key,'gb-connect-architecture-native.json');
  const slide=data?.closingSlide;
- return slide?.label&&Array.isArray(slide.blocks)&&typeof data.media?.[architectureAsset]==='string'?data:null;
+ return slide?.label&&slide.blocks?.some(block=>block.type==='gb-architecture')?data:null;
 }
 
 function findConnectChoice(project){

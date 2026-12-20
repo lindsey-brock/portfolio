@@ -125,9 +125,51 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   el.src=src;if(type==='image'){el.alt=caption||'Project visual';el.loading='lazy'}else if(type==='video'){el.controls=true;el.playsInline=true;el.preload='metadata'}else{el.title=caption||'Project preview';el.loading='lazy';el.allowFullscreen=true;el.referrerPolicy='no-referrer'}
   return el;
  }
+ function architectureDiagram(data){
+  const figure=node('figure','gb-architecture');
+  const card=(item,tag='div')=>{
+   const el=node(tag,'gb-arch-card');
+   el.append(node('strong','gb-arch-title',item.title));
+   if(item.role||item.status)el.append(node('p','gb-arch-meta',item.role||item.status));
+   el.append(node('p','',item.detail));
+   return el;
+  };
+  const entry=node('div','gb-arch-entry');
+  const engineering=node('div','gb-arch-engineering');
+  const exportLink=node('p','gb-arch-export',data.entry.exportLabel);
+  engineering.append(card(data.entry.engineering),exportLink,card(data.entry.installer));
+  entry.append(engineering,card(data.entry.client));
+
+  const cloud=node('div','gb-arch-region');
+  const cloudHeader=node('div','gb-arch-region-header');
+  cloudHeader.append(node('h3','gb-arch-heading',data.cloud.title),node('p','',data.cloud.scope));
+  const services=node('ol','gb-arch-services');
+  for(const service of data.cloud.services)services.append(card(service,'li'));
+  const messaging=card(data.cloud.messaging);
+  messaging.classList.add('gb-arch-messaging');
+  cloud.append(cloudHeader,services,messaging);
+
+  const local=node('div','gb-arch-local');
+  const localHeader=node('div','gb-arch-local-header');
+  localHeader.append(node('h3','gb-arch-heading',data.local.title),node('p','',data.local.runtime));
+  const sites=node('ul','gb-arch-sites');
+  for(const site of data.local.sites){
+   const el=card(site,'li');
+   el.insertBefore(node('p','gb-arch-path',data.local.path),el.lastChild);
+   sites.append(el);
+  }
+  local.append(localHeader,sites);
+  const offline=node('div','gb-arch-offline');
+  offline.append(node('h3','gb-arch-heading','During an outage'),node('p','',data.offline));
+  figure.append(node('figcaption','body-text',data.summary),entry,
+   node('p','gb-arch-link',data.entry.webLink),cloud,node('p','gb-arch-link',data.connection),
+   local,offline,node('p','gb-arch-validation',data.validation));
+  return figure;
+ }
  function blocks(container,arr,media,options={}){
   for(const b of arr||[]){
    if(b.type==='text'){const p=node('p','body-text',b.value);p.style.whiteSpace='pre-line';container.append(p);}
+   else if(b.type==='gb-architecture'){container.append(architectureDiagram(b));}
    else if(b.type==='gb-signal-table'){
     const table=node('table','gb-signal-table'),head=node('thead'),header=node('tr'),body=node('tbody');
     table.append(node('caption','',b.caption),head,body);head.append(header);

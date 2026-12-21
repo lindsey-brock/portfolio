@@ -174,6 +174,7 @@ function refreshConnectScreens(project){
 function addConnectHub(project,{choice:connectChoice,clientSlide},supplement,closingSlide){
  const hub='gb-connect-hub',installer='gb-installer-overview',installerChapter='gb-connect-installer';
  const client=clientSlide.id;
+ project.slides=project.slides.filter(slide=>slide.id!=='app-launch');
  const installerImage='/cms/assets/gb/installer-demo.webp';
  const label=value=>({type:'text',value});
  const installerSlides=supplement?.installerSlides[0]?.id===installer?supplement.installerSlides:[{

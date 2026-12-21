@@ -330,4 +330,3 @@ function addComponentLibrary(project){
   }
  });
 }
-

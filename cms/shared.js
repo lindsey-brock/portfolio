@@ -182,9 +182,10 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
  function blocks(container,arr,media,options={}){
   for(const b of arr||[]){
    if(b.type==='text'){
-    const p=node('p','body-text');p.style.whiteSpace='pre-line';
+    const p=node('p','body-text',b.lead||b.bold?undefined:b.value);p.style.whiteSpace='pre-line';
     if(b.lead)p.append(node('strong','',b.lead));
-    p.append(b.bold?node('strong','',b.value):document.createTextNode(b.value));
+    if(b.bold)p.append(node('strong','',b.value));
+    else if(b.lead)p.append(document.createTextNode(b.value));
     if(b.source?.label&&/^https:\/\//.test(b.source.url)){
      const link=node('a','',b.source.label);link.href=b.source.url;link.target='_blank';link.rel='noopener noreferrer';
      p.append(document.createTextNode(' '),link);

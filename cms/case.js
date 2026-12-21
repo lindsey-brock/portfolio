@@ -134,6 +134,11 @@
 .gb-arch-local-header,.gb-arch-offline{display:grid;gap:5px}
 .gb-arch-offline{background:#211c12}
 .gb-arch-validation{font-size:.88em}
+.gb-protocol-architecture{padding:clamp(12px,2vw,24px);border:1px solid #534932;border-radius:6px;background:#141312}
+.gb-protocol-stack{display:grid;gap:20px;list-style:none;padding:0;margin:0 0 8px;text-align:center}
+.gb-protocol-stack>li:first-child{background:#211c12}
+.gb-protocol-stack>li::after{content:'';position:absolute;top:100%;left:50%;width:1px;height:20px;background:#e8c547;opacity:.65}
+.gb-protocol-architecture .gb-arch-local>.gb-arch-heading{text-align:center}
 @media(max-width:760px){
  .gb-arch-entry,.gb-arch-engineering,.gb-arch-services,.gb-arch-sites{grid-template-columns:minmax(0,1fr)}
  .gb-arch-engineering{gap:6px}

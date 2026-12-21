@@ -126,27 +126,39 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   el.src=src;if(type==='image'){el.alt=caption||'Project visual';el.loading='lazy'}else if(type==='video'){el.controls=true;el.playsInline=true;el.preload='metadata'}else{el.title=caption||'Project preview';el.loading='lazy';el.allowFullscreen=true;el.referrerPolicy='no-referrer'}
   return el;
  }
+ function architectureCard(item,tag='div'){
+  const el=node(tag,'gb-arch-card');
+  el.append(node('strong','gb-arch-title',item.title));
+  if(item.role||item.status)el.append(node('p','gb-arch-meta',item.role||item.status));
+  el.append(node('p','',item.detail));
+  return el;
+ }
+ function protocolArchitectureDiagram(data){
+  const figure=node('figure','gb-architecture gb-protocol-architecture');
+  const caption=node('figcaption','gb-arch-heading',data.caption);
+  const stack=node('ol','gb-protocol-stack');
+  for(const layer of data.layers)stack.append(architectureCard(layer,'li'));
+  const adapters=node('div','gb-arch-local');
+  const protocols=node('ul','gb-arch-sites');
+  for(const protocol of data.protocols)protocols.append(architectureCard(protocol,'li'));
+  adapters.append(node('h3','gb-arch-heading','Local protocol adapters'),protocols);
+  figure.append(caption,stack,adapters);
+  return figure;
+ }
  function architectureDiagram(data){
   const figure=node('figure','gb-architecture');
-  const card=(item,tag='div')=>{
-   const el=node(tag,'gb-arch-card');
-   el.append(node('strong','gb-arch-title',item.title));
-   if(item.role||item.status)el.append(node('p','gb-arch-meta',item.role||item.status));
-   el.append(node('p','',item.detail));
-   return el;
-  };
   const entry=node('div','gb-arch-entry');
   const engineering=node('div','gb-arch-engineering');
   const exportLink=node('p','gb-arch-export',data.entry.exportLabel);
-  engineering.append(card(data.entry.engineering),exportLink,card(data.entry.installer));
-  entry.append(engineering,card(data.entry.client));
+  engineering.append(architectureCard(data.entry.engineering),exportLink,architectureCard(data.entry.installer));
+  entry.append(engineering,architectureCard(data.entry.client));
 
   const cloud=node('div','gb-arch-region');
   const cloudHeader=node('div','gb-arch-region-header');
   cloudHeader.append(node('h3','gb-arch-heading',data.cloud.title),node('p','',data.cloud.scope));
   const services=node('ol','gb-arch-services');
-  for(const service of data.cloud.services)services.append(card(service,'li'));
-  const messaging=card(data.cloud.messaging);
+  for(const service of data.cloud.services)services.append(architectureCard(service,'li'));
+  const messaging=architectureCard(data.cloud.messaging);
   messaging.classList.add('gb-arch-messaging');
   cloud.append(cloudHeader,services,messaging);
 
@@ -155,7 +167,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   localHeader.append(node('h3','gb-arch-heading',data.local.title),node('p','',data.local.runtime));
   const sites=node('ul','gb-arch-sites');
   for(const site of data.local.sites){
-   const el=card(site,'li');
+   const el=architectureCard(site,'li');
    el.insertBefore(node('p','gb-arch-path',data.local.path),el.lastChild);
    sites.append(el);
   }
@@ -169,15 +181,26 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
  }
  function blocks(container,arr,media,options={}){
   for(const b of arr||[]){
-   if(b.type==='text'){const p=node('p','body-text',b.value);p.style.whiteSpace='pre-line';container.append(p);}
+   if(b.type==='text'){
+    const p=node('p','body-text',b.lead||b.bold?undefined:b.value);p.style.whiteSpace='pre-line';
+    if(b.lead)p.append(node('strong','',b.lead));
+    if(b.bold)p.append(node('strong','',b.value));
+    else if(b.lead)p.append(document.createTextNode(b.value));
+    if(b.source?.label&&/^https:\/\//.test(b.source.url)){
+     const link=node('a','',b.source.label);link.href=b.source.url;link.target='_blank';link.rel='noopener noreferrer';
+     p.append(document.createTextNode(' '),link);
+    }
+    container.append(p);
+   }
    else if(b.type==='gb-architecture'){container.append(architectureDiagram(b));}
+   else if(b.type==='gb-protocol-architecture'){container.append(protocolArchitectureDiagram(b));}
    else if(b.type==='gb-signal-table'){
     const table=node('table','gb-signal-table'),head=node('thead'),header=node('tr'),body=node('tbody');
     table.append(node('caption','',b.caption),head,body);head.append(header);
-    for(const label of ['KNX signal','Direction','Client interface']){const cell=node('th','',label);cell.scope='col';header.append(cell)}
-    for(const [name,direction,display] of b.rows){
+    for(const label of b.columns||['KNX signal','Direction','Client interface']){const cell=node('th','',label);cell.scope='col';header.append(cell)}
+    for(const [name,...values] of b.rows){
      const row=node('tr'),signal=node('th','',name);signal.scope='row';
-     row.append(signal,node('td','',direction),node('td','',display));body.append(row);
+     row.append(signal,...values.map(value=>node('td','',value)));body.append(row);
     }
     container.append(table);
    }

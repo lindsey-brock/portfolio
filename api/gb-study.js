@@ -102,6 +102,29 @@ function addConnectHub(project,{choice:connectChoice,clientSlide},supplement,clo
    type:'image',value:installerImage,caption:'Installer dashboard · simulated installation',zoom:true
   }]
  }];
+ const installerHandoff={
+  id:'gb-installer-discovery',label:'The ETS6 handoff',layout:'narrative',
+  blocks:[
+   {"type":"text","value":"For GB System’s installers, the work of building a client dashboard starts with a project they’ve already engineered in ETS6. A lighting circuit might use one KNX group address for sending a command and another for reporting whether the light is actually on. The installer has to pair those signals, assign the control to the right room, and decide whether the client should be able to use it."},
+   {"type":"text","value":"We mapped that handoff using the team’s existing workflow. Ilevia Manager already imports an ETS project file and can use naming rules to match command and feedback addresses. In our workflow, preparing those names in ETS, configuring the matching rules, and reviewing the resulting components added work the team had to repeat across sites. ETS-hosted add-ins offer other ways to transfer project data, but they still depend on an open ETS project for that step.","source":{"label":"Ilevia documentation","url":"https://help.ilevia.com/en/ilevia-manager-index/ets-project-import/"}},
+   {"type":"gb-signal-table","caption":"Installer pain points and design opportunities","columns":["Pain point","Design opportunity"],"rows":[["Command and feedback points have to be paired before a control is usable.","Show command and feedback together so the installer can verify the mapping before exposing the control."],["Naming rules and import results have to be reviewed for each site.","Let installers review imported points, resolve mappings, and assemble the client dashboard in one workspace."],["An engineering change triggers another export and import.","Explore comparing project revisions, preserving valid mappings, and flagging the ones affected by the change."],["On-site engineering depends on a Windows machine running ETS6.","Keep dashboard setup and everyday supervision in the browser. Explore which engineering tasks can move into Connect."]]},
+   {"type":"text","lead":"The MVP workflow","value":"\nEngineer and commission in ETS6 → Export the project → Review imported points in Connect → Assign readings and controls to the client dashboard"},
+   {"type":"text","value":"I designed Connect around the work installers could already do with the exported project. They can review the imported points, resolve mappings, and configure the client dashboard in one browser-based workspace. The client can then monitor and control the equipment that has already been commissioned, with no ETS session needed for day-to-day use."},
+   {"type":"text","value":"The engineering boundary is still there. If an installer needs to add a group address or change which device objects are linked to it, they make and apply that change in ETS6, then bring a fresh project export into Connect. ETS6 is a Windows desktop application. In GB System’s on-site workflow, that means having a Windows machine available for engineering changes. Remote commissioning is possible on suitably equipped sites, while the ETS engineering dependency remains."}
+  ]
+ };
+ const installerRoadmap={
+  id:'gb-installer-roadmap',chapter:installerChapter,label:'Native engineering and multiprotocol support',layout:'narrative',
+  blocks:[
+   {"type":"text","bold":true,"value":"Our long-term goal is to let installers create, apply, and verify device connections inside GB System Connect."},
+   {"type":"text","value":"Adding support for multiple protocols lets us explore which installation tasks can happen directly in Connect. For example, an installer could link a wall switch to a lighting actuator, apply the configuration, and verify that the light responds. Where the equipment supports that workflow, the installer could complete it entirely in Connect without opening a separate proprietary engineering tool like ETS6 for KNX installations."},
+   {"type":"text","lead":"Add BACnet and Modbus directly.","value":" BACnet/IP gives us a path to discover and map exposed points on compatible equipment. Modbus lets us map values and commands using documented register maps. Neither requires a protocol-wide engineering application equivalent to ETS6 for Connect to communicate with equipment. Some devices still require manufacturer tools for initial setup or programming. We’d start with HVAC readings over BACnet and energy-meter data over Modbus, then validate commands and feedback before exposing them to clients. Any BTL certification or Modbus TCP conformance testing would apply to the relevant implementation and scope.","source":{"label":"BTL certification","url":"https://btl.org/certification-process/"}},
+   {"type":"text","lead":"Build independent engineering for selected KNX devices.","value":" We’re investigating a commissioning toolchain that can run without ETS6 or its SDK and use product definitions GB System creates or has permission to use. The first milestone would be a lab pilot on a defined set of device models and firmware versions. We’d verify that devices receive the intended configuration, behave correctly after restart, and recover from an interrupted update. The scope would grow with the devices we can validate. KNX certification and branding would be assessed separately."}
+  ]
+ };
+ const installerDeck=installerSlides.some(slide=>slide.id===installerHandoff.id)
+  ?installerSlides.map(slide=>slide.id===installerHandoff.id?installerHandoff:slide)
+  :[...installerSlides.slice(0,1),installerHandoff,...installerSlides.slice(1)];
  const clientSlides=Array.isArray(supplement?.clientSlides)?supplement.clientSlides:[];
  connectChoice.target=hub;
  connectChoice.description='Explore how installers configure and verify a site, and how clients operate it after handoff.';
@@ -117,7 +140,7 @@ function addConnectHub(project,{choice:connectChoice,clientSlide},supplement,clo
    {target:installer,eyebrow:'Installer experience',title:'Installer experience',image:installerImage,
     description:'Import an ETS6 project, configure the client dashboard, and verify the site before handoff.'}
   ]
- },...installerSlides.map(slide=>({
+ },...installerDeck.map(slide=>({
   ...slide,chapter:installerChapter,
   label:slide.id==='gb-installer-knx'?'Mapping ETS6 Data':slide.label
  })));
@@ -127,6 +150,7 @@ function addConnectHub(project,{choice:connectChoice,clientSlide},supplement,clo
    {...closingSlide,id:'gb-installer-mvp-architecture',chapter:installerChapter}
   );
  }
+ project.slides.push(installerRoadmap);
 }
 
 function addComponentLibrary(project){

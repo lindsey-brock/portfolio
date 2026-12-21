@@ -203,6 +203,20 @@ function addConnectHub(project,{choice:connectChoice,clientSlide},supplement,clo
   id:'gb-installer-roadmap',chapter:installerChapter,label:'Native engineering and multiprotocol support',layout:'narrative',
   blocks:[
    {"type":"text","bold":true,"value":"Our long-term goal is to let installers create, apply, and verify device connections inside GB System Connect."},
+   {
+    type:'gb-protocol-architecture',
+    caption:'Proposed multiprotocol architecture',
+    layers:[
+     {title:'GB System Connect',detail:'Installer workspace, client app and cloud services'},
+     {title:'Core platform',detail:'Supervision, scenarios, projects, energy, permissions and diagnostics'},
+     {title:'Shared device and capability model',detail:'Devices, datapoints, commands, states and events mapped to each protocol'}
+    ],
+    protocols:[
+     {title:'KNX',status:'ETS6 workflow today',detail:'Investigate independent commissioning for selected devices.'},
+     {title:'BACnet',status:'Proposed integration',detail:'Start with HVAC readings over BACnet/IP.'},
+     {title:'Modbus',status:'Proposed integration',detail:'Start with energy-meter readings from documented registers.'}
+    ]
+   },
    {"type":"text","value":"Adding support for multiple protocols lets us explore which installation tasks can happen directly in Connect. For example, an installer could link a wall switch to a lighting actuator, apply the configuration, and verify that the light responds. Where the equipment supports that workflow, the installer could complete it entirely in Connect without opening a separate proprietary engineering tool like ETS6 for KNX installations."},
    {"type":"text","lead":"Add BACnet and Modbus directly.","value":" BACnet/IP gives us a path to discover and map exposed points on compatible equipment. Modbus lets us map values and commands using documented register maps. Neither requires a protocol-wide engineering application equivalent to ETS6 for Connect to communicate with equipment. Some devices still require manufacturer tools for initial setup or programming. We’d start with HVAC readings over BACnet and energy-meter data over Modbus, then validate commands and feedback before exposing them to clients. Any BTL certification or Modbus TCP conformance testing would apply to the relevant implementation and scope."},
    {"type":"text","lead":"Build independent engineering for selected KNX devices.","value":" We’re investigating a commissioning toolchain that can run without ETS6 or its SDK and use product definitions GB System creates or has permission to use. The first milestone would be a lab pilot on a defined set of device models and firmware versions. We’d verify that devices receive the intended configuration, behave correctly after restart, and recover from an interrupted update. The scope would grow with the devices we can validate. KNX certification and branding would be assessed separately."}

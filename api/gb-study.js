@@ -53,6 +53,7 @@ module.exports=async(req,res)=>{
   if(connect){
    const [supplement,architecture]=await Promise.all([loadConnectSupplement(url,key),loadConnectArchitecture(url,key)]);
    addConnectHub(project,connect,supplement,architecture?.closingSlide);
+   refreshConnectScreens(project);
    addComponentLibrary(project);
   }
   const media={};function scan(v){if(typeof v==='string'&&v.startsWith('private:')&&assetPath(v.slice(8)))media[v]='/api/gb-study?asset='+encodeURIComponent(v.slice(8));else if(v&&typeof v==='object')Object.values(v).forEach(scan)}scan(project);
@@ -91,6 +92,85 @@ function findConnectChoice(project){
  return choice?{choice,clientSlide:slidesById.get(choice.target)}:null;
 }
 
+const refreshedScreen=name=>'private:media/gb-refresh-'+name+'.webp';
+const connectScreens={
+ 'app-panoramica':'overview',
+ 'app-illuminazione':'lighting',
+ 'app-clima':'climate',
+ 'app-automazioni':'scenes',
+ 'app-video':'video',
+ 'app-allarme':'alarm',
+ 'app-accessi':'access',
+ 'app-supervisione':'supervision',
+ 'app-tablet':'tablet',
+ 'app-impostazioni':'settings',
+ 'app-energy-loads':'energy-detail',
+ 'app-climate-floor':'climate-floor',
+ 'app-climate-before':'climate-before',
+ 'app-climate-after':'climate-after',
+ 'app-automation-editor':'scene-editor',
+ 'app-command-history':'command-history'
+};
+
+function refreshConnectScreens(project){
+ const screenshot=(name,caption)=>({type:'image',value:refreshedScreen(name),caption,zoom:true});
+ const installerEvidence={
+  'gb-installer-overview':[
+   screenshot('installer-site','Site selection and ETS project upload entry · simulated prototype')
+  ],
+  'gb-installer-knx':[
+   screenshot('installer-ets','ETS point review · group addresses, datapoint types and read/write direction')
+  ],
+  'gb-installer-mapping':[
+   screenshot('installer-climate-point','Server room temperature · room, group address, DPT and read direction')
+  ],
+  'gb-installer-dashboard':[
+   screenshot('installer-dashboard-climate','Climate permissions · an enabled setpoint and its client-facing control'),
+   screenshot('installer-client-preview','Client preview · measured temperature and setpoint controls in context'),
+   screenshot('installer-scene-detail','Installer scenario setup · temperature threshold, setpoint action and client permission')
+  ],
+  'gb-installer-verification':[
+   screenshot('installer-diagnostics','Diagnostic run · readings and integrations followed by KNX commands'),
+   screenshot('installer-command-results','Simulated command results · outcomes and reported values'),
+   screenshot('installer-ready','Acceptance-ready site summary · status chip and edit action')
+  ]
+ };
+ const clientChapter=project.slides.find(slide=>slide.id===project.connectHub.client)?.chapter;
+ for(const slide of project.slides){
+  for(const choice of slide.choices||[]){
+   if(choice.target===project.connectHub.hub||choice.target===project.connectHub.client)choice.image=refreshedScreen('overview');
+   if(choice.target===project.connectHub.installer)choice.image=refreshedScreen('installer-site');
+  }
+  const evidence=installerEvidence[slide.id];
+  if(evidence){
+   const retainedImages=slide.id==='gb-installer-knx'
+    ?slide.blocks.filter(block=>block.type==='image')
+    :[];
+   slide.blocks=[...slide.blocks.filter(block=>block.type!=='image'),...retainedImages,...evidence];
+  }
+  if(slide.chapter!==clientChapter&&slide.id!=='gb-installer-dashboard')continue;
+  for(const block of slide.blocks||[]){
+   if(block.type==='image'){
+    const previous=block.value?.match(/^private:media\/(app-[\w-]+)\.webp$/)?.[1];
+    if(connectScreens[previous])block.value=refreshedScreen(connectScreens[previous]);
+    if(block.value==='/cms/assets/gb/connect-demo.webp')block.value=refreshedScreen('overview');
+    if(previous==='app-automazioni')block.caption=slide.id==='app-navigation'?'Scenari':'Scenari · active rules and conditions';
+    if(previous==='app-automation-editor')block.caption='Scenari editor · temperature trigger and cooling action';
+    if(previous==='app-energy-loads')block.caption='Energy by area, building status and controllable loads';
+    if(previous==='app-climate-before')block.caption='First-floor office · setpoint at 22 °C';
+    if(previous==='app-climate-after')block.caption='First-floor office · setpoint changed to 22.5 °C in the simulation';
+   }else if(block.type==='text'&&typeof block.value==='string'){
+    block.value=block.value
+     .replace(/\bThe automation editor prototype\b/,'The Scenari editor')
+     .replace(/\bpermitted automations\b/,'permitted scenarios')
+     .replace(/\bset up rules with an explicit condition and outcome\b/,'set up scenarios with an explicit condition and outcome')
+     .replace(/\bAutomazioni\b/g,'Scenari');
+   }
+  }
+  if(slide.id==='app-automation')slide.label=slide.label.replace('Automation design','Scenario design');
+ }
+}
+
 function addConnectHub(project,{choice:connectChoice,clientSlide},supplement,closingSlide){
  const hub='gb-connect-hub',installer='gb-installer-overview',installerChapter='gb-connect-installer';
  const client=clientSlide.id;
@@ -107,7 +187,12 @@ function addConnectHub(project,{choice:connectChoice,clientSlide},supplement,clo
   blocks:[
    {"type":"text","value":"For GB System’s installers, the work of building a client dashboard starts with a project they’ve already engineered in ETS6. A lighting circuit might use one KNX group address for sending a command and another for reporting whether the light is actually on. The installer has to pair those signals, assign the control to the right room, and decide whether the client should be able to use it."},
    {"type":"text","value":"We mapped that handoff using the team’s existing workflow. Ilevia Manager already imports an ETS project file and can use naming rules to match command and feedback addresses. In our workflow, preparing those names in ETS, configuring the matching rules, and reviewing the resulting components added work the team had to repeat across sites. ETS-hosted add-ins offer other ways to transfer project data, but they still depend on an open ETS project for that step.","source":{"label":"Ilevia documentation","url":"https://help.ilevia.com/en/ilevia-manager-index/ets-project-import/"}},
-   {"type":"gb-signal-table","caption":"Installer pain points and design opportunities","columns":["Pain point","Design opportunity"],"rows":[["Command and feedback points have to be paired before a control is usable.","Show command and feedback together so the installer can verify the mapping before exposing the control."],["Naming rules and import results have to be reviewed for each site.","Let installers review imported points, resolve mappings, and assemble the client dashboard in one workspace."],["An engineering change triggers another export and import.","Explore comparing project revisions, preserving valid mappings, and flagging the ones affected by the change."],["On-site engineering depends on a Windows machine running ETS6.","Keep dashboard setup and everyday supervision in the browser. Explore which engineering tasks can move into Connect."]]},
+   {type:'gb-signal-table',caption:'Installer pain points and design opportunities',columns:['Pain point','Design opportunity','MVP status'],rows:[
+    ['Command and feedback points have to be paired before a control is usable.','Show command and feedback together so the installer can verify the mapping before exposing the control.','Partly addressed. Connect gives installers a place to review mappings and run simulated checks. Installers still confirm the pairing and verify device behavior on site.'],
+    ['Naming rules and import results have to be reviewed for each site.','Let installers review imported points, resolve mappings, and assemble the client dashboard in one workspace.','Addressed. Review, mapping and dashboard setup happen in Connect. Installers still review each site’s project data.'],
+    ['An engineering change triggers another export and import.','Explore comparing project revisions, preserving valid mappings, and flagging the ones affected by the change.','Roadmap. Engineering changes still require a fresh ETS6 export and import.'],
+    ['On-site engineering depends on a Windows machine running ETS6.','Keep dashboard setup and everyday supervision in the browser. Explore which engineering tasks can move into Connect.','Partly addressed. After the ETS6 project is exported and imported, dashboard setup and everyday supervision run in the browser. KNX engineering and commissioning still use ETS6.']
+   ]},
    {"type":"text","lead":"The MVP workflow","value":"\nEngineer and commission in ETS6 → Export the project → Review imported points in Connect → Assign readings and controls to the client dashboard"},
    {"type":"text","value":"I designed Connect around the work installers could already do with the exported project. They can review the imported points, resolve mappings, and configure the client dashboard in one browser-based workspace. The client can then monitor and control the equipment that has already been commissioned, with no ETS session needed for day-to-day use."},
    {"type":"text","value":"The engineering boundary is still there. If an installer needs to add a group address or change which device objects are linked to it, they make and apply that change in ETS6, then bring a fresh project export into Connect. ETS6 is a Windows desktop application. In GB System’s on-site workflow, that means having a Windows machine available for engineering changes. Remote commissioning is possible on suitably equipped sites, while the ETS engineering dependency remains."}
@@ -230,3 +315,4 @@ function addComponentLibrary(project){
   }
  });
 }
+

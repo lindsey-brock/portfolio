@@ -169,15 +169,24 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
  }
  function blocks(container,arr,media,options={}){
   for(const b of arr||[]){
-   if(b.type==='text'){const p=node('p','body-text',b.value);p.style.whiteSpace='pre-line';container.append(p);}
+   if(b.type==='text'){
+    const p=node('p','body-text');p.style.whiteSpace='pre-line';
+    if(b.lead)p.append(node('strong','',b.lead));
+    p.append(b.bold?node('strong','',b.value):document.createTextNode(b.value));
+    if(b.source?.label&&/^https:\/\//.test(b.source.url)){
+     const link=node('a','',b.source.label);link.href=b.source.url;link.target='_blank';link.rel='noopener noreferrer';
+     p.append(document.createTextNode(' '),link);
+    }
+    container.append(p);
+   }
    else if(b.type==='gb-architecture'){container.append(architectureDiagram(b));}
    else if(b.type==='gb-signal-table'){
     const table=node('table','gb-signal-table'),head=node('thead'),header=node('tr'),body=node('tbody');
     table.append(node('caption','',b.caption),head,body);head.append(header);
-    for(const label of ['KNX signal','Direction','Client interface']){const cell=node('th','',label);cell.scope='col';header.append(cell)}
-    for(const [name,direction,display] of b.rows){
+    for(const label of b.columns||['KNX signal','Direction','Client interface']){const cell=node('th','',label);cell.scope='col';header.append(cell)}
+    for(const [name,...values] of b.rows){
      const row=node('tr'),signal=node('th','',name);signal.scope='row';
-     row.append(signal,node('td','',direction),node('td','',display));body.append(row);
+     row.append(signal,...values.map(value=>node('td','',value)));body.append(row);
     }
     container.append(table);
    }

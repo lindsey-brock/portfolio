@@ -514,10 +514,34 @@ window.PortfolioNRG = (() => {
    item.append(swatch, el('strong', '', name), el('span', '', hex));
    swatches.append(item);
   }
-  const type = el('div', 'nrg-brand-type');
-  type.append(el('span', 'nrg-brand-type-display', 'Syne · Wordmark and headings'),
-   el('span', '', 'DM Sans · Body copy, navigation and forms'));
-  foundations.append(el('h3', '', 'Color and typography'), swatches, type);
+  foundations.append(el('h3', '', 'Color palette'), swatches);
+
+  const typography = el('section', 'nrg-brand-section');
+  typography.append(el('h3', '', 'Typography hierarchy'));
+  const specimenList = el('dl', 'nrg-type-specimens');
+  for (const [style, role, setting, example] of [
+   ['wordmark', 'Wordmark', 'Syne Bold 700 · 23 px desktop / 15 px mobile', 'NRG ENERGIA'],
+   ['hero', 'Hero headline', 'Syne Bold 700 · 40–80 px fluid / 32 px mobile', 'Energia solare per la tua casa'],
+   ['section', 'Section heading', 'Syne Bold 700 · 35–58 px fluid', 'I nostri servizi'],
+   ['form-title', 'Quote form title', 'Syne ExtraBold 800 · 24 px', 'Raccontaci il tuo progetto'],
+   ['service', 'Service card title', 'Syne Bold 700 · 22 px desktop / 18 px mobile', 'Energie rinnovabili'],
+   ['card', 'Project and news card title', 'Syne Bold 700 · 15 px', 'Impianto domestico'],
+   ['body', 'Body copy', 'DM Sans Light 300 · 16 px', 'Dalla progettazione alla realizzazione, gestiamo l’intero processo internamente.'],
+   ['nav', 'Navigation', 'DM Sans Regular 400 · 14 px', 'Servizi'],
+   ['button', 'Primary button', 'DM Sans · 15 px / 600 in CSS', 'Richiedi preventivo gratuito'],
+   ['input', 'Form input', 'DM Sans Regular 400 · 14 px', 'Seleziona un servizio…'],
+   ['label', 'Section eyebrow and form label', 'DM Sans · 12 px / 600 in CSS', 'Cosa facciamo'],
+   ['tag', 'Category tag', 'DM Sans · 11 px / 600 in CSS', 'Fotovoltaico']
+  ]) {
+   const row = el('div', 'nrg-type-row');
+   const label = el('dt');
+   label.append(el('strong', '', role), el('span', '', setting));
+   const sample = el('dd', 'nrg-type-sample nrg-type-' + style, example);
+   sample.lang = 'it';
+   row.append(label, sample);
+   specimenList.append(row);
+  }
+  typography.append(specimenList);
 
   const components = el('section', 'nrg-brand-section');
   const examples = el('div', 'nrg-brand-examples');
@@ -548,7 +572,7 @@ window.PortfolioNRG = (() => {
    examples.append(example);
   }
   components.append(el('h3', '', 'Reusable components'), examples);
-  board.append(identity, foundations, components);
+  board.append(identity, foundations, typography, components);
   return board;
  }
 

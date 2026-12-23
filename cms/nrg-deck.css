@@ -57,12 +57,12 @@
 
 
 @font-face {
- font-family:"NRG Syne"; font-style:normal; font-weight:700; font-display:swap;
- src:url("https://fonts.gstatic.com/s/syne/v24/8vIS7w4qzmVxsWxjBZRjr0FKM_3fvg6jTY8.woff2") format("woff2");
+ font-family:"NRG Syne"; font-style:normal; font-weight:700 800; font-display:swap;
+ src:url("https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9A.woff2") format("woff2");
 }
 @font-face {
- font-family:"NRG DM Sans"; font-style:normal; font-weight:400; font-display:swap;
- src:url("https://fonts.gstatic.com/s/dmsans/v17/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAopxRSW32.woff2") format("woff2");
+ font-family:"NRG DM Sans"; font-style:normal; font-weight:300 500; font-display:swap;
+ src:url("https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2") format("woff2");
 }
 .nrg-brand-board {
  --nrg-brand-border:#393329;
@@ -106,11 +106,43 @@
 }
 .nrg-brand-palette li span:last-child { color:#d5cdbf; }
 .nrg-brand-swatch { display:block; min-height:clamp(36px,6vw,68px); border:1px solid #625d53; }
-.nrg-brand-type {
- display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 26px; margin-top:12px; padding:14px;
- font-family:"NRG DM Sans",sans-serif; background:var(--nrg-brand-paper); color:var(--nrg-brand-ink);
+
+.nrg-type-specimens {
+ margin:0; border:1px solid var(--nrg-brand-border); background:var(--nrg-brand-paper);
+ color:var(--nrg-brand-ink);
 }
-.nrg-brand-type-display { font:700 1.15rem/1.3 "NRG Syne",sans-serif; }
+.nrg-type-row {
+ display:grid; grid-template-columns:minmax(170px,26%) minmax(0,1fr);
+ align-items:baseline; gap:12px clamp(14px,3vw,40px); padding:clamp(12px,2vw,24px);
+}
+.nrg-type-row + .nrg-type-row { border-top:1px solid #dcd7cc; }
+.nrg-type-row dt { font-size:.875rem; line-height:1.45; }
+.nrg-type-row dt span { display:block; margin-top:3px; color:#4a4a44; font-size:.78rem; }
+.nrg-type-sample {
+ margin:0; overflow-wrap:anywhere; font-family:"NRG DM Sans",sans-serif;
+ font-weight:400; line-height:1.35;
+}
+.nrg-type-sample:is(.nrg-type-wordmark,.nrg-type-hero,.nrg-type-section,.nrg-type-form-title,.nrg-type-service,.nrg-type-card) {
+ font-family:"NRG Syne",sans-serif; font-weight:700;
+}
+.nrg-type-wordmark { font-size:23px; letter-spacing:-.3px; }
+.nrg-type-hero { font-size:clamp(2.5rem,6vw,5rem); letter-spacing:-.01em; line-height:1.15; }
+.nrg-type-section { font-size:clamp(2.2rem,4.5vw,3.6rem); letter-spacing:-.01em; line-height:1.15; }
+.nrg-type-sample.nrg-type-form-title { font-size:1.5rem; font-weight:800; letter-spacing:-.5px; line-height:1.2; }
+.nrg-type-service { font-size:22px; }
+.nrg-type-card { font-size:15px; }
+.nrg-type-body { font-size:16px; font-weight:300; line-height:1.7; }
+.nrg-type-nav,.nrg-type-input { font-size:14px; }
+.nrg-type-button { font-size:15px; font-weight:600; }
+.nrg-type-label,.nrg-type-tag { text-transform:uppercase; font-weight:600; }
+.nrg-type-label { font-size:12px; letter-spacing:2px; }
+.nrg-type-tag { font-size:11px; letter-spacing:.5px; }
+@media (max-width:768px) {
+ .nrg-type-wordmark { font-size:15px; letter-spacing:-.2px; }
+ .nrg-type-hero { font-size:2rem; }
+}
+@media (max-width:700px) { .nrg-type-service { font-size:18px; } }
+@media (max-width:620px) { .nrg-type-row { grid-template-columns:minmax(0,1fr); } }
 .nrg-brand-example h4 { margin:0; font-size:1rem; }
 .nrg-brand-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0; }
 .nrg-brand-actions :is(a,span) {

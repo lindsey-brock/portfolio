@@ -1,6 +1,5 @@
 window.PortfolioNRG = (() => {
  const id = 'nrg-energia-case-study';
- const assets = '/cms/assets/nrg/';
  const auditIllustrations = [
   `
 <div class="sim-mobile">
@@ -439,7 +438,7 @@ window.PortfolioNRG = (() => {
    if (active === selected) return;
    if (panels[active]) {
     panels[active].hidden = true;
-    panels[active].querySelectorAll('video').forEach(video => video.pause());
+    panels[active].querySelector('iframe').remove();
    }
    active = selected;
    const item = items[active];
@@ -450,10 +449,15 @@ window.PortfolioNRG = (() => {
     panel.setAttribute('aria-labelledby', controls[active].id);
     const copy = el('div', 'nrg-solution-copy');
     copy.append(el('h3', '', item.title), ...item.blocks.map(block => el('p', 'body-text', block.value)));
-    panel.append(component(item, project, nav), copy);
+    panel.append(copy);
     stage.append(panel);
     panels[active] = panel;
    }
+   const frame = el('iframe', 'nrg-solution-media');
+   frame.title = item.title + ' demo';
+   frame.loading = 'lazy';
+   frame.src = '/nrg-solution-demo/#' + encodeURIComponent(item.id);
+   panels[active].prepend(frame);
    panels[active].hidden = false;
    controls.forEach((tab, i) => {
     tab.setAttribute('aria-selected', String(i === active));
@@ -462,31 +466,9 @@ window.PortfolioNRG = (() => {
    progress.value = active + 1;
   }
   tabs.append(...controls);
-  deck.append(tabs, arrows, stage, progress);
+  deck.append(tabs, progress, arrows, stage);
   select(Math.max(0, items.findIndex(item => item.id === nav.nrgSolution)));
   return deck;
- }
-
- function recording(file, label) {
-  const figure = el('figure', 'nrg-recording');
-  const video = el('video');
-  video.controls = true;
-  video.playsInline = true;
-  video.preload = 'none';
-  video.src = source + 'assets/' + file + '.mp4';
-  video.setAttribute('aria-label', label);
-  figure.append(video, el('figcaption', '', label));
-  return figure;
- }
-
- function steps(lines) {
-  const list = el('ol', 'nrg-steps');
-  for (const [title, details] of lines) {
-   const step = el('li', 'nrg-audit-card');
-   step.append(el('strong', '', title), el('p', '', details));
-   list.append(step);
-  }
-  return list;
  }
 
  function component(slide, project, nav) {
@@ -510,88 +492,7 @@ window.PortfolioNRG = (() => {
     return results();
    case 'solution':
     return solutionDeck(project, nav);
-   case 'responsive': {
-    const box = el('div', 'nrg-component');
-    const actions = el('div', 'nrg-toolbar');
-    const desktop = button('Explore desktop layout ↗', () => preview(desktop, 'desktop'));
-    const mobile = button('Explore mobile layout ↗', () => preview(mobile, 'mobile'));
-    const img = el('img', 'nrg-site-still');
-    img.src = assets + 'after.webp';
-    img.alt = 'Desktop redesign with a compact navigation and a visible quote request button';
-    img.loading = 'lazy';
-    actions.append(desktop, mobile);
-    box.append(img, actions);
-    return box;
-   }
-   case 'consent': {
-    const box = el('div', 'nrg-audit-card nrg-consent');
-    box.append(el('h3', '', 'Cookie preferences'), el('p', '', 'Illustration of the consent controls'));
-    const chosen = [];
-    for (const category of ['Necessary','Analytics','Marketing']) {
-     const label = el('label');
-     const control = el('input');
-     control.type = 'checkbox';
-     control.checked = control.disabled = category === 'Necessary';
-     if (!control.disabled) chosen.push({category, control});
-     label.append(control, el('span', '', category));
-     box.append(label);
-    }
-    const result = el('p');
-    result.setAttribute('role', 'status');
-    box.append(button('Apply example preferences', () => {
-     const optional = chosen.filter(item => item.control.checked).map(item => item.category);
-     result.textContent = ['Necessary', ...optional].join(', ') + ' enabled in this example.';
-    }), result);
-    return box;
-   }
-   case 'performance': {
-    const example = el('div', 'nrg-performance');
-    for (const [label, value, fill] of [['Before','2.8 s','70%'],['After','1.4 s','35%']]) {
-     const ring = el('div', 'nrg-performance-ring');
-     ring.style.setProperty('--nrg-target', fill);
-     ring.append(el('strong', '', value));
-     const group = el('div');
-     group.append(el('p', 'nrg-eyebrow', label), ring);
-     example.append(group);
-    }
-    return example;
-   }
-   case 'seo': {
-    const code = el('code', '', '<title>NRG Energia | Fotovoltaico Imola</title>\n<meta name="description" content="…">\n<meta property="og:image" content="…">\n<link rel="canonical" href="…">\n<script type="application/ld+json">\n  { "@type": "LocalBusiness" }\n</script>\n\nsitemap.xml · robots.txt');
-    const specimen = el('pre', 'nrg-code');
-    specimen.append(code);
-    return specimen;
-   }
-   case 'contact':
-    return recording('contact-form-demo', 'Contact form walkthrough');
-   case 'whatsapp': {
-    const box = el('div', 'nrg-audit-card');
-    const demo = el('p', 'nrg-whatsapp-bubble', 'Ciao! Come possiamo aiutarti?');
-    demo.hidden = true;
-    const widget = button('WhatsApp example', () => {
-     demo.hidden = !demo.hidden;
-     widget.setAttribute('aria-expanded', String(!demo.hidden));
-    });
-    widget.setAttribute('aria-expanded', 'false');
-    box.append(widget, demo);
-    return box;
-   }
-   case 'language':
-    return recording('language-toggle-demo', 'Italian and English language-switch walkthrough');
-   case 'journey':
-    return steps([
-     ['Hero','Richiedi preventivo · Scopri di più'],['Servizi','Explore services'],['Portfolio recente','Vedi tutto il portfolio'],
-     ['Chi siamo','Scopri la nostra storia'],['News & Blog','Vedi tutti gli articoli'],['Footer','Richiedi preventivo gratuito · Chiama ora'],
-     ['Available throughout','WhatsApp Business']
-    ]);
-   case 'navigation': {
-    const box = el('div', 'nrg-component');
-    box.append(el('h3', '', 'NRG Energia website navigation'), steps([
-     ['Servizi','Service categories'],['Portfolio','Recent installations'],['Chi siamo','Company story'],['News & Blog','Articles'],['Contatti','Quote form and contact routes'],
-     ['Persistent actions','Richiedi preventivo · IT / EN']
-    ]));
-    return box;
-   }
+
   }
  }
 

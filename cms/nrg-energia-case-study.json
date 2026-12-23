@@ -1,0 +1,257 @@
+{
+  "id": "nrg-energia-case-study",
+  "title": "NRG Energia",
+  "description": "A website redesign for an Italian renewable energy and roofing contractor. The project reworked mobile navigation, quote requests, bilingual content and the technical foundations of the site.",
+  "tech": "HTML · CSS · JavaScript · Vercel · Cloudinary · Resend",
+  "tags": [
+    "Web Design",
+    "UX Engineering",
+    "Creative Direction"
+  ],
+  "categories": [
+    "web-design",
+    "brand-design-system"
+  ],
+  "status": "visible",
+  "layout": "wide",
+  "legacy": false,
+  "cover": {
+    "type": "none",
+    "url": ""
+  },
+  "cardFields": [],
+  "modalFields": [],
+  "slides": [
+    {
+      "id": "overview",
+      "label": "01 · Overview",
+      "title": "NRG Energia website redesign",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "NRG Energia is a renewable energy and roofing contractor based in Imola, Italy. It brought two decades of experience, certified asbestos-remediation credentials and a growing residential solar portfolio to the project."
+        },
+        {
+          "type": "text",
+          "value": "Its generic WordPress site used Automattic’s Organized theme and several plugins. The redesign replaced that setup with a custom HTML, CSS and JavaScript site, with a clearer route to a quote and better support for mobile visitors."
+        }
+      ],
+      "nrg": "overview"
+    },
+    {
+      "id": "audit",
+      "label": "02 · Research",
+      "title": "UX audit",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The audit covered mobile usability, performance, consent, search visibility and conversion. Filter the eight findings by severity or jump to the corresponding redesign decision."
+        }
+      ],
+      "nrg": "audit"
+    },
+    {
+      "id": "scores",
+      "label": "03 · Results",
+      "title": "PageSpeed results",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "In the before-and-after scores reported in the original case study, performance increased by 11 points and SEO by 25. Accessibility decreased by two points and best practices held steady."
+        }
+      ],
+      "nrg": "scores"
+    },
+    {
+      "id": "comparison",
+      "label": "04 · Results",
+      "title": "Technical changes",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The project moved the site to Git-based deployments and changed how it handles images, consent, languages and customer inquiries."
+        }
+      ],
+      "nrg": "metrics"
+    },
+    {
+      "id": "responsive",
+      "label": "05 · Design",
+      "title": "Responsive rebuild",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The responsive site uses semantic HTML and mobile-first breakpoints. Mobile gets its own navigation and hero layout, with touch-friendly carousel controls and calls to action within easy reach."
+        }
+      ],
+      "nrg": "responsive"
+    },
+    {
+      "id": "consent",
+      "label": "06 · Design",
+      "title": "Consent and privacy",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The rebuild uses vanilla-cookieconsent for necessary, analytics and marketing categories. Privacy and cookie policies explain the choices. The implementation is designed to load tracking only after consent for the relevant category."
+        }
+      ],
+      "nrg": "consent"
+    },
+    {
+      "id": "performance",
+      "label": "07 · Design",
+      "title": "Image delivery and load time",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Cloudinary delivers responsive image sizes and automatic WebP conversion. Lazy loading defers images further down the page. The source case study reports around 95% less homepage weight and a reduction in largest contentful paint from 2.8 to 1.4 seconds."
+        }
+      ],
+      "nrg": "performance"
+    },
+    {
+      "id": "seo",
+      "label": "08 · Design",
+      "title": "Search and structured data",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The rebuild adds page titles and descriptions, semantic headings, Open Graph metadata, canonical URLs and LocalBusiness structured data. It also includes an XML sitemap and robots.txt to support crawling and local discovery."
+        }
+      ],
+      "nrg": "seo"
+    },
+    {
+      "id": "contact",
+      "label": "09 · Design",
+      "title": "Quote requests and attachments",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The serverless form captures the sender’s contact details and service of interest. It accepts PDF, JPG and PNG attachments up to 10 MB, so prospects can share plans or photos. Resend delivers inquiries to the business inbox with the sender’s reply-to address."
+        }
+      ],
+      "nrg": "contact"
+    },
+    {
+      "id": "whatsapp",
+      "label": "10 · Design",
+      "title": "WhatsApp Business",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "A floating button opens WhatsApp with a prefilled message, giving visitors a direct way to reach the team alongside the quote form."
+        }
+      ],
+      "nrg": "whatsapp"
+    },
+    {
+      "id": "language",
+      "label": "11 · Design",
+      "title": "Italian and English",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The new site uses hand-translated Italian and English copy. A JavaScript toggle updates navigation, headings, body copy, calls to action and form labels without a page reload, and remembers the selection with localStorage."
+        }
+      ],
+      "nrg": "language"
+    },
+    {
+      "id": "journey",
+      "label": "12 · Design",
+      "title": "Calls to action and user journey",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "A primary quote request and a secondary WhatsApp route give visitors two clear ways to get in touch. Services, recent projects, company information and news lead toward a final quote or phone call."
+        }
+      ],
+      "nrg": "journey"
+    },
+    {
+      "id": "navigation",
+      "label": "13 · Design",
+      "title": "Site architecture",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The redesign replaces the old WordPress sidebar, search widget and recent-articles block with one consistent navigation across the site. Services, portfolio, company, news and contact sit alongside the quote button and language toggle. The interior content was refreshed as part of the rebuild."
+        }
+      ],
+      "nrg": "navigation"
+    }
+  ],
+  "nrgAudit": [
+    [
+      "Critical",
+      "Mobile experience",
+      "The theme offered a hamburger menu and a stacked layout, but the large logo and language menu took up space. The hero and calls to action had no mobile-specific treatment.",
+      "Oversized logo · crowded mobile header · no prominent CTA",
+      "responsive"
+    ],
+    [
+      "Critical",
+      "Cookie consent",
+      "The audit found that tracking loaded before consent. The banner had no granular categories, and privacy and cookie policy pages were missing.",
+      "Page loads → trackers fire → consent banner appears",
+      "consent"
+    ],
+    [
+      "Critical",
+      "Search visibility",
+      "Pages lacked consistent titles and descriptions, semantic headings, Open Graph metadata and an XML sitemap. The site had little structure to support discovery beyond branded searches.",
+      "Missing metadata, heading hierarchy and sitemap",
+      "seo"
+    ],
+    [
+      "Critical",
+      "Image delivery",
+      "The homepage weighed more than 8 MB in the source audit. Full-resolution images loaded without compression, modern formats, lazy loading or image CDN delivery.",
+      "8 MB+ homepage · unoptimized images",
+      "performance"
+    ],
+    [
+      "High",
+      "User journey",
+      "The homepage had no primary action or clear service hierarchy. Visitors could not quickly request a quote or find a phone number above the fold.",
+      "Homepage → unclear next step",
+      "journey"
+    ],
+    [
+      "High",
+      "Machine-translated navigation",
+      "A WordPress Google Translate plugin offered seven language options, including the original Italian. Machine-translated content and a large selector added friction for the audience the site actually served.",
+      "Arabic · Chinese · French · Italian · Portuguese · Spanish · English",
+      "language"
+    ],
+    [
+      "High",
+      "Basic inquiry form",
+      "Name, email and message were the only fields. Contractors could not collect phone numbers, service interest or the drawings and site photos needed to scope a quote.",
+      "Name · email · message",
+      "contact"
+    ],
+    [
+      "Medium",
+      "Sidebar clutter and stale content",
+      "Interior pages repeated a search bar, recent-articles widget and solutions links. The most recent blog content dated to 2021 at the time of the audit.",
+      "Search · recent articles · solutions",
+      "navigation"
+    ]
+  ]
+}

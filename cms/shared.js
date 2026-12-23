@@ -567,6 +567,10 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
    }
   }
   if(project.id==='parlor-case-study'&&s.id==='parlor-hub'){const stack=node('p','static-tech');stack.append(node('strong','','Technology stack: '),document.createTextNode(project.tech||''));content.append(stack);}
+  if(project.id===window.PortfolioNRG?.id&&s.nrg){
+   const component=PortfolioNRG.component(s,project,nav);
+   if(component)content.append(component);
+  }
   el.append(content);
   if(project.id==='gb-system-case-study'&&s.preview&&window.PortfolioGBGate){
    const preview=node('button','cms-chapter-back gb-case-preview-link','Open interactive preview ↗');

@@ -167,7 +167,8 @@ html:has(dialog.ns-full[open]){overflow:hidden}
   }
  }
  function renderCard(p,base,card){
-  if(!card){const gb=p.id===PortfolioGBGate.id,ns=p.id===neap.id,spazi=p.id==='spazi0-case-study'&&p.spaziCover;card=C.node(gb||spazi||ns?'article':'a','project work-card cms-new-card visible in-view');if(!gb&&!spazi&&!ns)card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(gb||spazi||ns?'a':'div','project-cta','Read More ↗');if(gb||spazi||ns)cta.href=ns?'/neapstate-case-study/':C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
+  const nrg=p.id===window.PortfolioNRG?.id;
+  if(!card){const gb=p.id===PortfolioGBGate.id,ns=p.id===neap.id,spazi=p.id==='spazi0-case-study'&&p.spaziCover,interactive=gb||spazi||ns||nrg;card=C.node(interactive?'article':'a','project work-card cms-new-card visible in-view');if(!interactive)card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(interactive?'a':'div','project-cta','Read More ↗');if(interactive)cta.href=ns?'/neapstate-case-study/':C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
   card.classList.toggle('wide',p.layout==='wide');card.dataset.category=PortfolioWorkFilter.categories(p).join(' ');
   const visual=card.querySelector('.project-visual');
   if(base){if(!Array.isArray(p.coverItems)){C.applyFields(visual,base.cardFields,p.cardFields,media,removeCoverMedia);
@@ -196,6 +197,7 @@ html:has(dialog.ns-full[open]){overflow:hidden}
   }
   else if(p.id==='spazi0-case-study'&&p.spaziCover)renderSpaziCover(p,visual);
   else if(p.id===PortfolioGBGate.id&&Array.isArray(p.gbPreviews))renderGBPreviews(p,visual);
+  else if(nrg){card.id='nrg-energia';visual.classList.add('nrg-project-visual');visual.replaceChildren(PortfolioNRG.cover());}
   else if(Array.isArray(p.coverItems))renderCoverItems(p,visual);
   else if(p.cover.type!=='none'){const v=card.querySelector('.project-visual');const cover=C.mediaElement(p.cover.type,p.cover.url,media);if(cover){for(const attr of ['onmouseenter','onmouseleave','ontouchstart','ontouchend'])v.removeAttribute(attr);const wrapper=C.node('div','cms-cover');wrapper.append(cover);v.replaceChildren(wrapper)}}
   if(p.id!==PortfolioGBGate.id&&![...visual.querySelectorAll('img, iframe, video')].some(el=>!el.hidden)){visual.hidden=true;card.classList.add('cms-text-only');}

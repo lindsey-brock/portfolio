@@ -362,6 +362,10 @@ module.exports=async(req,res)=>{
   if(action==='public'&&req.method==='GET'){
    const data=configured?await state(e):await applySpaziCaseStudy(await applyParlorCaseStudy({projects:await getSeed(),revision:0}));
    const projects=data.projects.filter(p=>p.status==='visible').map(publicProject);
+   if(!data.projects.some(p=>p.id==='nrg-energia-case-study')){
+    const nrg=await fs.readFile(path.join(process.cwd(),'cms/nrg-energia-case-study.json'),'utf8');
+    projects.push(JSON.parse(nrg));
+   }
    return json(res,200,{projects,media:configured?await signedAssets(e,projects):{},configured});
   }
   if(!configured)throw fail(503,'CMS setup required. Missing Vercel environment variables: '+missing.join(', ')+'.');

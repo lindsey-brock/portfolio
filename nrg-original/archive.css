@@ -1,0 +1,72 @@
+#page .site-title span,
+				.has-site-logo #page .site-title span:nth-child(2),
+				.site-description {
+					clip: rect( 1px, 1px, 1px, 1px );
+					position: absolute !important;
+					height: 1px;
+					width: 1px;
+					overflow: hidden;
+				}
+				.has-site-logo #page .site-title span {
+					clip: auto;
+					position: relative !important;
+					height: auto;
+					width: auto;
+					overflow: visible;
+				}
+				@media only screen
+				and (min-width : 1025px) { /* Desktop */
+					.main-navigation {
+						left: 10px;
+						right: auto;
+					}
+					.rtl .main-navigation {
+						left: auto;
+						right: 10px;
+					}
+					.has-site-logo .main-navigation {
+						left: auto;
+						right: 10px;
+					}
+					.rtl.has-site-logo .main-navigation {
+						left: 10px;
+						right: auto;
+					}
+				}
+
+/* Use the browser's disclosure control so the archive works without scripts. */
+.archive-menu-control .menu-toggle {
+ display: block;
+ width: fit-content;
+ list-style: none;
+ cursor: pointer;
+}
+.archive-menu-control summary::-webkit-details-marker { display: none; }
+.archive-menu-control[open] .menu-toggle:before { content: '\f405'; top: -1px; }
+@media screen and (max-width: 49.999em) {
+ .archive-menu-control[open] + .menu-primary-container ul { display: block; }
+}
+@media screen and (min-width: 50em) {
+ .archive-menu-control { display: none; }
+ .main-navigation ul li:focus-within > ul { left: auto; }
+ .main-navigation ul ul li:focus-within > ul { left: 100%; }
+}
+
+.archive-image-unavailable {
+ display: inline-flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ gap: .4em;
+ width: 100%;
+ min-height: 5rem;
+ aspect-ratio: var(--image-ratio, 4 / 3);
+ padding: .8em;
+ box-sizing: border-box;
+ border: 1px solid #d5d5d5;
+ background: #f5f5f5;
+ color: #555;
+ text-align: center;
+ font: 400 .9rem/1.35 "Source Sans Pro", sans-serif;
+}
+.archive-image-unavailable small { font-size: .85em; }

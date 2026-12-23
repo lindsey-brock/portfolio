@@ -1,0 +1,161 @@
+.nrg-results { --nrg-red:#ff8b89; --nrg-gold:var(--accent,#e8c547); }
+.nrg-results .nrg-score-grid { gap:0; border-top:1px solid #393329; border-left:1px solid #393329; }
+.nrg-benchmark { min-width:0; border-right:1px solid #393329; }
+.nrg-benchmark h3 {
+ margin:0; padding:10px 14px; color:#c9c0b2; background:#1b1916;
+ border-bottom:1px solid #393329; font-size:.8rem; letter-spacing:.075em; text-transform:uppercase;
+}
+.nrg-benchmark-cell {
+ display:grid; gap:5px; padding:14px; border-bottom:1px solid #393329;
+ background:#101010; color:#c9c0b2;
+}
+.nrg-benchmark-cell .nrg-eyebrow { color:inherit; }
+.nrg-benchmark-value { font:400 clamp(36px,4vw,70px)/.95 var(--display,"Bebas Neue",sans-serif); }
+.nrg-score-bad .nrg-benchmark-value { color:var(--nrg-red); }
+.nrg-score-mid .nrg-benchmark-value { color:#ffc66b; }
+.nrg-score-good .nrg-benchmark-value,.nrg-score-after { color:var(--nrg-gold); }
+.nrg-score-after { background:#1b1916; }
+.nrg-results-table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:left; }
+.nrg-results-caption { padding:8px 0; text-align:left; color:#c9c0b2; }
+.nrg-results-table th,.nrg-results-table td {
+ width:50%; padding:clamp(10px,1.6vw,22px); border:1px solid #393329; vertical-align:top; overflow-wrap:anywhere;
+}
+.nrg-results-table th { background:#1b1916; }
+.nrg-results-table :is(th,td):first-child { color:var(--nrg-red); }
+.nrg-results-table :is(th,td):last-child { color:var(--nrg-gold); }
+.nrg-results-table td strong {
+ display:block; margin:4px 0; color:inherit; font:400 clamp(21px,2.1vw,34px)/1.04 var(--display,"Bebas Neue",sans-serif);
+}
+.nrg-measure,.nrg-results-table td p { margin:0; color:#c9c0b2; }
+.nrg-results-table td p { font-size:.9em; }
+
+
+.nrg-solution-deck { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:14px; }
+.nrg-solution-tabs { grid-row:1; display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); }
+.nrg-solution-tabs .nrg-button { width:100%; min-width:0; padding-inline:4px; }
+.nrg-solution-tabs [aria-selected="true"] { background:var(--accent,#e8c547); color:#101010; }
+.nrg-solution-progress { grid-row:2; height:4px; width:100%; accent-color:var(--accent,#e8c547); }
+.nrg-solution-stage,.nrg-solution-arrows { grid-row:3; grid-column:1; }
+.nrg-solution-arrows { z-index:1; justify-self:end; margin:clamp(10px,2vw,24px); }
+.nrg-solution-arrows .nrg-button { width:42px; height:42px; padding:0; border-radius:50%; font-size:1.15rem; }
+.nrg-solution-panel {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch;
+ border:1px solid #534932; border-radius:6px; background:#1b1916;
+}
+.nrg-solution-panel[hidden] { display:none; }
+.nrg-solution-media { display:block; width:100%; height:100%; min-height:clamp(300px,32vw,520px); border:0; background:#0d0d0d; }
+.nrg-solution-copy { min-width:0; display:grid; align-content:center; gap:10px; padding:70px clamp(16px,3vw,40px) 28px; }
+.nrg-solution-copy h3 { margin:0; font:400 clamp(24px,3vw,48px)/1.07 var(--display,"Bebas Neue",sans-serif); }
+@media (max-width:760px) {
+ .nrg-results .nrg-score-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .nrg-solution-panel { grid-template-columns:minmax(0,1fr); }
+ .nrg-solution-tabs { gap:4px; }
+ .nrg-solution-arrows { grid-row:3; margin:0; }
+ .nrg-solution-stage { grid-row:4; }
+ .nrg-solution-copy { padding:18px; }
+}
+
+
+@font-face {
+ font-family:"NRG Syne"; font-style:normal; font-weight:700 800; font-display:swap;
+ src:url("https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9A.woff2") format("woff2");
+}
+@font-face {
+ font-family:"NRG DM Sans"; font-style:normal; font-weight:300 500; font-display:swap;
+ src:url("https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2") format("woff2");
+}
+.nrg-brand-board {
+ --nrg-brand-border:#393329;
+ --nrg-brand-paper:#f7f6f2;
+ --nrg-brand-gold:#f5c842;
+ --nrg-brand-green:#1a4d2e;
+ --nrg-brand-ink:#1a1a18;
+ display:grid;
+ gap:clamp(22px,3vw,42px);
+}
+.nrg-brand-section h3 { margin:0 0 12px; color:var(--accent,#e8c547); }
+.nrg-brand-comparison,.nrg-brand-examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.nrg-brand-comparison figure,.nrg-brand-example {
+ margin:0; border:1px solid var(--nrg-brand-border); background:#191816;
+}
+.nrg-brand-logo {
+ display:grid; place-items:center; min-height:clamp(104px,15vw,184px);
+ padding:clamp(12px,3vw,32px); background:#fff; color:var(--nrg-brand-ink);
+}
+.nrg-brand-logo img { display:block; width:min(100%,500px); height:auto; }
+.nrg-brand-lockup {
+ display:flex; align-items:center; gap:clamp(6px,1vw,12px);
+ font:700 clamp(16px,2.4vw,36px)/1 "NRG Syne",sans-serif; letter-spacing:-.3px;
+}
+.nrg-brand-mark { display:grid; grid-template-columns:repeat(3,1fr); gap:.13em; flex:none; }
+.nrg-brand-dot { width:.29em; height:.29em; border-radius:50%; }
+.nrg-brand-dot-yellow { background:var(--nrg-brand-gold); }
+.nrg-brand-dot-blue { background:#2563a8; }
+.nrg-brand-dot-green { background:#4aab6d; }
+.nrg-brand-comparison figcaption,.nrg-brand-example { padding:clamp(13px,2vw,22px); }
+.nrg-brand-comparison figcaption strong { color:var(--accent,#e8c547); }
+.nrg-brand-comparison figure:first-child strong { color:#ff8b89; }
+.nrg-brand-board p { margin:6px 0 0; color:#d5cdbf; line-height:1.55; }
+.nrg-brand-palette {
+ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px;
+ list-style:none; margin:0; padding:0;
+}
+.nrg-brand-palette li {
+ display:grid; align-content:start; gap:4px; background:#191816; border:1px solid var(--nrg-brand-border);
+ padding:8px; font-size:.85rem; overflow-wrap:anywhere;
+}
+.nrg-brand-palette li span:last-child { color:#d5cdbf; }
+.nrg-brand-swatch { display:block; min-height:clamp(36px,6vw,68px); border:1px solid #625d53; }
+
+.nrg-type-specimens {
+ margin:0; border:1px solid var(--nrg-brand-border); background:var(--nrg-brand-paper);
+ color:var(--nrg-brand-ink);
+}
+.nrg-type-row {
+ display:grid; grid-template-columns:minmax(170px,26%) minmax(0,1fr);
+ align-items:baseline; gap:12px clamp(14px,3vw,40px); padding:clamp(12px,2vw,24px);
+}
+.nrg-type-row + .nrg-type-row { border-top:1px solid #dcd7cc; }
+.nrg-type-row dt { font-size:.875rem; line-height:1.45; }
+.nrg-type-row dt span { display:block; margin-top:3px; color:#4a4a44; font-size:.78rem; }
+.nrg-type-sample {
+ margin:0; overflow-wrap:anywhere; font-family:"NRG DM Sans",sans-serif;
+ font-weight:400; line-height:1.35;
+}
+.nrg-type-sample:is(.nrg-type-wordmark,.nrg-type-hero,.nrg-type-section,.nrg-type-form-title,.nrg-type-service,.nrg-type-card) {
+ font-family:"NRG Syne",sans-serif; font-weight:700;
+}
+.nrg-type-wordmark { font-size:23px; letter-spacing:-.3px; }
+.nrg-type-hero { font-size:clamp(2.5rem,6vw,5rem); letter-spacing:-.01em; line-height:1.15; }
+.nrg-type-section { font-size:clamp(2.2rem,4.5vw,3.6rem); letter-spacing:-.01em; line-height:1.15; }
+.nrg-type-sample.nrg-type-form-title { font-size:1.5rem; font-weight:800; letter-spacing:-.5px; line-height:1.2; }
+.nrg-type-service { font-size:22px; }
+.nrg-type-card { font-size:15px; }
+.nrg-type-body { font-size:16px; font-weight:300; line-height:1.7; }
+.nrg-type-nav,.nrg-type-input { font-size:14px; }
+.nrg-type-button { font-size:15px; font-weight:600; }
+.nrg-type-label,.nrg-type-tag { text-transform:uppercase; font-weight:600; }
+.nrg-type-label { font-size:12px; letter-spacing:2px; }
+.nrg-type-tag { font-size:11px; letter-spacing:.5px; }
+@media (max-width:768px) {
+ .nrg-type-wordmark { font-size:15px; letter-spacing:-.2px; }
+ .nrg-type-hero { font-size:2rem; }
+}
+@media (max-width:700px) { .nrg-type-service { font-size:18px; } }
+@media (max-width:620px) { .nrg-type-row { grid-template-columns:minmax(0,1fr); } }
+.nrg-brand-example h4 { margin:0; font-size:1rem; }
+.nrg-brand-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0; }
+.nrg-brand-actions :is(a,span) {
+ display:inline-flex; align-items:center; min-height:32px; border-radius:50px; padding:4px 12px;
+ font:400 .85rem/1.35 "NRG DM Sans",sans-serif;
+}
+.nrg-brand-actions a { min-height:44px; }
+.nrg-brand-primary,.nrg-brand-tag { background:var(--nrg-brand-gold); color:var(--nrg-brand-ink); }
+.nrg-brand-primary:hover { background:#f0b800; }
+.nrg-brand-secondary { color:#f7f6f2; border:1px solid #625d53; }
+.nrg-brand-secondary:hover { background:#292722; }
+.nrg-brand-tag-news { background:#e8f5ec; color:var(--nrg-brand-green); }
+@media (max-width:620px) {
+ .nrg-brand-comparison,.nrg-brand-examples { grid-template-columns:minmax(0,1fr); }
+ .nrg-brand-palette { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}

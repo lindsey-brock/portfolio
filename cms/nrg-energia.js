@@ -162,7 +162,6 @@ window.PortfolioNRG = (() => {
 </div>
   `
  ];
- const source = 'https://lindsey-brock.github.io/ethos-design-lab/work/nrg-energia/';
  const sites = {
   after: 'https://www.nrg-energia.com/',
   before: 'https://web.archive.org/web/20241015120000if_/https://nrg-energia.com/'
@@ -481,9 +480,7 @@ window.PortfolioNRG = (() => {
      group.append(el('dt', 'nrg-eyebrow', term), el('dd', '', detail));
      info.append(group);
     }
-    const actions = el('div', 'nrg-toolbar');
-    actions.append(link('Original Ethos Design Lab case study ↗', source));
-    box.append(info, cover(), actions);
+    box.append(info, cover());
     return box;
    }
    case 'audit':

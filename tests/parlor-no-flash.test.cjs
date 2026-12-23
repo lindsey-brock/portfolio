@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),fs=require('node:fs');
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const products=fs.readFileSync('digital-products/index.html','utf8');
 const study=fs.readFileSync('parlor-case-study/index.html','utf8');
 const home=fs.readFileSync('cms/home.js','utf8');
@@ -19,6 +19,47 @@ assert.match(caseRenderer,/refreshError/);
 assert.match(home,/cmsOnly\?null:base,cmsOnly\?null:idx/);
 assert.match(home,/cmsOnly&&idx>=0\)cards\[idx\].remove\(\)/);
 assert.match(home,/if\(status\)status.hidden=true/);
-assert.match(caseRenderer,/id==='parlor-case-study'\?null:/);
-assert.match(caseRenderer,/p.id!=='parlor-case-study'&&b&&original/);
-console.log('PASS: CMS-only Parlor card and deck, static HTML and no obsolete initial-content flash');
+// Give the renderer an eligible legacy slide and confirm Parlor bypasses it.
+(async()=>{
+ const id='parlor-case-study';
+ const published={id:'overview',legacyIndex:0,fields:[],blocks:[]};
+ const staticStudy={};
+ const currentSlide={};
+ let renderedDeck, errorNotice, seedCalls=0;
+ const choiceGrid={before(node){errorNotice=node}};
+ staticStudy.querySelector=selector=>selector==='.cms-choice-grid'?choiceGrid:null;
+ const track={
+  querySelectorAll:()=>[staticStudy],
+  querySelector:selector=>selector==='[data-static-case-study]'?staticStudy:null,
+  replaceChildren(...slides){renderedDeck=slides}
+ };
+ const footer={querySelector:()=>({})};
+ const document={
+  getElementById:()=>track,
+  querySelector:()=>footer,
+  createElement:()=>({}),
+  head:{append(){}}
+ };
+ const PortfolioCMS={
+  async get(){return {projects:[{id,slides:[published]}],media:{}}},
+  async seed(){seedCalls++;return [{id,slides:[published]}]},
+  applyFields(){assert.fail('Parlor must not update a legacy slide in place')},
+  slide(project,slide){assert.equal(project.id,id);assert.equal(slide,published);return currentSlide},
+  node(tag,cls,text){return {text,children:[],setAttribute(){},addEventListener(){},append(...nodes){this.children.push(...nodes)}}}
+ };
+ // Renderer catches runtime errors, so record them and fail the test explicitly.
+ const errors=[];
+ const context={document,PortfolioCMS,URLSearchParams,location:new URL('https://portfolio.example.test/parlor-case-study/'),window:{cmsRefreshSlides(){}},console:{error:e=>errors.push(e)}};
+ await vm.runInNewContext(caseRenderer,context);
+ assert.deepEqual(errors,[]);
+ assert.deepEqual(renderedDeck,[currentSlide]);
+ assert.equal(seedCalls,0);
+
+ renderedDeck=undefined;
+ PortfolioCMS.get=async()=>{throw new Error('Public API unavailable')};
+ await vm.runInNewContext(caseRenderer,context);
+ assert.deepEqual(errors,[]);
+ assert.equal(renderedDeck,undefined);
+ assert.match(errorNotice.children[0].text,/You can still read the published case study/);
+ console.log('PASS: CMS-only Parlor card and deck, published HTML fallback, and no obsolete initial-content flash');
+})().catch(error=>{console.error(error);process.exitCode=1;});

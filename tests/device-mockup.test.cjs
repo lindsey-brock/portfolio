@@ -12,7 +12,7 @@ class El{
  focus(){this.focused=true}
 }
 const head=new El('head'),body=new El('body');head.root=body.root=true;let observer;const queue=[];
-const context={document:{createElement:t=>new El(t),head,body},window:{},ResizeObserver:class{constructor(fn){observer=this;this.fn=fn;this.targets=[]}observe(el){this.targets.push(el)}unobserve(el){this.targets=this.targets.filter(e=>e!==el)}},requestAnimationFrame:f=>queue.push(f)};
+const context={URL,URLSearchParams,location:new URL('https://portfolio.example.test/digital-products/'),document:{createElement:t=>new El(t),head,body},window:{},ResizeObserver:class{constructor(fn){observer=this;this.fn=fn;this.targets=[]}observe(el){this.targets.push(el)}unobserve(el){this.targets=this.targets.filter(e=>e!==el)}},requestAnimationFrame:f=>queue.push(f)};
 vm.runInNewContext(fs.readFileSync('cms/shared.js','utf8'),context);const C=context.window.PortfolioCMS;
 assert.equal(C.isMockup('desktop-mockup'),true);assert.equal(C.isMockup('mobile-mockup'),true);assert.equal(C.isMockup('embed'),false);
 assert.equal(C.deviceMockup('desktop-mockup','javascript:void(0)',{}),null);
@@ -27,4 +27,17 @@ const click={preventDefault(){this.prevented=true},stopPropagation(){this.stoppe
 header.children[1].children[0].events.click();assert.equal(stage.dataset.view,'mobile');assert.equal(header.children[1].children[0].attrs['aria-pressed'],'true');assert.equal(stage.firstElementChild.src,'https://example.test/site');
 header.children[3].events.click();assert.ok(!body.children.includes(dialog));assert.equal(opener.focused,true);
 mobile.children.at(-1).events.click(click);dialog=body.children.at(-1);[header,stage]=dialog.children;assert.equal(stage.dataset.view,'mobile');assert.equal(stage.firstElementChild.src,'https://example.test/alternate');header.children[3].events.click();
-console.log('PASS: device viewport sizes, proportional scaling, click-to-open, desktop/mobile switching, alternate URL, and close/focus behavior');
+const spazi=C.deviceMockup('mobile-mockup','/spazi0-preview/?journey=guest',{},'Guest journey');
+body.append(spazi);
+const spaziFrame=observer.targets.at(-1).firstElementChild;
+assert.equal(spaziFrame.src,'/spazi0-preview/?journey=guest&mockup=1');
+spazi.children.at(-1).events.click(click);
+dialog=body.children.at(-1);
+[header,stage]=dialog.children;
+assert.ok(dialog.className.includes('cms-mobile-only'));
+assert.equal(header.children.length,2);
+assert.equal(stage.dataset.view,'mobile');
+assert.equal(stage.firstElementChild.src,'/spazi0-preview/?journey=guest');
+header.children[1].events.click();
+assert.equal(spazi.children.at(-1).focused,true);
+console.log('PASS: mockup scaling, desktop/mobile switching, alternate URLs, Spazi:0 mobile-only preview, and focus restoration');

@@ -163,8 +163,8 @@ window.PortfolioNRG = (() => {
   `
  ];
  const sites = {
-  after: 'https://www.nrg-energia.com/',
-  before: 'https://web.archive.org/web/20241015120000if_/https://nrg-energia.com/'
+  after: 'https://lindsey-brock.github.io/nrg-energia/',
+  before: '/nrg-original/'
  };
  const el = (tag, cls, text) => PortfolioCMS.node(tag, cls, text);
 
@@ -195,7 +195,9 @@ window.PortfolioNRG = (() => {
    const frame = el('iframe');
    frame.title = title;
    frame.loading = interactive ? 'eager' : 'lazy';
-   frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+   frame.setAttribute('sandbox', key === 'before'
+    ? 'allow-same-origin allow-popups allow-popups-to-escape-sandbox'
+    : 'allow-scripts allow-same-origin');
    if (!interactive) frame.tabIndex = -1;
    frame.src = sites[key];
    panel.append(frame);

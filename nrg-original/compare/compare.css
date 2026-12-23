@@ -65,3 +65,5 @@ details { margin-top: 20px; }
 summary { color: var(--gold); width: fit-content; }
 figure { margin: 12px 0 0; }
 figure img { display: block; max-width: 100%; height: auto; }
+
+.archive-note { margin: 0; color: #c9c0b2; font-size: .85rem; }

@@ -34,4 +34,39 @@
 					}
 				}
 
-.archive-form-notice { margin-top: 1em; }
+/* Use the browser's disclosure control so the archive works without scripts. */
+.archive-menu-control .menu-toggle {
+ display: block;
+ width: fit-content;
+ list-style: none;
+ cursor: pointer;
+}
+.archive-menu-control summary::-webkit-details-marker { display: none; }
+.archive-menu-control[open] .menu-toggle:before { content: '\f405'; top: -1px; }
+@media screen and (max-width: 49.999em) {
+ .archive-menu-control[open] + .menu-primary-container ul { display: block; }
+}
+@media screen and (min-width: 50em) {
+ .archive-menu-control { display: none; }
+ .main-navigation ul li:focus-within > ul { left: auto; }
+ .main-navigation ul ul li:focus-within > ul { left: 100%; }
+}
+
+.archive-image-unavailable {
+ display: inline-flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ gap: .4em;
+ width: 100%;
+ min-height: 5rem;
+ aspect-ratio: var(--image-ratio, 4 / 3);
+ padding: .8em;
+ box-sizing: border-box;
+ border: 1px solid #d5d5d5;
+ background: #f5f5f5;
+ color: #555;
+ text-align: center;
+ font: 400 .9rem/1.35 "Source Sans Pro", sans-serif;
+}
+.archive-image-unavailable small { font-size: .85em; }

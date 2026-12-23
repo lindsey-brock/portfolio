@@ -53,147 +53,29 @@
       "nrg": "audit"
     },
     {
-      "id": "scores",
+      "id": "comparison",
       "label": "03 · Results",
-      "title": "PageSpeed results",
+      "title": "By the numbers",
       "layout": "stack",
       "blocks": [
         {
           "type": "text",
           "value": "In the before-and-after scores reported in the original case study, performance increased by 11 points and SEO by 25. Accessibility decreased by two points and best practices held steady."
-        }
-      ],
-      "nrg": "scores"
-    },
-    {
-      "id": "comparison",
-      "label": "04 · Results",
-      "title": "Technical changes",
-      "layout": "stack",
-      "blocks": [
+        },
         {
           "type": "text",
           "value": "The project moved the site to Git-based deployments and changed how it handles images, consent, languages and customer inquiries."
         }
       ],
-      "nrg": "metrics"
+      "nrg": "results"
     },
     {
-      "id": "responsive",
-      "label": "05 · Design",
-      "title": "Responsive rebuild",
+      "id": "solution",
+      "label": "04 · Design",
+      "title": "The Solution",
       "layout": "stack",
-      "blocks": [
-        {
-          "type": "text",
-          "value": "The responsive site uses semantic HTML and mobile-first breakpoints. Mobile gets its own navigation and hero layout, with touch-friendly carousel controls and calls to action within easy reach."
-        }
-      ],
-      "nrg": "responsive"
-    },
-    {
-      "id": "consent",
-      "label": "06 · Design",
-      "title": "Consent and privacy",
-      "layout": "stack",
-      "blocks": [
-        {
-          "type": "text",
-          "value": "The rebuild uses vanilla-cookieconsent for necessary, analytics and marketing categories. Privacy and cookie policies explain the choices. The implementation is designed to load tracking only after consent for the relevant category."
-        }
-      ],
-      "nrg": "consent"
-    },
-    {
-      "id": "performance",
-      "label": "07 · Design",
-      "title": "Image delivery and load time",
-      "layout": "stack",
-      "blocks": [
-        {
-          "type": "text",
-          "value": "Cloudinary delivers responsive image sizes and automatic WebP conversion. Lazy loading defers images further down the page. The source case study reports around 95% less homepage weight and a reduction in largest contentful paint from 2.8 to 1.4 seconds."
-        }
-      ],
-      "nrg": "performance"
-    },
-    {
-      "id": "seo",
-      "label": "08 · Design",
-      "title": "Search and structured data",
-      "layout": "stack",
-      "blocks": [
-        {
-          "type": "text",
-          "value": "The rebuild adds page titles and descriptions, semantic headings, Open Graph metadata, canonical URLs and LocalBusiness structured data. It also includes an XML sitemap and robots.txt to support crawling and local discovery."
-        }
-      ],
-      "nrg": "seo"
-    },
-    {
-      "id": "contact",
-      "label": "09 · Design",
-      "title": "Quote requests and attachments",
-      "layout": "stack",
-      "blocks": [
-        {
-          "type": "text",
-          "value": "The serverless form captures the sender’s contact details and service of interest. It accepts PDF, JPG and PNG attachments up to 10 MB, so prospects can share plans or photos. Resend delivers inquiries to the business inbox with the sender’s reply-to address."
-        }
-      ],
-      "nrg": "contact"
-    },
-    {
-      "id": "whatsapp",
-      "label": "10 · Design",
-      "title": "WhatsApp Business",
-      "layout": "stack",
-      "blocks": [
-        {
-          "type": "text",
-          "value": "A floating button opens WhatsApp with a prefilled message, giving visitors a direct way to reach the team alongside the quote form."
-        }
-      ],
-      "nrg": "whatsapp"
-    },
-    {
-      "id": "language",
-      "label": "11 · Design",
-      "title": "Italian and English",
-      "layout": "stack",
-      "blocks": [
-        {
-          "type": "text",
-          "value": "The new site uses hand-translated Italian and English copy. A JavaScript toggle updates navigation, headings, body copy, calls to action and form labels without a page reload, and remembers the selection with localStorage."
-        }
-      ],
-      "nrg": "language"
-    },
-    {
-      "id": "journey",
-      "label": "12 · Design",
-      "title": "Calls to action and user journey",
-      "layout": "stack",
-      "blocks": [
-        {
-          "type": "text",
-          "value": "A primary quote request and a secondary WhatsApp route give visitors two clear ways to get in touch. Services, recent projects, company information and news lead toward a final quote or phone call."
-        }
-      ],
-      "nrg": "journey"
-    },
-    {
-      "id": "navigation",
-      "label": "13 · Design",
-      "title": "Site architecture",
-      "layout": "stack",
-      "blocks": [
-        {
-          "type": "text",
-          "value": "The redesign replaces the old WordPress sidebar, search widget and recent-articles block with one consistent navigation across the site. Services, portfolio, company, news and contact sit alongside the quote button and language toggle. The interior content was refreshed as part of the rebuild."
-        }
-      ],
-      "nrg": "navigation"
+      "blocks": [],
+      "nrg": "solution"
     }
   ],
   "nrgAudit": [
@@ -253,5 +135,106 @@
       "Search · recent articles · solutions",
       "navigation"
     ]
+  ],
+  "nrgSolutions": [
+    {
+      "id": "responsive",
+      "title": "Responsive rebuild",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The responsive site uses semantic HTML and mobile-first breakpoints. Mobile gets its own navigation and hero layout, with touch-friendly carousel controls and calls to action within easy reach."
+        }
+      ],
+      "nrg": "responsive"
+    },
+    {
+      "id": "consent",
+      "title": "Consent and privacy",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The rebuild uses vanilla-cookieconsent for necessary, analytics and marketing categories. Privacy and cookie policies explain the choices. The implementation is designed to load tracking only after consent for the relevant category."
+        }
+      ],
+      "nrg": "consent"
+    },
+    {
+      "id": "performance",
+      "title": "Image delivery and load time",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Cloudinary delivers responsive image sizes and automatic WebP conversion. Lazy loading defers images further down the page. The source case study reports around 95% less homepage weight and a reduction in largest contentful paint from 2.8 to 1.4 seconds."
+        }
+      ],
+      "nrg": "performance"
+    },
+    {
+      "id": "seo",
+      "title": "Search and structured data",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The rebuild adds page titles and descriptions, semantic headings, Open Graph metadata, canonical URLs and LocalBusiness structured data. It also includes an XML sitemap and robots.txt to support crawling and local discovery."
+        }
+      ],
+      "nrg": "seo"
+    },
+    {
+      "id": "contact",
+      "title": "Quote requests and attachments",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The serverless form captures the sender’s contact details and service of interest. It accepts PDF, JPG and PNG attachments up to 10 MB, so prospects can share plans or photos. Resend delivers inquiries to the business inbox with the sender’s reply-to address."
+        }
+      ],
+      "nrg": "contact"
+    },
+    {
+      "id": "whatsapp",
+      "title": "WhatsApp Business",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "A floating button opens WhatsApp with a prefilled message, giving visitors a direct way to reach the team alongside the quote form."
+        }
+      ],
+      "nrg": "whatsapp"
+    },
+    {
+      "id": "language",
+      "title": "Italian and English",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The new site uses hand-translated Italian and English copy. A JavaScript toggle updates navigation, headings, body copy, calls to action and form labels without a page reload, and remembers the selection with localStorage."
+        }
+      ],
+      "nrg": "language"
+    },
+    {
+      "id": "journey",
+      "title": "Calls to action and user journey",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "A primary quote request and a secondary WhatsApp route give visitors two clear ways to get in touch. Services, recent projects, company information and news lead toward a final quote or phone call."
+        }
+      ],
+      "nrg": "journey"
+    },
+    {
+      "id": "navigation",
+      "title": "Site architecture",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "The redesign replaces the old WordPress sidebar, search widget and recent-articles block with one consistent navigation across the site. Services, portfolio, company, news and contact sit alongside the quote button and language toggle. The interior content was refreshed as part of the rebuild."
+        }
+      ],
+      "nrg": "navigation"
+    }
   ]
 }

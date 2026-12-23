@@ -79,7 +79,7 @@
    footer.href=next?C.projectLink(next):'/digital-products/';footerTitle.textContent=next?next.title:'Back to Digital Products';if(footerLabel)footerLabel.textContent=next?'Next case study':'Portfolio';footer.onclick=null;
   }
  }
- function renderDeck(target,updateHistory=true){
+ function renderDeck(target,updateHistory=true,nrgSolution){
   const requested=byId.get(target);
   if(hasChapters)activeChapter=requested?.chapter||'';
   if(p.id==='spazi0-case-study'){const active=new URL(location.href);if(activeChapter)active.searchParams.set('chapter',activeChapter);else active.searchParams.delete('chapter');history.replaceState(null,'',active)}
@@ -95,7 +95,7 @@
    const label=typeof slide.label==='string'?slide.label.trim().replace(/^\d+\s*·\s*/,''):'';
    return label?{...slide,label:String(index+1).padStart(2,'0')+' · '+label}:slide;
   }):chapterSlides;
-  const navigation={open:renderDeck,back:goToParent,hasTarget:target=>byId.has(target),
+  const navigation={open:renderDeck,back:goToParent,hasTarget:target=>byId.has(target),nrgSolution,
    backLabel:connectHub?(withinConnect()?'← GB System Connect':'← GB System'):null};
   let deck=[];
   for(let i=0;i<selected.length;i++){const s=selected[i];const b=baseline?.slides.find(x=>x.legacyIndex===s.legacyIndex);

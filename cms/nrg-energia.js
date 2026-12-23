@@ -302,28 +302,6 @@ window.PortfolioNRG = (() => {
   return figure;
  }
 
- function table(caption, headings, rows) {
-  const result = el('table', 'gb-signal-table nrg-table');
-  const head = el('thead');
-  const titleRow = el('tr');
-  for (const heading of headings) {
-   const cell = el('th', '', heading);
-   cell.scope = 'col';
-   titleRow.append(cell);
-  }
-  head.append(titleRow);
-  const body = el('tbody');
-  for (const [label, ...values] of rows) {
-   const row = el('tr');
-   const name = el('th', '', label);
-   name.scope = 'row';
-   row.append(name, ...values.map(value => el('td', '', value)));
-   body.append(row);
-  }
-  result.append(el('caption', '', caption), head, body);
-  return result;
- }
-
  function audit(project, nav) {
   const result = el('div', 'nrg-component');
   const filters = el('div', 'nrg-toolbar nrg-audit-filters');
@@ -345,7 +323,7 @@ window.PortfolioNRG = (() => {
    }, 'nrg-proof-toggle');
    toggle.setAttribute('aria-label', 'Toggle illustration for '+name+'. '+evidence);
    toggle.setAttribute('aria-pressed', 'false');
-   const fix = button('See the fix →', () => nav.open(target), 'nrg-audit-fix');
+   const fix = button('See the fix →', () => nav.open('solution', true, target), 'nrg-audit-fix');
    fix.setAttribute('aria-label', 'See the fix for '+name);
    card.append(number, el('h3', '', name), el('p', 'nrg-problem-description', detail), badge, proof, toggle, fix);
    list.append(card);
@@ -369,14 +347,124 @@ window.PortfolioNRG = (() => {
   return result;
  }
 
- function scorecards() {
+ function results() {
+  const box = el('div', 'nrg-component nrg-results');
   const grid = el('div', 'nrg-score-grid');
-  for (const [name, before, after] of [['Performance',83,94],['Accessibility',97,95],['Best practices',96,96],['SEO',66,91]]) {
-   const card = el('article', 'nrg-audit-card');
-   card.append(el('h3', '', name), el('p', '', 'Before ' + before), el('p', 'nrg-score', 'After ' + after));
+  for (const [label, before, after] of [['Performance',83,94],['Accessibility',97,95],['Best practices',96,96],['SEO',66,91]]) {
+   const score = (name, value, tone) => {
+    const cell = el('div', 'nrg-benchmark-cell '+tone);
+    const number = el('strong', 'nrg-benchmark-value', value);
+    if (name === 'After' && after > before) {
+     const arrow = el('span', '', ' ↑');
+     arrow.setAttribute('aria-hidden', 'true');
+     number.append(arrow);
+    }
+    cell.append(el('span', 'nrg-eyebrow', name), number);
+    return cell;
+   };
+   const card = el('article', 'nrg-benchmark');
+   const beforeTone = before < 70 ? 'nrg-score-bad' : before < 90 ? 'nrg-score-mid' : 'nrg-score-good';
+   card.append(el('h3', '', label), score('Before', before, beforeTone), score('After', after, 'nrg-score-good nrg-score-after'));
    grid.append(card);
   }
-  return grid;
+  const metrics = [
+   ['Platform',['WordPress','Generic Organized theme with multiple plugins'],['Custom HTML, CSS and JavaScript','Git-based deployments without a WordPress dependency']],
+   ['Largest contentful paint',['2.8 s','Unoptimized hero and render-blocking WordPress assets'],['1.4 s','Cloudinary delivery, WebP and lazy loading']],
+   ['Cumulative layout shift',['0.064','Elements shifted when the page loaded'],['0','No layout shift recorded in the comparison']],
+   ['Cookie consent',['Tracking before consent','The original banner did not gate tracking'],['Granular preferences','The rebuild gates tracking by consent category']],
+   ['Languages',['Seven via plugin','Automated translation via Google Translate'],['IT + EN','Hand-translated copy with a saved language preference']],
+   ['Contact form',['Three fields','Name, email and message'],['Expanded form','Phone, service selection and attachments up to 10 MB via Resend']]
+  ];
+  const table = el('table', 'nrg-results-table');
+  const head = el('thead');
+  const labels = el('tr');
+  for (const name of ['Before', 'After']) {
+   const header = el('th', 'nrg-eyebrow', name);
+   header.scope = 'col';
+   labels.append(header);
+  }
+  head.append(labels);
+  const body = el('tbody');
+  for (const [measure, ...columns] of metrics) {
+   const row = el('tr');
+   for (const [value, detail] of columns) {
+    const cell = el('td');
+    cell.append(el('span', 'nrg-measure', measure), el('strong', '', value), el('p', '', detail));
+    row.append(cell);
+   }
+   body.append(row);
+  }
+  table.append(el('caption', 'nrg-results-caption', 'Before-and-after technical audit'), head, body);
+  box.append(grid, table);
+  return box;
+ }
+
+ function solutionDeck(project, nav) {
+  const items = project.nrgSolutions;
+  const deck = el('section', 'nrg-component nrg-solution-deck');
+  const tabs = el('div', 'nrg-toolbar nrg-solution-tabs');
+  tabs.setAttribute('role', 'tablist');
+  tabs.setAttribute('aria-label', 'Redesign components');
+  const stage = el('div', 'nrg-solution-stage');
+  const arrows = el('div', 'nrg-toolbar nrg-solution-arrows');
+  const progress = el('progress', 'nrg-solution-progress');
+  progress.max = items.length;
+  progress.setAttribute('aria-label', 'Component position');
+  let active;
+  const panels = [];
+  const controls = items.map((item, index) => {
+   const label = String(index + 1).padStart(2, '0');
+   const tab = button(label, () => select(index));
+   tab.id = 'nrg-tab-' + item.id;
+   tab.setAttribute('role', 'tab');
+   tab.setAttribute('aria-controls', 'nrg-panel-' + item.id);
+   tab.setAttribute('aria-label', label + ' · ' + item.title);
+   tab.addEventListener('keydown', event => {
+    const target = {ArrowLeft:index-1, ArrowRight:index+1, Home:0, End:items.length-1}[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    event.stopPropagation();
+    select(target);
+    controls[active].focus();
+   });
+   return tab;
+  });
+  const prev = button('‹', () => select(active - 1));
+  const next = button('›', () => select(active + 1));
+  prev.setAttribute('aria-label', 'Previous solution component');
+  next.setAttribute('aria-label', 'Next solution component');
+  arrows.append(prev, next);
+  function select(index) {
+   const selected = (index + items.length) % items.length;
+   if (active === selected) return;
+   if (panels[active]) {
+    panels[active].hidden = true;
+    panels[active].querySelectorAll('video').forEach(video => video.pause());
+   }
+   active = selected;
+   const item = items[active];
+   if (!panels[active]) {
+    const panel = el('div', 'nrg-solution-panel');
+    panel.id = 'nrg-panel-' + item.id;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', controls[active].id);
+    const copy = el('div', 'nrg-solution-copy');
+    copy.append(el('h3', '', item.title), ...item.blocks.map(block => el('p', 'body-text', block.value)));
+    panel.append(component(item, project, nav), copy);
+    stage.append(panel);
+    panels[active] = panel;
+   }
+   panels[active].hidden = false;
+   controls.forEach((tab, i) => {
+    tab.setAttribute('aria-selected', String(i === active));
+    tab.tabIndex = i === active ? 0 : -1;
+   });
+   progress.value = active + 1;
+  }
+  tabs.append(...controls);
+  deck.append(tabs, arrows, stage, progress);
+  select(Math.max(0, items.findIndex(item => item.id === nav.nrgSolution)));
+  return deck;
  }
 
  function recording(file, label) {
@@ -418,21 +506,14 @@ window.PortfolioNRG = (() => {
    }
    case 'audit':
     return audit(project, nav);
-   case 'scores':
-    return scorecards();
-   case 'metrics':
-    return table('Before-and-after technical audit', ['Measure','Before','After'], [
-     ['Platform','WordPress with the Organized theme and plugins','Custom HTML, CSS and JavaScript with Git-based deploys'],
-     ['Largest contentful paint','2.8 s','1.4 s'],
-     ['Cumulative layout shift','0.064','0'],
-     ['Consent','Tracking loaded before consent','Granular consent categories and tracking gated by choice'],
-     ['Languages','Seven options via Google Translate','Hand-translated Italian and English with a saved preference'],
-     ['Contact form','Name, email and message','Phone, service selection and attachments up to 10 MB via Resend']
-    ]);
+   case 'results':
+    return results();
+   case 'solution':
+    return solutionDeck(project, nav);
    case 'responsive': {
     const box = el('div', 'nrg-component');
     const actions = el('div', 'nrg-toolbar');
-    const desktop = button('Explore desktop layout ↗', () => preview(desktop));
+    const desktop = button('Explore desktop layout ↗', () => preview(desktop, 'desktop'));
     const mobile = button('Explore mobile layout ↗', () => preview(mobile, 'mobile'));
     const img = el('img', 'nrg-site-still');
     img.src = assets + 'after.webp';
@@ -463,8 +544,18 @@ window.PortfolioNRG = (() => {
     }), result);
     return box;
    }
-   case 'performance':
-    return steps([['Before · 2.8 s','Render-blocking WordPress assets and an unoptimized hero.'],['After · 1.4 s','Responsive WebP images, CDN delivery and lazy loading.']]);
+   case 'performance': {
+    const example = el('div', 'nrg-performance');
+    for (const [label, value, fill] of [['Before','2.8 s','70%'],['After','1.4 s','35%']]) {
+     const ring = el('div', 'nrg-performance-ring');
+     ring.style.setProperty('--nrg-target', fill);
+     ring.append(el('strong', '', value));
+     const group = el('div');
+     group.append(el('p', 'nrg-eyebrow', label), ring);
+     example.append(group);
+    }
+    return example;
+   }
    case 'seo': {
     const code = el('code', '', '<title>NRG Energia | Fotovoltaico Imola</title>\n<meta name="description" content="…">\n<meta property="og:image" content="…">\n<link rel="canonical" href="…">\n<script type="application/ld+json">\n  { "@type": "LocalBusiness" }\n</script>\n\nsitemap.xml · robots.txt');
     const specimen = el('pre', 'nrg-code');

@@ -13,12 +13,18 @@ class El{
 }
 const source=fs.readFileSync('cms/home.js','utf8'),start=source.indexOf(' function layoutWideCard('),end=source.indexOf(' function renderCard(',start);
 assert.ok(start>=0&&end>start);
-const ctx={C:{node:(...a)=>new El(...a),projectLink:p=>'/project/?id='+p.id}};vm.createContext(ctx);vm.runInContext(source.slice(start,end),ctx);
-for(const legacy of [true,false]){
- const card=new El('a','project work-card wide'),sep=new El('div'),num=new El('span','','01'),line=new El('div'),visual=new El('div','project-visual'),info=new El('div','project-info'),title=new El('h3','project-title','Test project'),tags=new El('div','project-tags','Design'),desc=new El('p','project-desc','Description'),footer=new El('div','project-footer'),tech=new El('div','project-tech','Tools'),cta=new El('div','project-cta','Read More');footer.append(tech,cta);
+const neap={id:'neapstate-case-study'};
+const ctx={neap,C:{node:(...a)=>new El(...a),projectLink:p=>'/project/?id='+p.id}};vm.createContext(ctx);vm.runInContext(source.slice(start,end),ctx);
+for(const {legacy,tag,project,href} of [
+ {legacy:true,tag:'a',project:{id:'test',slides:[]},href:'/test/'},
+ {legacy:false,tag:'a',project:{id:'test',slides:[]},href:'/test/'},
+ {legacy:false,tag:'article',project:{id:'nrg-energia-case-study',slides:[{}]},href:'/project/?id=nrg-energia-case-study'},
+ {legacy:false,tag:'article',project:{id:neap.id,slides:[]},href:'/neapstate-case-study/'}
+]){
+ const card=new El(tag,'project work-card wide'),sep=new El('div'),num=new El('span','','01'),line=new El('div'),visual=new El('div','project-visual'),info=new El('div','project-info'),title=new El('h3','project-title','Test project'),tags=new El('div','project-tags','Design'),desc=new El('p','project-desc','Description'),footer=new El('div','project-footer'),tech=new El('div','project-tech','Tools'),cta=new El('div','project-cta','Read More');footer.append(tech,cta);
  card.href='/test/';sep.append(num,line);card.append(visual,info);
  if(legacy){const head=new El('div'),body=new El('div','project-desc-col');head.append(tags,title);body.append(desc,footer);info.append(head,body)}else info.append(tags,title,desc,footer);
- ctx.layoutWideCard(card,sep,{title:'Test project',slides:[],id:'test'});
- assert.deepEqual(sep.children,[num,sep.children[1],line]);assert.equal(sep.children[1].className,'cms-project-heading');assert.deepEqual(sep.children[1].children,[title,tags]);assert.equal(title.firstElementChild.href,'/test/');assert.equal(title.textContent,'Test project');assert.equal(info.children[0].className,'cms-wide-details');assert.deepEqual(info.children[0].children,[desc,tech]);assert.equal(info.children[1].className,'cms-wide-action');assert.deepEqual(info.children[1].children,[cta]);assert.deepEqual(card.children,[visual,info]);assert.equal(card.attrs['aria-label'],'Test project');assert.ok(card.classList.contains('cms-wide-layout'));
+ ctx.layoutWideCard(card,sep,{title:'Test project',...project});
+ assert.deepEqual(sep.children,[num,sep.children[1],line]);assert.equal(sep.children[1].className,'cms-project-heading');assert.deepEqual(sep.children[1].children,[title,tags]);assert.equal(title.firstElementChild.href,href);assert.equal(title.textContent,'Test project');assert.equal(info.children[0].className,'cms-wide-details');assert.deepEqual(info.children[0].children,[desc,tech]);assert.equal(info.children[1].className,'cms-wide-action');assert.deepEqual(info.children[1].children,[cta]);assert.deepEqual(card.children,[visual,info]);assert.equal(card.attrs['aria-label'],'Test project');assert.ok(card.classList.contains('cms-wide-layout'));
 }
 console.log('PASS: wide project number/title/tags row, left details, right action, preserved case-study link and media');

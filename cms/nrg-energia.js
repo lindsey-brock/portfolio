@@ -470,6 +470,88 @@ window.PortfolioNRG = (() => {
   return deck;
  }
 
+
+ function designSystem() {
+  const board = el('div', 'nrg-component nrg-brand-board');
+  const identity = el('section', 'nrg-brand-section');
+  identity.append(el('h3', '', 'Logo and wordmark'));
+  const comparison = el('div', 'nrg-brand-comparison');
+  const oldLogo = el('img');
+  oldLogo.src = '/cms/assets/nrg-original-logo.png';
+  oldLogo.alt = 'Original NRG Energia logo with gradient dots and the Energie Rinnovabili e Ambiente tagline';
+  oldLogo.width = 500;
+  oldLogo.height = 112;
+  const newLogo = el('div', 'nrg-brand-lockup');
+  const mark = el('span', 'nrg-brand-mark');
+  mark.setAttribute('aria-hidden', 'true');
+  for (const color of ['yellow', 'blue', 'green']) {
+   for (let i = 0; i < 3; i++) mark.append(el('span', 'nrg-brand-dot nrg-brand-dot-' + color));
+  }
+  newLogo.append(mark, el('span', '', 'NRG ENERGIA'));
+  for (const [label, logo, note] of [
+   ['Before', oldLogo, 'Gradient dots, a light wordmark and an integrated tagline.'],
+   ['After', newLogo, 'Flat-color dots and a bold, compact wordmark for desktop and mobile.']
+  ]) {
+   const figure = el('figure');
+   const surface = el('div', 'nrg-brand-logo');
+   const caption = el('figcaption');
+   surface.append(logo);
+   caption.append(el('strong', '', label), el('p', '', note));
+   figure.append(surface, caption);
+   comparison.append(figure);
+  }
+  identity.append(comparison);
+
+  const foundations = el('section', 'nrg-brand-section');
+  const swatches = el('ul', 'nrg-brand-palette');
+  for (const [name, hex] of [
+   ['Forest green', '#1A4D2E'], ['Solar yellow', '#F5C842'], ['Blue', '#2563A8'],
+   ['Leaf green', '#4AAB6D'], ['Off-white', '#F7F6F2'], ['Ink', '#1A1A18']
+  ]) {
+   const item = el('li');
+   const swatch = el('span', 'nrg-brand-swatch');
+   swatch.style.backgroundColor = hex;
+   item.append(swatch, el('strong', '', name), el('span', '', hex));
+   swatches.append(item);
+  }
+  const type = el('div', 'nrg-brand-type');
+  type.append(el('span', 'nrg-brand-type-display', 'Syne · Wordmark and headings'),
+   el('span', '', 'DM Sans · Body copy, navigation and forms'));
+  foundations.append(el('h3', '', 'Color and typography'), swatches, type);
+
+  const components = el('section', 'nrg-brand-section');
+  const examples = el('div', 'nrg-brand-examples');
+  for (const [title, detail] of [
+   ['Navigation', 'A shared header and footer carry the brand, service links and contact routes across the site.'],
+   ['Buttons and links', 'Quote requests take priority. Secondary links help visitors explore services and projects.'],
+   ['Cards and category labels', 'Service, project and news cards share a clear structure for titles, categories and supporting information.'],
+   ['Quote form', 'One form serves multiple entry points. Field labels, service selection, validation and attachments follow the same pattern.']
+  ]) {
+   const example = el('div', 'nrg-brand-example');
+   example.append(el('h4', '', title));
+   if (title === 'Buttons and links') {
+    const actions = el('div', 'nrg-brand-actions');
+    const quote = link('Richiedi preventivo', sites.after + '#contatti');
+    const learn = link('Scopri di più →', sites.after + '#servizi');
+    quote.className = 'nrg-brand-primary';
+    learn.className = 'nrg-brand-secondary';
+    actions.append(quote, learn);
+    example.append(actions);
+   }
+   if (title === 'Cards and category labels') {
+    const badges = el('div', 'nrg-brand-actions');
+    badges.append(el('span', 'nrg-brand-tag', 'Fotovoltaico'),
+     el('span', 'nrg-brand-tag nrg-brand-tag-news', 'Normativa'));
+    example.append(badges);
+   }
+   example.append(el('p', '', detail));
+   examples.append(example);
+  }
+  components.append(el('h3', '', 'Reusable components'), examples);
+  board.append(identity, foundations, components);
+  return board;
+ }
+
  function component(slide, project, nav) {
   switch (slide.nrg) {
    case 'overview': {
@@ -483,6 +565,8 @@ window.PortfolioNRG = (() => {
     box.append(info, cover());
     return box;
    }
+   case 'design-system':
+    return designSystem();
    case 'audit':
     return audit(project, nav);
    case 'results':

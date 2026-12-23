@@ -1,7 +1,7 @@
 {
   "id": "nrg-energia-case-study",
   "title": "NRG Energia",
-  "description": "A website redesign for an Italian renewable energy and roofing contractor. The project reworked mobile navigation, quote requests, bilingual content and the technical foundations of the site.",
+  "description": "A website redesign for an Italian renewable energy and roofing contractor. I refreshed the logo and wordmark, built a reusable component system, and reworked mobile navigation, quote requests, bilingual content and the technical foundations of the site.",
   "tech": "HTML · CSS · JavaScript · Vercel · Cloudinary · Resend",
   "tags": [
     "Web Design",
@@ -36,6 +36,10 @@
         {
           "type": "text",
           "value": "Its generic WordPress site used Automattic’s Organized theme and several plugins. The redesign replaced that setup with a custom HTML, CSS and JavaScript site, with a clearer route to a quote and better support for mobile visitors."
+        },
+        {
+          "type": "text",
+          "value": "The redesign also refreshed the visual identity. I carried the updated logo, wordmark and shared design system into the responsive website."
         }
       ],
       "nrg": "overview"
@@ -77,6 +81,23 @@
       "layout": "stack",
       "blocks": [],
       "nrg": "solution"
+    },
+    {
+      "id": "design-system",
+      "label": "05 · Design System",
+      "title": "Brand identity & design system",
+      "layout": "stack",
+      "blocks": [
+        {
+          "type": "text",
+          "value": "I refreshed the original NRG Energia logo and wordmark, retaining the recognizable nine-dot grid and its yellow, blue and green rows. The new mark uses flat color and a compact Syne wordmark that fits the reduced space in the mobile header."
+        },
+        {
+          "type": "text",
+          "value": "I turned the refreshed identity into a reusable set of site components. The same typography, palette and action hierarchy carry through navigation, service and project cards, category labels and the quote flow."
+        }
+      ],
+      "nrg": "design-system"
     }
   ],
   "nrgAudit": [

@@ -23,88 +23,120 @@ window.PortfolioNRG = (() => {
   return anchor;
  }
 
- function preview(trigger, initialSize = 'desktop') {
-  const dialog = el('dialog', 'nrg-dialog');
-  dialog.setAttribute('aria-label', 'NRG Energia interactive preview');
-  const controls = el('div', 'nrg-toolbar');
-  const devices = el('div', 'nrg-toolbar');
-  const versions = el('div', 'nrg-toolbar');
-  const stage = el('div', 'nrg-preview-stage');
-  const outbound = link('Open redesign in new tab ↗', sites.after);
-  const close = button('Close ×', () => dialog.close());
-  close.autofocus = true;
-  let version = 'after';
+ const versions = [
+  {key:'before', label:'Before', title:'Original archived website'},
+  {key:'after', label:'After', title:'Redesigned website'}
+ ];
 
-  const viewportButtons = ['desktop', 'mobile'].map(size =>
-   button(size === 'desktop' ? 'Desktop' : 'Mobile', () => selectSize(size))
-  );
-  const versionButtons = ['after', 'before'].map(key =>
-   button(key === 'after' ? 'Redesign' : 'Archived original', () => selectVersion(key))
-  );
-  function selectSize(size) {
-   stage.classList.toggle('is-mobile', size === 'mobile');
-   viewportButtons.forEach((item, index) => item.setAttribute('aria-pressed', String(index === Number(size === 'mobile'))));
-  }
-  function selectVersion(key) {
-   if (stage.firstChild && version === key) return;
-   version = key;
-   const iframe = el('iframe');
-   iframe.title = key === 'before' ? 'Archived NRG Energia website' : 'Redesigned NRG Energia website';
-   iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-   iframe.src = sites[key];
-   stage.replaceChildren(iframe);
-   outbound.href = sites[key];
-   outbound.textContent = key === 'before' ? 'Open archive in new tab ↗' : 'Open redesign in new tab ↗';
-   versionButtons.forEach((item, index) => item.setAttribute('aria-pressed', String(index === Number(key === 'before'))));
-  }
-
-  devices.setAttribute('role', 'group');
-  devices.setAttribute('aria-label', 'Preview viewport');
-  versions.setAttribute('role', 'group');
-  versions.setAttribute('aria-label', 'Website version');
-  devices.append(...viewportButtons);
-  versions.append(...versionButtons);
-  controls.append(versions, devices, outbound, close);
-  dialog.append(controls, stage);
-  dialog.addEventListener('close', () => {
-   dialog.remove();
-   trigger.focus();
+ function comparison({interactive = false} = {}) {
+  const stage = el('div', 'nrg-scrubber'+(interactive ? ' nrg-scrubber-interactive' : ''));
+  const panels = versions.map(({key, title}) => {
+   const panel = el('div', 'nrg-site-panel nrg-'+key);
+   const frame = el('iframe');
+   frame.title = title;
+   frame.loading = interactive ? 'eager' : 'lazy';
+   frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+   if (!interactive) frame.tabIndex = -1;
+   frame.src = sites[key];
+   panel.append(frame);
+   return panel;
   });
-  document.body.append(dialog);
-  selectSize(initialSize);
-  selectVersion(version);
-  dialog.showModal();
- }
-
- function cover() {
-  const figure = el('figure', 'nrg-cover');
-  const scrubber = el('div', 'nrg-scrubber');
-  const before = el('img', 'nrg-before');
-  const after = el('img');
-  before.src = assets + 'before.webp';
-  before.alt = 'Original homepage detail with a large NRG Energia logo and a landscape photograph';
-  after.src = assets + 'after.webp';
-  after.alt = 'Redesigned homepage with compact navigation, a quote button and a roofing photograph';
-  before.loading = after.loading = 'lazy';
   const range = el('input', 'nrg-slider');
   range.type = 'range';
   range.min = '0';
   range.max = '100';
   range.value = '50';
   range.setAttribute('aria-label', 'Original homepage reveal');
-  const divider = el('span', 'nrg-divider', '↔');
+  const divider = el('span', 'nrg-divider');
   divider.setAttribute('aria-hidden', 'true');
+  const handle = el('span', 'nrg-divider-handle', '↔');
+  divider.append(handle);
   function reveal() {
-   scrubber.style.setProperty('--reveal', range.value + '%');
+   stage.style.setProperty('--reveal', range.value + '%');
    range.setAttribute('aria-valuetext', range.value + '% original homepage visible');
   }
   range.addEventListener('input', reveal);
   reveal();
-  scrubber.append(after, before, el('span', 'nrg-label nrg-label-before', 'Before'), el('span', 'nrg-label nrg-label-after', 'After'), divider, range);
+  stage.append(panels[1], panels[0], ...versions.map(({key, label}) =>
+   el('span', 'nrg-label nrg-label-'+key, label)), divider);
+  if (!interactive) stage.append(range);
+
+  function sizeFrames(width, height) {
+   const scale = Math.min(1, width / 1200);
+   if (!scale) return;
+   stage.style.setProperty('--desktop-width', (width / scale) + 'px');
+   stage.style.setProperty('--desktop-height', (height / scale) + 'px');
+   stage.style.setProperty('--desktop-scale', scale);
+   const mobileScale = Math.min(1, (width - 1) / 780);
+   if (mobileScale > 0) {
+    stage.style.setProperty('--mobile-scale', mobileScale);
+    stage.style.setProperty('--mobile-height', Math.max(0, (height - 42) / mobileScale) + 'px');
+   }
+  }
+  const observer = new ResizeObserver(([entry]) => {
+   if (!stage.isConnected) { observer.disconnect(); return; }
+   sizeFrames(entry.contentRect.width, entry.contentRect.height);
+  });
+  observer.observe(stage);
+
+  if (interactive) {
+   function move(event) {
+    const rect = stage.getBoundingClientRect();
+    range.value = String(Math.round((event.clientX - rect.left) / rect.width * 100));
+    reveal();
+   }
+   handle.addEventListener('pointerdown', event => {
+    handle.setPointerCapture(event.pointerId);
+    move(event);
+   });
+   handle.addEventListener('pointermove', event => {
+    if (handle.hasPointerCapture(event.pointerId)) move(event);
+   });
+  }
+  return {stage, range, stop: () => observer.disconnect()};
+ }
+
+ function preview(trigger, initialSize = 'mobile') {
+  const dialog = el('dialog', 'nrg-dialog');
+  dialog.setAttribute('aria-label', 'NRG Energia before and after');
+  const controls = el('div', 'nrg-toolbar nrg-dialog-header');
+  const devices = el('div', 'nrg-toolbar');
+  const {stage, range, stop} = comparison({interactive:true});
+  const actions = el('div', 'nrg-toolbar nrg-dialog-actions');
+  const close = button('Close ×', () => dialog.close());
+  close.autofocus = true;
+  const viewportButtons = ['mobile', 'desktop'].map(size =>
+   button(size === 'desktop' ? 'Desktop' : 'Mobile', () => selectSize(size))
+  );
+  function selectSize(size) {
+   const isMobile = size === 'mobile';
+   stage.classList.toggle('is-mobile', isMobile);
+   range.hidden = isMobile;
+   viewportButtons.forEach((item, index) => item.setAttribute('aria-pressed', String(index === Number(!isMobile))));
+  }
+  devices.setAttribute('role', 'group');
+  devices.setAttribute('aria-label', 'Preview viewport');
+  devices.append(...viewportButtons);
+  controls.append(el('strong', '', 'NRG Energia · Before and after'), devices, close);
+  actions.append(range, link('Open archived original ↗', sites.before), link('Open redesign ↗', sites.after));
+  dialog.append(controls, stage, actions);
+  dialog.addEventListener('close', () => {
+   stop();
+   dialog.remove();
+   trigger.focus();
+  });
+  document.body.append(dialog);
+  selectSize(initialSize);
+  dialog.showModal();
+ }
+
+ function cover() {
+  const figure = el('figure', 'nrg-cover');
+  const {stage} = comparison();
   const launch = button('Open full interactive view ↗', () => preview(launch));
   const tools = el('figcaption', 'nrg-toolbar nrg-cover-tools');
   tools.append(el('span', '', 'Compare the two homepage designs'), launch);
-  figure.append(scrubber, tools);
+  figure.append(stage, tools);
   return figure;
  }
 

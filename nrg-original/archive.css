@@ -1,0 +1,37 @@
+#page .site-title span,
+				.has-site-logo #page .site-title span:nth-child(2),
+				.site-description {
+					clip: rect( 1px, 1px, 1px, 1px );
+					position: absolute !important;
+					height: 1px;
+					width: 1px;
+					overflow: hidden;
+				}
+				.has-site-logo #page .site-title span {
+					clip: auto;
+					position: relative !important;
+					height: auto;
+					width: auto;
+					overflow: visible;
+				}
+				@media only screen
+				and (min-width : 1025px) { /* Desktop */
+					.main-navigation {
+						left: 10px;
+						right: auto;
+					}
+					.rtl .main-navigation {
+						left: auto;
+						right: 10px;
+					}
+					.has-site-logo .main-navigation {
+						left: auto;
+						right: 10px;
+					}
+					.rtl.has-site-logo .main-navigation {
+						left: 10px;
+						right: auto;
+					}
+				}
+
+.archive-form-notice { margin-top: 1em; }

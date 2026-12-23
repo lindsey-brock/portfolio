@@ -1,6 +1,168 @@
 window.PortfolioNRG = (() => {
  const id = 'nrg-energia-case-study';
  const assets = '/cms/assets/nrg/';
+ const auditIllustrations = [
+  `
+<div class="sim-mobile">
+  <div class="sim-phone">
+    <div class="sim-phone-logo-big">
+      <div class="sim-logo-circle"></div>
+      <div class="sim-logo-text">NRG ENERGIA</div>
+    </div>
+    <div class="sim-equal-mark">=</div>
+    <div class="sim-phone-hero"></div>
+    <div class="sim-phone-row"></div>
+    <div class="sim-phone-row sim-phone-row-short"></div>
+    <div class="sim-phone-cta">CTA</div>
+  </div>
+</div>
+  `,
+  `
+<div class="sim-gdpr">
+  <div class="sim-browser">
+    <div class="load-sim-bar">
+      <span class="load-sim-dot"></span>
+      <span class="load-sim-dot"></span>
+      <span class="load-sim-dot"></span>
+      <div class="load-sim-url"></div>
+    </div>
+    <div class="sim-browser-body">
+      <div class="sim-ping sim-ping-1"></div>
+      <div class="sim-ping sim-ping-2"></div>
+      <div class="sim-ping sim-ping-3"></div>
+      <div class="sim-cookie-banner">
+        <div class="sim-cookie-label">Cookie Banner</div>
+        <div class="sim-cookie-text"></div>
+        <div class="sim-cookie-btns"><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+  `,
+  `
+<div class="sim-seo">
+  <div class="sim-code-bg">
+    <div class="sim-code-line sim-code-tag">&lt;title&gt;</div>
+    <div class="sim-code-line sim-code-missing">&lt;meta description&gt;</div>
+    <div class="sim-code-line sim-code-missing">&lt;og:image&gt;</div>
+    <div class="sim-code-line sim-code-missing">&lt;sitemap&gt;</div>
+  </div>
+  <div class="sim-search-window">
+    <div class="sim-search-bar">
+      <span class="sim-search-icon">🔍</span>
+      <span class="sim-search-typed">nrg energia</span>
+      <span class="sim-search-cursor">|</span>
+    </div>
+    <div class="sim-search-results">0 results</div>
+  </div>
+</div>
+  `,
+  `
+<div class="load-sim">
+  <div class="load-sim-bar">
+    <span class="load-sim-dot"></span>
+    <span class="load-sim-dot"></span>
+    <span class="load-sim-dot"></span>
+    <div class="load-sim-url"></div>
+  </div>
+  <div class="load-sim-body">
+    <div class="load-sim-spinner"></div>
+    <div class="load-sim-track"><div class="load-sim-fill"></div></div>
+    <div class="load-sim-skel"><span></span><span></span><span></span></div>
+  </div>
+</div>
+  `,
+  `
+<div class="sim-journey">
+  <div class="sim-browser">
+    <div class="load-sim-bar">
+      <span class="load-sim-dot"></span>
+      <span class="load-sim-dot"></span>
+      <span class="load-sim-dot"></span>
+      <div class="load-sim-url"></div>
+    </div>
+    <div class="sim-journey-body">
+      <span class="sim-journey-block sim-jb1"></span>
+      <span class="sim-journey-block sim-jb2"></span>
+      <span class="sim-journey-block sim-jb3"></span>
+      <div class="sim-cursor">↖</div>
+    </div>
+  </div>
+</div>
+  `,
+  `
+<div class="sim-lang">
+  <div class="sim-browser">
+    <div class="load-sim-bar">
+      <span class="load-sim-dot"></span>
+      <span class="load-sim-dot"></span>
+      <span class="load-sim-dot"></span>
+      <div class="load-sim-url"></div>
+    </div>
+    <div class="sim-lang-body">
+      <div class="sim-lang-trigger">🌐 Italiano ▾</div>
+      <div class="sim-lang-dropdown">
+        <span>Italiano</span>
+        <span>English</span>
+        <span>Français</span>
+        <span>Español</span>
+        <span>العربية</span>
+        <span>中文</span>
+        <span>Português</span>
+      </div>
+      <div class="sim-lang-cursor">👆</div>
+    </div>
+  </div>
+</div>
+  `,
+  `
+<div class="sim-form">
+  <div class="sim-form-field"><span class="sim-form-label">Nome</span><span class="sim-form-input"></span></div>
+  <div class="sim-form-field"><span class="sim-form-label">Email</span><span class="sim-form-input"></span></div>
+  <div class="sim-form-field"><span class="sim-form-label">Messaggio</span><span class="sim-form-input sim-form-input-tall"><span class="sim-cursor-blink">|</span></span></div>
+</div>
+  `,
+  `
+<div class="sim-sidebar-demo">
+  <div class="sim-sidebar-col">
+    <div class="sim-sb-widget-label">Search</div>
+    <div class="sim-sb-widget"></div>
+    <div class="sim-sb-widget-label">Recent Articles</div>
+    <div class="sim-sb-widget"></div>
+    <div class="sim-sb-widget-label">Solutions</div>
+    <div class="sim-sb-widget sim-sb-widget-tags"><span></span><span></span><span></span></div>
+  </div>
+  <div class="sim-sidebar-main">
+    <div class="sim-main-label">Blog</div>
+    <div class="sim-blog-scroll">
+      <div class="sim-blog-list">
+        <div class="sim-blog-card">
+          <div class="sim-blog-stale">2021</div>
+          <div class="sim-blog-title"></div>
+          <div class="sim-blog-snippet"></div>
+        </div>
+        <div class="sim-blog-card">
+          <div class="sim-blog-stale">2021</div>
+          <div class="sim-blog-title"></div>
+          <div class="sim-blog-snippet"></div>
+        </div>
+        <div class="sim-blog-card">
+          <div class="sim-blog-stale">2020</div>
+          <div class="sim-blog-title"></div>
+          <div class="sim-blog-snippet"></div>
+        </div>
+        <div class="sim-blog-card">
+          <div class="sim-blog-stale">2019</div>
+          <div class="sim-blog-title"></div>
+          <div class="sim-blog-snippet"></div>
+        </div>
+      </div>
+      <div class="sim-blog-scrollbar"><div class="sim-blog-scrollbar-thumb"></div></div>
+    </div>
+  </div>
+</div>
+  `
+ ];
  const source = 'https://lindsey-brock.github.io/ethos-design-lab/work/nrg-energia/';
  const sites = {
   after: 'https://www.nrg-energia.com/',
@@ -164,25 +326,45 @@ window.PortfolioNRG = (() => {
 
  function audit(project, nav) {
   const result = el('div', 'nrg-component');
-  const filters = el('div', 'nrg-toolbar');
+  const filters = el('div', 'nrg-toolbar nrg-audit-filters');
   const list = el('div', 'nrg-audit-grid');
-  const cards = project.nrgAudit.map(([severity, name, detail, evidence, target]) => {
-   const card = el('article', 'nrg-audit-card');
-   card.append(el('p', 'nrg-eyebrow', severity), el('h3', '', name), el('p', '', detail),
-    el('p', 'nrg-evidence', evidence), button('See the fix →', () => nav.open(target)));
+  const cards = project.nrgAudit.map(([severity, name, detail, evidence, target], index) => {
+   const card = el('article', 'nrg-problem-card');
+   const number = el('span', 'nrg-problem-number', String(index + 1).padStart(2, '0'));
+   number.setAttribute('aria-hidden', 'true');
+   const badge = el('span', 'nrg-severity nrg-severity-'+severity.toLowerCase(), severity);
+   const proof = el('div', 'nrg-audit-proof');
+   proof.setAttribute('aria-hidden', 'true');
+   const template = document.createElement('template');
+   // The illustrations are static markup from the original audit, bundled with this renderer.
+   template.innerHTML = auditIllustrations[index];
+   proof.append(el('p', 'nrg-proof-caption', evidence), template.content);
+   const toggle = button('', () => {
+    const expanded = card.classList.toggle('is-revealed');
+    toggle.setAttribute('aria-pressed', String(expanded));
+   }, 'nrg-proof-toggle');
+   toggle.setAttribute('aria-label', 'Toggle illustration for '+name+'. '+evidence);
+   toggle.setAttribute('aria-pressed', 'false');
+   const fix = button('See the fix →', () => nav.open(target), 'nrg-audit-fix');
+   fix.setAttribute('aria-label', 'See the fix for '+name);
+   card.append(number, el('h3', '', name), el('p', 'nrg-problem-description', detail), badge, proof, toggle, fix);
    list.append(card);
-   return {card, severity};
+   return {card, severity, toggle};
   });
-  const choices = ['All', 'Critical', 'High', 'Medium'];
+  const choices = ['Critical', 'High', 'Medium'];
   const controls = choices.map(choice => button(choice, () => filter(choice)));
   function filter(choice) {
-   cards.forEach(({card, severity}) => { card.hidden = choice !== 'All' && severity !== choice; });
+   cards.forEach(({card, severity, toggle}) => {
+    card.hidden = severity !== choice;
+    card.classList.remove('is-revealed');
+    toggle.setAttribute('aria-pressed', 'false');
+   });
    controls.forEach((control, index) => control.setAttribute('aria-pressed', String(choices[index] === choice)));
   }
   filters.setAttribute('role', 'group');
   filters.setAttribute('aria-label', 'Filter audit findings by severity');
   filters.append(...controls);
-  filter('All');
+  filter('Critical');
   result.append(filters, list);
   return result;
  }

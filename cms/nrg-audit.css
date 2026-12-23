@@ -1,0 +1,588 @@
+.nrg-audit-proof .load-sim {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #161616;
+}
+
+.nrg-audit-proof .load-sim-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  background: #222;
+  border-bottom: 1px solid #555;
+  flex-shrink: 0;
+}
+
+.nrg-audit-proof .load-sim-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #666;
+}
+
+.nrg-audit-proof .load-sim-url {
+  flex: 1;
+  height: 12px;
+  margin-left: 0.5rem;
+  background: #2a2a2a;
+  border-radius: 3px;
+}
+
+.nrg-audit-proof .load-sim-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 1.5rem 2rem;
+}
+
+.nrg-audit-proof .load-sim-spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid rgba(232,197,71,0.15);
+  border-top-color: var(--accent,#e8c547);
+  animation: load-sim-spin 0.9s linear infinite;
+}
+
+@keyframes load-sim-spin { to { transform: rotate(360deg); } }
+
+.nrg-audit-proof .load-sim-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.nrg-audit-proof .load-sim-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent,#e8c547);
+  animation: load-sim-fill 3.2s ease-in-out infinite;
+}
+
+@keyframes load-sim-fill {
+  0%   { width: 0%; }
+  70%  { width: 82%; }
+  85%  { width: 84%; }
+  100% { width: 96%; }
+}
+
+.nrg-audit-proof .load-sim-skel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nrg-audit-proof .load-sim-skel span {
+  display: block;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #232323 25%, #2e2e2e 37%, #232323 63%);
+  background-size: 400% 100%;
+  animation: load-sim-shimmer 1.6s ease-in-out infinite;
+}
+
+.nrg-audit-proof .load-sim-skel span:nth-child(2) { width: 80%; }
+.nrg-audit-proof .load-sim-skel span:nth-child(3) { width: 60%; }
+
+@keyframes load-sim-shimmer {
+  0%   { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* ── SIM: MOBILE UX (01) ── */
+.nrg-audit-proof .sim-mobile { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.nrg-audit-proof .sim-phone {
+  position: relative;
+  width: 128px;
+  height: 212px;
+  border: 2px solid #666;
+  border-radius: 12px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #1c1c1c;
+  overflow: hidden;
+}
+.nrg-audit-proof .sim-phone-logo-big,
+.nrg-audit-proof .sim-phone-hero {
+  width: 100%;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1px dashed rgba(255,80,80,0.5);
+  animation: sim-oversize-warn 2s ease-in-out infinite;
+}
+.nrg-audit-proof .sim-phone-logo-big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #232323;
+}
+.nrg-audit-proof .sim-logo-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent,#e8c547);
+  flex-shrink: 0;
+}
+.nrg-audit-proof .sim-logo-text {
+  font-family: var(--display,"Bebas Neue",sans-serif);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  white-space: nowrap;
+}
+.nrg-audit-proof .sim-phone-hero { background: linear-gradient(135deg, #3a4a34, #202a1e); }
+.nrg-audit-proof .sim-phone-cta {
+  position: relative;
+  width: 36%;
+  height: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border-radius: 3px;
+  border: 1px dashed rgba(255,80,80,0.5);
+  background: #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display,"Bebas Neue",sans-serif);
+  font-size: 0.38rem;
+  letter-spacing: 0.06em;
+  color: #666;
+  text-decoration: line-through;
+  animation: sim-oversize-warn 2s ease-in-out infinite;
+}
+.nrg-audit-proof .sim-phone-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(255,80,80,0.85) 50%, transparent calc(50% + 1px));
+}
+@keyframes sim-oversize-warn {
+  0%, 100% { border-color: rgba(255,80,80,0.25); }
+  50%      { border-color: rgba(255,80,80,0.9); }
+}
+.nrg-audit-proof .sim-equal-mark {
+  flex-shrink: 0;
+  align-self: center;
+  font-size: 0.7rem;
+  line-height: 1;
+  color: #ff8080;
+}
+.nrg-audit-proof .sim-phone-row { height: 8px; border-radius: 2px; background: #333; }
+.nrg-audit-proof .sim-phone-row-short { width: 50%; }
+
+/* ── SIM: GDPR TRACKERS (02) ── */
+.nrg-audit-proof .sim-gdpr { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 0 0.75rem 2rem; box-sizing: border-box; }
+.nrg-audit-proof .sim-browser {
+  width: 100%;
+  max-width: 320px;
+  height: 100%;
+  max-height: 225px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #161616;
+  overflow: hidden;
+}
+.nrg-audit-proof .sim-browser-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding-bottom: 1.1rem;
+}
+.nrg-audit-proof .sim-ping {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #ff8080;
+  top: 22%; left: 50%;
+  animation: sim-ping-out 2.4s ease-out infinite;
+}
+.nrg-audit-proof .sim-ping-2 { animation-delay: 0.8s; left: 32%; top: 34%; }
+.nrg-audit-proof .sim-ping-3 { animation-delay: 1.6s; left: 68%; top: 18%; }
+@keyframes sim-ping-out {
+  0%   { transform: scale(0.3); opacity: 0.9; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+.nrg-audit-proof .sim-cookie-banner {
+  width: 86%;
+  background: #1e1e1e;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 1;
+}
+.nrg-audit-proof .sim-cookie-label {
+  font-family: var(--display,"Bebas Neue",sans-serif);
+  font-size: 0.45rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ff8080;
+}
+.nrg-audit-proof .sim-cookie-text { height: 7px; width: 90%; background: #333; border-radius: 2px; }
+.nrg-audit-proof .sim-cookie-btns { display: flex; gap: 0.4rem; }
+.nrg-audit-proof .sim-cookie-btns span { width: 38px; height: 14px; border-radius: 3px; background: #333; }
+.nrg-audit-proof .sim-cookie-btns span:first-child { background: rgba(255,80,80,0.4); }
+
+/* ── SIM: SEO GAPS (03) ── */
+.nrg-audit-proof .sim-seo { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.nrg-audit-proof .sim-code-bg {
+  position: absolute;
+  top: 1.6rem;
+  left: 1.5rem;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-family: var(--display,"Bebas Neue",sans-serif);
+  font-size: 0.6rem;
+  opacity: 0.6;
+}
+.nrg-audit-proof .sim-code-tag { color: var(--accent,#e8c547); opacity: 0.7; }
+.nrg-audit-proof .sim-code-missing {
+  color: #ff8080;
+  text-decoration: line-through;
+  opacity: 0.7;
+  animation: sim-seo-flicker 2.4s ease-in-out infinite;
+}
+.nrg-audit-proof .sim-code-missing:nth-of-type(2) { animation-delay: 0.3s; }
+.nrg-audit-proof .sim-code-missing:nth-of-type(3) { animation-delay: 0.6s; }
+@keyframes sim-seo-flicker {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.85; }
+}
+.nrg-audit-proof .sim-search-window {
+  position: relative;
+  z-index: 2;
+  width: 82%;
+  margin-top: 2.5rem;
+  background: #1e1e1e;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 0.8rem 0.9rem;
+  box-shadow: 0 10px 24px -8px rgba(0,0,0,0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.nrg-audit-proof .sim-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #111;
+  border: 1px solid #555;
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+}
+.nrg-audit-proof .sim-search-icon { font-size: 0.65rem; opacity: 0.6; flex-shrink: 0; }
+.nrg-audit-proof .sim-search-typed {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  font-family: var(--display,"Bebas Neue",sans-serif);
+  font-size: 0.6rem;
+  color: var(--white);
+  animation: sim-search-type 4s steps(11) infinite;
+}
+@keyframes sim-search-type {
+  0%   { width: 0; }
+  35%  { width: 11ch; }
+  75%  { width: 11ch; }
+  95%  { width: 0; }
+  100% { width: 0; }
+}
+.nrg-audit-proof .sim-search-cursor {
+  color: var(--accent,#e8c547);
+  font-size: 0.65rem;
+  animation: sim-blink 0.8s step-end infinite;
+}
+.nrg-audit-proof .sim-search-results {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff8080;
+  opacity: 0;
+  animation: sim-results-fade 4s ease-in-out infinite;
+}
+@keyframes sim-results-fade {
+  0%, 40%  { opacity: 0; }
+  55%, 85% { opacity: 1; }
+  100%     { opacity: 0; }
+}
+
+/* ── SIM: NO USER JOURNEY (05) ── */
+.nrg-audit-proof .sim-journey { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 0 0.75rem 2rem; box-sizing: border-box; }
+.nrg-audit-proof .sim-journey-body { position: relative; flex: 1; overflow: hidden; }
+.nrg-audit-proof .sim-journey-block {
+  position: absolute;
+  border-radius: 3px;
+  background: #2a2a2a;
+  border: 1px dashed #666;
+  box-shadow: none;
+  transition: none;
+}
+.nrg-audit-proof .sim-jb1 { width: 70px; height: 22px; top: 22%; left: 15%; animation: sim-jb1-glow 4.5s ease-in-out infinite; }
+.nrg-audit-proof .sim-jb2 { width: 50px; height: 22px; top: 55%; left: 55%; animation: sim-jb2-glow 4.5s ease-in-out infinite; }
+.nrg-audit-proof .sim-jb3 { width: 60px; height: 22px; top: 72%; left: 15%; animation: sim-jb3-glow 4.5s ease-in-out infinite; }
+@keyframes sim-jb1-glow {
+  0%, 4%, 100% { border-color: var(--accent,#e8c547); box-shadow: 0 0 6px 0 rgba(232,197,71,0.6); }
+  12%, 92%     { border-color: #666; box-shadow: none; }
+}
+@keyframes sim-jb2-glow {
+  0%, 20%, 34% { border-color: #666; box-shadow: none; }
+  27%          { border-color: var(--accent,#e8c547); box-shadow: 0 0 6px 0 rgba(232,197,71,0.6); }
+}
+@keyframes sim-jb3-glow {
+  0%, 45%, 59% { border-color: #666; box-shadow: none; }
+  52%          { border-color: var(--accent,#e8c547); box-shadow: 0 0 6px 0 rgba(232,197,71,0.6); }
+}
+.nrg-audit-proof .sim-cursor { position: absolute; color: var(--accent,#e8c547); font-size: 1rem; animation: sim-cursor-wander 4.5s ease-in-out infinite; }
+@keyframes sim-cursor-wander {
+  0%   { top: 20%; left: 20%; }
+  25%  { top: 60%; left: 60%; }
+  50%  { top: 78%; left: 20%; }
+  75%  { top: 30%; left: 68%; }
+  100% { top: 20%; left: 20%; }
+}
+
+/* ── SIM: LANGUAGE CHAOS (06) ── */
+.nrg-audit-proof .sim-lang { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 0 0.75rem 2rem; box-sizing: border-box; }
+.nrg-audit-proof .sim-lang-body { position: relative; flex: 1; overflow: hidden; }
+.nrg-audit-proof .sim-lang-trigger {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 2;
+  font-family: var(--display,"Bebas Neue",sans-serif);
+  font-size: 0.5rem;
+  color: #ccc;
+  background: #232323;
+  border: 1px solid #666;
+  border-radius: 4px;
+  padding: 0.3rem 0.55rem;
+  white-space: nowrap;
+}
+.nrg-audit-proof .sim-lang-dropdown {
+  position: absolute;
+  top: 2.2rem;
+  right: 0.8rem;
+  width: 92px;
+  background: #1e1e1e;
+  border: 1px solid #555;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  z-index: 1;
+  box-shadow: 0 8px 18px -6px rgba(0,0,0,0.75);
+  animation: sim-lang-dropdown-toggle 5s ease-in-out infinite;
+}
+.nrg-audit-proof .sim-lang-dropdown span {
+  padding: 0.32rem 0.5rem;
+  font-size: 0.48rem;
+  color: #999;
+  border-bottom: 1px solid #2a2a2a;
+}
+.nrg-audit-proof .sim-lang-dropdown span:last-child { border-bottom: none; }
+@keyframes sim-lang-dropdown-toggle {
+  0%, 16%   { max-height: 0; opacity: 0; }
+  22%, 68%  { max-height: 160px; opacity: 1; }
+  76%, 100% { max-height: 0; opacity: 0; }
+}
+.nrg-audit-proof .sim-lang-cursor {
+  position: absolute;
+  font-size: 0.85rem;
+  z-index: 3;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6));
+  animation: sim-lang-cursor-move 5s ease-in-out infinite;
+}
+@keyframes sim-lang-cursor-move {
+  0%    { top: 58%; left: 38%; transform: scale(1); }
+  14%   { top: 10%; left: 78%; transform: scale(1); }
+  18%   { top: 10%; left: 78%; transform: scale(0.75); }
+  22%   { top: 10%; left: 78%; transform: scale(1); }
+  70%   { top: 10%; left: 78%; transform: scale(1); }
+  100%  { top: 58%; left: 38%; transform: scale(1); }
+}
+
+/* ── SIM: BARE FORM (07) ── */
+.nrg-audit-proof .sim-form { display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; width: 100%; height: 100%; padding: 0 1.75rem 2rem; box-sizing: border-box; }
+.nrg-audit-proof .sim-form-field { display: flex; flex-direction: column; gap: 0.3rem; }
+.nrg-audit-proof .sim-form-label { font-size: 0.6rem; color: #777; }
+.nrg-audit-proof .sim-form-input { height: 18px; border: 1px solid #666; border-radius: 2px; background: #1a1a1a; display: flex; align-items: center; padding-left: 4px; }
+.nrg-audit-proof .sim-form-input-tall { height: 36px; align-items: flex-start; padding-top: 4px; }
+.nrg-audit-proof .sim-cursor-blink { color: var(--accent,#e8c547); font-size: 0.7rem; animation: sim-blink 1s step-end infinite; }
+@keyframes sim-blink { 50% { opacity: 0; } }
+
+/* ── SIM: CLUTTERED SIDEBAR (08) ── */
+.nrg-audit-proof .sim-sidebar-demo { position: relative; display: flex; gap: 0.9rem; width: 100%; height: 100%; align-items: stretch; padding: 0 1.25rem 2rem; box-sizing: border-box; }
+.nrg-audit-proof .sim-sidebar-col { display: flex; flex-direction: column; gap: 0.22rem; width: 36%; }
+.nrg-audit-proof .sim-main-label {
+  font-family: var(--display,"Bebas Neue",sans-serif);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 0.15rem;
+}
+.nrg-audit-proof .sim-sb-widget-label {
+  font-family: var(--display,"Bebas Neue",sans-serif);
+  font-size: 0.42rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #777;
+  margin-top: 0.15rem;
+}
+.nrg-audit-proof .sim-sb-widget { height: 13px; background: #2a2a2a; border: 1px solid #666; border-radius: 2px; }
+.nrg-audit-proof .sim-sb-widget-tags { display: flex; flex-direction: row; gap: 0.25rem; height: auto; background: none; border: none; padding: 2px 0; }
+.nrg-audit-proof .sim-sb-widget-tags span { width: 14px; height: 10px; background: #3a3a3a; border-radius: 2px; }
+.nrg-audit-proof .sim-sidebar-main { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; min-height: 0; }
+.nrg-audit-proof .sim-blog-scroll { position: relative; flex: 1; min-height: 0; overflow: hidden; padding-right: 10px; box-sizing: border-box; }
+.nrg-audit-proof .sim-blog-list { display: flex; flex-direction: column; gap: 0.5rem; animation: sim-blog-scroll-move 5s ease-in-out infinite; }
+@keyframes sim-blog-scroll-move {
+  0%, 15%  { transform: translateY(0); }
+  50%, 80% { transform: translateY(-116px); }
+  100%     { transform: translateY(0); }
+}
+.nrg-audit-proof .sim-blog-scrollbar { position: absolute; top: 0; right: 0; width: 4px; height: 100%; background: #2a2a2a; border-radius: 2px; }
+.nrg-audit-proof .sim-blog-scrollbar-thumb {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 35%;
+  background: #555;
+  border-radius: 2px;
+  animation: sim-blog-scrollbar-move 5s ease-in-out infinite;
+}
+@keyframes sim-blog-scrollbar-move {
+  0%, 15%  { top: 0%; }
+  50%, 80% { top: 65%; }
+  100%     { top: 0%; }
+}
+.nrg-audit-proof .sim-blog-card {
+  position: relative;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 0.5rem 0.6rem;
+  background: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.nrg-audit-proof .sim-blog-title { height: 7px; width: 70%; background: #3a3a3a; border-radius: 2px; }
+.nrg-audit-proof .sim-blog-snippet { height: 6px; width: 90%; background: #2a2a2a; border-radius: 2px; }
+.nrg-audit-proof .sim-blog-stale {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  font-size: 0.42rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ff8080;
+  border: 1px dashed rgba(255,80,80,0.5);
+  border-radius: 3px;
+  padding: 0.1rem 0.3rem;
+  animation: sim-stale-pulse 2.4s ease-in-out infinite;
+}
+@keyframes sim-stale-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+.nrg-audit-filters .nrg-button {
+ text-transform:uppercase; letter-spacing:.09em; border-radius:999px;
+}
+.nrg-audit-grid {
+ display:flex; flex-wrap:wrap; gap:1px;
+ padding:1px; background:#393329; border:1px solid #393329;
+}
+.nrg-problem-card {
+ position:relative; isolation:isolate; flex:1 1 30%; min-width:0;
+ min-height:300px; padding:24px clamp(18px,2.4vw,36px);
+ background:#101010; border:1px solid transparent;
+ transition:transform .25s, border-color .25s, box-shadow .25s;
+}
+.nrg-problem-card[hidden] { display:none; }
+.nrg-problem-number {
+ display:block; font:400 clamp(44px,5vw,72px)/.9 var(--display,"Bebas Neue",sans-serif);
+ color:#aa923f;
+}
+.nrg-problem-card h3 {
+ margin:6px 0 12px; color:#f5f0e8;
+ font:700 clamp(16px,1.35vw,22px)/1.2 var(--sans,"DM Sans",sans-serif);
+}
+.nrg-problem-description {
+ color:#c9c0b2; margin:0;
+ font:400 clamp(14px,1.05vw,17px)/1.65 var(--sans,"DM Sans",sans-serif);
+}
+.nrg-severity {
+ display:inline-block; margin-top:15px; padding:3px 8px; border:1px solid #66522f;
+ font:600 11px/1.5 var(--sans,"DM Sans",sans-serif);
+ text-transform:uppercase; letter-spacing:.12em; color:#e8c547; background:#241e11;
+}
+.nrg-severity-critical { color:#ffa09a; border-color:#783f3a; background:#2b1817; }
+.nrg-severity-medium { color:#d5c9b0; border-color:#5a5040; background:#26231e; }
+.nrg-audit-proof {
+ --white:#f5f0e8;
+ position:absolute; inset:0; z-index:1; display:grid;
+ grid-template-rows:auto minmax(0,1fr); gap:8px;
+ padding:14px 18px 34px; background:#141312; overflow:hidden;
+ opacity:0; pointer-events:none; visibility:hidden; transition:opacity .25s, visibility .25s;
+}
+.nrg-audit-proof * { animation-play-state:paused; }
+.cms-study-content .nrg-proof-caption {
+ margin:0; color:#f5f0e8; font:600 11px/1.4 var(--sans,"DM Sans",sans-serif);
+ letter-spacing:.09em; text-transform:uppercase;
+}
+.nrg-proof-toggle {
+ position:absolute; inset:0; z-index:2; width:100%; padding:0;
+ background:transparent; color:inherit; border:0; cursor:pointer;
+}
+.nrg-audit-fix {
+ position:absolute; right:14px; bottom:10px; z-index:3; padding:4px;
+ color:#e8c547; border:0; background:transparent; cursor:pointer;
+ font:600 13px/1.4 var(--sans,"DM Sans",sans-serif);
+ opacity:0; transform:translateY(4px); transition:opacity .25s,transform .25s;
+}
+.nrg-audit-fix:hover { text-decoration:underline; }
+.nrg-proof-toggle:focus-visible,.nrg-audit-fix:focus-visible { outline:2px solid #e8c547; outline-offset:2px; }
+.nrg-problem-card:is(.is-revealed,:focus-within) { border-color:#e8c547; }
+.nrg-problem-card:is(.is-revealed,:has(:focus-visible)) .nrg-audit-proof { opacity:1; visibility:visible; }
+.nrg-problem-card:is(.is-revealed,:has(:focus-visible)) .nrg-audit-proof * { animation-play-state:running; }
+.nrg-problem-card:is(.is-revealed,:has(:focus-visible)) .nrg-audit-fix { opacity:1; transform:none; }
+@media (hover:hover) {
+ .nrg-problem-card:hover {
+  z-index:2; transform:translateY(-5px); border-color:#e8c547;
+  box-shadow:0 12px 24px -8px #000b;
+ }
+ .nrg-problem-card:hover .nrg-audit-proof { opacity:1; visibility:visible; }
+ .nrg-problem-card:hover .nrg-audit-proof * { animation-play-state:running; }
+ .nrg-problem-card:hover .nrg-audit-fix { opacity:1; transform:none; }
+}
+@media (max-width:1000px) { .nrg-problem-card { flex-basis:45%; } }
+@media (max-width:630px) { .nrg-problem-card { flex-basis:100%; } }
+@media (prefers-reduced-motion:reduce) {
+ .nrg-problem-card,.nrg-audit-proof,.nrg-audit-fix { transition:none; transform:none!important; }
+ .nrg-audit-proof * { animation:none!important; }
+}

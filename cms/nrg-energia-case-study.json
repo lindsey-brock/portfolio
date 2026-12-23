@@ -47,7 +47,7 @@
       "blocks": [
         {
           "type": "text",
-          "value": "The audit covered mobile usability, performance, consent, search visibility and conversion. Filter the eight findings by severity or jump to the corresponding redesign decision."
+          "value": "The audit covered mobile usability, performance, consent, search visibility and conversion. Filter the findings by severity and hover over or tap a card to see what the audit found."
         }
       ],
       "nrg": "audit"
@@ -199,56 +199,56 @@
   "nrgAudit": [
     [
       "Critical",
-      "Mobile experience",
+      "Poor Mobile UX",
       "The theme offered a hamburger menu and a stacked layout, but the large logo and language menu took up space. The hero and calls to action had no mobile-specific treatment.",
       "Oversized logo · crowded mobile header · no prominent CTA",
       "responsive"
     ],
     [
       "Critical",
-      "Cookie consent",
+      "Cookie Consent Gaps",
       "The audit found that tracking loaded before consent. The banner had no granular categories, and privacy and cookie policy pages were missing.",
       "Page loads → trackers fire → consent banner appears",
       "consent"
     ],
     [
       "Critical",
-      "Search visibility",
+      "Missing SEO Structure",
       "Pages lacked consistent titles and descriptions, semantic headings, Open Graph metadata and an XML sitemap. The site had little structure to support discovery beyond branded searches.",
       "Missing metadata, heading hierarchy and sitemap",
       "seo"
     ],
     [
       "Critical",
-      "Image delivery",
+      "Unoptimized Assets",
       "The homepage weighed more than 8 MB in the source audit. Full-resolution images loaded without compression, modern formats, lazy loading or image CDN delivery.",
       "8 MB+ homepage · unoptimized images",
       "performance"
     ],
     [
       "High",
-      "User journey",
+      "No Clear User Journey",
       "The homepage had no primary action or clear service hierarchy. Visitors could not quickly request a quote or find a phone number above the fold.",
       "Homepage → unclear next step",
       "journey"
     ],
     [
       "High",
-      "Machine-translated navigation",
+      "Machine-Translated Navigation",
       "A WordPress Google Translate plugin offered seven language options, including the original Italian. Machine-translated content and a large selector added friction for the audience the site actually served.",
       "Arabic · Chinese · French · Italian · Portuguese · Spanish · English",
       "language"
     ],
     [
       "High",
-      "Basic inquiry form",
+      "Bare-Bones Contact Form",
       "Name, email and message were the only fields. Contractors could not collect phone numbers, service interest or the drawings and site photos needed to scope a quote.",
       "Name · email · message",
       "contact"
     ],
     [
       "Medium",
-      "Sidebar clutter and stale content",
+      "Cluttered Sidebar & Stale Content",
       "Interior pages repeated a search bar, recent-articles widget and solutions links. The most recent blog content dated to 2021 at the time of the audit.",
       "Search · recent articles · solutions",
       "navigation"

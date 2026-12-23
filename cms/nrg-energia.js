@@ -588,8 +588,7 @@ window.PortfolioNRG = (() => {
      group.append(el('dt', 'nrg-eyebrow', term), el('dd', '', detail));
      info.append(group);
     }
-    const archiveReview = link('Compare the hosted archive ↗', '/nrg-original/compare/');
-    box.append(info, cover(), archiveReview);
+    box.append(info, cover());
     return box;
    }
    case 'design-system':

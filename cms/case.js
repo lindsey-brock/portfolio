@@ -11,10 +11,12 @@
   const fallback=C.node('div','slide cms-case-loading');const back=C.node('a','back-link','← Back to Digital Products');back.href='/digital-products/';fallback.append(back,box);
   track.replaceChildren(fallback);window.cmsRefreshSlides();returnToProducts();
  }
+ const queryChapter=new URLSearchParams(location.search).get('chapter');
+ const publicConnect=id==='gb-system-case-study'&&['connect','client','installer'].includes(queryChapter);
  let data;try{
   if(id===window.PortfolioGBGate?.id){
    document.title='GB System — Case study';
-   try{data=await PortfolioGBGate.load()}catch(error){if(error.status!==401)throw error;if(!await PortfolioGBGate.prompt()){location.assign('/digital-products/');return;}data=await PortfolioGBGate.load()}
+   try{data=await PortfolioGBGate.load(publicConnect)}catch(error){if(error.status!==401)throw error;if(!await PortfolioGBGate.prompt()){location.assign('/digital-products/');return;}data=await PortfolioGBGate.load()}
   }else data=await C.get()
  }catch(error){refreshError(id===window.PortfolioGBGate?.id?error.message:'Project temporarily unavailable.');return}
  const p=data.projects.find(x=>x.id===id);if(!p){track.querySelector('[data-static-case-study]')?.remove();refreshError('This project is not available.');return}
@@ -54,7 +56,10 @@
  }:null;
  const connectChapterKey=()=>Object.keys(connectRoutes||{}).find(key=>byId.get(connectRoutes[key])?.chapter===activeChapter);
  const withinConnect=()=>['client','installer'].includes(connectChapterKey());
- function goToParent(){renderDeck(withinConnect()?connectHub.hub:undefined);}
+ function goToParent(){
+  if(publicConnect&&!withinConnect()){location.assign('/digital-products/');return;}
+  renderDeck(withinConnect()?connectHub.hub:undefined);
+ }
 
  const next=data.projects.slice(data.projects.indexOf(p)+1).find(x=>x.slides.length);
  const footer=document.querySelector('.next-project-footer');
@@ -66,7 +71,7 @@
    const params=new URLSearchParams(location.search);params.set('chapter','admin');
    footer.href='?'+params.toString();footerTitle.textContent='Continue to the Administrative Product';if(footerLabel)footerLabel.textContent='Next case study';
    footer.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();renderDeck('admin-overview')};
-  }else if(connectHub&&activeChapter){
+  }else if(connectHub&&activeChapter&&(!publicConnect||withinConnect())){
    const url=new URL(location.href);
    if(withinConnect())url.searchParams.set('chapter','connect');else url.searchParams.delete('chapter');
    footer.href=url.href;
@@ -96,7 +101,7 @@
    return label?{...slide,label:String(index+1).padStart(2,'0')+' · '+label}:slide;
   }):chapterSlides;
   const navigation={open:renderDeck,back:goToParent,hasTarget:target=>byId.has(target),nrgSolution,
-   backLabel:connectHub?(withinConnect()?'← GB System Connect':'← GB System'):null};
+   backLabel:connectHub?(withinConnect()?'← GB System Connect':publicConnect?'← Back to Digital Products':'← GB System'):null};
   let deck=[];
   for(let i=0;i<selected.length;i++){const s=selected[i];const b=baseline?.slides.find(x=>x.legacyIndex===s.legacyIndex);
    if(p.id!=='parlor-case-study'&&b&&original[s.legacyIndex]&&!s.choices&&!s.layout){let el=original[s.legacyIndex];C.applyFields(el,b.fields,s.fields,data.media);if(s.blocks.length&&!el.querySelector('.cms-blocks')){const extra=C.node('div','cms-blocks');C.blocks(extra,s.blocks,data.media);el.append(extra)}deck.push(el)}
@@ -107,7 +112,7 @@
   const idx=target?selected.findIndex(s=>s.id===target):0;if(idx>0&&typeof window.goTo==='function')window.goTo(idx);
  }
  if(connectHub)window.addEventListener('popstate',()=>renderDeck(connectRoutes[new URLSearchParams(location.search).get('chapter')],false));
- const queryChapter=new URLSearchParams(location.search).get('chapter');const spaziTarget={research:'research-context',guest:'guest-overview',host:'host-overview',design:'spazi-design-system'}[queryChapter];renderDeck(connectHub?connectRoutes[queryChapter]:p.id==='spazi0-case-study'&&byId.has(spaziTarget)?spaziTarget:p.id==='parlor-case-study'&&['admin','reader'].includes(queryChapter)&&byId.has(queryChapter+'-overview')?queryChapter+'-overview':undefined,false);if(p.id!=='parlor-case-study')document.title=p.title+' — Lindsey Brock Morales';
+ const spaziTarget={research:'research-context',guest:'guest-overview',host:'host-overview',design:'spazi-design-system'}[queryChapter];renderDeck(connectHub?connectRoutes[queryChapter]:p.id==='spazi0-case-study'&&byId.has(spaziTarget)?spaziTarget:p.id==='parlor-case-study'&&['admin','reader'].includes(queryChapter)&&byId.has(queryChapter+'-overview')?queryChapter+'-overview':undefined,false);if(p.id!=='parlor-case-study')document.title=p.title+' — Lindsey Brock Morales';
  const style=document.createElement('style');style.textContent='.cms-blocks{display:grid;gap:24px;margin-top:24px}.cms-figure{margin:0;max-width:100%}.cms-media{display:block;max-width:100%;width:100%;max-height:60vh;object-fit:contain;border:0;position:static}.cms-figure iframe{height:55vh}.cms-figure figcaption{margin-top:12px}';style.textContent+=`
 .gb-case-preview-link{margin:0 0 16px}
 .cms-study-hub{margin:0 0 14px!important}

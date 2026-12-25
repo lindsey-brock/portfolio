@@ -147,7 +147,7 @@ html:has(dialog.ns-full[open]){overflow:hidden}
   const heading=C.node('div','cms-project-heading'),number=sep.firstElementChild,rule=sep.lastElementChild;
   if(number)number.classList.add('cms-project-number');if(rule)rule.classList.add('cms-heading-rule');
   // Keep the title navigable even though it is now outside the main card link.
-  const href=p.id===neap.id?'/neapstate-case-study/':card.tagName==='A'?card.href:(p.slides.length||p.id==='gb-system-case-study')?C.projectLink(p):'';
+  const href=p.id===neap.id?'/neapstate-case-study/':card.tagName==='A'?card.href:cta.getAttribute?.('href')||(p.slides.length?C.projectLink(p):'');
   if(href){const link=C.node('a','',title.textContent);link.href=href;title.replaceChildren(link);card.setAttribute('aria-label',p.title);}
   heading.append(title,tags);sep.insertBefore(heading,rule);sep.classList.add('cms-wide-heading');
   const details=C.node('div','cms-wide-details'),action=C.node('div','cms-wide-action');details.append(desc,tech);action.append(cta);info.replaceChildren(details,action);card.classList.add('cms-wide-layout');
@@ -204,7 +204,7 @@ html:has(dialog.ns-full[open]){overflow:hidden}
   else if(Array.isArray(p.coverItems))renderCoverItems(p,visual);
   else if(p.cover.type!=='none'){const v=card.querySelector('.project-visual');const cover=C.mediaElement(p.cover.type,p.cover.url,media);if(cover){for(const attr of ['onmouseenter','onmouseleave','ontouchstart','ontouchend'])v.removeAttribute(attr);const wrapper=C.node('div','cms-cover');wrapper.append(cover);v.replaceChildren(wrapper)}}
   if(p.id!==PortfolioGBGate.id&&![...visual.querySelectorAll('img, iframe, video')].some(el=>!el.hidden)){visual.hidden=true;card.classList.add('cms-text-only');}
-  if(p.id===PortfolioGBGate.id)replaceText(card.querySelector('.project-cta'),'Read More ↗');
+  if(p.id===PortfolioGBGate.id){const cta=card.querySelector('.project-cta');cta.href=PortfolioGBGate.connectLink;replaceText(cta,'Read More ↗');}
   replaceText(card.querySelector('.project-title'),p.title);replaceText(card.querySelector('.project-desc'),p.description);
   const tech=card.querySelector('.project-tech');if(!base||p.tech!==base.tech){tech.textContent=p.tech;tech.style.whiteSpace='pre-line'}
   const tags=card.querySelector('.project-tags');if(!base||JSON.stringify(p.tags)!==JSON.stringify(base.tags)){tags.replaceChildren(...p.tags.map((x,i)=>C.node('span','project-tag'+(i<2?' active':''),x)))}

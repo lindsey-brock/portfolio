@@ -20,9 +20,11 @@ module.exports=async(req,res)=>{
  try{
   const query=new URL(req.url,'https://localhost').searchParams;
   const asset=query.get('asset');
+  const publicConnect=process.env.VERCEL_ENV==='production'&&query.get('scope')==='connect';
+  const openStudy=openPreview||publicConnect;
   // Public simulation requests belong exclusively to /api/gb-preview.
   if(query.has('preview'))return json(res,404,{error:'Not found.'});
-  if(((!openPreview||req.method==='POST')&&pw.length<20)||!url||!key)return json(res,503,{error:'Private case study access is not configured yet.'});
+  if(((!openStudy||req.method==='POST')&&pw.length<20)||!url||!key)return json(res,503,{error:'Private case study access is not configured yet.'});
   if(req.method==='POST'){
    const origin=req.headers.origin;
    if(!origin||new URL(origin).host!==req.headers.host)return json(res,403,{error:'Invalid request.'});
@@ -33,10 +35,10 @@ module.exports=async(req,res)=>{
    return json(res,200,{ok:true});
   }
   if(req.method!=='GET')return json(res,405,{error:'Method not allowed.'});
-  if(!openPreview&&!authorized(req,pw))return json(res,401,{error:'Password required.'});
+  if(!openStudy&&!authorized(req,pw))return json(res,401,{error:'Password required.'});
   if(asset!==null&&!assetPath(asset))return json(res,404,{error:'Not found.'});
-  if(!asset||openPreview){
-   const study=await loadCaseStudy(url,key);
+  if(!asset||openStudy){
+   const study=await loadCaseStudy(url,key,publicConnect);
    if(study.error)return json(res,study.status,{error:study.error});
    if(!asset)return json(res,200,study);
    if(!Object.hasOwn(study.media,'private:'+asset))return json(res,404,{error:'Media unavailable.'});
@@ -57,10 +59,10 @@ module.exports=async(req,res)=>{
  }catch{return json(res,503,{error:'Private case study temporarily unavailable.'});}
 };
 
-async function loadCaseStudy(url,key){
+async function loadCaseStudy(url,key,publicConnect){
  const result=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/case-study.json',{headers:{Authorization:'Bearer '+key,apikey:key},cache:'no-store'});
  if(!result.ok)return {status:result.status===404?404:503,error:'Private case study content is not available yet.'};
- const project=await result.json();
+ let project=await result.json();
  if(project.id!=='gb-system-case-study'||!Array.isArray(project.slides)||!Array.isArray(project.tags))return {status:503,error:'Private case study content is invalid.'};
  project.tags=project.tags.filter(tag=>String(tag).trim().toLowerCase()!=='creative direction');
  const connect=findConnectChoice(project);
@@ -70,7 +72,26 @@ async function loadCaseStudy(url,key){
   refreshConnectScreens(project);
   addComponentLibrary(project);
  }
- const media={};function scan(v){if(typeof v==='string'&&v.startsWith('private:')&&assetPath(v.slice(8)))media[v]='/api/gb-study?asset='+encodeURIComponent(v.slice(8));else if(v&&typeof v==='object')Object.values(v).forEach(scan)}scan(project);
+ if(publicConnect){
+  const connectHub=project.connectHub;
+  const entryIds=[connectHub?.hub,connectHub?.client,connectHub?.installer];
+  const entrySlides=entryIds.map(id=>project.slides.find(slide=>id&&slide.id===id));
+  if(entrySlides.some(slide=>!slide?.chapter))return {status:404,error:'GB System Connect is unavailable.'};
+  const chapters=new Set(entrySlides.map(slide=>slide.chapter));
+  const slides=project.slides.filter(slide=>chapters.has(slide.chapter));
+  const slideIds=new Set(slides.map(slide=>slide.id));
+  for(const slide of slides)if(slide.choices)slide.choices=slide.choices.filter(choice=>slideIds.has(choice.target));
+  project={id:project.id,title:'GB System Connect',tags:project.tags,connectHub,slides};
+ }
+ const media={};
+ function scan(value){
+  if(typeof value==='string'&&value.startsWith('private:')&&assetPath(value.slice(8))){
+   const query=new URLSearchParams({asset:value.slice(8)});
+   if(publicConnect)query.set('scope','connect');
+   media[value]='/api/gb-study?'+query;
+  }else if(value&&typeof value==='object')Object.values(value).forEach(scan);
+ }
+ scan(project);
  return {projects:[project],media};
 }
 

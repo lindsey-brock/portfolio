@@ -15,13 +15,14 @@ module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','private, no-store, max-age=0');
  res.setHeader('X-Robots-Tag','noindex, nofollow, noarchive');
  res.setHeader('X-Content-Type-Options','nosniff');
+ const openPreview=process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='preview/parlor-case-study';
  const pw=process.env.GB_CASE_STUDY_PASSWORD||'',url=process.env.SUPABASE_URL?.replace(/\/$/,''),key=process.env.SUPABASE_SERVICE_ROLE_KEY;
  try{
   const query=new URL(req.url,'https://localhost').searchParams;
   const asset=query.get('asset');
   // Public simulation requests belong exclusively to /api/gb-preview.
   if(query.has('preview'))return json(res,404,{error:'Not found.'});
-  if(pw.length<20||!url||!key)return json(res,503,{error:'Private case study access is not configured yet.'});
+  if(((!openPreview||req.method==='POST')&&pw.length<20)||!url||!key)return json(res,503,{error:'Private case study access is not configured yet.'});
   if(req.method==='POST'){
    const origin=req.headers.origin;
    if(!origin||new URL(origin).host!==req.headers.host)return json(res,403,{error:'Invalid request.'});
@@ -32,8 +33,14 @@ module.exports=async(req,res)=>{
    return json(res,200,{ok:true});
   }
   if(req.method!=='GET')return json(res,405,{error:'Method not allowed.'});
-  if(!authorized(req,pw))return json(res,401,{error:'Password required.'});
+  if(!openPreview&&!authorized(req,pw))return json(res,401,{error:'Password required.'});
   if(asset!==null&&!assetPath(asset))return json(res,404,{error:'Not found.'});
+  if(!asset||openPreview){
+   const study=await loadCaseStudy(url,key);
+   if(study.error)return json(res,study.status,{error:study.error});
+   if(!asset)return json(res,200,study);
+   if(!Object.hasOwn(study.media,'private:'+asset))return json(res,404,{error:'Media unavailable.'});
+  }
   if(asset?.startsWith('media/gb-connect-')){
    const source=await loadConnectSupplement(url,key);
    const encoded=source?.media?.[asset];
@@ -42,24 +49,30 @@ module.exports=async(req,res)=>{
    res.setHeader('Content-Type',contentType(asset));
    return res.end(Buffer.from(encoded,'base64'));
   }
-  const path=asset||'case-study.json';
-  const result=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/'+path,{headers:{Authorization:'Bearer '+key,apikey:key},cache:'no-store'});
-  if(!result.ok)return json(res,result.status===404?404:503,{error:asset?'Media unavailable.':'Private case study content is not available yet.'});
-  if(asset){res.statusCode=200;res.setHeader('Content-Type',contentType(asset));return res.end(Buffer.from(await result.arrayBuffer()));}
-  const project=await result.json();
-  if(project.id!=='gb-system-case-study'||!Array.isArray(project.slides)||!Array.isArray(project.tags))return json(res,503,{error:'Private case study content is invalid.'});
-  project.tags=project.tags.filter(tag=>String(tag).trim().toLowerCase()!=='creative direction');
-  const connect=findConnectChoice(project);
-  if(connect){
-   const [supplement,architecture]=await Promise.all([loadConnectSupplement(url,key),loadConnectArchitecture(url,key)]);
-   addConnectHub(project,connect,supplement,architecture?.closingSlide);
-   refreshConnectScreens(project);
-   addComponentLibrary(project);
-  }
-  const media={};function scan(v){if(typeof v==='string'&&v.startsWith('private:')&&assetPath(v.slice(8)))media[v]='/api/gb-study?asset='+encodeURIComponent(v.slice(8));else if(v&&typeof v==='object')Object.values(v).forEach(scan)}scan(project);
-  return json(res,200,{projects:[project],media});
+  const result=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/'+asset,{headers:{Authorization:'Bearer '+key,apikey:key},cache:'no-store'});
+  if(!result.ok)return json(res,result.status===404?404:503,{error:'Media unavailable.'});
+  res.statusCode=200;
+  res.setHeader('Content-Type',contentType(asset));
+  return res.end(Buffer.from(await result.arrayBuffer()));
  }catch{return json(res,503,{error:'Private case study temporarily unavailable.'});}
 };
+
+async function loadCaseStudy(url,key){
+ const result=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/case-study.json',{headers:{Authorization:'Bearer '+key,apikey:key},cache:'no-store'});
+ if(!result.ok)return {status:result.status===404?404:503,error:'Private case study content is not available yet.'};
+ const project=await result.json();
+ if(project.id!=='gb-system-case-study'||!Array.isArray(project.slides)||!Array.isArray(project.tags))return {status:503,error:'Private case study content is invalid.'};
+ project.tags=project.tags.filter(tag=>String(tag).trim().toLowerCase()!=='creative direction');
+ const connect=findConnectChoice(project);
+ if(connect){
+  const [supplement,architecture]=await Promise.all([loadConnectSupplement(url,key),loadConnectArchitecture(url,key)]);
+  addConnectHub(project,connect,supplement,architecture?.closingSlide);
+  refreshConnectScreens(project);
+  addComponentLibrary(project);
+ }
+ const media={};function scan(v){if(typeof v==='string'&&v.startsWith('private:')&&assetPath(v.slice(8)))media[v]='/api/gb-study?asset='+encodeURIComponent(v.slice(8));else if(v&&typeof v==='object')Object.values(v).forEach(scan)}scan(project);
+ return {projects:[project],media};
+}
 
 
 async function readConnectContent(url,key,filename){

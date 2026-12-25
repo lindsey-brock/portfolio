@@ -1,5 +1,5 @@
 {
-  "version": 24,
+  "version": 25,
   "description": "An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.",
   "tech": "Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify",
   "tags": [
@@ -34,6 +34,18 @@
           "type": "text",
           "value": "ROLE: Founder · Product Designer & Engineer   |   STATUS: Live product · ongoing development",
           "caption": ""
+        },
+        {
+          "id": "wix-migration",
+          "type": "text",
+          "value": "The Parlor started on Wix. It gave me a way to publish quickly with hosting and an editor already in place. As I planned memberships, events and editorial workflows, I wanted the publication to be able to move its content and data and change how those workflows fit together. I spent the summer migrating from Wix to a site I designed and built, with the code in our repository and deployment on Netlify.",
+          "caption": ""
+        },
+        {
+          "id": "wix-tradeoff",
+          "type": "text",
+          "value": "Building meant taking on the migration and ongoing maintenance. I chose that work because I could own the publishing model, keep structured data in Postgres and change the reader and editorial experiences together. The repository and database give us separate ways to move the site code and export the publication’s data if we change providers. I kept using managed services for payments and email delivery through Stripe and Resend.",
+          "caption": ""
         }
       ],
       "choices": [
@@ -47,7 +59,7 @@
         {
           "title": "Publishing & Operations",
           "eyebrow": "02 · Administrative product",
-          "description": "Custom CMS · Members · Events · Email automation",
+          "description": "Custom CMS · Members · Events · Email automation · Outreach CRM",
           "image": "/cms/assets/parlor/admin-dashboard-redacted.webp",
           "target": "admin-overview"
         },
@@ -142,6 +154,18 @@
           "type": "image",
           "value": "/cms/assets/parlor/article-return.webp",
           "caption": "Continue reading"
+        },
+        {
+          "id": "signup-funnel",
+          "type": "text",
+          "value": "This is our main funnel for growing the email list. I put the invitation in the article so it appears while readers are engaged, and kept free account creation and existing-reader sign-in at the same entry point. Returning readers can continue the article from where they started.",
+          "caption": ""
+        },
+        {
+          "id": "signup-feedback",
+          "type": "text",
+          "value": "We’ve received complaints about the gate. “Subscribe to Keep Reading” can sound like a request to pay, even though readers can continue with a free account. We’re considering “Create a free account to keep reading,” with an explicit sign-in option and a plain-language explanation of newsletter enrollment. The screenshots show the current flow.",
+          "caption": ""
         }
       ]
     },
@@ -545,9 +569,29 @@
       ]
     },
     {
+      "id": "admin-outreach",
+      "chapter": "admin",
+      "label": "08 · Outreach CRM",
+      "title": "REUSING EMAIL FOR RELATIONSHIP-BASED OUTREACH",
+      "layout": "stack",
+      "fields": [],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "I added a CRM to manage outreach to organizations and partners. The contact directory and campaign dashboard bring together outreach history, scheduled follow-ups, visits and conversions so the team can see which relationships need attention and what each campaign led to.",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "I reused the existing email composer and Resend delivery system for outreach. The CRM keeps outreach contacts, follow-up state and suppression separate from the subscriber list. That lets us share the tools for composing and sending email while keeping the rules for each audience tied to its own workflow.",
+          "caption": ""
+        }
+      ]
+    },
+    {
       "id": "admin-architecture",
       "chapter": "admin",
-      "label": "08 · Technical architecture",
+      "label": "09 · Technical architecture",
       "title": "BUILT FROM CONCEPT TO SYSTEM",
       "layout": "split",
       "fields": [],

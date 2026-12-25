@@ -60,7 +60,11 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if(current.parlorCaseStudyVersion===23)return {...data,projects:data.projects.map(p=>p===current?{...p,tags:template.tags,parlorCaseStudyVersion:version}:p)};
+ if([23,24].includes(current.parlorCaseStudyVersion)){
+  const slides=addParlorDecisionContext(current.slides,template.slides);
+  const tags=current.parlorCaseStudyVersion===23?template.tags:current.tags;
+  return {...data,projects:data.projects.map(p=>p===current?{...p,slides,tags,parlorCaseStudyVersion:version}:p)};
+ }
  if([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22].includes(current.parlorCaseStudyVersion)){
   const evidence=current.parlorCaseStudyVersion===1?upgradeParlorEvidence(current.slides,template.slides):current.slides;
   const members=current.parlorCaseStudyVersion<3?upgradeParlorMembers(evidence,template.slides):evidence;
@@ -82,11 +86,37 @@ async function applyParlorCaseStudy(data){
   const operations=current.parlorCaseStudyVersion<20?removeDuplicateEventOperations(membersFlow):membersFlow;
   const reader=current.parlorCaseStudyVersion<21?finishReaderJourney(operations):operations;
   const email=current.parlorCaseStudyVersion<22?upgradeEmailManagementTree(reader,template.slides):reader;
-  const slides=updateEmailTreeLabels(email);
+  const slides=addParlorDecisionContext(updateEmailTreeLabels(email),template.slides);
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,tags:template.tags,parlorCaseStudyVersion:version}:p)};
  }
  const previous={description:current.description,tech:current.tech,tags:current.tags,categories:current.categories,slides:current.slides};
  return {...data,projects:data.projects.map(p=>p===current?{...p,...replacement,parlorCaseStudyVersion:version,parlorCaseStudyBackup:previous}:p)};
+}
+// Add the new case-study content to saved projects without replacing editorial edits.
+function addParlorDecisionContext(slides,defaults){
+ const newBlocks={
+  'parlor-hub':['wix-migration','wix-tradeoff'],
+  'reader-signup':['signup-funnel','signup-feedback']
+ };
+ const outreach=defaults.find(slide=>slide.id==='admin-outreach');
+ const alreadyHasOutreach=slides.some(slide=>slide.id===outreach.id);
+ return slides.flatMap(slide=>{
+  const ids=newBlocks[slide.id];
+  if(ids){
+   const source=defaults.find(item=>item.id===slide.id);
+   const additions=source.blocks.filter(block=>ids.includes(block.id)&&!slide.blocks.some(saved=>saved.id===block.id));
+   const migrated={...slide,blocks:[...slide.blocks,...additions]};
+   if(slide.id==='parlor-hub'&&slide.choices){
+    const adminChoice=source.choices.find(choice=>choice.target==='admin-overview');
+    migrated.choices=slide.choices.map(choice=>choice.target===adminChoice.target&&choice.description==='Custom CMS · Members · Events · Email automation'
+     ?{...choice,description:adminChoice.description}:choice);
+   }
+   return migrated;
+  }
+  if(slide.id!=='admin-architecture')return slide;
+  const architecture=slide.label==='08 · Technical architecture'?{...slide,label:'09 · Technical architecture'}:slide;
+  return alreadyHasOutreach?architecture:[outreach,architecture];
+ });
 }
 // Update only the stock evidence slots in a saved v1 study; preserve CMS edits and uploads.
 function upgradeParlorEvidence(slides,defaults){

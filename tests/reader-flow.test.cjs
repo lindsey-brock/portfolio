@@ -34,6 +34,18 @@ console.log('PASS: directory to subscriber detail drawer overlay');
 
 
 const email=template.slides.find(s=>s.id==='admin-comms');const emailTree=C.slide({id:'parlor-case-study',title:'The Parlor'},email,{},1).children.at(-1).children[1];assert.equal(emailTree.className,'cms-tree');assert.equal(emailTree.children[0].children[1].children[0].src,'/cms/assets/parlor/admin-email-overview.webp');assert.deepEqual(emailTree.children[1].children.map(b=>b.children[0].textContent),['Campaigns','Newsletter','Templates & automation']);const automation=emailTree.children[1].children[2].children[1].children[1];automation.children[1].events.click();assert.equal(body.children.at(-1).open,true);body.children.at(-1).close();assert.equal(automation.children[1].focused,true);
+const crm=template.slides.find(s=>s.id==='admin-outreach');
+const crmTree=C.slide({id:'parlor-case-study',title:'The Parlor'},crm,{},1).children.at(-1).children[1];
+assert.equal(crmTree.children[0].children[1].children[0].src,'/cms/assets/parlor/crm-overview.webp');
+const crmBranches=crmTree.children[1].children;
+assert.deepEqual(crmBranches.map(branch=>branch.children[0].textContent),['Campaign email','Campaign landing pages']);
+const crmPreview=crmBranches[1].children[1].children[1].children[1];
+assert.equal(crmPreview.children[0].src,'/cms/assets/parlor/crm-landing-preview.webp');
+crmPreview.events.click();
+assert.equal(body.children.at(-1).open,true);
+body.children.at(-1).close();
+assert.equal(crmPreview.focused,true);
+
 console.log('PASS: email management navigation tree and screenshot viewer');
 
 

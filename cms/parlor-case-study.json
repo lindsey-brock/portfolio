@@ -1,5 +1,5 @@
 {
-  "version": 25,
+  "version": 26,
   "description": "An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.",
   "tech": "Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify",
   "tags": [
@@ -164,7 +164,7 @@
         {
           "id": "signup-feedback",
           "type": "text",
-          "value": "We’ve received complaints about the gate. “Subscribe to Keep Reading” can sound like a request to pay, even though readers can continue with a free account. We’re considering “Create a free account to keep reading,” with an explicit sign-in option and a plain-language explanation of newsletter enrollment. The screenshots show the current flow.",
+          "value": "We’ve received complaints that “Subscribe to Keep Reading” feels like a paywall, like the ones readers encounter at other publications. The signup form already explains that free membership includes the newsletter and that you can unsubscribe without losing access. We’re considering making the distinction clear at the article prompt itself: “This is not a paywall. Create a free account to keep reading.”",
           "caption": ""
         }
       ]
@@ -573,18 +573,51 @@
       "chapter": "admin",
       "label": "08 · Outreach CRM",
       "title": "REUSING EMAIL FOR RELATIONSHIP-BASED OUTREACH",
-      "layout": "stack",
+      "layout": "tree",
       "fields": [],
       "blocks": [
         {
+          "id": "outreach-context",
           "type": "text",
-          "value": "I added a CRM to manage outreach to organizations and partners. The contact directory and campaign dashboard bring together outreach history, scheduled follow-ups, visits and conversions so the team can see which relationships need attention and what each campaign led to.",
+          "value": "The Parlor grew through readers discovering our work and through organic social posts. That helped us build an audience, but it no longer reached enough of the communities we wanted to invite into our work. I built the CRM so we could reach out directly to relevant organizations and partners for fundraising campaigns, events and other initiatives.",
           "caption": ""
+        },
+        {
+          "type": "text",
+          "value": "The contact directory and campaign dashboard bring together outreach history, scheduled follow-ups, visits and conversions so the team can see which relationships need attention and what each campaign led to.",
+          "caption": "",
+          "id": "outreach-workflow"
         },
         {
           "type": "text",
           "value": "I reused the existing email composer and Resend delivery system for outreach. The CRM keeps outreach contacts, follow-up state and suppression separate from the subscriber list. That lets us share the tools for composing and sending email while keeping the rules for each audience tied to its own workflow.",
           "caption": ""
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/crm-overview.webp",
+          "caption": "Outreach & Partnerships · campaign dashboard"
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/crm-composer.webp",
+          "caption": "Campaign composer · audience, personalization and scheduling",
+          "treeBranch": "Campaign email",
+          "treeThumbnail": true
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/crm-landing-editor.webp",
+          "caption": "Landing page editor · event content and organization placeholders",
+          "treeBranch": "Campaign landing pages",
+          "treeThumbnail": true
+        },
+        {
+          "type": "image",
+          "value": "/cms/assets/parlor/crm-landing-preview.webp",
+          "caption": "Partner landing page · preview for a Film Club screening",
+          "treeBranch": "Campaign landing pages",
+          "treeThumbnail": true
         }
       ]
     },

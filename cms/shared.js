@@ -267,8 +267,9 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
    card.append(node(root?'h3':'span',root?'cms-tree-root-title':'cms-tree-leaf-title',b.caption||(root?'Dashboard':'Page')));
    const visual=mediaElement(b.type,b.value,media,b.caption);
    if(visual&&b.type==='image'){
-    const zoom=node('button',root?'cms-flow-zoom cms-tree-root-zoom':'cms-tree-leaf-zoom');zoom.type='button';zoom.setAttribute('aria-label','Enlarge '+(b.caption||'screenshot'));
-    if(root)zoom.append(visual,node('span','cms-flow-zoom-label','⌕ View screenshot'));
+    const showImage=root||b.treeThumbnail===true;
+    const zoom=node('button',showImage?'cms-flow-zoom'+(root?' cms-tree-root-zoom':' cms-tree-thumbnail-zoom'):'cms-tree-leaf-zoom');zoom.type='button';zoom.setAttribute('aria-label','Enlarge '+(b.caption||'screenshot'));
+    if(showImage)zoom.append(visual,node('span','cms-flow-zoom-label','⌕ View screenshot'));
     else zoom.append(node('span','','⌕ View screenshot'));
     zoom.addEventListener('click',()=>zoomFlowImage(visual.src,b.caption,zoom));card.append(zoom);
    }else if(visual&&root)card.append(visual);

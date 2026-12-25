@@ -60,7 +60,7 @@ async function applyParlorCaseStudy(data){
  const template=JSON.parse(await fs.readFile(path.join(process.cwd(),'cms/parlor-case-study.json'),'utf8'));
  const {version,...replacement}=template;
  if(current.parlorCaseStudyVersion===version)return data;
- if([23,24].includes(current.parlorCaseStudyVersion)){
+ if([23,24,25].includes(current.parlorCaseStudyVersion)){
   const slides=addParlorDecisionContext(current.slides,template.slides);
   const tags=current.parlorCaseStudyVersion===23?template.tags:current.tags;
   return {...data,projects:data.projects.map(p=>p===current?{...p,slides,tags,parlorCaseStudyVersion:version}:p)};
@@ -101,11 +101,21 @@ function addParlorDecisionContext(slides,defaults){
  const outreach=defaults.find(slide=>slide.id==='admin-outreach');
  const alreadyHasOutreach=slides.some(slide=>slide.id===outreach.id);
  return slides.flatMap(slide=>{
+  if(slide.id===outreach.id){
+   const evidence=outreach.blocks.filter(block=>block.type==='image'&&!slide.blocks.some(saved=>saved.value===block.value));
+   const context=outreach.blocks.find(block=>block.id==='outreach-context');
+   const copy=slide.blocks.map(block=>block.value==="I added a CRM to manage outreach to organizations and partners. The contact directory and campaign dashboard bring together outreach history, scheduled follow-ups, visits and conversions so the team can see which relationships need attention and what each campaign led to."
+    ?outreach.blocks.find(item=>item.id==='outreach-workflow'):block);
+   if(!copy.some(block=>block.id===context.id))copy.unshift(context);
+   return {...slide,layout:'tree',blocks:[...copy,...evidence]};
+  }
   const ids=newBlocks[slide.id];
   if(ids){
    const source=defaults.find(item=>item.id===slide.id);
    const additions=source.blocks.filter(block=>ids.includes(block.id)&&!slide.blocks.some(saved=>saved.id===block.id));
-   const migrated={...slide,blocks:[...slide.blocks,...additions]};
+   const blocks=slide.blocks.map(block=>block.id==='signup-feedback'&&block.value==="We’ve received complaints about the gate. “Subscribe to Keep Reading” can sound like a request to pay, even though readers can continue with a free account. We’re considering “Create a free account to keep reading,” with an explicit sign-in option and a plain-language explanation of newsletter enrollment. The screenshots show the current flow."
+    ?source.blocks.find(item=>item.id===block.id):block);
+   const migrated={...slide,blocks:[...blocks,...additions]};
    if(slide.id==='parlor-hub'&&slide.choices){
     const adminChoice=source.choices.find(choice=>choice.target==='admin-overview');
     migrated.choices=slide.choices.map(choice=>choice.target===adminChoice.target&&choice.description==='Custom CMS · Members · Events · Email automation'

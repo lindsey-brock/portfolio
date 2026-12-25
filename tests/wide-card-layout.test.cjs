@@ -9,6 +9,7 @@ class El{
  replaceChildren(...els){for(const e of this.children)e.parent=null;this.children=[];this.text='';this.append(...els)}
  insertBefore(el,ref){el.detach();el.parent=this;this.children.splice(this.children.indexOf(ref),0,el)}
  querySelector(selector){const cls=selector.slice(1);for(const e of this.children){if(e.classList.contains(cls))return e;const nested=e.querySelector(selector);if(nested)return nested}return null}
+ getAttribute(k){return this.attrs[k]??null}
  setAttribute(k,v){this.attrs[k]=v}
 }
 const source=fs.readFileSync('cms/home.js','utf8'),start=source.indexOf(' function layoutWideCard('),end=source.indexOf(' function renderCard(',start);
@@ -19,9 +20,11 @@ for(const {legacy,tag,project,href} of [
  {legacy:true,tag:'a',project:{id:'test',slides:[]},href:'/test/'},
  {legacy:false,tag:'a',project:{id:'test',slides:[]},href:'/test/'},
  {legacy:false,tag:'article',project:{id:'nrg-energia-case-study',slides:[{}]},href:'/project/?id=nrg-energia-case-study'},
- {legacy:false,tag:'article',project:{id:neap.id,slides:[]},href:'/neapstate-case-study/'}
+ {legacy:false,tag:'article',project:{id:neap.id,slides:[]},href:'/neapstate-case-study/'},
+ {legacy:false,tag:'article',project:{id:'gb-system-case-study',slides:[]},href:'/project/?id=gb-system-case-study&chapter=connect'}
 ]){
  const card=new El(tag,'project work-card wide'),sep=new El('div'),num=new El('span','','01'),line=new El('div'),visual=new El('div','project-visual'),info=new El('div','project-info'),title=new El('h3','project-title','Test project'),tags=new El('div','project-tags','Design'),desc=new El('p','project-desc','Description'),footer=new El('div','project-footer'),tech=new El('div','project-tech','Tools'),cta=new El('div','project-cta','Read More');footer.append(tech,cta);
+ if(project.id==='gb-system-case-study')cta.setAttribute('href',href);
  card.href='/test/';sep.append(num,line);card.append(visual,info);
  if(legacy){const head=new El('div'),body=new El('div','project-desc-col');head.append(tags,title);body.append(desc,footer);info.append(head,body)}else info.append(tags,title,desc,footer);
  ctx.layoutWideCard(card,sep,{title:'Test project',...project});

@@ -210,6 +210,8 @@
 .cms-tree-leaves{display:grid;gap:6px;padding-left:12px;border-left:1px solid #665631;margin-left:12px}
 .cms-tree-leaf{position:relative;background:#181818;border:1px solid #514938;border-radius:4px;padding:8px 10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;color:#f5f0e8;font:500 13px/1.4 'DM Sans',sans-serif;min-width:0}
 .cms-tree-leaf::before{content:'';position:absolute;top:50%;left:-13px;width:12px;border-top:1px solid #665631}
+.cms-tree-thumbnail-zoom{flex:0 0 100%;min-width:0}
+.cms-tree-thumbnail-zoom .cms-media{height:auto;max-height:160px}
 .cms-tree-leaf-zoom{padding:0;background:transparent;border:0;color:#e8c547;font:500 11px/1.4 'DM Sans',sans-serif;cursor:zoom-in}
 .cms-tree-leaf-zoom:focus-visible{outline:2px solid #e8c547;outline-offset:3px}
 @media(max-width:760px){.cms-tree-branches{grid-template-columns:1fr;gap:16px;padding-top:24px;padding-left:16px}.cms-tree-branches::before{left:7px;height:100%;top:0}.cms-tree-branch::before{top:19px;left:-9px;width:9px;height:0;border-left:0;border-top:1px solid var(--tree-line)}.cms-tree-branch::after{display:none}.cms-tree-root{width:100%}}

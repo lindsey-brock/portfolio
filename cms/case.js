@@ -1,8 +1,12 @@
 (async()=>{
  const C=PortfolioCMS;const route=location.pathname.split('/').filter(Boolean)[0];const id=route==='project'?new URLSearchParams(location.search).get('id'):route;
  function returnToProducts(){const link=document.querySelector('.next-project-footer');link.href='/digital-products/';link.querySelector('.next-footer-title').textContent='Back to Digital Products';const label=link.querySelector('.next-footer-label');if(label)label.textContent='Portfolio';}
+ const parlorLoad=id==='parlor-case-study'?window.parlorCaseLoad:null;
+ if(parlorLoad?.expired)return;
  const track=document.getElementById('track');const original=[...track.querySelectorAll('.slide')];
  function refreshError(message){
+  if(parlorLoad?.expired)return;
+  parlorLoad?.finish();
   const staticStudy=track.querySelector('[data-static-case-study]');
   const box=C.node('div','cms-load-error');box.setAttribute('role','status');
   box.append(C.node('p','',staticStudy?'Live updates are temporarily unavailable. You can still read the published case study below.':message));
@@ -19,6 +23,7 @@
    try{data=await PortfolioGBGate.load(publicConnect)}catch(error){if(error.status!==401)throw error;if(!await PortfolioGBGate.prompt()){location.assign('/digital-products/');return;}data=await PortfolioGBGate.load()}
   }else data=await C.get()
  }catch(error){refreshError(id===window.PortfolioGBGate?.id?error.message:'Project temporarily unavailable.');return}
+ if(parlorLoad?.expired)return;
  const p=data.projects.find(x=>x.id===id);if(!p){track.querySelector('[data-static-case-study]')?.remove();refreshError('This project is not available.');return}
  // Legacy slides store their copy as editable fields. Render them only after
  // the public API has included this project, without a static slide template.
@@ -108,8 +113,14 @@
    else deck.push(C.slide(p,s,data.media,i,navigation));
   }
   if(!deck.length)deck.push(C.slide(p,{label:'Overview',title:p.title,blocks:[{type:'text',value:p.description}]},data.media,0));
-  track.replaceChildren(...deck);window.cmsRefreshSlides();updateFooter();
-  const idx=target?selected.findIndex(s=>s.id===target):0;if(idx>0&&typeof window.goTo==='function')window.goTo(idx);
+  const idx=target?selected.findIndex(s=>s.id===target):0;
+  track.replaceChildren(...deck);
+  if(parlorLoad)window.cmsRefreshSlides(Math.max(0,idx));
+  else{
+   window.cmsRefreshSlides();
+   if(idx>0&&typeof window.goTo==='function')window.goTo(idx);
+  }
+  updateFooter();
  }
  if(connectHub)window.addEventListener('popstate',()=>renderDeck(connectRoutes[new URLSearchParams(location.search).get('chapter')],false));
  const spaziTarget={research:'research-context',guest:'guest-overview',host:'host-overview',design:'spazi-design-system'}[queryChapter];renderDeck(connectHub?connectRoutes[queryChapter]:p.id==='spazi0-case-study'&&byId.has(spaziTarget)?spaziTarget:p.id==='parlor-case-study'&&['admin','reader'].includes(queryChapter)&&byId.has(queryChapter+'-overview')?queryChapter+'-overview':undefined,false);if(p.id!=='parlor-case-study')document.title=p.title+' — Lindsey Brock Morales';
@@ -346,6 +357,7 @@
 .spazi-specimen .spazi-spec-stepper{flex-wrap:wrap}
 @media(max-width:650px){.spazi-specimen .cms-spec-logos,.spazi-specimen .cms-spec-facegrid{grid-template-columns:1fr}.spazi-specimen .cms-spec-section{padding:14px}.spazi-specimen .cms-spec-sample{padding:12px}.spazi-specimen .cms-spec-swatch{padding:9px}}
 `;document.head.append(style);
-})().catch(error=>{console.error(error);const track=document.getElementById('track');if(!track)return;const staticStudy=track.querySelector('[data-static-case-study]');const box=document.createElement('div');box.className='cms-load-error';box.setAttribute('role','status');box.textContent=staticStudy?'Live updates are temporarily unavailable.':'Project temporarily unavailable.';const retry=document.createElement('button');retry.type='button';retry.className='cms-retry';retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(retry);if(staticStudy)staticStudy.prepend(box);else{const slide=document.createElement('div');slide.className='slide';slide.append(box);track.replaceChildren(slide);window.cmsRefreshSlides?.();}});
+ parlorLoad?.finish();
+})().catch(error=>{console.error(error);if(window.parlorCaseLoad?.expired)return;window.parlorCaseLoad?.finish();const track=document.getElementById('track');if(!track)return;const staticStudy=track.querySelector('[data-static-case-study]');const box=document.createElement('div');box.className='cms-load-error';box.setAttribute('role','status');box.textContent=staticStudy?'Live updates are temporarily unavailable.':'Project temporarily unavailable.';const retry=document.createElement('button');retry.type='button';retry.className='cms-retry';retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(retry);if(staticStudy)staticStudy.prepend(box);else{const slide=document.createElement('div');slide.className='slide';slide.append(box);track.replaceChildren(slide);window.cmsRefreshSlides?.();}});
 
 

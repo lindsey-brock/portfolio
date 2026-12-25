@@ -20,6 +20,20 @@
 <meta name="twitter:description" content="An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard."/>
 <meta name="twitter:image" content="https://www.lindseybrockmorales.com/cms/assets/parlor/home.webp"/>
 <!-- STATIC META END -->
+<script>
+(() => {
+  const page = document.documentElement;
+  page.dataset.parlorCaseLoad = 'pending';
+  const timer = setTimeout(() => { page.dataset.parlorCaseLoad = 'fallback'; }, 8000);
+  window.parlorCaseLoad = {
+    get expired() { return page.dataset.parlorCaseLoad === 'fallback'; },
+    finish() {
+      clearTimeout(timer);
+      delete page.dataset.parlorCaseLoad;
+    }
+  };
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
@@ -85,6 +99,15 @@ nav{
   .nav-link:first-child{border-top:none;}
   .nav-cta{margin:16px 24px 8px;padding:14px 24px;text-align:center;justify-content:center;}
 }
+
+/* Show one loading state until the requested deck is ready to paint. */
+.parlor-load-status,.parlor-fallback-note{display:none;}
+html[data-parlor-case-load="pending"] .parlor-load-status,
+html[data-parlor-case-load="fallback"] .parlor-fallback-note{display:block;}
+html[data-parlor-case-load="pending"] #track,
+html[data-parlor-case-load="pending"] .progress{visibility:hidden;}
+.parlor-load-status{padding:40px clamp(24px,8vw,120px);color:var(--text);}
+.parlor-fallback-note{margin-bottom:20px;color:var(--text);}
 
 /* CAROUSEL WRAPPER */
 .carousel-outer{
@@ -358,10 +381,11 @@ nav{
 
 <!-- CAROUSEL -->
 <div class="carousel-outer">
+  <p class="parlor-load-status" role="status">Loading The Parlor case study…</p>
   <div class="carousel-track" id="track">
 
     <!-- STATIC CASE START -->
-<article class="slide slide-hero cms-static-study" data-static-case-study><div class="slide-rule"></div><a class="back-link" href="/digital-products/">← Back to Digital Products</a><div class="case-tags"><span class="case-tag">Product Design</span><span class="case-tag">Platform Architecture</span><span class="case-tag muted">Creative Direction</span><span class="case-tag muted">Full-Stack Development</span><span class="case-tag muted">E-mail Automations</span><span class="case-tag muted">E-Commerce</span><span class="case-tag muted">Custom CMS</span></div><h1 class="case-title cms-study-heading">The Parlor Magazine · 2025–present</h1><p class="body-text">An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.</p><p class="body-text">I founded The Parlor and designed and engineered a connected digital publishing, membership and operations ecosystem. The platform serves two distinct audiences: readers and the team that manages the publication.</p><p class="body-text">ROLE: Founder · Product Designer &amp; Engineer   |   STATUS: Live product · ongoing development</p><p class="body-text">The Parlor started on Wix. It gave me a way to publish quickly with hosting and an editor already in place. As I planned memberships, events and editorial workflows, I wanted the publication to be able to move its content and data and change how those workflows fit together. I spent the summer migrating from Wix to a site I designed and built, with the code in our repository and deployment on Netlify.</p><p class="body-text">Building meant taking on the migration and ongoing maintenance. I chose that work because I could own the publishing model, keep structured data in Postgres and change the reader and editorial experiences together. The repository and database give us separate ways to move the site code and export the publication’s data if we change providers. I kept using managed services for payments and email delivery through Stripe and Resend.</p><p class="static-tech"><strong>Technology stack:</strong> Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify</p><div class="cms-choice-grid"><a class="cms-choice-card" href="/parlor-case-study/?chapter=reader"><img class="cms-media" src="/cms/assets/parlor/home.webp" alt="Reader Experience &amp; Membership" width="640" height="360" loading="lazy"><div class="static-choice-copy"><strong class="cms-choice-title">01 · Reader-facing product</strong><span class="cms-choice-description">Website · Accounts · Subscription · Community · Events</span><span class="cms-choice-link">Explore case study ↗</span></div></a>
+<article class="slide slide-hero cms-static-study" data-static-case-study><div class="slide-rule"></div><p class="parlor-fallback-note" role="status">Live updates are taking longer than expected. <a href="">Retry</a></p><a class="back-link" href="/digital-products/">← Back to Digital Products</a><div class="case-tags"><span class="case-tag">Product Design</span><span class="case-tag">Platform Architecture</span><span class="case-tag muted">Creative Direction</span><span class="case-tag muted">Full-Stack Development</span><span class="case-tag muted">E-mail Automations</span><span class="case-tag muted">E-Commerce</span><span class="case-tag muted">Custom CMS</span></div><h1 class="case-title cms-study-heading">The Parlor Magazine · 2025–present</h1><p class="body-text">An independent media and community platform designed and engineered from the ground up. A connected digital ecosystem bringing together editorial publishing, membership management, subscription commerce, community engagement and event programming, supported by a custom CMS and administrative dashboard.</p><p class="body-text">I founded The Parlor and designed and engineered a connected digital publishing, membership and operations ecosystem. The platform serves two distinct audiences: readers and the team that manages the publication.</p><p class="body-text">ROLE: Founder · Product Designer &amp; Engineer   |   STATUS: Live product · ongoing development</p><p class="body-text">The Parlor started on Wix. It gave me a way to publish quickly with hosting and an editor already in place. As I planned memberships, events and editorial workflows, I wanted the publication to be able to move its content and data and change how those workflows fit together. I spent the summer migrating from Wix to a site I designed and built, with the code in our repository and deployment on Netlify.</p><p class="body-text">Building meant taking on the migration and ongoing maintenance. I chose that work because I could own the publishing model, keep structured data in Postgres and change the reader and editorial experiences together. The repository and database give us separate ways to move the site code and export the publication’s data if we change providers. I kept using managed services for payments and email delivery through Stripe and Resend.</p><p class="static-tech"><strong>Technology stack:</strong> Next.js · React · Node.js · Supabase · PostgreSQL · Stripe · Resend · TipTap · Cloudinary · Serverless APIs · Custom CMS · Email Automations · Netlify</p><div class="cms-choice-grid"><a class="cms-choice-card" href="/parlor-case-study/?chapter=reader"><img class="cms-media" src="/cms/assets/parlor/home.webp" alt="Reader Experience &amp; Membership" width="640" height="360" loading="lazy"><div class="static-choice-copy"><strong class="cms-choice-title">01 · Reader-facing product</strong><span class="cms-choice-description">Website · Accounts · Subscription · Community · Events</span><span class="cms-choice-link">Explore case study ↗</span></div></a>
 <a class="cms-choice-card" href="/parlor-case-study/?chapter=admin"><img class="cms-media" src="/cms/assets/parlor/admin-dashboard-redacted.webp" alt="Publishing &amp; Operations" width="640" height="360" loading="lazy"><div class="static-choice-copy"><strong class="cms-choice-title">02 · Administrative product</strong><span class="cms-choice-description">Custom CMS · Members · Events · Email automation · Outreach CRM</span><span class="cms-choice-link">Explore case study ↗</span></div></a>
 <a class="cms-choice-card cms-design-choice" href="/parlor-design-system/"><img class="cms-media" src="/cms/assets/parlor/design-system.webp" alt="The Parlor Design System" width="640" height="360" loading="lazy"><div class="static-choice-copy"><strong class="cms-choice-title">03 · Cross-product design system</strong><span class="cms-choice-description">Foundations · Components · Error states · Interaction patterns · Accessibility · Ownership</span><span class="cms-choice-link">Explore interactive design system ↗</span></div></a></div><div class="static-section-index"><section><h2>Reader experience &amp; membership</h2><ul><li><a href="/parlor-case-study/?chapter=reader">01 · Product overview</a></li><li><a href="/parlor-case-study/?chapter=reader">02 · Membership journey</a></li><li><a href="/parlor-case-study/?chapter=reader">03 · Identity &amp; consent</a></li><li><a href="/parlor-case-study/?chapter=reader">04 · Conversion</a></li><li><a href="/parlor-case-study/?chapter=reader">05 · Member portal</a></li><li><a href="/parlor-case-study/?chapter=reader">06 · Service design</a></li></ul></section><section><h2>Publishing &amp; operations</h2><ul><li><a href="/parlor-case-study/?chapter=admin">01 · Product overview</a></li><li><a href="/parlor-case-study/?chapter=admin">02 · Editorial workflow</a></li><li><a href="/parlor-case-study/?chapter=admin">03 · Custom CMS</a></li><li><a href="/parlor-case-study/?chapter=admin">04 · Editorial controls</a></li><li><a href="/parlor-case-study/?chapter=admin">05 · Membership operations</a></li><li><a href="/parlor-case-study/?chapter=admin">06 · Subscriber management</a></li><li><a href="/parlor-case-study/?chapter=admin">07 · Integrations</a></li><li><a href="/parlor-case-study/?chapter=admin">08 · Outreach CRM</a></li><li><a href="/parlor-case-study/?chapter=admin">09 · Technical architecture</a></li></ul></section></div><div id="cms-case-refresh-status" aria-live="polite"></div></article>
 <!-- STATIC CASE END -->
@@ -469,9 +493,23 @@ function showTier(n){
 })();
 </script>
 <script>
-window.cmsRefreshSlides=()=>{slides=track.querySelectorAll('.slide');total=slides.length;progressDots.replaceChildren();for(let i=0;i<total;i++){const d=document.createElement('div');d.className='progress-dot';progressDots.appendChild(d);}document.getElementById('progressTotal').textContent=String(total).padStart(2,'0');goTo(0);document.body.classList.remove('cms-case-pending');};
+window.cmsRefreshSlides = (initialSlide = 0) => {
+  slides = track.querySelectorAll('.slide');
+  total = slides.length;
+  progressDots.replaceChildren();
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'progress-dot';
+    progressDots.appendChild(dot);
+  }
+  document.getElementById('progressTotal').textContent = String(total).padStart(2, '0');
+  track.style.transition = 'none';
+  goTo(initialSlide);
+  track.getBoundingClientRect();
+  track.style.removeProperty('transition');
+};
 </script>
-<script src="/cms/shared.js?v=crm-tree"></script><script src="/cms/case.js?v=crm-tree"></script>
+<script src="/cms/shared.js?v=crm-tree"></script><script src="/cms/case.js?v=parlor-first-paint"></script>
 </body>
 </html>
 

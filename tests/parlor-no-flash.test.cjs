@@ -22,14 +22,35 @@ assert.match(caseRenderer,/refreshError/);
 assert.match(home,/cmsOnly\?null:base,cmsOnly\?null:idx/);
 assert.match(home,/cmsOnly&&idx>=0\)cards\[idx\].remove\(\)/);
 assert.match(home,/if\(status\)status.hidden=true/);
+const bootstrap=study.match(/<script>\s*([^<]*window\.parlorCaseLoad[^<]*)<\/script>/)[1];
+const dataset={};
+const timers=new Map();
+let timerId=0;
+const bootstrapContext={
+ document:{documentElement:{dataset}},window:{},
+ setTimeout(callback,delay){timers.set(++timerId,{callback,delay});return timerId},
+ clearTimeout(id){timers.delete(id)}
+};
+vm.runInNewContext(bootstrap,bootstrapContext);
+assert.equal(dataset.parlorCaseLoad,'pending');
+assert.equal(timers.get(1).delay,30000);
+bootstrapContext.window.parlorCaseLoad.beginRequest();
+assert.equal(timers.has(1),false);
+assert.equal(timers.get(2).delay,25000);
+timers.get(2).callback();
+assert.equal(bootstrapContext.window.parlorCaseLoad.expired,true);
+bootstrapContext.window.parlorCaseLoad.finish();
+assert.equal(dataset.parlorCaseLoad,undefined);
+assert.equal(timers.size,0);
+
 // Give the renderer an eligible legacy slide and confirm Parlor bypasses it.
 (async()=>{
  const id='parlor-case-study';
  const published={id:'overview',legacyIndex:0,fields:[],blocks:[]};
  const staticStudy={};
  const currentSlide={};
- let renderedDeck, errorNotice, seedCalls=0, finished=0;
- const load={expired:false,finish(){finished++}};
+ let renderedDeck, errorNotice, seedCalls=0, requests=0, finished=0;
+ const load={expired:false,beginRequest(){requests++},finish(){finished++}};
  const choiceGrid={before(node){errorNotice=node}};
  staticStudy.querySelector=selector=>selector==='.cms-choice-grid'?choiceGrid:null;
  const track={
@@ -45,7 +66,7 @@ assert.match(home,/if\(status\)status.hidden=true/);
   head:{append(){}}
  };
  const PortfolioCMS={
-  async get(){return {projects:[{id,slides:[published]}],media:{}}},
+  async get(){assert.equal(requests,1);return {projects:[{id,slides:[published]}],media:{}}},
   async seed(){seedCalls++;return [{id,slides:[published]}]},
   applyFields(){assert.fail('Parlor must not update a legacy slide in place')},
   slide(project,slide){assert.equal(project.id,id);assert.equal(slide,published);return currentSlide},

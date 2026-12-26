@@ -21,7 +21,10 @@
   if(id===window.PortfolioGBGate?.id){
    document.title='GB System — Case study';
    try{data=await PortfolioGBGate.load(publicConnect)}catch(error){if(error.status!==401)throw error;if(!await PortfolioGBGate.prompt()){location.assign('/digital-products/');return;}data=await PortfolioGBGate.load()}
-  }else data=await C.get()
+  }else{
+   parlorLoad?.beginRequest();
+   data=await C.get();
+  }
  }catch(error){refreshError(id===window.PortfolioGBGate?.id?error.message:'Project temporarily unavailable.');return}
  if(parlorLoad?.expired)return;
  const p=data.projects.find(x=>x.id===id);if(!p){track.querySelector('[data-static-case-study]')?.remove();refreshError('This project is not available.');return}

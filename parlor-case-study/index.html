@@ -24,9 +24,15 @@
 (() => {
   const page = document.documentElement;
   page.dataset.parlorCaseLoad = 'pending';
-  const timer = setTimeout(() => { page.dataset.parlorCaseLoad = 'fallback'; }, 8000);
+  const showFallback = () => { page.dataset.parlorCaseLoad = 'fallback'; };
+  // Give the scripts and the CMS request independent time budgets.
+  let timer = setTimeout(showFallback, 30000);
   window.parlorCaseLoad = {
     get expired() { return page.dataset.parlorCaseLoad === 'fallback'; },
+    beginRequest() {
+      clearTimeout(timer);
+      timer = setTimeout(showFallback, 25000);
+    },
     finish() {
       clearTimeout(timer);
       delete page.dataset.parlorCaseLoad;
@@ -517,7 +523,7 @@ window.cmsRefreshSlides = (initialSlide = 0) => {
   track.style.removeProperty('transition');
 };
 </script>
-<script src="/cms/shared.js?v=skeletons"></script><script src="/cms/case.js?v=parlor-first-paint"></script>
+<script src="/cms/shared.js?v=skeletons"></script><script src="/cms/case.js?v=parlor-mobile-wait"></script>
 </body>
 </html>
 

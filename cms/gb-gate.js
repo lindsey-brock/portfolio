@@ -169,6 +169,6 @@ window.PortfolioGBGate=(()=>{
    }
   }
  }
- document.addEventListener('click',async e=>{const anchor=e.target.closest?.('a');if(!anchor||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const u=new URL(anchor.href,location.href);if(u.origin!==location.origin||u.pathname!=='/project/'||u.searchParams.get('id')!==id||location.pathname==='/project/')return;e.preventDefault();try{await load();location.assign(link);}catch(err){if(err.status!==401&&err.status!==503&&err.status!==404)return; if(await prompt())location.assign(link);}});
+
  return {id,connectLink,card,load,prompt,previewContent,openPreview};
 })();

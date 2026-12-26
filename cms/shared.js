@@ -87,6 +87,22 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
 @media(prefers-reduced-motion:reduce){.cms-device-chassis,.cms-device-open span{transition:none}}
 `;document.head.append(style);
  }
+ function mountPreviewFrame(host,frame){
+  const status=node('div','cms-frame-loading');
+  status.setAttribute('role','status');
+  status.setAttribute('aria-label','Loading '+(frame.title||'project preview'));
+  status.setAttribute('aria-busy','true');
+  const skeleton=node('div','cms-skeleton');
+  skeleton.setAttribute('aria-hidden','true');
+  skeleton.append(node('div','cms-skeleton-bar cms-skeleton-title'),node('div','cms-skeleton-bar cms-skeleton-line short'),node('div','cms-skeleton-card'));
+  status.append(skeleton);
+  frame.classList.add('cms-frame-pending');
+  frame.addEventListener('load',()=>{
+   frame.classList.remove('cms-frame-pending');
+   status.remove();
+  },{once:true});
+  host.append(frame,status);
+ }
  function embedFrame(src,label,interactive){
   const iframe=node('iframe');iframe.title=label;iframe.src=src;iframe.referrerPolicy='no-referrer';iframe.setAttribute('sandbox',interactive?'allow-scripts allow-same-origin allow-forms allow-popups':'allow-scripts allow-same-origin');
   if(interactive)iframe.allowFullscreen=true;else{iframe.loading='lazy';iframe.tabIndex=-1;iframe.setAttribute('aria-hidden','true')}
@@ -98,7 +114,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   const mobile=node('button','','Mobile'),desktop=node('button','','Desktop'),close=node('button','','Close ×'),external=node('a','cms-device-newtab','Open site ↗');
   for(const btn of [mobile,desktop,close])btn.type='button';
   external.href=src;external.target='_blank';external.rel='noopener noreferrer';external.setAttribute('aria-label','Open preview in a new tab');
-  const frame=embedFrame(src,label||'Interactive website',true);stage.append(frame);
+  const frame=embedFrame(src,label||'Interactive website',true);mountPreviewFrame(stage,frame);
   const setView=view=>{stage.dataset.view=view;mobile.setAttribute('aria-pressed',String(view==='mobile'));desktop.setAttribute('aria-pressed',String(view==='desktop'));stage.scrollLeft=0};
   mobile.addEventListener('click',()=>setView('mobile'));desktop.addEventListener('click',()=>setView('desktop'));close.addEventListener('click',()=>dialog.close());
   const priorOverflow=document.body.style.overflow;dialog.addEventListener('close',()=>{dialog.remove();document.body.style.overflow=priorOverflow;if(trigger?.isConnected)trigger.focus()});switcher.append(mobile,desktop);if(mobileOnly)header.append(title,close);else header.append(title,switcher,external,close);dialog.append(header,stage);setView(mobileOnly?'mobile':initial);document.body.append(dialog);dialog.showModal();document.body.style.overflow='hidden';close.focus();
@@ -110,7 +126,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   const thumbnail=spazi?parsed.pathname+'?'+new URLSearchParams([...parsed.searchParams,['mockup','1']]).toString():src;
   const device=node('div','cms-device'+(phone?' cms-device-phone':'')+(spazi?' cms-spazi-thumbnail':'')),chassis=node('div','cms-device-chassis'),camera=node('div','cms-device-camera'),screen=node('div','cms-device-screen'),iframe=embedFrame(thumbnail,label||'Website mockup',false),open=node('button','cms-device-open');
   iframe.style.width=w+'px';iframe.style.height=h+'px';iframe.style.transform='scale(0)';
-  screen.append(iframe);if(!spazi)chassis.append(camera);chassis.append(screen);device.append(chassis);if(!phone)device.append(node('div','cms-device-base'));
+  mountPreviewFrame(screen,iframe);if(!spazi)chassis.append(camera);chassis.append(screen);device.append(chassis);if(!phone)device.append(node('div','cms-device-base'));
   open.type='button';open.setAttribute('aria-label','Open interactive '+(label||'website')+' preview');open.append(node('span','','Open interactive preview ↗'));open.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openDevicePreview(url(typeof previewUrl==='function'?previewUrl():previewUrl,media)||src,label,phone?'mobile':'desktop',open)});device.append(open);
   // Use the actual viewport width, then scale the full desktop or mobile page to fit the mockup.
   if(typeof ResizeObserver==='function'){
@@ -220,7 +236,8 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
  const pathData=options.checkoutCallout?'M 786 748 C 786 833 700 870 578 870 M 598 855 L 578 870 L 598 885':'M 786 840 C 786 930 713 966 599 966 M 619 951 L 599 966 L 619 981';for(const [color,width] of [['#25342d','10'],['#e8c547','5.5']]){const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',pathData);path.setAttribute('fill','none');path.setAttribute('stroke',color);path.setAttribute('stroke-width',width);path.setAttribute('stroke-linejoin','round');path.setAttribute('stroke-linecap','round');svg.append(path)}
  wrap.append(el,svg);zoom.append(wrap,node('span','cms-flow-zoom-label','⌕ View full-size image'));
  }else zoom.append(el,node('span','cms-flow-zoom-label','⌕ View full-size image'));zoom.addEventListener('click',()=>zoomFlowImage(el.src,b.caption||'Project visual',zoom));f.append(zoom);
- }else if(el)f.append(el);else{const holder=node('div','cms-screenshot-pending');holder.append(node('span','cms-pending-label','SCREENSHOT PENDING'),node('p','',b.placeholder));f.append(holder);}
+ }else if(el&&b.type==='embed'){const stage=node('div','cms-frame-stage');mountPreviewFrame(stage,el);f.append(stage);}
+ else if(el)f.append(el);else{const holder=node('div','cms-screenshot-pending');holder.append(node('span','cms-pending-label','SCREENSHOT PENDING'),node('p','',b.placeholder));f.append(holder);}
     if(b.caption)f.append(node('figcaption','body-text',b.caption));
  if(el&&b.type==='embed'&&b.open){el.style.height='min(790px,75vh)';el.style.maxHeight='none';if(new URL(el.src,location.href).origin===location.origin&&new URL(el.src,location.href).pathname.replace(/\/$/,'')==='/spazi0-preview'){const btn=node('button','project-cta','Open mobile preview ↗');btn.type='button';btn.style.cssText='display:inline-flex;margin-top:12px;padding:12px 18px;';btn.addEventListener('click',()=>openDevicePreview(el.src,'Spazi:0 guest app · interactive prototype','mobile',btn));f.append(btn);}else{const a=node('a','project-cta','Open interactive preview ↗');a.href=el.src;a.target='_blank';a.rel='noopener';a.style.cssText='display:inline-flex;margin-top:12px;padding:12px 18px;';f.append(a);}}container.append(f);
    }
@@ -597,7 +614,7 @@ dialog.cms-device-dialog.cms-mobile-only{width:min(96vw,500px);height:min(94dvh,
   }el.append(grid);}
   return el;
  }
- return {get,seed,node,url,projectLink,applyFields,coverItems,isMockup,deviceMockup,openDevicePreview,mediaElement,blocks,slide};
+ return {get,seed,node,url,projectLink,applyFields,coverItems,isMockup,deviceMockup,openDevicePreview,mountPreviewFrame,mediaElement,blocks,slide};
 })();
 
 

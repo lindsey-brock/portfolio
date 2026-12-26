@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 class El{
- constructor(tag){this.tagName=tag;this.children=[];this.events={};this.style={};this.dataset={};this.attrs={};this.parent=null;this.className='';}
+ constructor(tag){this.tagName=tag;this.children=[];this.events={};this.style={};this.dataset={};this.attrs={};this.parent=null;this.className='';this.classes=new Set();this.classList={add:name=>this.classes.add(name),remove:name=>this.classes.delete(name)};}
  append(...children){for(const child of children){child.parent=this;this.children.push(child)}}
  get firstElementChild(){return this.children[0]}
  get isConnected(){return !!this.parent?.isConnected||this.root===true}
@@ -24,6 +24,11 @@ observer.fn([{target:ds,contentRect:{width:420}},{target:ms,contentRect:{width:1
 assert.equal(ds.firstElementChild.style.width,'1680px');assert.equal(ds.firstElementChild.style.height,'1050px');assert.equal(ds.firstElementChild.style.transform,'scale(0.25)');
 assert.equal(ms.firstElementChild.style.width,'390px');assert.equal(ms.firstElementChild.style.height,'844px');assert.equal(ms.firstElementChild.style.transform,'scale(0.5)');
 const click={preventDefault(){this.prevented=true},stopPropagation(){this.stopped=true}};const opener=desktop.children.at(-1);opener.events.click(click);assert.ok(click.prevented&&click.stopped);let dialog=body.children.at(-1),[header,stage]=dialog.children;assert.equal(dialog.open,true);assert.equal(stage.dataset.view,'desktop');assert.equal(stage.firstElementChild.src,'https://example.test/site');assert.equal(body.style.overflow,'hidden');
+assert.ok(stage.firstElementChild.classes.has('cms-frame-pending'));
+assert.equal(stage.children[1].attrs['aria-label'],'Loading Project');
+stage.firstElementChild.events.load();
+assert.equal(stage.children.length,1);
+assert.ok(!stage.firstElementChild.classes.has('cms-frame-pending'));
 header.children[1].children[0].events.click();assert.equal(stage.dataset.view,'mobile');assert.equal(header.children[1].children[0].attrs['aria-pressed'],'true');assert.equal(stage.firstElementChild.src,'https://example.test/site');
 header.children[3].events.click();assert.ok(!body.children.includes(dialog));assert.equal(opener.focused,true);
 mobile.children.at(-1).events.click(click);dialog=body.children.at(-1);[header,stage]=dialog.children;assert.equal(stage.dataset.view,'mobile');assert.equal(stage.firstElementChild.src,'https://example.test/alternate');header.children[3].events.click();

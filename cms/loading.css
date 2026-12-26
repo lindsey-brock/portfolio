@@ -35,3 +35,12 @@
 .static-section-index a{color:var(--text,#f5f0e8);font-size:14px;text-decoration:none}
 .static-section-index a:hover{text-decoration:underline}
 @media(max-width:760px){.cms-skeleton-grid,.cms-static-study .cms-choice-grid,.cms-static-study .cms-design-choice,.static-section-index{grid-template-columns:1fr}}
+
+/* The frame keeps its viewport size while the placeholder covers it. */
+.cms-frame-stage,.cms-device-stage{position:relative;min-height:0;min-width:0}
+.cms-frame-loading{position:absolute;inset:0;z-index:1;display:grid;align-content:center;overflow:hidden;padding:clamp(12px,4%,40px);background:#101010;pointer-events:none}
+.cms-frame-loading .cms-skeleton{max-width:640px;margin-inline:auto;gap:12px}
+.cms-frame-loading .cms-skeleton-card{min-height:0;aspect-ratio:3/1;max-height:140px}
+.cms-frame-loading .cms-skeleton-title{height:clamp(18px,4vw,36px)}
+.cms-frame-loading .cms-skeleton-line{height:10px}
+.cms-frame-pending{visibility:hidden}

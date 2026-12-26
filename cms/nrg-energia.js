@@ -200,7 +200,7 @@ window.PortfolioNRG = (() => {
     : 'allow-scripts allow-same-origin');
    if (!interactive) frame.tabIndex = -1;
    frame.src = sites[key];
-   panel.append(frame);
+   PortfolioCMS.mountPreviewFrame(panel,frame);
    return panel;
   });
   const range = el('input', 'nrg-slider');
@@ -439,7 +439,7 @@ window.PortfolioNRG = (() => {
    if (active === selected) return;
    if (panels[active]) {
     panels[active].hidden = true;
-    panels[active].querySelector('iframe').remove();
+    panels[active].querySelector('.cms-frame-stage').remove();
    }
    active = selected;
    const item = items[active];
@@ -458,7 +458,9 @@ window.PortfolioNRG = (() => {
    frame.title = item.title + ' demo';
    frame.loading = 'lazy';
    frame.src = '/nrg-solution-demo/#' + encodeURIComponent(item.id);
-   panels[active].prepend(frame);
+   const previewStage = el('div', 'cms-frame-stage');
+   PortfolioCMS.mountPreviewFrame(previewStage,frame);
+   panels[active].prepend(previewStage);
    panels[active].hidden = false;
    controls.forEach((tab, i) => {
     tab.setAttribute('aria-selected', String(i === active));

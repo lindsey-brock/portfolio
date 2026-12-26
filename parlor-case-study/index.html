@@ -106,7 +106,7 @@ html[data-parlor-case-load="pending"] .parlor-load-status,
 html[data-parlor-case-load="fallback"] .parlor-fallback-note{display:block;}
 html[data-parlor-case-load="pending"] #track,
 html[data-parlor-case-load="pending"] .progress{visibility:hidden;}
-.parlor-load-status{padding:40px clamp(24px,8vw,120px);color:var(--text);}
+.parlor-load-status{position:absolute;inset:0;overflow:hidden;padding:40px clamp(24px,8vw,120px);}
 .parlor-fallback-note{margin-bottom:20px;color:var(--text);}
 
 /* CAROUSEL WRAPPER */
@@ -364,7 +364,7 @@ html[data-parlor-case-load="pending"] .progress{visibility:hidden;}
 }
 .nav-link[hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="/cms/loading.css?v=1"/>
+<link rel="stylesheet" href="/cms/loading.css?v=skeletons"/>
 </head>
 <body>
 
@@ -381,7 +381,15 @@ html[data-parlor-case-load="pending"] .progress{visibility:hidden;}
 
 <!-- CAROUSEL -->
 <div class="carousel-outer">
-  <p class="parlor-load-status" role="status">Loading The Parlor case study…</p>
+  <div class="parlor-load-status" role="status" aria-label="Loading The Parlor case study" aria-busy="true">
+    <div class="cms-skeleton" aria-hidden="true">
+      <div class="cms-skeleton-tags"><div class="cms-skeleton-tag"></div><div class="cms-skeleton-tag"></div><div class="cms-skeleton-tag"></div></div>
+      <div class="cms-skeleton-bar cms-skeleton-title"></div>
+      <div class="cms-skeleton-bar cms-skeleton-line"></div>
+      <div class="cms-skeleton-bar cms-skeleton-line short"></div>
+      <div class="cms-skeleton-grid"><div class="cms-skeleton-card"></div><div class="cms-skeleton-card"></div></div>
+    </div>
+  </div>
   <div class="carousel-track" id="track">
 
     <!-- STATIC CASE START -->
@@ -509,7 +517,7 @@ window.cmsRefreshSlides = (initialSlide = 0) => {
   track.style.removeProperty('transition');
 };
 </script>
-<script src="/cms/shared.js?v=crm-tree"></script><script src="/cms/case.js?v=parlor-first-paint"></script>
+<script src="/cms/shared.js?v=skeletons"></script><script src="/cms/case.js?v=parlor-first-paint"></script>
 </body>
 </html>
 

@@ -93,6 +93,7 @@
 dialog.ns-full{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:0;border-radius:0;background:#111;overflow:hidden}
 dialog.ns-full::backdrop{background:#000}
 html:has(dialog.ns-full[open]){overflow:hidden}
+.ns-full .cms-frame-stage{height:100%}
 .ns-full iframe{display:block;width:100%;height:100%;border:0;background:#101a24}
 .ns-full .ns-close{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;cursor:pointer;background:#101010;color:#fff;border:1.5px solid #e8c547;border-radius:50%;box-shadow:0 3px 14px #0006}
 .ns-close:before,.ns-close:after{content:"";position:absolute;width:21px;height:2.5px;border-radius:3px;background:currentColor;transform:rotate(45deg)}
@@ -108,7 +109,7 @@ html:has(dialog.ns-full[open]){overflow:hidden}
  function showPreview(src,label){
   const dialog=C.node('dialog','cms-preview-dialog'),close=C.node('button','','Close ×'),frame=C.node('iframe');
   close.type='button';frame.title=label||'Expanded project preview';frame.src=src;frame.allowFullscreen=true;frame.referrerPolicy='no-referrer';dialog.setAttribute('aria-label',frame.title);
-  close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>dialog.remove());dialog.append(close,frame);document.body.append(dialog);dialog.showModal();close.focus();
+  close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>dialog.remove());const stage=C.node('div','cms-frame-stage');C.mountPreviewFrame(stage,frame);dialog.append(close,stage);document.body.append(dialog);dialog.showModal();close.focus();
  }
  function renderSpaziCover(p,visual){
   const spec=p.spaziCover;visual.replaceChildren();visual.classList.add('cms-spazi-cover');
@@ -134,7 +135,7 @@ html:has(dialog.ns-full[open]){overflow:hidden}
    const mockup=C.isMockup(item.type),el=mockup?C.deviceMockup(item.type,item.value,media,item.label,item.previewUrl):C.mediaElement(item.type,item.value,media,item.label);if(!el)continue;count++;
    const figure=C.node('figure','cms-media-item'),frame=C.node('div','cms-media-frame');
    const ratio=({'wide':'16 / 9','square':'1 / 1','portrait':'3 / 4'})[item.ratio];
-   if(mockup){figure.append(el)}else{if(item.type==='image'&&item.ratio==='auto'&&item.fit==='contain')frame.classList.add('cms-natural');else frame.style.aspectRatio=ratio||'16 / 10';el.style.objectFit=item.fit;frame.append(el);figure.append(frame);}
+   if(mockup){figure.append(el)}else{if(item.type==='image'&&item.ratio==='auto'&&item.fit==='contain')frame.classList.add('cms-natural');else frame.style.aspectRatio=ratio||'16 / 10';el.style.objectFit=item.fit;if(item.type==='embed')C.mountPreviewFrame(frame,el);else frame.append(el);figure.append(frame);}
    if(item.label)figure.append(C.node('figcaption','',item.label));
    const src=C.url(item.previewUrl,media);if(src&&!mockup){const open=C.node('button','cms-expand-media','Expand preview ↗');open.type='button';open.setAttribute('aria-label','Expand '+(item.label||'media')+' preview');open.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showPreview(src,item.label)});figure.append(open);}
    visual.append(figure);
@@ -192,7 +193,7 @@ html:has(dialog.ns-full[open]){overflow:hidden}
      frame.title='NeapState desktop prototype';frame.allowFullscreen=true;frame.src='/neapstate-demo/?preview=modal';
      close.onclick=()=>dialog.close();
      dialog.addEventListener('close',()=>{dialog.remove();trigger.focus({preventScroll:true})},{once:true});
-     dialog.append(close,frame);document.body.append(dialog);dialog.showModal();close.focus();
+     const stage=C.node('div','cms-frame-stage');C.mountPreviewFrame(stage,frame);dialog.append(close,stage);document.body.append(dialog);dialog.showModal();close.focus();
     });
    }
    visual.classList.add('ns-desktop');visual.replaceChildren(cover,launch);

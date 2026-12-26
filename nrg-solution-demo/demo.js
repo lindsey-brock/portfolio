@@ -7,6 +7,9 @@
  }
  const fragment = template.content.cloneNode(true);
  fragment.firstElementChild.classList.add('active');
+ for (const frame of fragment.querySelectorAll('iframe')) {
+  PortfolioCMS.mountPreviewFrame(frame.parentElement,frame);
+ }
  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (const video of fragment.querySelectorAll('video')) {
    video.autoplay = false;

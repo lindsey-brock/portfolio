@@ -3,18 +3,18 @@ const products=fs.readFileSync('digital-products/index.html','utf8');
 const study=fs.readFileSync('parlor-case-study/index.html','utf8');
 const home=fs.readFileSync('cms/home.js','utf8');
 const caseRenderer=fs.readFileSync('cms/case.js','utf8');
-// Keep the generated fallback readable with JavaScript disabled and out of the first paint while the CMS loads.
+// The case study mounts after the CMS responds. Initial HTML includes its skeleton and metadata.
 assert.match(products,/data-cms-slot="parlor-case-study" hidden><\/div>/);
 assert.match(products,/html:not\(\[data-cms-work-ready="true"\]\) .work-card/);
 assert.match(products,/cms-skeleton-grid/);
 assert.doesNotMatch(products,/An independent intersectional print and digital magazine|parlorOverlay|parlorClose|id="flipbookModal"/);
-assert.match(study,/data-static-case-study/);
+assert.doesNotMatch(study,/data-static-case-study|id="cms-case-refresh-status"/);
+assert.match(study,/<div class="carousel-track" id="track"><\/div>/);
 assert.match(study,/html\[data-parlor-case-load="pending"\] #track/);
 assert.match(study,/parlor-load-status" role="status" aria-label="Loading The Parlor case study" aria-busy="true">\s*<div class="cms-skeleton"/);
-assert.match(study,/data-parlor-case-load="fallback"\] .parlor-fallback-note/);
-assert.match(study,/<h1[^>]*>The Parlor Magazine/);
-assert.match(study,/Next\.js · React · Node\.js · Supabase/);
-assert.match(study,/Technical architecture/);
+assert.match(study,/data-parlor-case-load="error"\] .parlor-load-error/);
+assert.match(study,/<title>The Parlor Magazine/);
+assert.match(study,/<noscript>/);
 assert.match(study,/rel="canonical" href="https:\/\/www.lindseybrockmorales.com\/parlor-case-study\/"/);
 assert.doesNotMatch(study,/>Loading The Parlor case study/);
 assert.doesNotMatch(study,/Wix Velo|The Parlor needed to exist|SLIDE 01 — HERO/);
@@ -49,13 +49,10 @@ assert.equal(timers.size,0);
  const published={id:'overview',legacyIndex:0,fields:[],blocks:[]};
  const staticStudy={};
  const currentSlide={};
- let renderedDeck, errorNotice, seedCalls=0, requests=0, finished=0;
+ let renderedDeck, seedCalls=0, requests=0, finished=0;
  const load={expired:false,beginRequest(){requests++},finish(){finished++}};
- const choiceGrid={before(node){errorNotice=node}};
- staticStudy.querySelector=selector=>selector==='.cms-choice-grid'?choiceGrid:null;
  const track={
   querySelectorAll:()=>[staticStudy],
-  querySelector:selector=>selector==='[data-static-case-study]'?staticStudy:null,
   replaceChildren(...slides){renderedDeck=slides}
  };
  const footer={querySelector:()=>({})};
@@ -85,11 +82,12 @@ assert.equal(timers.size,0);
  PortfolioCMS.get=async()=>{throw new Error('Public API unavailable')};
  await vm.runInNewContext(caseRenderer,context);
  assert.deepEqual(errors,[]);
- assert.equal(renderedDeck,undefined);
- assert.match(errorNotice.children[0].text,/You can still read the published case study/);
+ assert.equal(renderedDeck.length,1);
+ assert.equal(renderedDeck[0].children[1].children[0].text,'Project temporarily unavailable.');
  assert.equal(finished,2);
 
- // A response arriving after fallback must not replace the visible static study.
+ // A late response must not replace the timeout message.
+ renderedDeck=undefined;
  let respond;
  PortfolioCMS.get=()=>new Promise(resolve=>{respond=resolve});
  const pending=vm.runInNewContext(caseRenderer,context);
@@ -98,5 +96,5 @@ assert.equal(timers.size,0);
  await pending;
  assert.equal(renderedDeck,undefined);
  assert.equal(finished,2);
- console.log('PASS: CMS-only Parlor card and deck, published HTML fallback, and no obsolete initial-content flash');
+ console.log('PASS: CMS-only Parlor card and deck, explicit load errors, and no obsolete initial-content flash');
 })().catch(error=>{console.error(error);process.exitCode=1;});

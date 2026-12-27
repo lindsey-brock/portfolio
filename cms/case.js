@@ -7,11 +7,9 @@
  function refreshError(message){
   if(parlorLoad?.expired)return;
   parlorLoad?.finish();
-  const staticStudy=track.querySelector('[data-static-case-study]');
   const box=C.node('div','cms-load-error');box.setAttribute('role','status');
-  box.append(C.node('p','',staticStudy?'Live updates are temporarily unavailable. You can still read the published case study below.':message));
+  box.append(C.node('p','',message));
   const retry=C.node('button','cms-retry','Retry');retry.type='button';retry.addEventListener('click',()=>{retry.disabled=true;box.setAttribute('aria-busy','true');const pulse=C.node('div','cms-skeleton-bar cms-skeleton-line');pulse.setAttribute('aria-hidden','true');box.append(pulse);location.reload()});box.append(retry);
-  if(staticStudy){staticStudy.querySelector('.cms-choice-grid').before(box);return}
   const fallback=C.node('div','slide cms-case-loading');const back=C.node('a','back-link','← Back to Digital Products');back.href='/digital-products/';fallback.append(back,box);
   track.replaceChildren(fallback);window.cmsRefreshSlides();returnToProducts();
  }
@@ -21,10 +19,13 @@
   if(id===window.PortfolioGBGate?.id){
    document.title='GB System — Case study';
    try{data=await PortfolioGBGate.load(publicConnect)}catch(error){if(error.status!==401)throw error;if(!await PortfolioGBGate.prompt()){location.assign('/digital-products/');return;}data=await PortfolioGBGate.load()}
-  }else data=await C.get()
+  }else{
+   parlorLoad?.beginRequest();
+   data=await C.get();
+  }
  }catch(error){refreshError(id===window.PortfolioGBGate?.id?error.message:'Project temporarily unavailable.');return}
  if(parlorLoad?.expired)return;
- const p=data.projects.find(x=>x.id===id);if(!p){track.querySelector('[data-static-case-study]')?.remove();refreshError('This project is not available.');return}
+ const p=data.projects.find(x=>x.id===id);if(!p){refreshError('This project is not available.');return}
  // Legacy slides store their copy as editable fields. Render them only after
  // the public API has included this project, without a static slide template.
  if(id==='twitch-case-study'){
@@ -358,6 +359,6 @@
 @media(max-width:650px){.spazi-specimen .cms-spec-logos,.spazi-specimen .cms-spec-facegrid{grid-template-columns:1fr}.spazi-specimen .cms-spec-section{padding:14px}.spazi-specimen .cms-spec-sample{padding:12px}.spazi-specimen .cms-spec-swatch{padding:9px}}
 `;document.head.append(style);
  parlorLoad?.finish();
-})().catch(error=>{console.error(error);if(window.parlorCaseLoad?.expired)return;window.parlorCaseLoad?.finish();const track=document.getElementById('track');if(!track)return;const staticStudy=track.querySelector('[data-static-case-study]');const box=document.createElement('div');box.className='cms-load-error';box.setAttribute('role','status');box.textContent=staticStudy?'Live updates are temporarily unavailable.':'Project temporarily unavailable.';const retry=document.createElement('button');retry.type='button';retry.className='cms-retry';retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(retry);if(staticStudy)staticStudy.prepend(box);else{const slide=document.createElement('div');slide.className='slide';slide.append(box);track.replaceChildren(slide);window.cmsRefreshSlides?.();}});
+})().catch(error=>{console.error(error);if(window.parlorCaseLoad?.expired)return;window.parlorCaseLoad?.finish();const track=document.getElementById('track');if(!track)return;const box=document.createElement('div');box.className='cms-load-error';box.setAttribute('role','status');box.textContent='Project temporarily unavailable.';const retry=document.createElement('button');retry.type='button';retry.className='cms-retry';retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(retry);const slide=document.createElement('div');slide.className='slide';slide.append(box);track.replaceChildren(slide);window.cmsRefreshSlides?.();});
 
 

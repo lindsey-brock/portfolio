@@ -474,7 +474,7 @@ class Component extends DCLogic {
     this._resize();
     if (window.ResizeObserver && !this.posterOnly) {
       this.ro = new ResizeObserver(function () {
-        if (!self.cardPreview || self.cardActive) self._resize();
+        self._resize();
       });
       this.ro.observe(el);
     }
@@ -532,7 +532,6 @@ class Component extends DCLogic {
       };
       window.addEventListener('message', this.cardMessage);
       document.addEventListener('visibilitychange', this.cardVisibility);
-      if (this.W) this._frame(this.t0);
       window.parent.postMessage({type:'observatory-card-ready'}, location.origin);
     }
     else if (this.posterOnly && document.fonts && document.fonts.ready) document.fonts.ready.then(function(){self.raf=requestAnimationFrame(loop);});
@@ -545,8 +544,19 @@ class Component extends DCLogic {
     if (this.cardPreview && (el.clientWidth < 2 || el.clientHeight < 2)) return false;
     var W = Math.max(1, el.clientWidth), H = Math.max(1, el.clientHeight);
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    el.width = Math.round(W * dpr);
-    el.height = Math.round(H * dpr);
+    var width = Math.round(W * dpr), height = Math.round(H * dpr);
+    // Setting canvas dimensions clears all pixels, even if they haven't changed.
+    // The later foreground-canvas ref must not erase the already-painted landscape.
+    if (this.cardPreview && W === this.W && H === this.H && dpr === this.dpr &&
+      el.width === width && el.height === height) {
+      if (this.fx) {
+        if (this.fx.width !== width) this.fx.width = width;
+        if (this.fx.height !== height) this.fx.height = height;
+      }
+      return true;
+    }
+    el.width = width;
+    el.height = height;
     if (this.fx) { this.fx.width = el.width; this.fx.height = el.height; }
     this.W = W; this.H = H; this.dpr = dpr;
     var mob = W < 860;
@@ -615,6 +625,9 @@ class Component extends DCLogic {
       return s.y + s.d * 0.5 + 14 < back[bi][1];
     });
     if (this.launched && !this.fly) this.rest = this._spotPos();
+    // Paint the original twilight and both ridges at their full opacity before
+    // the card starts playing. A resize while paused must also keep that frame.
+    if (this.cardPreview) this._frame(this.last);
     return true;
   }
 

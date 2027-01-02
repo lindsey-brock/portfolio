@@ -1354,11 +1354,12 @@
   }
   var portfolioHeroOnly = document.body.classList.contains('demcon-home-page') && portfolioParams.get('sample') === 'heroMotion';
   var portfolioFitHero = document.body.classList.contains('demcon-home-page') && (portfolioHeroOnly || portfolioParams.get('poster') === '1');
-  if (portfolioFitHero) {
-    document.documentElement.classList.add('portfolio-fit-hero');
+  if (document.body.classList.contains('demcon-home-page')) {
+    document.documentElement.classList.add('portfolio-fit-hero-art');
+    if (portfolioFitHero) document.documentElement.classList.add('portfolio-fit-hero');
     var portfolioHeroStyle = document.createElement('style');
     portfolioHeroStyle.textContent = [
-      '@media(min-width:768px){.portfolio-fit-hero .framer-L1F0F .demcon-hero-intro-overlay .framer-1mmgwc5{height:min(783px,calc(100vh - 106px))!important;width:auto!important;aspect-ratio:510/783;max-width:510px;flex:none}.portfolio-fit-hero .demcon-hero-intro-overlay .framer-1sl0blg{width:84%!important}}',
+      '@media(min-width:768px){.portfolio-fit-hero-art .framer-L1F0F .demcon-hero-intro-overlay .framer-1mmgwc5{height:min(783px,calc(100vh - 106px))!important;width:auto!important;aspect-ratio:510/783;max-width:510px;flex:none}.portfolio-fit-hero-art .demcon-hero-intro-overlay .framer-1sl0blg{width:84%!important}}',
       '.portfolio-hero-only .demcon-home-page .framer-L1F0F > :not(.framer-10ecca0):not(.demcon-hero-intro-overlay){display:none!important}',
       '.portfolio-hero-only .demcon-home-page .framer-BkS23 > .framer-1ycdfl3,.portfolio-hero-only .demcon-home-page .framer-BkS23 > .framer-agcg5a-container{display:none!important}',
       '.portfolio-hero-only body{background:#fff500!important}',

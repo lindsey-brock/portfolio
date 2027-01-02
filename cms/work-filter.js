@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const topics=['platform-architecture','integrated-systems','web-design','brand-design-system'];
+ const topics=['platform-architecture','integrated-systems','web-design','motion-interaction','brand-design-system'];
  const defaults={
   'parlor-case-study':['platform-architecture','web-design','brand-design-system'],
   'gb-system-case-study':['integrated-systems','web-design','brand-design-system'],

@@ -235,12 +235,22 @@ html:has(dialog.ns-full[open]){overflow:hidden}
   else if(p.id===observatory.id){
    card.id='brand-observatory';
    const stage=C.node('div','ds-stage observatory-stage'),poster=C.node('iframe'),launch=C.node('button','cms-gb-launch','Open interactive preview ↗');
-   poster.src='/brand-observatory-demo/?v=2';poster.title='The Brand Observatory animated homepage';poster.loading='lazy';poster.tabIndex=-1;poster.setAttribute('aria-hidden','true');poster.inert=true;
+   poster.src='/brand-observatory-demo/?preview=card&v=3';poster.title='The Brand Observatory animated homepage';poster.loading='lazy';poster.tabIndex=-1;poster.setAttribute('aria-hidden','true');poster.inert=true;
    launch.type='button';launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-label','Open The Brand Observatory interactive preview');
-   const open=()=>showPreview('/brand-observatory-demo/?v=2','The Brand Observatory · Interactive experience');
+   const open=()=>showPreview('/brand-observatory-demo/?v=3','The Brand Observatory · Interactive experience');
    stage.append(poster);stage.addEventListener('click',open);launch.addEventListener('click',open);
    visual.classList.add('ds-visual');visual.replaceChildren(stage,launch);
    const fit=()=>poster.style.transform='scale('+stage.clientWidth/1280+')';new ResizeObserver(fit).observe(stage);fit();
+   let visible=!('IntersectionObserver' in window);
+   const sendVisibility=()=>poster.contentWindow?.postMessage({type:'observatory-card-visibility',visible},location.origin);
+   poster.addEventListener('load',sendVisibility);
+   window.addEventListener('message',event=>{
+    if(event.source===poster.contentWindow&&event.origin===location.origin&&event.data?.type==='observatory-card-ready')sendVisibility();
+   });
+   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting&&entry.intersectionRatio>=0.05;sendVisibility();
+   },{threshold:[0,0.05]}).observe(stage);
+   else sendVisibility();
    card.querySelector('.project-cta').textContent='Read case study ↗';
   }
   else if(p.id==='spazi0-case-study'&&p.spaziCover)renderSpaziCover(p,visual);

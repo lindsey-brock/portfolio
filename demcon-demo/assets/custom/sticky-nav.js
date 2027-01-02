@@ -1317,6 +1317,30 @@
   // place (this function reparents it onto the illustration) before that
   // animation's transition is set up, or reparenting mid-transition
   // silently cancels it in some browsers.
+  var portfolioParams = new URLSearchParams(location.search);
+  var portfolioHeroOnly = document.body.classList.contains('demcon-home-page') && portfolioParams.get('sample') === 'heroMotion';
+  var portfolioFitHero = document.body.classList.contains('demcon-home-page') && (portfolioHeroOnly || portfolioParams.get('poster') === '1');
+  if (portfolioFitHero) {
+    document.documentElement.classList.add('portfolio-fit-hero');
+    var portfolioHeroStyle = document.createElement('style');
+    portfolioHeroStyle.textContent = [
+      '@media(min-width:768px){.portfolio-fit-hero .framer-L1F0F .demcon-hero-intro-overlay .framer-1mmgwc5{height:min(783px,calc(100vh - 106px))!important;width:auto!important;aspect-ratio:510/783;max-width:510px;flex:none}.portfolio-fit-hero .demcon-hero-intro-overlay .framer-1sl0blg{width:84%!important}}',
+      '.portfolio-hero-only .demcon-home-page .framer-L1F0F > :not(.framer-10ecca0):not(.demcon-hero-intro-overlay){display:none!important}',
+      '.portfolio-hero-only .demcon-home-page .framer-BkS23 > .framer-1ycdfl3,.portfolio-hero-only .demcon-home-page .framer-BkS23 > .framer-agcg5a-container{display:none!important}',
+      '.portfolio-hero-only body{background:#fff500!important}',
+      '.portfolio-hero-only .demcon-home-page [data-framer-name="Hero Section"]{min-height:160vh}',
+      '.portfolio-hero-only,.portfolio-hero-only body{overscroll-behavior-y:contain}'
+    ].join('\n');
+    document.head.appendChild(portfolioHeroStyle);
+  }
+  if (portfolioHeroOnly) {
+    document.documentElement.classList.add('portfolio-hero-only');
+    // Keep the header as part of the composition, but only the project-card preview navigates the full site.
+    document.addEventListener('click',function(e){
+      var a=e.target.closest('a[href]');
+      if(a){e.preventDefault();e.stopImmediatePropagation();}
+    },true);
+  }
   function setupHeroIntro() {
     var hero = document.querySelector('.framer-1mmgwc5');
     // .framer-ai4nw9 ("Title & Content": badge/heading/tagline/date) and
@@ -1815,6 +1839,13 @@
         if (heroRepinPending && heroContentInView()) {
           heroRepinPending = false;
           repinHero();
+        }
+        if (portfolioHeroOnly && heroSection) {
+          var maxHeroScroll = Math.max(0, Math.min(window.innerHeight * 0.6,
+            heroSection.getBoundingClientRect().bottom + window.scrollY - window.innerHeight));
+          if (window.scrollY > maxHeroScroll + 1) {
+            window.scrollTo(0, maxHeroScroll);
+          }
         }
         parallax();
       } else if (window.scrollY !== 0) {
@@ -3587,6 +3618,10 @@
   setupCustomCursor();
   setupHeroIntro();
   setupHeroFade();
+  if (portfolioHeroOnly) {
+    setupTypewriter();
+    return;
+  }
   setupScrollReveal();
   setupMarquee();
   setupAboutSubNav();

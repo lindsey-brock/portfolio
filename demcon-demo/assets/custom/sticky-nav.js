@@ -2227,6 +2227,19 @@
   // past it. setupMarquee duplicates its content once for the seamless
   // loop, so every link exists twice in the DOM -- click handling and the
   // active-state toggle both need to account for both copies.
+  // Measure the natural stacked-card offset, not its pinned rectangle.
+  function aboutSectionStart(target) {
+    var cards = Array.from(document.querySelectorAll('.demcon-about-page .framer-tuaoj3, .demcon-about-page .demcon-principles-section, .demcon-about-page .framer-1rbxc9t, .demcon-about-page .framer-13wosc3'));
+    var previous = cards.map(function(card) { return card.style.position; });
+    cards.forEach(function(card) { card.style.position = 'static'; });
+    var y = target.getBoundingClientRect().top + window.scrollY;
+    cards.forEach(function(card,i) { card.style.position = previous[i]; });
+    return Math.max(0, y);
+  }
+  function focusedAboutPreview() {
+    return document.body.classList.contains('demcon-about-page') && new URLSearchParams(location.search).get('focus') === 'about';
+  }
+
   function setupAboutSubNav() {
     var section = document.querySelector('[data-framer-name="Text Ticker"]');
     // The container itself carries no height -- its nav child is
@@ -2271,7 +2284,7 @@
       var target = id && document.getElementById(id);
       if (!target) return;
       e.preventDefault();
-      var top = target.getBoundingClientRect().top + window.pageYOffset - section.getBoundingClientRect().height - header.getBoundingClientRect().height;
+      var top = focusedAboutPreview() ? aboutSectionStart(target) : target.getBoundingClientRect().top + window.pageYOffset - section.getBoundingClientRect().height - header.getBoundingClientRect().height;
       window.scrollTo({ top: top, behavior: 'smooth' });
     });
 
@@ -2735,7 +2748,7 @@
     }
     if (demoSample === 'principles' || location.hash === '#principles') {
       setWords(1);
-      window.addEventListener('load',function(){setTimeout(function(){document.getElementById('principles')?.scrollIntoView();},100);});
+      window.addEventListener('load',function(){setTimeout(function(){var target=document.getElementById('principles');if(!target)return;if(focusedAboutPreview())window.scrollTo({top:aboutSectionStart(target),behavior:'instant'});else target.scrollIntoView();},100);});
       return;
     }
     // When this section sits at the very top of the page (used as a
@@ -2907,7 +2920,7 @@
       if (!locked) {
         if (principlesSection.getBoundingClientRect().top <= 0) {
           locked = true;
-          lockScrollY = window.scrollY;
+          lockScrollY = focusedAboutPreview() ? aboutSectionStart(principlesSection) : window.scrollY;
         }
         return;
       }
@@ -3752,4 +3765,41 @@
   initFooterGetInvolved();
   openModalFromHash();
   window.addEventListener('hashchange', openModalFromHash);
+  // The full-screen case-study sample preserves the original About page
+  // experience, but navigation outside it belongs to the full project preview.
+  if (focusedAboutPreview()) {
+    var mainHeader = document.querySelector(HEADER_SELECTOR);
+    if (mainHeader) mainHeader.inert = true;
+    function disabledPageLink(link) {
+      if (link.closest('.demcon-marquee-section')) return false;
+      var href = link.getAttribute('href');
+      if (!href) return false;
+      if (href.charAt(0) === '#') return false;
+      var url;
+      try { url = new URL(href, location.href); } catch (_) { return true; }
+      return url.origin !== location.origin || url.pathname !== location.pathname;
+    }
+    function disablePageLinks() {
+      document.querySelectorAll('a[href]').forEach(function(link) {
+        if (!disabledPageLink(link)) return;
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled','true');
+        link.tabIndex = -1;
+        link.style.cursor = 'default';
+      });
+    }
+    disablePageLinks();
+    document.addEventListener('click',function(e) {
+      var link=e.target.closest('a');
+      if (link && (link.getAttribute('aria-disabled') === 'true' || disabledPageLink(link))) {
+        e.preventDefault(); e.stopImmediatePropagation();
+      }
+    },true);
+    document.addEventListener('keydown',function(e) {
+      if (e.key === 'Escape' && !document.querySelector('[aria-modal="true"]:not([hidden])')) {
+        parent.postMessage({type:'demcon-close-about-preview'},location.origin);
+      }
+    });
+  }
+
 })();

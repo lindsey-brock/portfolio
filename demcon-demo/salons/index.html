@@ -27,6 +27,29 @@
 <link rel="stylesheet" href="/demcon-demo/assets/salons/fonts.css">
 <link rel="stylesheet" href="/demcon-demo/assets/salons/host-modal.css">
 <link rel="stylesheet" href="/demcon-demo/assets/salons/salons.css?v=1789214710">
+<!-- Portfolio component mode: reuse the original deck without the surrounding page. -->
+<script>if(new URLSearchParams(location.search).get('sample')==='wipe')document.documentElement.classList.add('portfolio-salon-wipe');</script>
+<style>
+html.portfolio-salon-wipe{--nav-h:0px!important;background:#fff;overflow:hidden!important}
+html.portfolio-salon-wipe body{margin:0;padding:0!important;height:100vh;overflow:hidden!important;background:#fff}
+.portfolio-salon-wipe body > .nav,.portfolio-salon-wipe body > .hero,.portfolio-salon-wipe body > .stack-last{display:none!important}
+.portfolio-salon-wipe .deck{position:relative!important;top:0!important;min-height:0!important;height:100vh;overflow:hidden;box-shadow:none;padding:0}
+.portfolio-salon-wipe .deck__stage{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}
+.portfolio-salon-wipe .deck__panel{padding:0 66px}
+.portfolio-salon-wipe .panel-team{padding-left:max(125px,calc(var(--flourish) + 60px))}
+.portfolio-salon-wipe .premise__inner,.portfolio-salon-wipe .team__inner{padding:26px 0 42px}
+.portfolio-salon-wipe .team__inner{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px}
+.portfolio-salon-wipe .team__title{font-size:48px}
+.portfolio-salon-wipe .team__body .premise__body{font-size:17px;line-height:27px;margin-bottom:20px}
+.portfolio-salon-wipe .team__body .premise__body:last-child{margin-bottom:0}
+.portfolio-salon-wipe .team__hosts{align-self:end;padding-bottom:12px}
+.portfolio-salon-wipe .cohosts{grid-template-columns:1fr}
+.portfolio-salon-wipe .deck__dots{z-index:5;bottom:15px;gap:12px}
+.portfolio-salon-wipe .deck__dot{width:24px;height:24px;padding:0;background:transparent;border:0;position:relative;cursor:pointer;opacity:1}
+.portfolio-salon-wipe .deck__dot::after{content:'';position:absolute;inset:8px;border:1.5px solid var(--ink);border-radius:50%;opacity:.5}
+.portfolio-salon-wipe .deck__dot.is-on::after{background:var(--ink);opacity:1}
+.portfolio-salon-wipe .deck__dot:focus-visible{outline:2px solid var(--hot-pink);outline-offset:2px}
+</style>
 </head>
 <body>
 
@@ -384,6 +407,7 @@
   // reliably firing a window resize, which would otherwise freeze every
   // offset at its page-load value and open gaps between the cards.
   (function () {
+    if (document.documentElement.classList.contains('portfolio-salon-wipe')) return;
     var stacked = [].slice.call(document.querySelectorAll('.hero, .deck, .stack-last'));
     if (!stacked.length) return;
 
@@ -486,6 +510,20 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     var STATES = ['premise', 'team'];
     var index  = 0;
+    var isolated = document.documentElement.classList.contains('portfolio-salon-wipe');
+    if (isolated) {
+      deck.querySelector('.deck__dots').removeAttribute('aria-hidden');
+      dots = dots.map(function(original, i) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = original.className;
+        button.setAttribute('aria-label', i === 0 ? 'Show the premise' : 'Show episode details');
+        button.addEventListener('click', function() { go(i); });
+        original.replaceWith(button);
+        return button;
+      });
+    }
+
 
     // Shipped hidden so a reader without JS gets the panels as they are
     // rather than controls that move nothing.
@@ -552,7 +590,15 @@
       window.dispatchEvent(new Event('resize'));
       settling = false;
       if (craft) craft.style.transform = index === 1 ? flightTransform() : '';
-      dots.forEach(function (d, i) { d.classList.toggle('is-on', i === index); });
+      dots.forEach(function (d, i) {
+        d.classList.toggle('is-on', i === index);
+        if (isolated) d.setAttribute('aria-pressed', String(i === index));
+      });
+      if (isolated) {
+        next.tabIndex = index === 0 ? 0 : -1;
+        prev.tabIndex = index === 1 ? 0 : -1;
+        if ((document.activeElement === next && index === 1) || (document.activeElement === prev && index === 0)) stage.focus({preventScroll:true});
+      }
     }
 
     function go(i) {

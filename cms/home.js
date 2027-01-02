@@ -11,10 +11,12 @@
  const neap={"id": "neapstate-case-study", "title": "NEAPSTATE", "description": "I built NeapState this past summer when I felt overwhelmed by how often I had to switch gears. I’d go from editing a story to reviewing a prototype to booking a doctor’s appointment. Just figuring out what came next meant checking multiple inboxes and hunting through open tabs.\n\nI also tend to hyperfocus, which makes it hard to take breaks and stick to healthy routines. Between Google Calendar, Notion, Google Sheets, phone alarms and an exercise reminder app, I had app fatigue. NeapState brings my work, personal commitments and routines together so I don’t have to keep it all in my head.", "tech": "React · TypeScript · Tauri · Rust · Supabase · Gmail & Google Calendar APIs", "tags": ["Product design", "Desktop App Development", "Integrated systems"], "categories": ["integrated-systems", "platform-architecture", "brand-design-system"], "layout": "wide", "coverItems": [{"type": "image", "value": "/cms/assets/neapstate/board.webp", "label": "NeapState  ·  Calendar and Kanban", "ratio": "auto", "fit": "contain"}], "slides": []};
  const dandelion={id:'dandelion-case-study',title:'DANDELION SEED PRESS',description:'An immersive homepage for an independent children’s book press. I explored typography, visual identity and a fairy-led interaction that turns a single call to action into a small story, using procedural animation and AI-assisted prototyping.',tech:'HTML · CSS · JavaScript · Canvas 2D · AI-assisted prototyping',tags:['Motion & Interaction','Visual Design','Creative coding','Brand identity'],categories:['motion-interaction','web-design','brand-design-system'],layout:'wide',coverItems:[],slides:[]};
  const demcon={id:'demcon-case-study',title:'DEMOCRACY CONFERENCE',description:'I implemented the conference website using the existing brand identity by Ilsa Gallagher (hotxopi), designing scroll-linked reveals, animated navigation, progressive disclosure and participation flows across the site.',tech:'HTML · CSS · JavaScript · Responsive web design',tags:['Motion & Interaction','Web Design','Web Implementation'],categories:['motion-interaction','web-design'],layout:'wide',coverItems:[],slides:[]};
- const featuredIds=['parlor-case-study',dandelion.id,demcon.id,'nrg-energia-case-study',PortfolioGBGate.id,neap.id];
+ const observatory={id:'brand-observatory-case-study',title:'THE BRAND OBSERVATORY',description:'An immersive brand strategy studio concept that turns a celestial metaphor into an interactive discovery journey. A shooting star carries visitors from the animated hero into a guided questionnaire, culminating in a tailored service recommendation.',tech:'HTML · CSS · JavaScript · Canvas 2D · AI-assisted prototyping',tags:['Motion & Interaction','Web Design','Brand Strategy'],categories:['motion-interaction','web-design','brand-design-system'],layout:'wide',coverItems:[],slides:[]};
+ const featuredIds=['parlor-case-study',dandelion.id,demcon.id,observatory.id,'nrg-energia-case-study',PortfolioGBGate.id,neap.id];
  if(!availableProjects.some(p=>p.id===neap.id))availableProjects.push(neap);
  if(!availableProjects.some(p=>p.id===dandelion.id))availableProjects.push(dandelion);
  if(!availableProjects.some(p=>p.id===demcon.id))availableProjects.push(demcon);
+ if(!availableProjects.some(p=>p.id===observatory.id))availableProjects.push(observatory);
  const featuredProjects=featuredIds.map(id=>availableProjects.find(p=>p.id===id)).filter(Boolean);
  const projects=[...featuredProjects,...availableProjects.filter(p=>!featuredIds.includes(p.id))];
  const styles=document.createElement('style');styles.textContent='[hidden]{display:none!important}.cms-cover{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#0c0c0c}.cms-cover video,.cms-cover iframe,.cms-cover img{width:100%;height:100%;object-fit:contain;border:0;position:static}.cms-cover video{object-fit:cover}.cms-new-card{min-height:420px}.project.cms-text-only{grid-template-columns:1fr;min-height:0}';styles.textContent+=`
@@ -100,6 +102,8 @@ html:has(dialog.ns-full[open]){overflow:hidden}
 .ns-full .cms-frame-stage{height:100%}
 .project .project-visual.ds-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:clamp(16px,4vw,48px);background:#0c0c0c;height:auto;min-height:0}
 .ds-stage{width:100%;position:relative;aspect-ratio:1280/780;overflow:hidden;background:#10194d;cursor:pointer}
+.observatory-stage{aspect-ratio:1280/860;background:#070B1F}
+.ds-stage.observatory-stage iframe{height:860px!important}
 .ds-stage iframe{position:absolute!important;inset:0 auto auto 0!important;width:1280px!important;height:780px!important;max-width:none!important;max-height:none!important;transform-origin:top left;pointer-events:none;border:0}
 .ns-full iframe{display:block;width:100%;height:100%;border:0;background:#101a24}
 .ns-full .ns-close{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;cursor:pointer;background:#101010;color:#fff;border:1.5px solid #e8c547;border-radius:50%;box-shadow:0 3px 14px #0006}
@@ -179,7 +183,7 @@ html:has(dialog.ns-full[open]){overflow:hidden}
  }
  function renderCard(p,base,card){
   const nrg=p.id===window.PortfolioNRG?.id;
-  if(!card){const gb=p.id===PortfolioGBGate.id,ns=p.id===neap.id,ds=p.id===dandelion.id,dc=p.id===demcon.id,spazi=p.id==='spazi0-case-study'&&p.spaziCover,interactive=gb||spazi||ns||ds||nrg||dc;card=C.node(interactive?'article':'a','project work-card cms-new-card visible in-view');if(!interactive)card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(interactive?'a':'div','project-cta','Read More ↗');if(interactive)cta.href=ns?'/neapstate-case-study/':ds?'/dandelion-case-study/':dc?'/demcon-case-study/':C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
+  if(!card){const gb=p.id===PortfolioGBGate.id,ns=p.id===neap.id,ds=p.id===dandelion.id,dc=p.id===demcon.id,bo=p.id===observatory.id,spazi=p.id==='spazi0-case-study'&&p.spaziCover,interactive=gb||spazi||ns||ds||nrg||dc||bo;card=C.node(interactive?'article':'a','project work-card cms-new-card visible in-view');if(!interactive)card.href=C.projectLink(p);const v=C.node('div','project-visual');const inf=C.node('div','project-info');inf.append(C.node('div','project-tags'),C.node('h3','project-title'),C.node('p','project-desc'));const ft=C.node('div','project-footer');const cta=C.node(interactive?'a':'div','project-cta','Read More ↗');if(interactive)cta.href=ns?'/neapstate-case-study/':ds?'/dandelion-case-study/':dc?'/demcon-case-study/':bo?'/brand-observatory-case-study/':C.projectLink(p);ft.append(C.node('div','project-tech'),cta);inf.append(ft);card.append(v,inf)}
   card.classList.toggle('wide',p.layout==='wide');card.dataset.category=PortfolioWorkFilter.categories(p).join(' ');
   const visual=card.querySelector('.project-visual');
   if(base){if(!Array.isArray(p.coverItems)){C.applyFields(visual,base.cardFields,p.cardFields,media,removeCoverMedia);
@@ -228,6 +232,17 @@ html:has(dialog.ns-full[open]){overflow:hidden}
    const fit=()=>poster.style.transform='scale('+stage.clientWidth/1280+')';new ResizeObserver(fit).observe(stage);fit();
    card.querySelector('.project-cta').textContent='Read case study ↗';
   }
+  else if(p.id===observatory.id){
+   card.id='brand-observatory';
+   const stage=C.node('div','ds-stage observatory-stage'),poster=C.node('iframe'),launch=C.node('button','cms-gb-launch','Open interactive preview ↗');
+   poster.src='/brand-observatory-demo/?v=2';poster.title='The Brand Observatory animated homepage';poster.loading='lazy';poster.tabIndex=-1;poster.setAttribute('aria-hidden','true');poster.inert=true;
+   launch.type='button';launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-label','Open The Brand Observatory interactive preview');
+   const open=()=>showPreview('/brand-observatory-demo/?v=2','The Brand Observatory · Interactive experience');
+   stage.append(poster);stage.addEventListener('click',open);launch.addEventListener('click',open);
+   visual.classList.add('ds-visual');visual.replaceChildren(stage,launch);
+   const fit=()=>poster.style.transform='scale('+stage.clientWidth/1280+')';new ResizeObserver(fit).observe(stage);fit();
+   card.querySelector('.project-cta').textContent='Read case study ↗';
+  }
   else if(p.id==='spazi0-case-study'&&p.spaziCover)renderSpaziCover(p,visual);
   else if(p.id===PortfolioGBGate.id&&Array.isArray(p.gbPreviews))renderGBPreviews(p,visual);
   else if(nrg){card.id='nrg-energia';visual.classList.add('nrg-project-visual');visual.replaceChildren(PortfolioNRG.cover());}
@@ -257,7 +272,9 @@ html:has(dialog.ns-full[open]){overflow:hidden}
  const renumber=()=>{let n=0;for(const {card,sep} of live.values()){const match=filter.value==='all'||card.dataset.category.split(' ').includes(filter.value);card.hidden=!match;sep.hidden=!match;if(match){sep.querySelector('span').textContent=String(++n).padStart(2,'0');card.classList.add('visible')}}};
  document.documentElement.dataset.cmsWorkReady='true';filter.addEventListener('change',renumber);renumber();if(status)status.hidden=true;
  if(location.hash==="#dandelion-seed-press")requestAnimationFrame(()=>document.getElementById("dandelion-seed-press")?.scrollIntoView({block:"start"}));
+ if(location.hash==="#brand-observatory")requestAnimationFrame(()=>document.getElementById("brand-observatory")?.scrollIntoView({block:"start"}));
  if(location.hash==="#demcon")requestAnimationFrame(()=>document.getElementById("demcon")?.scrollIntoView({block:"start"}));
  if(location.hash==="#neapstate")requestAnimationFrame(()=>document.getElementById("neapstate")?.scrollIntoView({block:"start"}));
 })().catch(error=>{console.error(error);const status=document.getElementById('cms-work-status');if(status){status.hidden=false;status.removeAttribute('aria-busy');status.removeAttribute('aria-label');status.replaceChildren();const box=document.createElement('div');box.className='cms-load-error';box.textContent='Projects temporarily unavailable.';const retry=document.createElement('button');retry.className='cms-retry';retry.type='button';retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(retry);status.append(box)}});
+
 

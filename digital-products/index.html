@@ -578,6 +578,33 @@ document.getElementById('immigClose').addEventListener('click', () => {
     <feComposite in="SourceGraphic" in2="ink" operator="in"/>
   </filter>
 </svg>
-<script src="/cms/nrg-energia.js?v=skeletons"></script><script src="/cms/home.js?v=demcon-case-study"></script>
+<script src="/cms/nrg-energia.js?v=skeletons"></script><script src="/cms/home.js?v=brand-observatory-2"></script>
+<script>
+/* Observatory deep links belong to the heading, not the media card. */
+(function(){
+  function alignObservatory(){
+    const card=document.getElementById('brand-observatory');
+    if(!card||!card.classList.contains('project'))return;
+    const heading=card.previousElementSibling;
+    if(!heading?.matches('[data-separator]'))return;
+    const nav=document.querySelector('body > nav');
+    card.removeAttribute('id');
+    heading.id='brand-observatory';
+    heading.style.scrollMarginTop=(nav?.getBoundingClientRect().bottom||60)+'px';
+    if(location.hash==='#brand-observatory')requestAnimationFrame(()=>{
+      const top=heading.getBoundingClientRect().top+window.scrollY-(nav?.getBoundingClientRect().bottom||0);
+      window.scrollTo({top:Math.max(0,top),behavior:'instant'});
+    });
+  }
+  if(document.documentElement.dataset.cmsWorkReady==='true')alignObservatory();
+  else{
+    const observer=new MutationObserver(()=>{
+      if(document.documentElement.dataset.cmsWorkReady==='true'){observer.disconnect();alignObservatory();}
+    });
+    observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-cms-work-ready']});
+  }
+})();
+</script>
 </body>
 </html>
+

@@ -931,8 +931,28 @@ body{padding:0}
   }
 
   // ---------- frame ----------
+  let posterVisible=false, posterFrame=null, pausedAt=null;
+  function syncPosterAnimation(){
+    const active=posterVisible&&!document.hidden;
+    if(active){
+      if(posterFrame!==null)return;
+      const now=performance.now();
+      if(pausedAt!==null){t0+=now-pausedAt;pausedAt=null;}
+      last=now;
+      page.dataset.previewAnimation='running';
+      posterFrame=requestAnimationFrame(frame);
+    }else{
+      if(posterFrame!==null){cancelAnimationFrame(posterFrame);posterFrame=null;}
+      if(pausedAt===null)pausedAt=performance.now();
+      page.dataset.previewAnimation='paused';
+    }
+  }
   function frame(now){
-    if(!poster||now-t0<3500||!spriteReady())requestAnimationFrame(frame);
+    if(poster){
+      posterFrame=null;
+      if(!posterVisible||document.hidden){syncPosterAnimation();return;}
+      posterFrame=requestAnimationFrame(frame);
+    }else requestAnimationFrame(frame);
     const t=now-t0, dt=Math.min(.05,Math.max(.001,(now-last)/1000)); last=now;
     const R=G.R;
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
@@ -1168,7 +1188,19 @@ body{padding:0}
 
   resize();
   let rz; if(window.ResizeObserver){const ro=new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(resize,120);});ro.observe(page);ro.observe(siteHeader);}
-  requestAnimationFrame(frame);
+  if(poster){
+    // The implicit root includes ancestor iframe clipping and the outer viewport.
+    // Keep scene time continuous across pauses, rather than jumping ahead.
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(([entry])=>{
+        posterVisible=entry.isIntersecting&&entry.intersectionRatio>0;
+        syncPosterAnimation();
+      },{threshold:[0,0.001]});
+      observer.observe(page);
+    }else{posterVisible=true;}
+    document.addEventListener('visibilitychange',syncPosterAnimation);
+    syncPosterAnimation();
+  }else requestAnimationFrame(frame);
 })();
 </script>
 <script>

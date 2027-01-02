@@ -10,7 +10,7 @@
 body{margin:0;background:#070B1F}
 a{color:#EEF1FF}a:hover{color:#F2DFA7}
 :focus-visible{outline:2px solid #F2DFA7;outline-offset:3px}
-.cs-hero{height:860px}
+.cs-hero{height:max(860px,100vh)}
 .cs-copy{align-items:center}
 @media (max-width:859px){
 .cs-hero{height:1180px}
@@ -33,227 +33,9 @@ button:disabled{opacity:0.4;cursor:not-allowed}
 </style>
 </head>
 <body>
+<div id="first-paint" class="cs-hero" style="position:absolute;inset:0;z-index:10;overflow:hidden;color:#EEF1FF;background:radial-gradient(ellipse at 18% 100%,#b86e62,transparent 55%),linear-gradient(180deg,#060A1C,#0D1440 38%,#232A6A 66%,#5E4A70);font:16px 'DM Sans',system-ui,sans-serif"><div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(circle at 54% 18%,#eef1ff 0 1px,transparent 2px),radial-gradient(circle at 84% 21%,#F2DFA7 0 3px,transparent 5px),radial-gradient(circle at 73% 52%,#eef1ff 0 1px,transparent 2px),radial-gradient(circle at 66% 38%,#eef1ff 0 1px,transparent 2px);pointer-events:none"></div><div style="max-width:1200px;margin:auto;padding:24px;position:relative"><span style="font:400 28px 'Cormorant Garamond',serif;color:#F2DFA7">✳</span> <span style="font:400 28px 'Cormorant Garamond',serif;letter-spacing:.04em">The Brand Observatory</span><div style="max-width:560px;margin-top:clamp(70px,13vw,180px)"><p style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#B9C0DE">Brand strategy · Identity · Web</p><h1 style="font:300 clamp(48px,6.2vw,92px)/1 'Cormorant Garamond',serif;margin:25px 0">In a constellation of brands, follow your <em style="color:#F2DFA7">north star.</em></h1><p style="font-size:19px;line-height:1.6;color:#D3D8F0">Every sky is crowded. The Brand Observatory helps you find the one idea that outshines the rest— then connects the dots into a business strategy to navigate your path.</p><span id="boot-message" style="color:#F2DFA7">Loading interactive experience…</span></div></div></div>
 <div id="app"></div>
-<template id="tpl">
-<section class="cs-hero" onMouseMove="{{onMove}}" style="position: relative; overflow: hidden; font-family: 'DM Sans', system-ui, sans-serif; color: #EEF1FF; background: radial-gradient(ellipse 60% 30% at 18% 100%, rgba(214,128,86,0.38), rgba(214,128,86,0) 70%), linear-gradient(180deg, #060A1C 0%, #0D1440 38%, #232A6A 66%, #43407E 84%, #5E4A70 100%)">
-<div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #050919 0%, #0A1036 55%, #0E1546 100%); opacity: {{nightOp}}; transition: opacity 1.8s ease"></div>
-<canvas ref="{{backRef}}" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; pointer-events: none"></canvas>
-
-<div aria-hidden="{{heroAria}}" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; visibility: {{heroVis}}">
-<header ref="{{nr}}" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; opacity: {{op4}}; filter: blur({{bl4}}); transition: opacity 0.9s ease, filter 0.9s ease">
-<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #EEF1FF">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2DFA7" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2V22M2 12H22M5.5 5.5L18.5 18.5M18.5 5.5L5.5 18.5" stroke-opacity="0.55"></path><path d="M12 6V18M6 12H18"></path></svg>
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; letter-spacing: 0.04em">The Brand Observatory</span>
-</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px">
-<a href="#top" style="text-decoration: none; padding: 10px 0">Approach</a>
-<a href="#top" style="text-decoration: none; padding: 10px 0">Work</a>
-<a href="#top" style="text-decoration: none; padding: 10px 0">Studio</a>
-<a href="#top" style="text-decoration: none; padding: 12px 20px; border: 1px solid rgba(238,241,255,0.35); border-radius: 999px">Start a project</a>
-</div>
-</nav>
-</header>
-
-<div class="cs-copy" style="position: relative; z-index: 1; max-width: 1200px; height: 100%; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex">
-<div style="max-width: 560px; display: flex; flex-direction: column; gap: 28px">
-<p ref="{{r0}}" style="margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE; opacity: {{op0}}; filter: blur({{bl0}}); transform: translateY({{ty0}}); transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease">Brand strategy · Identity · Web</p>
-<h1 ref="{{r1}}" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(48px, 6.2vw, 92px); line-height: 1; letter-spacing: -0.015em; opacity: {{op1}}; filter: blur({{bl1}}); transform: translateY({{ty1}}); transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease">In a constellation of brands, follow your <em style="font-style: italic; color: {{accent}}">north star.</em></h1>
-<p ref="{{r2}}" style="margin: 0; font-size: 19px; line-height: 1.6; color: #D3D8F0; max-width: 480px; opacity: {{op2}}; filter: blur({{bl2}}); transform: translateY({{ty2}}); transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease">Every sky is crowded. The Brand Observatory helps you find the one idea that outshines the rest— then connects the dots into a business strategy to navigate your path.</p>
-<div ref="{{r3}}" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; opacity: {{op3}}; filter: blur({{bl3}}); transform: translateY({{ty3}}); transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease">
-<button type="button" onClick="{{findStar}}" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 30px; min-height: 52px; background: {{accent}}; color: #0D1440">Find your north star</button>
-<a href="#top" style="font-size: 16px; font-weight: 500; text-decoration: none; padding: 15px 26px; min-height: 52px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(238,241,255,0.35); display: inline-flex; align-items: center">See our constellations</a>
-</div>
-</div>
-</div>
-</div>
-
-<div aria-hidden="{{onbAria}}" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; visibility: {{onbVis}}; opacity: {{onbOp}}; transition: opacity 0.9s ease">
-<header>
-<div style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
-<button type="button" onClick="{{goBack}}" style="font: inherit; font-size: 15px; color: #EEF1FF; background: none; border: 1px solid rgba(238,241,255,0.28); border-radius: 999px; padding: 10px 18px 10px 14px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
-<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#EEF1FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8L10 13"></path></svg>
-Back
-</button>
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; letter-spacing: 0.04em">The Brand Observatory</span>
-</div>
-</header>
-
-<section style="flex: 1 1 auto; display: flex">
-<div style="max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
-<div aria-hidden="true" style="width: 100%; height: 150px; position: relative; flex: 0 0 auto">
-<div ref="{{spotRef}}" style="position: absolute; left: 50%; top: 45%; width: 1px; height: 1px"></div>
-</div>
-
-<sc-if value="{{isStep1}}" hint-placeholder-val="{{ true }}">
-<div class="cs-step" style="width: 100%; max-width: 720px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE">Chart your course</p>
-<div style="width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 16px">
-<span id="cs-role-label" style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap">I am {{article}}</span>
-<div onKeyDown="{{onListKey}}" style="position: relative; flex: 1 1 260px; min-width: 0; max-width: 440px; text-align: left">
-<button type="button" id="cs-role" ref="{{selectRef}}" onClick="{{toggleList}}" aria-haspopup="listbox" aria-expanded="{{openStr}}" aria-labelledby="cs-role-label cs-role" style="width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.5; color: {{accent}}; background: transparent; border: none; border-bottom: 1px solid rgba(238,241,255,0.4); border-radius: 0; padding: 0 4px 4px 0; cursor: pointer; text-align: left">
-<span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{roleText}}</span>
-<svg width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="#EEF1FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; transition: transform 0.2s; transform: {{chevRot}}"><path d="M7 11L14 18L21 11"></path></svg>
-</button>
-<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
-<button type="button" aria-label="Close the list" tabindex="-1" onClick="{{closeList}}" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: transparent; border: none; cursor: default; z-index: 4"></button>
-<div style="position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 5; background: #111948; border: 1px solid rgba(238,241,255,0.14); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); overflow: hidden; font-family: 'DM Sans', system-ui, sans-serif; font-style: normal">
-<div style="padding: 12px; border-bottom: 1px solid rgba(238,241,255,0.10)">
-<label for="cs-role-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Search roles</label>
-<input id="cs-role-search" ref="{{searchRef}}" type="text" value="{{q}}" onChange="{{onSearch}}" placeholder="Search roles…" autocomplete="off" style="width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: #EEF1FF; background: rgba(238,241,255,0.06); border: 1px solid rgba(238,241,255,0.14); border-radius: 10px; padding: 10px 12px; min-height: 44px">
-</div>
-<div role="listbox" aria-label="Roles" class="cs-list" style="max-height: 300px; overflow-y: auto; padding: 6px">
-<sc-if value="{{noMatch}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 12px 12px 4px; font-size: 14px; line-height: 1.5; color: #B9C0DE">No exact match. Pick Other and tell us in your own words.</p>
-</sc-if>
-<sc-for list="{{groups}}" as="grp" hint-placeholder-count="3">
-<div role="group" aria-label="{{grp.label}}">
-<div aria-hidden="true" style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8F97C0; padding: 12px 12px 6px">{{grp.label}}</div>
-<sc-for list="{{grp.items}}" as="it" hint-placeholder-count="4">
-<button type="button" role="option" aria-selected="{{it.selStr}}" onClick="{{it.pick}}" class="cs-opt {{it.cls}}" style="display: block; width: 100%; box-sizing: border-box; text-align: left; font: inherit; font-size: 15px; color: #EEF1FF; border: none; border-radius: 8px; padding: 11px 12px; min-height: 44px; cursor: pointer">{{it.label}}</button>
-</sc-for>
-</div>
-</sc-for>
-</div>
-</div>
-</sc-if>
-</div>
-</div>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D3D8F0; max-width: 460px">Every constellation begins with a single point of light. Choose the one closest to you.</p>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
-<button type="button" disabled="{{noRole}}" onClick="{{next}}" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 32px; min-height: 52px; background: {{accent}}; color: #0D1440">Continue</button>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}">
-<div class="cs-step" style="width: 100%; max-width: 760px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE">Name your star</p>
-<div style="width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 16px">
-<label for="cs-biz" style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap">My business is called</label>
-<input id="cs-biz" ref="{{bizRef}}" type="text" value="{{biz}}" onChange="{{onBiz}}" disabled="{{noName}}" placeholder="its name" autocomplete="organization" style="flex: 1 1 240px; min-width: 0; max-width: 380px; box-sizing: border-box; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.5; color: {{accent}}; background: transparent; border: none; border-bottom: 1px solid rgba(238,241,255,0.4); border-radius: 0; padding: 0 0 4px; outline-offset: 6px">
-</div>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D3D8F0; max-width: 460px">Write it the way you'd want to see it written across the sky.</p>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 19px; line-height: 1.5; color: {{accent}}">Still searching for it? Every star was unnamed once.</p>
-<label style="display: inline-flex; align-items: center; gap: 12px; font-size: 15px; color: #EEF1FF; cursor: pointer; min-height: 44px">
-<input type="checkbox" checked="{{noName}}" onChange="{{toggleNoName}}" style="width: 20px; height: 20px; margin: 0; accent-color: {{accent}}; cursor: pointer">
-I don't have a name yet. Help me find one.
-</label>
-</div>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
-<button type="button" disabled="{{bizNotReady}}" onClick="{{next2}}" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 32px; min-height: 52px; background: {{accent}}; color: #0D1440">Continue</button>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isStep3}}" hint-placeholder-val="{{ false }}">
-<div class="cs-step" style="width: 100%; max-width: 860px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; margin-top: 16px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE">Connect the dots</p>
-<h2 id="cs-goals-label" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.15; letter-spacing: -0.01em">I'm navigating toward<em style="font-style: italic; color: {{accent}}">…</em></h2>
-<div role="group" aria-labelledby="cs-goals-label" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 860px">
-<sc-for list="{{goalItems}}" as="g" hint-placeholder-count="10">
-<button type="button" aria-pressed="{{g.pressed}}" onClick="{{g.toggle}}" class="cs-chip {{g.cls}}">
-<sc-if value="{{g.on}}" hint-placeholder-val="{{ false }}">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3V21M3 12H21"></path><path d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5" stroke-opacity="0.5"></path></svg>
-</sc-if>
-{{g.label}}
-</button>
-</sc-for>
-</div>
-<sc-if value="{{otherOn}}" hint-placeholder-val="{{ false }}">
-<div style="width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 8px; text-align: left">
-<label for="cs-other" style="font-size: 14px; color: #B9C0DE">Tell us about it</label>
-<input id="cs-other" type="text" value="{{goalOther}}" onChange="{{onGoalOther}}" placeholder="A few words are plenty" style="font: inherit; font-size: 16px; color: #EEF1FF; background: rgba(238,241,255,0.06); border: 1px solid rgba(238,241,255,0.18); border-radius: 12px; padding: 12px 14px; min-height: 48px; box-sizing: border-box; width: 100%">
-</div>
-</sc-if>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; line-height: 1.5; color: {{accent}}">Choose as many as you like. Every star adds to the shape.</p>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
-<button type="button" disabled="{{goalsNotReady}}" onClick="{{next3}}" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 32px; min-height: 52px; background: {{accent}}; color: #0D1440">Continue</button>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isPackage}}" hint-placeholder-val="{{ false }}">
-<div class="cs-step" style="width: 100%; max-width: 760px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; margin-top: 16px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE">Your constellation</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.15; letter-spacing: -0.01em">Here's the shape of it{{forName}}<em style="font-style: italic; color: {{accent}}">.</em></h2>
-<div style="width: 100%; max-width: 640px; box-sizing: border-box; text-align: left; background: rgba(17,25,72,0.85); border: 1px solid rgba(238,241,255,0.12); border-radius: 20px; padding: 18px 26px 20px">
-<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 28px">
-<sc-for list="{{pkgItems}}" as="p" hint-placeholder-count="3">
-<li style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(238,241,255,0.08); font-size: 15px; color: #EEF1FF"><span>{{p.label}}</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 20px; white-space: nowrap">{{p.price}}</span></li>
-</sc-for>
-</ul>
-<sc-if value="{{hasDiscount}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: {{accent}}"><span>Constellation saving, 10% for three or more</span><span style="white-space: nowrap">−{{discount}}</span></div>
-</sc-if>
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; margin-top: 12px; border-top: 1px solid rgba(238,241,255,0.2)"><span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #B9C0DE">Starting from</span><span style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 40px; line-height: 1.05; color: {{accent}}">{{total}}</span></div>
-<p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #8F97C0">Final pricing is confirmed after a short kickoff call. Taxes not included.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 20px">
-<button type="button" onClick="{{plantWish}}" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 32px; min-height: 52px; background: {{accent}}; color: #0D1440">Set the course</button>
-<button type="button" onClick="{{talkFirst}}" style="font: inherit; font-size: 15px; color: #EEF1FF; background: none; border: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; min-height: 44px; padding: 0 6px">I'd rather chart it together first</button>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isPlanted}}" hint-placeholder-val="{{ false }}">
-<div class="cs-step" style="width: 100%; max-width: 640px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; margin-top: 16px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE">Course set</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.15; letter-spacing: -0.01em">You're on your way<em style="font-style: italic; color: {{accent}}">.</em></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D3D8F0; max-width: 480px">We'll be in touch within [RESPONSE TIME] to map out the first leg of the journey.</p>
-</div>
-</sc-if>
-
-<sc-if value="{{isCall}}" hint-placeholder-val="{{ false }}">
-<div class="cs-step" style="width: 100%; max-width: 760px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-top: 16px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE">Let's plot it together</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.15; letter-spacing: -0.01em">Some courses are best charted together<em style="font-style: italic; color: {{accent}}">.</em></h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D3D8F0; max-width: 520px">Book a free 30-minute discovery call and we'll map out a constellation around exactly what you need.</p>
-<sc-if value="{{hasOtherText}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; line-height: 1.5; color: {{accent}}; max-width: 520px">“{{goalOther}}”</p>
-</sc-if>
-<div role="group" aria-label="Choose a day" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px">
-<sc-for list="{{dayItems}}" as="d" hint-placeholder-count="5">
-<button type="button" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}" class="cs-chip {{d.cls}}">{{d.label}}</button>
-</sc-for>
-</div>
-<div role="group" aria-label="Choose a time" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
-<sc-for list="{{timeItems}}" as="tm" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{tm.pressed}}" onClick="{{tm.pick}}" class="cs-chip {{tm.cls}}">{{tm.label}}</button>
-</sc-for>
-</div>
-<p style="margin: 0; font-size: 13px; color: #8F97C0">Times are shown in your time zone.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 20px">
-<button type="button" disabled="{{cantBook}}" onClick="{{bookCall}}" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 32px; min-height: 52px; background: {{accent}}; color: #0D1440">Book my call</button>
-<sc-if value="{{canSeePackage}}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{backToPackage}}" style="font: inherit; font-size: 15px; color: #EEF1FF; background: none; border: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; min-height: 44px; padding: 0 6px">Back to my constellation</button>
-</sc-if>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isBooked}}" hint-placeholder-val="{{ false }}">
-<div class="cs-step" style="width: 100%; max-width: 640px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; margin-top: 16px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE">See you under the same sky</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.2; letter-spacing: -0.01em">You're booked for <em style="font-style: italic; color: {{accent}}">{{bookedWhen}}</em>.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D3D8F0; max-width: 480px">A calendar invite is on its way. Bring your questions. We'll bring the star charts.</p>
-</div>
-</sc-if>
-
-<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 32px; font-size: 14px; color: #B9C0DE">
-<span>Step {{stepNum}} of 4</span>
-<div role="progressbar" aria-label="Onboarding progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="{{stepNum}}" style="width: 240px; height: 3px; border-radius: 3px; background: rgba(238,241,255,0.16); overflow: hidden">
-<div style="width: {{progW}}; height: 100%; background: {{accent}}; transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1)"></div>
-</div>
-</div>
-</div>
-</section>
-</div>
-
-<canvas ref="{{fxRef}}" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 6"></canvas>
-</section>
-</template>
+<script id="tpl" type="application/json">[{"text":"\n"},{"tag":"section","svg":false,"attrs":{"class":"cs-hero","onmousemove":"{{onMove}}","style":"position: relative; overflow: hidden; font-family: 'DM Sans', system-ui, sans-serif; color: #EEF1FF; background: radial-gradient(ellipse 60% 30% at 18% 100%, rgba(214,128,86,0.38), rgba(214,128,86,0) 70%), linear-gradient(180deg, #060A1C 0%, #0D1440 38%, #232A6A 66%, #43407E 84%, #5E4A70 100%)"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"aria-hidden":"true","style":"position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #050919 0%, #0A1036 55%, #0E1546 100%); opacity: {{nightOp}}; transition: opacity 1.8s ease"},"children":[]},{"text":"\n"},{"tag":"canvas","svg":false,"attrs":{"ref":"{{backRef}}","aria-hidden":"true","style":"position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; pointer-events: none"},"children":[]},{"text":"\n\n"},{"tag":"div","svg":false,"attrs":{"aria-hidden":"{{heroAria}}","style":"position: absolute; top: 0; left: 0; right: 0; bottom: 0; visibility: {{heroVis}}"},"children":[{"text":"\n"},{"tag":"header","svg":false,"attrs":{"ref":"{{nr}}","style":"position: absolute; top: 0; left: 0; right: 0; z-index: 2; opacity: {{op4}}; filter: blur({{bl4}}); transition: opacity 0.9s ease, filter 0.9s ease"},"children":[{"text":"\n"},{"tag":"nav","svg":false,"attrs":{"aria-label":"Main","style":"max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px"},"children":[{"text":"\n"},{"tag":"a","svg":false,"attrs":{"href":"#top","style":"display: flex; align-items: center; gap: 10px; text-decoration: none; color: #EEF1FF"},"children":[{"text":"\n"},{"tag":"svg","svg":true,"attrs":{"width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"#F2DFA7","stroke-width":"1.2","stroke-linecap":"round","aria-hidden":"true"},"children":[{"tag":"path","svg":true,"attrs":{"d":"M12 2V22M2 12H22M5.5 5.5L18.5 18.5M18.5 5.5L5.5 18.5","stroke-opacity":"0.55"},"children":[]},{"tag":"path","svg":true,"attrs":{"d":"M12 6V18M6 12H18"},"children":[]}]},{"text":"\n"},{"tag":"span","svg":false,"attrs":{"style":"font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; letter-spacing: 0.04em"},"children":[{"text":"The Brand Observatory"}]},{"text":"\n"}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px"},"children":[{"text":"\n"},{"tag":"a","svg":false,"attrs":{"href":"#top","style":"text-decoration: none; padding: 10px 0"},"children":[{"text":"Approach"}]},{"text":"\n"},{"tag":"a","svg":false,"attrs":{"href":"#top","style":"text-decoration: none; padding: 10px 0"},"children":[{"text":"Work"}]},{"text":"\n"},{"tag":"a","svg":false,"attrs":{"href":"#top","style":"text-decoration: none; padding: 10px 0"},"children":[{"text":"Studio"}]},{"text":"\n"},{"tag":"a","svg":false,"attrs":{"href":"#top","style":"text-decoration: none; padding: 12px 20px; border: 1px solid rgba(238,241,255,0.35); border-radius: 999px"},"children":[{"text":"Start a project"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"div","svg":false,"attrs":{"class":"cs-copy","style":"position: relative; z-index: 1; max-width: 1200px; height: 100%; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"max-width: 560px; display: flex; flex-direction: column; gap: 28px"},"children":[{"text":"\n"},{"tag":"p","svg":false,"attrs":{"ref":"{{r0}}","style":"margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE; opacity: {{op0}}; filter: blur({{bl0}}); transform: translateY({{ty0}}); transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease"},"children":[{"text":"Brand strategy · Identity · Web"}]},{"text":"\n"},{"tag":"h1","svg":false,"attrs":{"ref":"{{r1}}","style":"margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(48px, 6.2vw, 92px); line-height: 1; letter-spacing: -0.015em; opacity: {{op1}}; filter: blur({{bl1}}); transform: translateY({{ty1}}); transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease"},"children":[{"text":"In a constellation of brands, follow your "},{"tag":"em","svg":false,"attrs":{"style":"font-style: italic; color: {{accent}}"},"children":[{"text":"north star."}]}]},{"text":"\n"},{"tag":"p","svg":false,"attrs":{"ref":"{{r2}}","style":"margin: 0; font-size: 19px; line-height: 1.6; color: #D3D8F0; max-width: 480px; opacity: {{op2}}; filter: blur({{bl2}}); transform: translateY({{ty2}}); transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease"},"children":[{"text":"Every sky is crowded. The Brand Observatory helps you find the one idea that outshines the rest— then connects the dots into a business strategy to navigate your path."}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"ref":"{{r3}}","style":"display: flex; flex-wrap: wrap; gap: 14px; align-items: center; opacity: {{op3}}; filter: blur({{bl3}}); transform: translateY({{ty3}}); transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","onclick":"{{findStar}}","style":"font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 30px; min-height: 52px; background: {{accent}}; color: #0D1440"},"children":[{"text":"Find your north star"}]},{"text":"\n"},{"tag":"a","svg":false,"attrs":{"href":"#top","style":"font-size: 16px; font-weight: 500; text-decoration: none; padding: 15px 26px; min-height: 52px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(238,241,255,0.35); display: inline-flex; align-items: center"},"children":[{"text":"See our constellations"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"div","svg":false,"attrs":{"aria-hidden":"{{onbAria}}","style":"position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; visibility: {{onbVis}}; opacity: {{onbOp}}; transition: opacity 0.9s ease"},"children":[{"text":"\n"},{"tag":"header","svg":false,"attrs":{},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","onclick":"{{goBack}}","style":"font: inherit; font-size: 15px; color: #EEF1FF; background: none; border: 1px solid rgba(238,241,255,0.28); border-radius: 999px; padding: 10px 18px 10px 14px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px"},"children":[{"text":"\n"},{"tag":"svg","svg":true,"attrs":{"width":"16","height":"16","viewBox":"0 0 16 16","fill":"none","stroke":"#EEF1FF","stroke-width":"1.4","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"},"children":[{"tag":"path","svg":true,"attrs":{"d":"M10 3L5 8L10 13"},"children":[]}]},{"text":"\nBack\n"}]},{"text":"\n"},{"tag":"span","svg":false,"attrs":{"style":"font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; letter-spacing: 0.04em"},"children":[{"text":"The Brand Observatory"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"section","svg":false,"attrs":{"style":"flex: 1 1 auto; display: flex"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"aria-hidden":"true","style":"width: 100%; height: 150px; position: relative; flex: 0 0 auto"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"ref":"{{spotRef}}","style":"position: absolute; left: 50%; top: 45%; width: 1px; height: 1px"},"children":[]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{isStep1}}","hint-placeholder-val":"{{ true }}"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"class":"cs-step","style":"width: 100%; max-width: 720px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px"},"children":[{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE"},"children":[{"text":"Chart your course"}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 16px"},"children":[{"text":"\n"},{"tag":"span","svg":false,"attrs":{"id":"cs-role-label","style":"font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap"},"children":[{"text":"I am {{article}}"}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"onkeydown":"{{onListKey}}","style":"position: relative; flex: 1 1 260px; min-width: 0; max-width: 440px; text-align: left"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","id":"cs-role","ref":"{{selectRef}}","onclick":"{{toggleList}}","aria-haspopup":"listbox","aria-expanded":"{{openStr}}","aria-labelledby":"cs-role-label cs-role","style":"width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.5; color: {{accent}}; background: transparent; border: none; border-bottom: 1px solid rgba(238,241,255,0.4); border-radius: 0; padding: 0 4px 4px 0; cursor: pointer; text-align: left"},"children":[{"text":"\n"},{"tag":"span","svg":false,"attrs":{"style":"min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"},"children":[{"text":"{{roleText}}"}]},{"text":"\n"},{"tag":"svg","svg":true,"attrs":{"width":"22","height":"22","viewBox":"0 0 28 28","fill":"none","stroke":"#EEF1FF","stroke-width":"1.6","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true","style":"flex: 0 0 auto; transition: transform 0.2s; transform: {{chevRot}}"},"children":[{"tag":"path","svg":true,"attrs":{"d":"M7 11L14 18L21 11"},"children":[]}]},{"text":"\n"}]},{"text":"\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{open}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","aria-label":"Close the list","tabindex":"-1","onclick":"{{closeList}}","style":"position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: transparent; border: none; cursor: default; z-index: 4"},"children":[]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 5; background: #111948; border: 1px solid rgba(238,241,255,0.14); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); overflow: hidden; font-family: 'DM Sans', system-ui, sans-serif; font-style: normal"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"padding: 12px; border-bottom: 1px solid rgba(238,241,255,0.10)"},"children":[{"text":"\n"},{"tag":"label","svg":false,"attrs":{"for":"cs-role-search","style":"position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"},"children":[{"text":"Search roles"}]},{"text":"\n"},{"tag":"input","svg":false,"attrs":{"id":"cs-role-search","ref":"{{searchRef}}","type":"text","value":"{{q}}","onchange":"{{onSearch}}","placeholder":"Search roles…","autocomplete":"off","style":"width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: #EEF1FF; background: rgba(238,241,255,0.06); border: 1px solid rgba(238,241,255,0.14); border-radius: 10px; padding: 10px 12px; min-height: 44px"},"children":[]},{"text":"\n"}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"role":"listbox","aria-label":"Roles","class":"cs-list","style":"max-height: 300px; overflow-y: auto; padding: 6px"},"children":[{"text":"\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{noMatch}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; padding: 12px 12px 4px; font-size: 14px; line-height: 1.5; color: #B9C0DE"},"children":[{"text":"No exact match. Pick Other and tell us in your own words."}]},{"text":"\n"}]},{"text":"\n"},{"tag":"sc-for","svg":false,"attrs":{"list":"{{groups}}","as":"grp","hint-placeholder-count":"3"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"role":"group","aria-label":"{{grp.label}}"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"aria-hidden":"true","style":"font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8F97C0; padding: 12px 12px 6px"},"children":[{"text":"{{grp.label}}"}]},{"text":"\n"},{"tag":"sc-for","svg":false,"attrs":{"list":"{{grp.items}}","as":"it","hint-placeholder-count":"4"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","role":"option","aria-selected":"{{it.selStr}}","onclick":"{{it.pick}}","class":"cs-opt {{it.cls}}","style":"display: block; width: 100%; box-sizing: border-box; text-align: left; font: inherit; font-size: 15px; color: #EEF1FF; border: none; border-radius: 8px; padding: 11px 12px; min-height: 44px; cursor: pointer"},"children":[{"text":"{{it.label}}"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 17px; line-height: 1.6; color: #D3D8F0; max-width: 460px"},"children":[{"text":"Every constellation begins with a single point of light. Choose the one closest to you."}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"display: flex; flex-direction: column; align-items: center; gap: 14px"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","disabled":"{{noRole}}","onclick":"{{next}}","style":"font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 32px; min-height: 52px; background: {{accent}}; color: #0D1440"},"children":[{"text":"Continue"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{isStep2}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"class":"cs-step","style":"width: 100%; max-width: 760px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px"},"children":[{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE"},"children":[{"text":"Name your star"}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 16px"},"children":[{"text":"\n"},{"tag":"label","svg":false,"attrs":{"for":"cs-biz","style":"font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap"},"children":[{"text":"My business is called"}]},{"text":"\n"},{"tag":"input","svg":false,"attrs":{"id":"cs-biz","ref":"{{bizRef}}","type":"text","value":"{{biz}}","onchange":"{{onBiz}}","disabled":"{{noName}}","placeholder":"its name","autocomplete":"organization","style":"flex: 1 1 240px; min-width: 0; max-width: 380px; box-sizing: border-box; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.5; color: {{accent}}; background: transparent; border: none; border-bottom: 1px solid rgba(238,241,255,0.4); border-radius: 0; padding: 0 0 4px; outline-offset: 6px"},"children":[]},{"text":"\n"}]},{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 17px; line-height: 1.6; color: #D3D8F0; max-width: 460px"},"children":[{"text":"Write it the way you'd want to see it written across the sky."}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"display: flex; flex-direction: column; align-items: center; gap: 4px"},"children":[{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 19px; line-height: 1.5; color: {{accent}}"},"children":[{"text":"Still searching for it? Every star was unnamed once."}]},{"text":"\n"},{"tag":"label","svg":false,"attrs":{"style":"display: inline-flex; align-items: center; gap: 12px; font-size: 15px; color: #EEF1FF; cursor: pointer; min-height: 44px"},"children":[{"text":"\n"},{"tag":"input","svg":false,"attrs":{"type":"checkbox","checked":"{{noName}}","onchange":"{{toggleNoName}}","style":"width: 20px; height: 20px; margin: 0; accent-color: {{accent}}; cursor: pointer"},"children":[]},{"text":"\nI don't have a name yet. Help me find one.\n"}]},{"text":"\n"}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"display: flex; flex-direction: column; align-items: center; gap: 14px"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","disabled":"{{bizNotReady}}","onclick":"{{next2}}","style":"font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 32px; min-height: 52px; background: {{accent}}; color: #0D1440"},"children":[{"text":"Continue"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{isStep3}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"class":"cs-step","style":"width: 100%; max-width: 860px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; margin-top: 16px"},"children":[{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE"},"children":[{"text":"Connect the dots"}]},{"text":"\n"},{"tag":"h2","svg":false,"attrs":{"id":"cs-goals-label","style":"margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.15; letter-spacing: -0.01em"},"children":[{"text":"I'm navigating toward"},{"tag":"em","svg":false,"attrs":{"style":"font-style: italic; color: {{accent}}"},"children":[{"text":"…"}]}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"role":"group","aria-labelledby":"cs-goals-label","style":"display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 860px"},"children":[{"text":"\n"},{"tag":"sc-for","svg":false,"attrs":{"list":"{{goalItems}}","as":"g","hint-placeholder-count":"10"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","aria-pressed":"{{g.pressed}}","onclick":"{{g.toggle}}","class":"cs-chip {{g.cls}}"},"children":[{"text":"\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{g.on}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"svg","svg":true,"attrs":{"width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"1.8","stroke-linecap":"round","aria-hidden":"true"},"children":[{"tag":"path","svg":true,"attrs":{"d":"M12 3V21M3 12H21"},"children":[]},{"tag":"path","svg":true,"attrs":{"d":"M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5","stroke-opacity":"0.5"},"children":[]}]},{"text":"\n"}]},{"text":"\n{{g.label}}\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{otherOn}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 8px; text-align: left"},"children":[{"text":"\n"},{"tag":"label","svg":false,"attrs":{"for":"cs-other","style":"font-size: 14px; color: #B9C0DE"},"children":[{"text":"Tell us about it"}]},{"text":"\n"},{"tag":"input","svg":false,"attrs":{"id":"cs-other","type":"text","value":"{{goalOther}}","onchange":"{{onGoalOther}}","placeholder":"A few words are plenty","style":"font: inherit; font-size: 16px; color: #EEF1FF; background: rgba(238,241,255,0.06); border: 1px solid rgba(238,241,255,0.18); border-radius: 12px; padding: 12px 14px; min-height: 48px; box-sizing: border-box; width: 100%"},"children":[]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; line-height: 1.5; color: {{accent}}"},"children":[{"text":"Choose as many as you like. Every star adds to the shape."}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"display: flex; flex-direction: column; align-items: center; gap: 14px"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","disabled":"{{goalsNotReady}}","onclick":"{{next3}}","style":"font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 32px; min-height: 52px; background: {{accent}}; color: #0D1440"},"children":[{"text":"Continue"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{isPackage}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"class":"cs-step","style":"width: 100%; max-width: 760px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; margin-top: 16px"},"children":[{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE"},"children":[{"text":"Your constellation"}]},{"text":"\n"},{"tag":"h2","svg":false,"attrs":{"style":"margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.15; letter-spacing: -0.01em"},"children":[{"text":"Here's the shape of it{{forName}}"},{"tag":"em","svg":false,"attrs":{"style":"font-style: italic; color: {{accent}}"},"children":[{"text":"."}]}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"width: 100%; max-width: 640px; box-sizing: border-box; text-align: left; background: rgba(17,25,72,0.85); border: 1px solid rgba(238,241,255,0.12); border-radius: 20px; padding: 18px 26px 20px"},"children":[{"text":"\n"},{"tag":"ul","svg":false,"attrs":{"style":"list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 28px"},"children":[{"text":"\n"},{"tag":"sc-for","svg":false,"attrs":{"list":"{{pkgItems}}","as":"p","hint-placeholder-count":"3"},"children":[{"text":"\n"},{"tag":"li","svg":false,"attrs":{"style":"display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(238,241,255,0.08); font-size: 15px; color: #EEF1FF"},"children":[{"tag":"span","svg":false,"attrs":{},"children":[{"text":"{{p.label}}"}]},{"tag":"span","svg":false,"attrs":{"style":"font-family: 'Cormorant Garamond', serif; font-size: 20px; white-space: nowrap"},"children":[{"text":"{{p.price}}"}]}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{hasDiscount}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: {{accent}}"},"children":[{"tag":"span","svg":false,"attrs":{},"children":[{"text":"Constellation saving, 10% for three or more"}]},{"tag":"span","svg":false,"attrs":{"style":"white-space: nowrap"},"children":[{"text":"−{{discount}}"}]}]},{"text":"\n"}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; margin-top: 12px; border-top: 1px solid rgba(238,241,255,0.2)"},"children":[{"tag":"span","svg":false,"attrs":{"style":"font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #B9C0DE"},"children":[{"text":"Starting from"}]},{"tag":"span","svg":false,"attrs":{"style":"font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 40px; line-height: 1.05; color: {{accent}}"},"children":[{"text":"{{total}}"}]}]},{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #8F97C0"},"children":[{"text":"Final pricing is confirmed after a short kickoff call. Taxes not included."}]},{"text":"\n"}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 20px"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","onclick":"{{plantWish}}","style":"font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 32px; min-height: 52px; background: {{accent}}; color: #0D1440"},"children":[{"text":"Set the course"}]},{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","onclick":"{{talkFirst}}","style":"font: inherit; font-size: 15px; color: #EEF1FF; background: none; border: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; min-height: 44px; padding: 0 6px"},"children":[{"text":"I'd rather chart it together first"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{isPlanted}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"class":"cs-step","style":"width: 100%; max-width: 640px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; margin-top: 16px"},"children":[{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE"},"children":[{"text":"Course set"}]},{"text":"\n"},{"tag":"h2","svg":false,"attrs":{"style":"margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(36px, 3.8vw, 54px); line-height: 1.15; letter-spacing: -0.01em"},"children":[{"text":"You're on your way"},{"tag":"em","svg":false,"attrs":{"style":"font-style: italic; color: {{accent}}"},"children":[{"text":"."}]}]},{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 17px; line-height: 1.6; color: #D3D8F0; max-width: 480px"},"children":[{"text":"We'll be in touch within [RESPONSE TIME] to map out the first leg of the journey."}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{isCall}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"class":"cs-step","style":"width: 100%; max-width: 760px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-top: 16px"},"children":[{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE"},"children":[{"text":"Let's plot it together"}]},{"text":"\n"},{"tag":"h2","svg":false,"attrs":{"style":"margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.15; letter-spacing: -0.01em"},"children":[{"text":"Some courses are best charted together"},{"tag":"em","svg":false,"attrs":{"style":"font-style: italic; color: {{accent}}"},"children":[{"text":"."}]}]},{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 16px; line-height: 1.6; color: #D3D8F0; max-width: 520px"},"children":[{"text":"Book a free 30-minute discovery call and we'll map out a constellation around exactly what you need."}]},{"text":"\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{hasOtherText}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; line-height: 1.5; color: {{accent}}; max-width: 520px"},"children":[{"text":"“{{goalOther}}”"}]},{"text":"\n"}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"role":"group","aria-label":"Choose a day","style":"display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px"},"children":[{"text":"\n"},{"tag":"sc-for","svg":false,"attrs":{"list":"{{dayItems}}","as":"d","hint-placeholder-count":"5"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","aria-pressed":"{{d.pressed}}","onclick":"{{d.pick}}","class":"cs-chip {{d.cls}}"},"children":[{"text":"{{d.label}}"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"role":"group","aria-label":"Choose a time","style":"display: flex; flex-wrap: wrap; justify-content: center; gap: 8px"},"children":[{"text":"\n"},{"tag":"sc-for","svg":false,"attrs":{"list":"{{timeItems}}","as":"tm","hint-placeholder-count":"4"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","aria-pressed":"{{tm.pressed}}","onclick":"{{tm.pick}}","class":"cs-chip {{tm.cls}}"},"children":[{"text":"{{tm.label}}"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 13px; color: #8F97C0"},"children":[{"text":"Times are shown in your time zone."}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 20px"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","disabled":"{{cantBook}}","onclick":"{{bookCall}}","style":"font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border: none; border-radius: 999px; padding: 16px 32px; min-height: 52px; background: {{accent}}; color: #0D1440"},"children":[{"text":"Book my call"}]},{"text":"\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{canSeePackage}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"button","svg":false,"attrs":{"type":"button","onclick":"{{backToPackage}}","style":"font: inherit; font-size: 15px; color: #EEF1FF; background: none; border: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; min-height: 44px; padding: 0 6px"},"children":[{"text":"Back to my constellation"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"sc-if","svg":false,"attrs":{"value":"{{isBooked}}","hint-placeholder-val":"{{ false }}"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"class":"cs-step","style":"width: 100%; max-width: 640px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; margin-top: 16px"},"children":[{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #B9C0DE"},"children":[{"text":"See you under the same sky"}]},{"text":"\n"},{"tag":"h2","svg":false,"attrs":{"style":"margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.2; letter-spacing: -0.01em"},"children":[{"text":"You're booked for "},{"tag":"em","svg":false,"attrs":{"style":"font-style: italic; color: {{accent}}"},"children":[{"text":"{{bookedWhen}}"}]},{"text":"."}]},{"text":"\n"},{"tag":"p","svg":false,"attrs":{"style":"margin: 0; font-size: 17px; line-height: 1.6; color: #D3D8F0; max-width: 480px"},"children":[{"text":"A calendar invite is on its way. Bring your questions. We'll bring the star charts."}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"div","svg":false,"attrs":{"style":"display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 32px; font-size: 14px; color: #B9C0DE"},"children":[{"text":"\n"},{"tag":"span","svg":false,"attrs":{},"children":[{"text":"Step {{stepNum}} of 4"}]},{"text":"\n"},{"tag":"div","svg":false,"attrs":{"role":"progressbar","aria-label":"Onboarding progress","aria-valuemin":"1","aria-valuemax":"4","aria-valuenow":"{{stepNum}}","style":"width: 240px; height: 3px; border-radius: 3px; background: rgba(238,241,255,0.16); overflow: hidden"},"children":[{"text":"\n"},{"tag":"div","svg":false,"attrs":{"style":"width: {{progW}}; height: 100%; background: {{accent}}; transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1)"},"children":[]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n"}]},{"text":"\n\n"},{"tag":"canvas","svg":false,"attrs":{"ref":"{{fxRef}}","aria-hidden":"true","style":"position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 6"},"children":[]},{"text":"\n"}]},{"text":"\n"}]</script>
 <script>
 // ---- Minimal runtime: renders the <template> with the component's values ----
 // Supports {{path}} holes, <sc-if value>, <sc-for list as>, on* events and ref.
@@ -288,32 +70,30 @@ I don't have a name yet. Help me find one.
   function build(nodes, scope, out) {
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];
-      if (n.nodeType === 3) { out.push({ text: interp(n.data, scope) }); continue; }
-      if (n.nodeType !== 1) continue;
-      var tag = n.localName;
-      if (tag === 'sc-if') { if (lookup(n.getAttribute('value').replace(/[{}]/g, ''), scope)) build(n.childNodes, scope, out); continue; }
+      if (n.text != null) { out.push({ text: interp(n.text, scope) }); continue; }
+      var tag = n.tag, attrs = n.attrs;
+      if (tag === 'sc-if') { if (lookup(attrs.value.replace(/[{}]/g, ''), scope)) build(n.children, scope, out); continue; }
       if (tag === 'sc-for') {
-        var list = lookup(n.getAttribute('list').replace(/[{}]/g, ''), scope) || [];
-        var as = n.getAttribute('as') || 'item';
+        var list = lookup(attrs.list.replace(/[{}]/g, ''), scope) || [];
+        var as = attrs.as || 'item';
         for (var j = 0; j < list.length; j++) {
           var sc = Object.create(scope); sc[as] = list[j]; sc.$index = j;
-          build(n.childNodes, sc, out);
+          build(n.children, sc, out);
         }
         continue;
       }
-      var v = { tag: tag, ns: n.namespaceURI, attrs: {}, props: {}, events: {}, ref: null, children: [] };
-      for (var a = 0; a < n.attributes.length; a++) {
-        var name = n.attributes[a].name, val = n.attributes[a].value;
-        if (name.indexOf('hint-') === 0) continue;
+      var v = { tag: tag, ns: n.svg ? 'http://www.w3.org/2000/svg' : 'http://www.w3.org/1999/xhtml', attrs: {}, props: {}, events: {}, ref: null, children: [] };
+      Object.keys(attrs).forEach(function(name) {
+        var val = attrs[name];
+        if (name.indexOf('hint-') === 0) return;
         var m = val.match(WHOLE), raw = m ? lookup(m[1], scope) : interp(val, scope);
-        if (name.indexOf('on') === 0 && name.length > 2) { v.events[name.slice(2)] = raw; continue; }
-        if (name === 'ref') { v.ref = raw; continue; }
-        if (name === 'value' || name === 'checked') { v.props[name] = raw; continue; }
-        if (name === 'disabled') { if (raw === true || raw === '' || raw === 'true') v.attrs.disabled = ''; continue; }
-        if (raw === false || raw == null) continue;
-        v.attrs[name] = String(raw);
-      }
-      build((n.content || n).childNodes, scope, v.children);
+        if (name.indexOf('on') === 0 && name.length > 2) { v.events[name.slice(2).toLowerCase()] = raw; return; }
+        if (name === 'ref') { v.ref = raw; return; }
+        if (name === 'value' || name === 'checked') { v.props[name] = raw; return; }
+        if (name === 'disabled') { if (raw === true || raw === '' || raw === 'true') v.attrs.disabled = ''; return; }
+        if (raw !== false && raw != null) v.attrs[name] = String(raw);
+      });
+      build(n.children, scope, v.children);
       out.push(v);
     }
     return out;
@@ -327,6 +107,7 @@ I don't have a name yet. Help me find one.
     if (v.text != null) return document.createTextNode(v.text);
     return v.ns && v.ns !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(v.ns, v.tag) : document.createElement(v.tag);
   }
+  var pendingRefs = [];
   function update(el, v, fresh) {
     var old = el.__attrs || {};
     for (var k in old) if (!(k in v.attrs)) el.removeAttribute(k);
@@ -341,7 +122,7 @@ I don't have a name yet. Help me find one.
       el.__h[real] = v.events[ev];
     }
     patch(el, v.children);
-    if (fresh && typeof v.ref === 'function') v.ref(el);
+    if (typeof v.ref === 'function' && el.__ref !== v.ref) { el.__ref = v.ref; pendingRefs.push(function () { v.ref(el); }); }
   }
   function patch(parent, vnodes) {
     for (var i = 0; i < vnodes.length; i++) {
@@ -361,11 +142,31 @@ I don't have a name yet. Help me find one.
 
   window.__dcMount = function (Component) {
     var root = document.getElementById('app'), tpl = document.getElementById('tpl');
+    var source = JSON.parse(tpl.textContent);
     var c = new Component();
     c.props = { accent: ACCENT };
     c.state = c.state || {};
+    var params = new URLSearchParams(location.search);
+    var sample = params.get('sample');
+    c.posterOnly = params.get('poster') === '1';
+    var stages = {role:1, name:2, goals:3, recommendation:4};
+    if (stages[sample]) {
+      c.state = {onbOn:true, heroGone:true, night:true, dis:[true,true,true,true,true], step:stages[sample], role:'Illustrator', biz:'North Studio', goals:sample==='goals'||sample==='recommendation'?['strategy','identity','website']:[]};
+    }
     var queued = false;
-    function render() { queued = false; patch(root, build(tpl.content.childNodes, c.renderVals(), [])); }
+    function render() {
+      queued = false;
+      pendingRefs = [];
+      patch(root, build(source, c.renderVals(), []));
+      var fallback = document.getElementById('first-paint');
+      if (fallback) fallback.remove();
+      var refs = pendingRefs; pendingRefs = [];
+      refs.forEach(function (fn) { fn(); });
+      if (stages[sample] && !c.sampleInitialized) {
+        c.sampleInitialized = true;
+        c.launched = true; c.K = c.Ktarget = 1; c.rest = c._spotPos();
+      }
+    }
     c._schedule = function () { if (!queued) { queued = true; Promise.resolve().then(render); } };
     render();
   };
@@ -636,6 +437,7 @@ class Component extends DCLogic {
     var self = this;
     this.cv = el;
     this.ctx = el.getContext('2d');
+    if (!this.ctx) throw new Error("Canvas 2D is unavailable");
     this.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this.t0 = performance.now();
     this.last = this.t0;
@@ -662,8 +464,8 @@ class Component extends DCLogic {
     }
     var loop = function (now) {
       if (!self.cv) return;
-      self._frame(now);
-      self.raf = requestAnimationFrame(loop);
+      self._frame(self.posterOnly ? self.t0 + 15000 : now);
+      if (!self.posterOnly) self.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
   }
@@ -1174,7 +976,13 @@ class Component extends DCLogic {
   }
 }
 
-window.__dcMount(Component);
+try { window.__dcMount(Component); }
+catch (error) {
+  console.error('Brand Observatory startup failed', error);
+  var message = document.getElementById('boot-message');
+  if (message) message.textContent = 'The interactive experience could not start. Refresh to try again.';
+}
 </script>
 </body>
 </html>
+

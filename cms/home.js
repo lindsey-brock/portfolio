@@ -235,9 +235,9 @@ html:has(dialog.ns-full[open]){overflow:hidden}
   else if(p.id===observatory.id){
    card.id='brand-observatory';
    const stage=C.node('div','ds-stage observatory-stage'),poster=C.node('iframe'),launch=C.node('button','cms-gb-launch','Open interactive preview ↗');
-   poster.src='/brand-observatory-demo/';poster.title='The Brand Observatory animated homepage';poster.loading='lazy';poster.tabIndex=-1;poster.setAttribute('aria-hidden','true');poster.inert=true;
+   poster.src='/brand-observatory-demo/?v=2';poster.title='The Brand Observatory animated homepage';poster.loading='lazy';poster.tabIndex=-1;poster.setAttribute('aria-hidden','true');poster.inert=true;
    launch.type='button';launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-label','Open The Brand Observatory interactive preview');
-   const open=()=>showPreview('/brand-observatory-demo/','The Brand Observatory · Interactive experience');
+   const open=()=>showPreview('/brand-observatory-demo/?v=2','The Brand Observatory · Interactive experience');
    stage.append(poster);stage.addEventListener('click',open);launch.addEventListener('click',open);
    visual.classList.add('ds-visual');visual.replaceChildren(stage,launch);
    const fit=()=>poster.style.transform='scale('+stage.clientWidth/1280+')';new ResizeObserver(fit).observe(stage);fit();
@@ -276,4 +276,5 @@ html:has(dialog.ns-full[open]){overflow:hidden}
  if(location.hash==="#demcon")requestAnimationFrame(()=>document.getElementById("demcon")?.scrollIntoView({block:"start"}));
  if(location.hash==="#neapstate")requestAnimationFrame(()=>document.getElementById("neapstate")?.scrollIntoView({block:"start"}));
 })().catch(error=>{console.error(error);const status=document.getElementById('cms-work-status');if(status){status.hidden=false;status.removeAttribute('aria-busy');status.removeAttribute('aria-label');status.replaceChildren();const box=document.createElement('div');box.className='cms-load-error';box.textContent='Projects temporarily unavailable.';const retry=document.createElement('button');retry.className='cms-retry';retry.type='button';retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(retry);status.append(box)}});
+
 

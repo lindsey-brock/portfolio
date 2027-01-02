@@ -1335,6 +1335,15 @@
   }
   if (portfolioHeroOnly) {
     document.documentElement.classList.add('portfolio-hero-only');
+    // The title parent handles the timed fade; clear the exported child
+    // placeholders instead of relying on the full-page reveal observer.
+    document.querySelectorAll('.framer-6c79b6 [style]').forEach(function(el){
+      if(el.style.opacity !== '' && Number(el.style.opacity) === 0){
+        el.style.opacity = '1';
+        if(el.style.transform.indexOf('translateY') !== -1)el.style.transform='none';
+      }
+    });
+
     // Keep the header as part of the composition, but only the project-card preview navigates the full site.
     document.addEventListener('click',function(e){
       var a=e.target.closest('a[href]');

@@ -235,7 +235,7 @@ html:has(dialog.ns-full[open]){overflow:hidden}
   else if(p.id===observatory.id){
    card.id='brand-observatory';
    const stage=C.node('div','ds-stage observatory-stage'),poster=C.node('iframe'),launch=C.node('button','cms-gb-launch','Open interactive preview ↗');
-   poster.src='/brand-observatory-demo/?preview=card&v=3';poster.title='The Brand Observatory animated homepage';poster.loading='lazy';poster.tabIndex=-1;poster.setAttribute('aria-hidden','true');poster.inert=true;
+   poster.src='/brand-observatory-demo/?preview=card&v=4';poster.title='The Brand Observatory animated homepage';poster.loading='eager';poster.tabIndex=-1;poster.setAttribute('aria-hidden','true');poster.inert=true;
    launch.type='button';launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-label','Open The Brand Observatory interactive preview');
    const open=()=>showPreview('/brand-observatory-demo/?v=3','The Brand Observatory · Interactive experience');
    stage.append(poster);stage.addEventListener('click',open);launch.addEventListener('click',open);

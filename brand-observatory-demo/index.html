@@ -156,6 +156,7 @@ a{color:#EEF1FF}a:hover{color:#F2DFA7}
     var sample = params.get('sample');
     c.posterOnly = params.get('poster') === '1';
     c.posterFrame = c.posterOnly ? sample : null;
+    c.cardPreview = params.get('preview') === 'card' && window.parent !== window && !c.posterOnly && !sample;
     if (c.posterOnly) document.body.classList.add('still-frame');
     var stages = {role:1, name:2, goals:3, recommendation:4, arrival:1};
     if (stages[sample]) {
@@ -425,6 +426,10 @@ class Component extends DCLogic {
     this.raf = 0;
     if (this.ro) this.ro.disconnect();
     this.ro = null;
+    if (this.cardMessage) window.removeEventListener('message', this.cardMessage);
+    if (this.cardVisibility) document.removeEventListener('visibilitychange', this.cardVisibility);
+    this.cardMessage = this.cardVisibility = null;
+    this.cardActive = false;
   }
 
   _sprite(r, g, b) {
@@ -465,13 +470,23 @@ class Component extends DCLogic {
       this.seed = [];
       for (var i = 0; i < 12; i++) this.seed.push(Math.random() * 6.283);
     }
+    this.W = this.H = 0;
     this._resize();
     if (window.ResizeObserver && !this.posterOnly) {
-      this.ro = new ResizeObserver(function () { self._resize(); });
+      this.ro = new ResizeObserver(function () {
+        if (!self.cardPreview || self.cardActive) self._resize();
+      });
       this.ro.observe(el);
     }
     var loop = function (now) {
       if (!self.cv) return;
+      if (self.cardPreview) {
+        self.raf = 0;
+        if (!self.cardActive) return;
+        if (!self.W || self.cv.clientWidth !== self.W || self.cv.clientHeight !== self.H) {
+          if (!self._resize()) { self.raf = requestAnimationFrame(loop); return; }
+        }
+      }
       if (self.posterOnly) {
         self._resize();
         if (self.posterFrame === 'flight') {
@@ -489,13 +504,45 @@ class Component extends DCLogic {
       self._frame(now);
       self.raf = requestAnimationFrame(loop);
     };
-    if (this.posterOnly && document.fonts && document.fonts.ready) document.fonts.ready.then(function(){self.raf=requestAnimationFrame(loop);});
+    if (this.cardPreview) {
+      // The parent owns visibility because the card is a scaled, lazy-loaded iframe.
+      var visible = false, pausedAt = this.t0;
+      this.cardActive = false;
+      this.cardVisibility = function () {
+        var active = visible && !document.hidden;
+        if (active === self.cardActive) return;
+        self.cardActive = active;
+        var now = performance.now();
+        if (active) {
+          self.t0 += now - pausedAt;
+          self.last = now;
+          if (!self.W || self.cv.clientWidth !== self.W || self.cv.clientHeight !== self.H) self._resize();
+          self.raf = requestAnimationFrame(loop);
+        } else {
+          pausedAt = now;
+          if (self.raf) cancelAnimationFrame(self.raf);
+          self.raf = 0;
+        }
+      };
+      this.cardMessage = function (event) {
+        if (event.source !== window.parent || event.origin !== location.origin ||
+          !event.data || event.data.type !== 'observatory-card-visibility') return;
+        visible = event.data.visible === true;
+        self.cardVisibility();
+      };
+      window.addEventListener('message', this.cardMessage);
+      document.addEventListener('visibilitychange', this.cardVisibility);
+      if (this.W) this._frame(this.t0);
+      window.parent.postMessage({type:'observatory-card-ready'}, location.origin);
+    }
+    else if (this.posterOnly && document.fonts && document.fonts.ready) document.fonts.ready.then(function(){self.raf=requestAnimationFrame(loop);});
     else this.raf = requestAnimationFrame(loop);
   }
 
   _resize() {
     var el = this.cv;
-    if (!el) return;
+    if (!el) return false;
+    if (this.cardPreview && (el.clientWidth < 2 || el.clientHeight < 2)) return false;
     var W = Math.max(1, el.clientWidth), H = Math.max(1, el.clientHeight);
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     el.width = Math.round(W * dpr);
@@ -568,6 +615,7 @@ class Component extends DCLogic {
       return s.y + s.d * 0.5 + 14 < back[bi][1];
     });
     if (this.launched && !this.fly) this.rest = this._spotPos();
+    return true;
   }
 
   // ---- geometry helpers (canvas coordinates) ----

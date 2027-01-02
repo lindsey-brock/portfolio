@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4"/>
+<link rel="alternate icon" href="/favicon.ico?v=4"/>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Democracy Conference — Web implementation & interaction design | Lindsey Brock Morales</title>
+<meta name="description" content="DemCon: implementation of the conference brand, interaction design, web experience and participation flows.">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0c0c0c;
+  --bg2:#111111;
+  --bg3:#161616;
+  --text:#f5f0e8;
+  --muted:#8a8478;
+  --accent:#e8c547;
+  --red:#c94040;
+  --border:rgba(245,240,232,0.1);
+  --display:'Bebas Neue',sans-serif;
+  --serif:'Libre Baskerville',serif;
+  --sans:'DM Sans',sans-serif;
+}
+html,body{height:100%;overflow:hidden;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent);}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 48px;height:60px;
+  background:rgba(12,12,12,0.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:var(--display);font-size:28px;letter-spacing:0.15em;color:var(--text);text-decoration:none;line-height:1;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:0;align-items:center;height:100%;}
+.nav-link{
+  font-family:var(--sans);font-size:11px;font-weight:500;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  padding:0 24px;height:100%;display:flex;align-items:center;
+  border-bottom:2px solid transparent;
+  transition:color 0.2s,border-color 0.2s;
+}
+.nav-link:hover{color:var(--accent);border-bottom-color:var(--accent);}
+.nav-cta{
+  font-family:var(--sans);font-size:11px;font-weight:500;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--bg);background:var(--accent);
+  padding:10px 20px;text-decoration:none;margin-left:16px;
+  transition:opacity 0.2s;border-bottom:2px solid transparent !important;
+}
+.nav-cta:hover{opacity:0.85;color:var(--bg);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);transition:all 0.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+@media(max-width:768px){
+  .hamburger{display:flex;}
+  .nav-links{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(12,12,12,0.98);backdrop-filter:blur(16px);flex-direction:column;align-items:stretch;height:auto;border-bottom:1px solid var(--border);z-index:199;padding:16px 0;}
+  .nav-links.open{display:flex;}
+  .nav-link{height:auto;padding:16px 24px;border-bottom:none;border-top:1px solid var(--border);}
+  .nav-link:first-child{border-top:none;}
+  .nav-cta{margin:16px 24px 8px;padding:14px 24px;text-align:center;justify-content:center;}
+}
+
+/* CAROUSEL */
+.carousel-outer{
+  position:fixed;
+  top:60px;left:0;right:0;
+  bottom:100px;
+  overflow:hidden;
+  z-index:1;
+}
+.carousel-track{
+  display:flex;
+  height:100%;
+  transition:transform 0.6s cubic-bezier(0.16,1,0.3,1);
+  will-change:transform;
+}
+
+/* SLIDES */
+.slide{
+  min-width:100vw;
+  height:100%;
+  overflow-y:auto;
+  padding:40px 120px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  position:relative;
+  border-right:1px solid var(--border);
+}
+.slide:nth-child(odd){background:var(--bg);}
+.slide:nth-child(even){background:var(--bg2);}
+.slide-rule{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--red),var(--accent));opacity:0.4;}
+.slide-label{font-size:9px;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+.slide-heading{font-family:var(--display);font-size:clamp(36px,5vw,72px);letter-spacing:0.03em;line-height:1;margin-bottom:36px;}
+.slide-heading span{color:var(--accent);}
+
+/* HERO — dark red tint for this project */
+.slide-hero{background:linear-gradient(135deg,#101633 0%,#0c0c0c 65%) !important;}
+.slide-hero{padding-top:24px;}
+.slide-hero .case-title{font-size:clamp(40px,6vw,88px);}
+.slide-hero .slide-rule{opacity:1;}
+.back-link{
+  font-family:var(--sans);font-size:11px;font-weight:500;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  margin-bottom:32px;transition:color 0.2s;
+}
+.back-link:hover{color:var(--accent);}
+.case-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.case-tag{font-size:9px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--accent);color:var(--accent);}
+.case-tag.muted{border-color:var(--border);color:var(--muted);}
+.case-title{font-family:var(--display);font-size:clamp(48px,7vw,100px);line-height:0.92;letter-spacing:0.02em;margin-bottom:28px;}
+.case-title span{color:var(--accent);}
+.case-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:28px;border-top:1px solid var(--border);}
+.case-intro-text{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--muted);line-height:1.8;}
+.case-meta{display:flex;flex-direction:column;gap:16px;}
+.case-meta-label{font-size:9px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+.case-meta-value{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+
+/* TEXT */
+.body-text{font-family:var(--serif);font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:20px;}
+.body-text strong{color:var(--text);font-style:normal;font-weight:700;}
+.body-text em{color:var(--text);}
+
+/* CALLOUT */
+.callout{border-left:3px solid var(--accent);padding:20px 28px;background:rgba(232,197,71,0.04);margin:24px 0;}
+.callout-text{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--text);line-height:1.7;}
+
+/* CALLOUT RED */
+.callout-red{border-left:3px solid var(--red);padding:20px 28px;background:rgba(201,64,64,0.04);margin:24px 0;}
+.callout-red .callout-text{color:var(--text);}
+
+/* TECH PILLS */
+.tech-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;}
+.tech-pill{font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--border);color:var(--muted);}
+
+/* ARCH BLOCK */
+.arch-block{background:var(--bg3);border:1px solid var(--border);padding:32px;margin:24px 0;}
+.arch-title{font-family:var(--display);font-size:18px;letter-spacing:0.05em;color:var(--accent);margin-bottom:20px;}
+.arch-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.arch-item{display:flex;gap:14px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.arch-item:last-child{border-bottom:none;padding-bottom:0;}
+.arch-arrow{color:var(--accent);font-size:13px;flex-shrink:0;margin-top:3px;}
+.arch-text{font-size:13px;color:var(--muted);line-height:1.6;}
+.arch-text strong{color:var(--text);}
+
+/* TIMELINE EVENT CARDS */
+.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:24px 0;}
+.event-card{padding:24px;background:var(--bg3);border:1px solid var(--border);}
+.event-year{font-family:var(--display);font-size:28px;letter-spacing:0.05em;color:var(--accent);line-height:1;margin-bottom:8px;}
+.event-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:6px;line-height:1.4;}
+.event-desc{font-family:var(--serif);font-size:11px;font-style:italic;color:var(--muted);line-height:1.6;}
+
+/* METHOD CARDS */
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:24px 0;}
+.method-card{padding:28px;background:var(--bg3);border:1px solid var(--border);}
+.method-label{font-size:9px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.method-title{font-family:var(--display);font-size:20px;letter-spacing:0.05em;margin-bottom:10px;}
+.method-desc{font-family:var(--serif);font-size:12px;font-style:italic;color:var(--muted);line-height:1.7;}
+
+/* STAT BLOCKS */
+.stat-row{display:flex;gap:2px;margin:24px 0;}
+.stat-block{flex:1;padding:28px 20px;background:var(--bg3);border:1px solid var(--border);text-align:center;}
+.stat-num{font-family:var(--display);font-size:clamp(36px,4vw,56px);color:var(--accent);line-height:1;margin-bottom:6px;}
+.stat-label{font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+
+/* PROGRESS */
+.progress{
+  position:fixed;
+  bottom:90px;left:0;right:0;
+  z-index:200;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:10px 0;
+  background:rgba(12,12,12,0.95);
+  backdrop-filter:blur(8px);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.progress-num{font-family:var(--display);font-size:13px;letter-spacing:0.15em;color:var(--muted);}
+.progress-num.current{color:var(--accent);}
+.progress-dots{display:flex;gap:6px;align-items:center;}
+.progress-dot{width:6px;height:6px;border-radius:50%;background:var(--border);transition:background 0.3s,transform 0.3s;}
+.progress-dot.active{background:var(--accent);transform:scale(1.3);}
+
+/* CHEVRONS */
+.chevron{
+  position:fixed;top:50%;transform:translateY(-50%);
+  z-index:200;width:56px;height:56px;
+  border:1px solid var(--border);
+  background:rgba(12,12,12,0.8);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  transition:border-color 0.2s,background 0.2s;
+  animation:chevpulse 2s ease-in-out infinite;
+}
+.chevron:hover{border-color:var(--accent);background:rgba(232,197,71,0.08);}
+.chevron svg{width:20px;height:20px;stroke:var(--accent);stroke-width:2;fill:none;}
+.chevron-left{left:24px;}
+.chevron-right{right:24px;}
+.chevron.hidden{opacity:0;pointer-events:none;}
+@keyframes chevpulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(232,197,71,0.3);}
+  50%{box-shadow:0 0 0 8px rgba(232,197,71,0);}
+}
+
+/* NEXT PROJECT */
+.next-project-footer{
+  position:fixed;bottom:0;left:0;right:0;height:100px;
+  background:rgba(12,12,12,0.98);border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;z-index:200;
+  text-decoration:none;color:inherit;transition:background 0.2s;
+}
+.next-project-footer:hover{background:#111;}
+.next-footer-left{display:flex;flex-direction:column;gap:4px;}
+.next-footer-label{font-size:9px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);}
+.next-footer-title{font-family:var(--display);font-size:clamp(18px,2.5vw,28px);letter-spacing:0.05em;line-height:1;}
+.next-footer-arrow{font-size:28px;color:var(--accent);transition:transform 0.3s;}
+.next-project-footer:hover .next-footer-arrow{transform:translate(6px,-6px);}
+
+@media(max-width:900px){
+  nav{padding:0 24px;}
+  .slide{padding:32px 24px;}
+  .two-col{grid-template-columns:1fr;gap:32px;}
+  .event-grid{grid-template-columns:1fr;}
+  .method-grid{grid-template-columns:1fr;}
+  .stat-row{flex-wrap:wrap;}
+  .stat-block{min-width:calc(50% - 2px);}
+  .chevron-left{left:12px;}
+  .chevron-right{right:12px;}
+  .next-project-footer{padding:0 24px;}
+  .case-intro-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .slide{padding:24px 20px;}
+  .case-title{font-size:clamp(40px,12vw,80px);}
+}
+@media(max-width:768px){
+  .chevron{top:auto;bottom:90px;transform:none;width:44px;height:44px;border:none;background:transparent;backdrop-filter:none;animation:none;z-index:201;}
+  .chevron svg{width:16px;height:16px;}
+  .chevron-left{left:0;}
+  .chevron-right{right:0;left:auto;}
+  .progress{padding:10px 44px;}
+}
+.nav-link[hidden]{display:none!important}
+ 
+.carousel-outer{bottom:111px}.next-project-footer{height:69px}.progress{bottom:69px}
+.slide{padding:32px max(86px,7vw) 44px}
+
+.slide{display:block;padding:36px max(94px,8.33vw) 60px;scrollbar-color:var(--accent) transparent}
+.slide-hero{padding-top:24px}
+.slide h1,.slide h2{color:var(--text);font:700 clamp(38px,3.8vw,56px)/1.08 var(--display);text-transform:uppercase;letter-spacing:.015em;margin:0 0 30px}
+.slide p{font:400 clamp(15px,1.3vw,19px)/1.6 var(--serif);color:#aaa399;margin:0 0 24px}
+.slide p strong{color:var(--accent);font-weight:400;text-transform:uppercase}
+.ns-link{padding:10px 14px;display:inline-block;background:transparent;color:var(--accent);font:600 12px var(--sans);border:1px solid #e8c54766;text-decoration:none;cursor:pointer;margin:0 0 20px}
+.ns-link:hover{border-color:var(--accent)}
+.ns-gallery,.ns-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:20px;margin-top:8px}
+.ns-gallery figure{margin:0;border:1px solid #635e4c;background:#171717;border-radius:6px;padding:15px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.ns-gallery button{cursor:zoom-in;border:none;background:#0b0b0b;width:100%;flex:1}
+.ns-gallery img{width:100%;display:block;max-height:62vh;object-fit:contain}
+.ns-gallery figcaption{font-size:13px;font-weight:500;line-height:1.55;color:#d9d4c9;padding-top:12px}
+.ns-steps{grid-template-columns:repeat(3,1fr);margin:20px 0}
+.ns-steps div{background:#171717;border:1px solid var(--border);border-top:2px solid var(--accent);padding:16px;font-size:14px;line-height:1.55;color:#ccc6bd}
+.ns-steps b,.ns-heading{display:block;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font:600 12px/1.5 var(--sans);margin-bottom:10px}
+.ns-identity{display:flex;gap:20px;margin:14px 0 28px}.ns-identity div{display:flex;align-items:center;justify-content:center;gap:12px;background:#f8f6ea;color:#14352e;flex:1;border-radius:8px;padding:36px 8px;font:500 clamp(26px,3.3vw,52px) Newsreader,Georgia,serif}.ns-identity div+div{background:#1b3d37;color:#f5faf8}.ns-identity svg{width:1.55em;height:1.55em}
+@font-face{font-family:Newsreader;src:url('/cms/assets/neapstate/newsreader.woff2');font-weight:200 800}
+dialog{background:var(--bg);color:var(--text);border:1px solid var(--accent);width:96vw;height:94dvh;max-width:none;max-height:none;margin:auto;border-radius:8px;overflow:hidden}
+dialog::backdrop{background:#000c}dialog header{display:flex;align-items:center;gap:14px;height:50px;padding:0 15px;font-size:13px}
+dialog header a{margin-left:auto;color:var(--accent)}dialog button{color:inherit;background:transparent;cursor:pointer;padding:6px;border:1px solid var(--border)}
+dialog iframe,dialog img{width:100%;height:calc(100% - 50px);border:0;object-fit:contain}
+.progress-dot{border:0;cursor:pointer;width:10px;height:10px}.progress-dots{gap:12px}
+@media(max-width:900px){.slide{padding:28px 75px 50px}.ns-identity{flex-direction:column}.ns-steps{grid-template-columns:1fr}}
+@media(max-width:768px){.slide{padding:22px 22px 36px}.chevron{top:auto;bottom:69px;transform:none}.next-project-footer{padding:0 22px}.progress{height:42px;z-index:150}.slide h1,.slide h2{font-size:34px}.progress-dots{gap:9px}}
+@media(prefers-reduced-motion:reduce){.carousel-track{transition:none}.chevron{animation:none}}
+.cms-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:10px;margin-bottom:24px}
+.cms-choice-card{background:#161616;border:1px solid #5b5140;border-radius:7px;text-align:left;display:flex;flex-direction:column;gap:12px;padding:16px;min-width:0;color:#f5f0e8;font:inherit;cursor:pointer;transition:border-color .2s}
+.cms-choice-card:hover,.cms-choice-card:focus-visible{border-color:#e8c547;outline:2px solid #e8c547;outline-offset:2px}
+.cms-choice-card .cms-media,.cms-choice-placeholder{width:100%;aspect-ratio:16/9;height:auto;max-height:260px;object-fit:contain;display:block;border:0;background:#0c0c0c;border-radius:5px}
+.cms-choice-eyebrow-title{color:#f5f0e8;font-size:clamp(19px,1.8vw,27px);font-weight:600;letter-spacing:.035em;text-transform:uppercase}
+.cms-choice-description{font:14px/1.5 'DM Sans',sans-serif;color:#b5aea0}
+.cms-choice-link{font:600 13px/1.4 'DM Sans',sans-serif;color:#e8c547;margin-top:auto}
+.cms-choice-card{text-decoration:none}
+@media(max-width:760px){.cms-choice-grid{grid-template-columns:1fr}.cms-choice-card{padding:12px}}
+@font-face{font-family:Hidalgo;src:url('https://www.thedemcon.org/assets/framer/assets/3r0qRggOlIPkWdB8ceKNZB7REs.woff2') format('woff2');font-display:swap}@font-face{font-family:Goodneighbor;src:url('https://www.thedemcon.org/assets/framer/assets/2byXkR6qnOW43UzYoitwi3yI5k0.woff2') format('woff2');font-display:swap}.dem-brand .dem-word,.dem-sys .sample{font-family:Hidalgo,'League Spartan',sans-serif;font-weight:400;letter-spacing:-0.01em;font-feature-settings:"blwf" on,"cv09" on,"cv03" on,"cv04" on,"cv11" on}.dem-brand .dem-script,.dem-sys .script{font-family:Goodneighbor,Kalam,cursive;font-weight:400;font-style:normal}.scrub-panel{background:#181818;border:1px solid #444;padding:16px;margin:18px 0}.scrub-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}.scrub-controls button{border:1px solid #e8c547;color:#e8c547;padding:10px 14px;background:none;cursor:pointer}.scrub-controls button[aria-pressed=true]{background:#e8c547;color:#111}.scrub-slider{display:flex;align-items:center;gap:16px;margin-top:12px;font:500 14px var(--sans);color:#e8c547}.scrub-slider input{flex:1;min-width:100px;accent-color:#e8c547}.scrub-panel .dem-frame{aspect-ratio:1280/680}.scrub-panel .dem-frame iframe{height:680px}.scrub-panel .salon-wipe-component{aspect-ratio:1280/800;background:#fff}.scrub-panel .salon-wipe-component iframe{height:800px}</style>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Milonga&amp;family=Alegreya+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+.slide h1,.slide h2{margin-bottom:18px}
+.slide p{max-width:920px;margin-bottom:16px}
+.intro-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.intro-top h1{margin-bottom:8px}.case-tags{margin-bottom:10px}
+.back-link{margin-bottom:16px}.case-tag{font-size:10px}
+.scope{font:500 13px/1.5 var(--sans);color:#c3bdb3;margin:0 0 16px}
+.preview-stage{position:relative;width:100%;aspect-ratio:1280/780;overflow:hidden;background:#10194d;border:1px solid #474d6f;margin:10px 0 0}
+.slide-hero .preview-stage{max-width:min(100%,880px);margin-inline:auto}.slide-hero .preview-toolbar{max-width:880px;margin-inline:auto;padding-top:5px;padding-bottom:5px}.slide-hero .scope{margin-bottom:8px}.slide-hero p{font-size:clamp(16px,1.5vw,19px);margin-bottom:9px}.slide-hero .back-link{margin-bottom:10px}
+.preview-stage iframe{border:0;position:absolute;top:0;left:0;width:1280px;height:780px;max-width:none;transform-origin:top left;display:block}
+.preview-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0 18px;font:400 13px/1.5 var(--sans);color:#bcb6ae}
+.demo-action{color:var(--accent);border:1px solid #e8c54780;background:#151515;padding:10px 16px;font:600 12px var(--sans);cursor:pointer;text-decoration:none}
+.demo-action:hover,.demo-action:focus-visible{background:var(--accent);color:#111}
+.deck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0}
+.deck-card{background:#161616;border:1px solid var(--border);padding:22px;min-width:0}
+.deck-card h3{font:600 16px/1.4 var(--sans);color:var(--text);margin-bottom:10px}
+.deck-card p,.slide .deck-card p{font:400 14px/1.6 var(--sans);color:#ccc6bd;margin:0}
+.concept-panel{background:linear-gradient(160deg,#0b2290 0%,#0a1660 65%,#130604 100%);min-height:180px;border:1px solid #545b84;padding:26px;display:grid;grid-template-columns:1fr minmax(110px,25%);align-items:center;color:#fcebd6;gap:20px}
+.concept-panel .quote{font:400 clamp(27px,4vw,55px)/1.07 Milonga,Georgia,serif;letter-spacing:-.03em}.concept-panel em{display:block;color:#fe7539}
+.seed-mark{width:100%;max-width:150px;justify-self:center;overflow:visible;filter:drop-shadow(0 0 10px #dce5ff80)}
+.font-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0 8px}
+.font-controls label{font:600 12px/1.4 var(--sans);color:#e9dfd0;display:grid;gap:5px;flex:1;min-width:min(100%,180px)}
+.font-controls select{appearance:none;background:#191919 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23f5f0e8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:44px!important;color:#f5f0e8;border:1px solid #736753;padding:10px;font:500 14px var(--sans);min-height:44px;width:100%}
+.font-controls .demo-action{min-height:44px}
+.font-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#b9b1a6;font:400 13px/1.5 var(--sans);min-height:20px}
+#font-load{color:#e8c547}
+.palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 22px}
+.swatch{min-width:0;display:flex;flex-direction:column;justify-content:space-between;min-height:112px;padding:12px;border:1px solid #ffffff30;color:#fcebd6;font:500 12px/1.4 var(--sans)}
+.swatch b{font-size:13px}.swatch span{font-variant-numeric:tabular-nums}
+.system-board{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+.system-module{container-type:inline-size;padding:22px;background:#10194d;border:1px solid #fcebd633;color:#fcebd6;min-width:0}
+.system-module h3{font:600 11px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#b6c1ed;margin-bottom:15px}
+.system-wordmark{display:flex;align-items:center;gap:8px;font:400 clamp(16px,5cqi,34px)/1.1 Milonga,Georgia,serif;letter-spacing:-.04em}
+.system-wordmark em{color:#fe7539}.system-wordmark svg{width:1.17em;height:1.45em;flex:none}
+.sample-heading{font:400 clamp(32px,12cqi,88px)/.98 Milonga,Georgia,serif;color:#fcebd6;margin:8px 0 0;letter-spacing:-.04em}
+.sample-heading em{color:#fe7539;display:block}
+.type-role{display:block;color:#b6c1ed;font:500 11px/1.4 var(--sans);margin:14px 0 8px}.type-role:first-of-type{margin-top:0}.system-text{font:400 17px/1.4 'Alegreya Sans',sans-serif;color:#e9d8c3}
+.system-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.system-button{font:600 17px 'Alegreya Sans',sans-serif;padding:12px 19px;background:#fe7539;color:#111a43;border:1px solid #ffad7d;border-bottom:5px solid #b94f24;border-radius:2px;cursor:default}
+.system-link{font:500 17px 'Alegreya Sans',sans-serif;color:#fcebd6;border-bottom:1px dashed #fcebd6;padding-bottom:4px}
+.system-nav{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap;font:500 16px 'Alegreya Sans',sans-serif}
+.system-signin{padding:6px 12px;border:1px solid #fcebd6}
+.motion-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.motion-track div{border-top:2px solid #fe7539;padding:16px;background:#181818;font:14px/1.55 var(--sans);color:#cfc7bc}
+.motion-frame{display:block;width:100%;height:auto;aspect-ratio:800/549;object-fit:cover;border:1px solid #474d6f;margin-bottom:12px}.motion-track b{display:block;color:#fcebd6;margin:5px 0;font-size:16px}.motion-track span{color:#fe7539;font:500 12px var(--sans)}
+.case-cta{font:500 14px var(--sans);color:var(--accent)}
+dialog{padding:0;max-width:none;max-height:none;margin:auto;width:min(97vw,1500px);height:94dvh;border:1px solid var(--accent)}
+dialog header{height:48px}dialog iframe{height:calc(100% - 48px);width:100%;border:0}
+.progress-dot{width:18px;height:18px;box-shadow:inset 0 0 0 5px #0e0e0e}
+.progress-dot:focus-visible{outline:2px solid var(--accent)}
+@media(max-width:768px){.deck-grid,.system-board,.motion-track{grid-template-columns:1fr}.palette{grid-template-columns:repeat(2,minmax(0,1fr))}.concept-panel{grid-template-columns:1fr}.concept-panel .seed-mark{display:none}.slide h1,.slide h2{font-size:34px}.preview-toolbar{align-items:flex-start}.font-controls label{flex:1 1 100%}.progress-dots{gap:4px}.progress-dot{width:14px;height:14px;box-shadow:inset 0 0 0 3px #0e0e0e}.back-link{font-size:10px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700;900&family=Kalam:wght@700&family=IBM+Plex+Mono&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"><style>
+.dem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}.dem-frame{aspect-ratio:1280/780;position:relative;overflow:hidden;border:1px solid #444;background:#fff500}.dem-frame iframe{position:absolute;inset:0;width:1280px;height:780px;border:0;transform-origin:top left;pointer-events:none}.dem-frame.interactive iframe{pointer-events:auto}.dem-caption{font:500 13px/1.5 var(--sans);color:#c3bdb3;margin:10px 0}.dem-brand{color:#111;background:#fff500;padding:30px;display:grid;grid-template-columns:1fr minmax(100px,30%);gap:20px;align-items:center}.dem-brand img{width:100%;max-width:300px}.dem-brand .dem-word{font:400 clamp(54px,8vw,110px)/.87 Hidalgo,'League Spartan',Impact,sans-serif;font-feature-settings:'blwf' 1,'cv09' 1,'cv03' 1,'cv04' 1,'cv11' 1;color:#00b3ff;-webkit-text-stroke:2px #111;paint-order:stroke fill;filter:drop-shadow(6px 4px #231f20);letter-spacing:-.01em}.dem-brand .dem-script{font:400 clamp(25px,3vw,45px)/1.2 Goodneighbor,Kalam,cursive;font-feature-settings:'blwf' 1,'cv09' 1,'cv03' 1,'cv04' 1,'cv11' 1;letter-spacing:-.01em}.dem-brand small{font:400 12px var(--sans)}.dem-sys{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}.dem-sys article{background:#f8f7f2;color:#111;padding:24px}.dem-sys h3{font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}.dem-sys .sample{font:400 clamp(34px,5vw,68px)/.95 Hidalgo,'League Spartan',sans-serif;font-feature-settings:'blwf' 1,'cv09' 1,'cv03' 1,'cv04' 1,'cv11' 1;color:#00b3ff;-webkit-text-stroke:1.5px #111;filter:drop-shadow(4px 3px #231f20);letter-spacing:-.01em;margin-bottom:20px}.dem-sys .script{font:400 36px Goodneighbor,Kalam,cursive;font-feature-settings:'blwf' 1,'cv09' 1,'cv03' 1,'cv04' 1,'cv11' 1;letter-spacing:-.01em}.dem-sys .sub{font:700 29px 'League Spartan',sans-serif;margin:12px 0}.dem-sys .mono{font:400 12px 'IBM Plex Mono',monospace}.dem-sys .button{display:inline-block;padding:13px 15px;background:#ff0074;color:#fff;font:700 14px 'League Spartan',sans-serif;margin:12px 0}.dem-sys .outline{display:inline-block;padding:12px 19px;border:1px solid #111;margin-left:10px;font:700 14px 'League Spartan',sans-serif}.dem-map{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:24px 0}.dem-map article{background:#181818;border:1px solid #3c3730;border-top:3px solid #fff500;padding:20px}.dem-map h3{font:600 19px var(--sans);margin-bottom:12px}.dem-map p{font:400 14px/1.5 var(--sans);margin:0}.credit{font:500 14px/1.5 var(--sans);color:#c7c0b3;margin:14px 0 20px}.credit a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.dem-embed{max-width:1100px;width:100%;height:min(68vh,680px);border:1px solid #444;display:block;margin:12px auto}.salon-visual{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:linear-gradient(105deg,#ffe8ec 52%,#f7f3e9 52%);padding:30px;color:#1b1514;gap:20px}.salon-visual h3{font:700 clamp(30px,5vw,70px)/.9 'Playfair Display',Georgia,serif;transform:rotate(-5deg);margin:0 0 25px}.salon-visual h3 b{font:900 1.18em/.85 'League Spartan',sans-serif;display:block}.salon-visual p{font:400 16px/1.45 'League Spartan',sans-serif;margin:0}.salon-visual img{width:100%;max-height:300px;object-fit:contain}.dem-action{background:none;border:1px solid #e8c547;color:#e8c547;padding:10px 15px;font:600 12px var(--sans);cursor:pointer}.dem-action:hover{background:#e8c547;color:#111}.dem-actions{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+@media(max-width:768px){.dem-grid,.dem-sys,.dem-map,.salon-visual,.dem-brand{grid-template-columns:1fr}.dem-brand img{max-width:150px}.dem-embed{height:65vh}.dem-frame{aspect-ratio:1280/780}.dem-sys article{padding:18px}}
+.motion-frames{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:720px){.motion-frames{grid-template-columns:1fr}}.dem-sys article p{color:#222}.about-motion-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.about-motion-grid h3{margin:0 0 12px;font:600 19px var(--sans);color:#e8c547}.about-motion-grid .scrub-panel{margin:0}.about-motion-grid .rights-frame{aspect-ratio:1280/680}.about-motion-grid .rights-frame iframe{height:680px}@media(max-width:850px){.about-motion-grid{grid-template-columns:1fr}}</style><style>
+.dem-display-label{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.dem-display-label h3{margin:0!important}
+.dem-display-label img{width:clamp(100px,18%,152px);height:auto;max-width:42%;display:block}
+.motion-frames .dem-frame,#hero-motion-frame{aspect-ratio:1280/800}
+.motion-frames .dem-frame iframe,#hero-motion-frame iframe{height:800px}
+.scrub-panel .newsletter-component{aspect-ratio:1280/240}.scrub-panel .newsletter-component iframe{height:240px}
+.scrub-panel .participation-component{aspect-ratio:1280/670;background:#030509}.scrub-panel .participation-component iframe{height:670px}
+.scrub-panel .accordion-component{aspect-ratio:1280/690;background:#f8f7f2}.scrub-panel .accordion-component iframe{height:690px}
+.accordion-switch button[aria-pressed="true"]{background:var(--accent);color:#111}
+.about-preview-target{position:relative}
+.about-preview-open{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px;background:transparent;border:0;cursor:pointer;color:#e8c547}
+.about-preview-open span{background:#111;border:1px solid #e8c547;padding:9px 13px;font:600 12px var(--sans)}
+.about-preview-open:is(:hover,:focus-visible) span{background:#e8c547;color:#111}
+.about-preview-open:focus-visible{outline:2px solid #e8c547;outline-offset:3px}
+#expanded-demo.about-focus{width:100vw;height:100dvh;border-radius:0;border:0}
+#expanded-demo.about-focus iframe{display:block}
+
+</style></head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://www.lindseybrockmorales.com/">LBM<span>.</span></a>
+  <div class="nav-links">
+    <a class="nav-link" href="https://www.lindseybrockmorales.com/digital-products/">Work</a>
+    <a class="nav-link" href="https://www.lindseybrockmorales.com/blog/">Blog</a>
+    <a class="nav-link" href="https://www.lindseybrockmorales.com/#about">About</a>
+    <a class="nav-link nav-cta" href="https://www.lindseybrockmorales.com/#contact">Let's talk</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="carousel-outer">
+  <div class="carousel-track" id="track">
+
+<section class="slide" aria-label="Visual design system"><div class="slide-rule"></div><h2>Visual design system</h2><p>I implemented DemCon’s existing brand identity across a responsive conference website, combining its comic-book visual language with clear typography, navigation and interactive states.</p><div class="palette"><div class="swatch" style="background:#fff500;color:#111"><b>Yellow</b><span>#FFF500 · primary</span></div><div class="swatch" style="background:#00b3ff;color:#111"><b>Cyan</b><span>#00B3FF · display</span></div><div class="swatch" style="background:#ff0074;color:white"><b>Pink</b><span>#FF0074 · action</span></div><div class="swatch" style="background:#030509;color:#fff"><b>Ink</b><span>#030509 · contrast</span></div><div class="swatch" style="background:#f8f7f2;color:#111"><b>Paper</b><span>#F8F7F2 · content</span></div></div><div class="dem-sys"><article><div class="dem-display-label"><h3>Display hierarchy</h3><img src="https://www.thedemcon.org/assets/framer/images/08Cv6l3eUkUU2rgb4zlmk6Ex41k.svg" alt="DemCon logo"></div><div class="script">Welcome to</div><div class="sample">DEMCON</div><div class="mono">Hidalgo · display / RT Goodneighbor Script · accent</div><div class="sub">OUR AGENDA</div><div class="mono">League Spartan · section headings</div></article><article><h3>Functional typography &amp; actions</h3><div class="mono">THE ARCHITECTURE // 02</div><div class="sub">Intersectional Feminism　➜</div><p style="font:400 17px/1.5 'League Spartan',sans-serif;margin:0 0 12px">Panels, workshops and conversations organized around eight thematic verticals.</p><span class="button">SEND MESSAGE</span><span class="outline">DONATE</span><div class="mono">Mono labels · body type · primary and secondary actions</div></article></div><div class="credit"><strong>Brand identity:</strong> Ilsa Gallagher · <a href="https://hotxopi.com/" target="_blank" rel="noopener noreferrer">hotxopi ↗</a><br><strong>Web implementation &amp; interaction design:</strong> Lindsey Brock Morales</div></section>
+<section class="slide" aria-label="Interaction design & animation"><div class="slide-rule"></div><h2>Interaction design &amp; animation</h2><div class="deck-grid"><article class="deck-card"><h3>Parallax &amp; scroll-triggered reveal</h3><p>The initial scroll triggers a timed animation. After the reveal, the map continues to move at a different rate from the foreground to create depth.</p></article><article class="deck-card"><h3>Foreground storytelling</h3><p>The illustrated character exits ahead of the title reveal, while the map continues its slower movement.</p></article><article class="deck-card"><h3>Scroll reveals &amp; microinteractions</h3><p>Sections emerge into view, the principles backdrop moves with scrolling, and agenda accordions and contextual dialogs reveal details on demand.</p></article></div><div class="scrub-panel"><div class="scrub-controls"><button type="button" id="replay-hero">Replay opening</button></div><div class="dem-frame interactive" id="hero-motion-frame" data-frame="/demcon-demo/?sample=heroMotion" data-interactive></div><p class="credit">Scroll inside the hero to trigger the timed reveal. Continue scrolling to move the map behind the pinned title; the preview stops at the end of the hero.</p></div></section>
+<section class="slide" aria-label="About page · Scroll &amp; typography"><div class="slide-rule"></div><h2>About page · Scroll &amp; typography</h2><p>I used two different typographic interactions to give the About page a quieter, more reflective rhythm. The introductory manifesto is revealed as the visitor scrolls; the Universal Declaration of Human Rights moves beneath the principles, connecting the organization's commitments to their wider context.</p><div class="about-motion-grid"><article class="scrub-panel"><h3>Manifesto reveal scrubber</h3><div class="about-preview-target"><div class="dem-frame" id="about-scrub-frame" data-frame="/demcon-demo/about/?sample=aboutScrub"></div><button type="button" class="about-preview-open" data-open="about/manifesto" aria-label="Open manifesto scroll reveal in full-screen preview"><span>Experience scroll reveal ↗</span></button></div><label class="scrub-slider">Scroll progress <input id="about-motion-range" type="range" min="0" max="100" step="1" value="0"><output id="about-motion-percent">0%</output></label><p class="credit">Move the slider in either direction to reveal the words in white against the dark background. Open the full-screen example to experience the original scroll-controlled reveal in context.</p></article><article class="scrub-panel"><h3>Human rights backdrop &amp; marquee navigation</h3><div class="about-preview-target"><div class="dem-frame rights-frame" data-frame="/demcon-demo/about/?sample=principles"></div><button type="button" class="about-preview-open" data-open="about/marquee" aria-label="Open human rights backdrop and marquee navigation in full-screen preview"><span>Explore marquee navigation ↗</span></button></div><p class="credit">Watch excerpts from the 30 articles move continuously beneath the stationary principles card. The pink marquee doubles as a sticky submenu: select Principles, Bruxelles Calling or Join Us to navigate, with the current section highlighted.</p></article></div></section><section class="slide" aria-label="Accordion interactions"><div class="slide-rule"></div><h2>Accordion interactions</h2><p>I used a shared accordion pattern for the agenda and principles. Colour highlights respond to hover, and expanding a row reveals its details while closing the previous row. The principles also use tabs to group related commitments.</p><div class="scrub-panel"><div class="scrub-controls accordion-switch" aria-label="Choose accordion example"><button type="button" aria-pressed="true" data-accordion="agenda">Agenda</button><button type="button" aria-pressed="false" data-accordion="principles">Principles</button></div><div class="dem-frame interactive accordion-component" id="accordion-demo" data-frame="/demcon-demo/?sample=agendaAccordion" data-interactive></div><p class="credit">Hover over the rows to see the alternating cyan, green, yellow and pink highlights. Click a row to expand it; switch to Principles to explore the two categories.</p></div></section>
+<section class="slide" aria-label="Microinteractions &amp; form design"><div class="slide-rule"></div><h2>Microinteractions &amp; form design</h2><p>I styled the subscription and participation forms, designed the comic-style hover prompt and modal layouts, and animated the participation buttons to make the existing brand identity feel responsive to user input.</p><div class="scrub-panel"><h3>Newsletter · comic speech bubble</h3><div class="dem-frame interactive newsletter-component" data-frame="/demcon-demo/?sample=subscribe" data-interactive></div><p class="credit">Hover over or focus Subscribe: the button changes to red and an outlined speech bubble appears beside it.</p></div><div class="scrub-panel"><h3>Participation · hover states and modal forms</h3><div class="dem-frame interactive participation-component" data-frame="/demcon-demo/?sample=participation" data-interactive></div><p class="credit">Hover over each action to see its arrow straighten and its background change to red. Select a button to open the corresponding modal; the black information panel and white form panel use the conference’s typographic hierarchy and pink call to action.</p></div></section>
+<section class="slide" aria-label="Democracy Salons · Wipe interaction"><div class="slide-rule"></div><h2>Democracy Salons · Wipe interaction</h2><p>The co-branded Salons experience pairs DemCon’s identity with The Parlor’s editorial sensibility. I designed the swipe transition so that the illustrated airship carries the visitor from the programme’s premise into the episode details.</p><div class="scrub-panel"><h3>Interactive wipe</h3><div class="dem-frame interactive salon-wipe-component" data-frame="/demcon-demo/salons/?sample=wipe" data-interactive></div><p class="credit">Click the swipe arrow or swipe left. The text wipes away, the airship travels upward and right, and the episode and speaker information appear. Use the back arrow or the dots to replay.</p></div></section>
+</div></div>
+<button class="chevron chevron-left hidden" id="chevLeft" aria-label="Previous slide">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+</button>
+<button class="chevron chevron-right" id="chevRight" aria-label="Next slide">
+  <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+</button>
+
+<!-- PROGRESS -->
+<div class="progress" id="progress">
+  <span class="progress-num current" id="progressCurrent">01</span>
+  <div class="progress-dots" id="progressDots"></div>
+  <span class="progress-num" id="progressTotal">01</span>
+</div>
+
+<!-- NEXT PROJECT -->
+<a class="next-project-footer" href="/digital-products/#demcon">
+  <div class="next-footer-left">
+    <div class="next-footer-label">Portfolio</div>
+    <div class="next-footer-title">Back to Digital Products</div>
+  </div>
+  <div class="next-footer-arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 20L20 4M20 4H8M20 4V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</a>
+
+
+<dialog id="expanded-demo" aria-label="DemCon interactive preview"><header><span style="margin-right:auto">DemCon · Interactive portfolio copy</span><button type="button" id="close-demo" aria-label="Close preview">Close ×</button></header></dialog>
+<script>
+const track=document.getElementById('track'), slides=[...track.querySelectorAll('.slide')],total=slides.length,left=document.getElementById('chevLeft'),right=document.getElementById('chevRight'),dots=document.getElementById('progressDots'),dialog=document.getElementById('expanded-demo');let current=0,trigger=null;
+const scrubbers=new Map();for(const [frame,rangeId,outputId] of [["about-scrub-frame","about-motion-range","about-motion-percent"]]){const x=document.getElementById(frame),range=document.getElementById(rangeId),percent=document.getElementById(outputId);const send=()=>{percent.textContent=range.value+"%";x.querySelector("iframe")?.contentWindow?.postMessage({type:"demcon-scrub",progress:Number(range.value)/100},location.origin)};range.addEventListener("input",send);scrubbers.set(x,send)};const fit=new ResizeObserver(entries=>entries.forEach(({target})=>{const frame=target.querySelector('iframe');if(frame)frame.style.transform='scale('+target.clientWidth/1280+')'}));
+// Do not expose the original page while the requested component is being mounted.
+function prepareSampleFrame(frame,url){
+  const params=new URL(url,location.href).searchParams;
+  const mode=params.get('sample')||(params.get('focus')==='about'?'manifesto':'');
+  if(['principles','principlesAccordion','agendaAccordion','subscribe','participation','aboutScrub','manifesto','wipe'].includes(mode)){
+    frame.style.visibility='hidden';
+    frame.dataset.waitSample=mode;
+    // The Salons deck uses its own inline setup, completed before load.
+    if(mode==='wipe')frame.addEventListener('load',()=>{frame.style.visibility='visible'},{once:true});
+  }
+  frame.src=url;
+}
+window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.data?.type!=='demcon-sample-ready')return;
+  const f=[...document.querySelectorAll('iframe')].find(frame=>frame.contentWindow===e.source);
+  if(f&&f.dataset.waitSample===e.data.sample)f.style.visibility='visible';
+});
+function goTo(n){current=Math.max(0,Math.min(total-1,n));track.style.transform='translateX(-'+current*100+'vw)';slides.forEach((s,i)=>{s.inert=i!==current;if(i!==current)s.querySelectorAll('[data-frame]').forEach(x=>{fit.unobserve(x);x.replaceChildren()})});slides[current].scrollTop=0;slides[current].querySelectorAll('[data-frame]').forEach(x=>{if(x.firstChild)return;const f=document.createElement('iframe');f.title=x.hasAttribute('data-interactive')?'Interactive DemCon design sample':'DemCon demonstration state';if(!x.hasAttribute('data-interactive')){f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.inert=true;}else{f.tabIndex=0;}prepareSampleFrame(f,x.dataset.frame);if(scrubbers.has(x))f.addEventListener("load",scrubbers.get(x));x.append(f);fit.observe(x);f.style.transform='scale('+x.clientWidth/1280+')'});left.disabled=current===0;right.disabled=current===total-1;left.classList.toggle('hidden',left.disabled);right.classList.toggle('hidden',right.disabled);document.getElementById('progressCurrent').textContent=String(current+1).padStart(2,'0');[...dots.children].forEach((d,i)=>{d.classList.toggle('active',i===current);d.setAttribute('aria-current',i===current?'step':'false')})}
+document.getElementById('progressTotal').textContent=String(total).padStart(2,'0');slides.forEach((s,i)=>{const d=document.createElement('button');d.className='progress-dot';d.type='button';d.setAttribute('aria-label',s.getAttribute('aria-label'));d.onclick=()=>goTo(i);dots.append(d)});left.onclick=()=>goTo(current-1);right.onclick=()=>goTo(current+1);document.addEventListener('keydown',e=>{if(dialog.open||e.target.matches('select,input,textarea')||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='ArrowRight')goTo(current+1);if(e.key==='ArrowLeft')goTo(current-1)});
+let touch=null;document.addEventListener('touchstart',e=>{if(!dialog.open)touch=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});document.addEventListener('touchend',e=>{if(!touch||dialog.open)return;const dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>65)goTo(current+(dx<0?1:-1))},{passive:true});
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{trigger=b;const f=document.createElement('iframe');f.title='DemCon standalone interactive copy';const routes={'about/manifesto':'about/?focus=about','about/marquee':'about/?focus=about&sample=principles',home:'', 'home/agenda':'#agenda','home/participate':'#participate',about:'about/', 'about/principles':'about/?sample=principles',salons:'salons/','salons/premise':'salons/#premise','salons/save-your-spot':'salons/#save-your-spot'};const focused=b.dataset.open==='about/manifesto'||b.dataset.open==='about/marquee';dialog.classList.toggle('about-focus',focused);const label=dialog.querySelector('header span');label.textContent=focused?(b.dataset.open==='about/manifesto'?'Manifesto · Scroll to reveal':'About · Select a marquee link'):'DemCon · Interactive portfolio copy';prepareSampleFrame(f,'/demcon-demo/'+(routes[b.dataset.open]||''));dialog.append(f);dialog.showModal();document.getElementById('close-demo').focus()});document.getElementById('close-demo').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialog.querySelector('iframe')?.remove();trigger?.focus()});window.addEventListener('message',e=>{if(e.origin===location.origin&&dialog.open&&dialog.classList.contains('about-focus')&&e.source===dialog.querySelector('iframe')?.contentWindow&&e.data?.type==='demcon-close-about-preview')dialog.close()});const hamburger=document.getElementById('hamburger');hamburger.onclick=()=>{const open=hamburger.classList.toggle('open');document.querySelector('.nav-links').classList.toggle('open',open);hamburger.setAttribute('aria-expanded',String(open))};document.getElementById("replay-hero").onclick=()=>{const f=document.querySelector("#hero-motion-frame iframe");if(f)f.src="/demcon-demo/?sample=heroMotion"};document.querySelectorAll('[data-accordion]').forEach(b=>b.onclick=()=>{const panel=document.getElementById('accordion-demo');const next=b.dataset.accordion==='agenda'?'/demcon-demo/?sample=agendaAccordion':'/demcon-demo/about/?sample=principlesAccordion';if(panel.dataset.frame===next)return;document.querySelectorAll('[data-accordion]').forEach(other=>other.setAttribute('aria-pressed',String(other===b)));panel.dataset.frame=next;const iframe=panel.querySelector('iframe');panel.style.background=b.dataset.accordion==='principles'?'#fff500':'#f8f7f2';if(iframe){const replacement=iframe.cloneNode(false);replacement.removeAttribute('src');prepareSampleFrame(replacement,next);iframe.replaceWith(replacement);}});goTo(0);
+</script></body></html>

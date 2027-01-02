@@ -325,7 +325,7 @@ dialog iframe,dialog img{width:100%;height:calc(100% - 50px);border:0;object-fit
 .seed-mark{width:100%;max-width:150px;justify-self:center;overflow:visible;filter:drop-shadow(0 0 10px #dce5ff80)}
 .font-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0 8px}
 .font-controls label{font:600 12px/1.4 var(--sans);color:#e9dfd0;display:grid;gap:5px;flex:1;min-width:min(100%,180px)}
-.font-controls select{background:#191919;color:#f5f0e8;border:1px solid #736753;padding:10px;font:500 14px var(--sans);min-height:44px;width:100%}
+.font-controls select{appearance:none;background:#191919 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23f5f0e8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:44px!important;color:#f5f0e8;border:1px solid #736753;padding:10px;font:500 14px var(--sans);min-height:44px;width:100%}
 .font-controls .demo-action{min-height:44px}
 .font-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#b9b1a6;font:400 13px/1.5 var(--sans);min-height:20px}
 #font-load{color:#e8c547}
@@ -347,7 +347,7 @@ dialog iframe,dialog img{width:100%;height:calc(100% - 50px);border:0;object-fit
 .system-signin{padding:6px 12px;border:1px solid #fcebd6}
 .motion-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
 .motion-track div{border-top:2px solid #fe7539;padding:16px;background:#181818;font:14px/1.55 var(--sans);color:#cfc7bc}
-.motion-track b{display:block;color:#fcebd6;margin:5px 0;font-size:16px}.motion-track span{color:#fe7539;font:500 12px var(--sans)}
+.motion-frame{display:block;width:100%;height:auto;aspect-ratio:800/549;object-fit:cover;border:1px solid #474d6f;margin-bottom:12px}.motion-track b{display:block;color:#fcebd6;margin:5px 0;font-size:16px}.motion-track span{color:#fe7539;font:500 12px var(--sans)}
 .case-cta{font:500 14px var(--sans);color:var(--accent)}
 dialog{padding:0;max-width:none;max-height:none;margin:auto;width:min(97vw,1500px);height:94dvh;border:1px solid var(--accent)}
 dialog header{height:48px}dialog iframe{height:calc(100% - 48px);width:100%;border:0}
@@ -372,36 +372,27 @@ dialog header{height:48px}dialog iframe{height:calc(100% - 48px);width:100%;bord
 <div class="carousel-outer">
   <div class="carousel-track" id="track">
 
-<section class="slide slide-hero" aria-label="Homepage experience">
-<div class="slide-rule"></div><a class="back-link" href="https://www.lindseybrockmorales.com/digital-products/#dandelion-seed-press">← Back to Digital Products</a>
-<div class="intro-top"><div><div class="case-tags"><span class="case-tag">Visual design</span><span class="case-tag">Motion & interaction</span><span class="case-tag muted">Creative coding</span><span class="case-tag muted">Brand identity</span></div><h1>Dandelion Seed Press</h1></div></div>
-<div class="scope">Independent publishing concept · Homepage exploration · Design &amp; implementation by Lindsey Brock Morales</div>
-<p>An immersive homepage for a children’s book press, designed to feel like the first page of a story.</p>
-<div class="preview-toolbar"><span>Try “Explore our latest books” to replay the fairy’s journey. Other navigation is for illustration only.</span><button class="demo-action" type="button" id="expand-hero">Open interactive preview</button></div>
-<div class="preview-stage" id="hero-preview" data-demo="hero"></div>
-</section>
-<section class="slide" aria-label="Concept and art direction">
-<div class="slide-rule"></div><span class="slide-label">Art direction</span>
-<h2>A small moment of wonder</h2>
-<p>The challenge was to make a publisher’s homepage communicate enchantment without sacrificing its purpose: helping parents, educators and young readers discover books. I started with the idea of a dandelion seed as a story that can travel far beyond its beginning.</p>
+<section class="slide" aria-label="Art direction">
+<div class="slide-rule"></div><h1>Art direction</h1>
+<p>For Dandelion Seed Press, I wanted to create an immersive homepage that reflects the imagination and wonder of children’s literature, while helping parents, educators and young readers discover books.</p>
 <div class="concept-panel"><div class="quote">Little stories.<em>Endless wonder.</em></div><svg class="seed-mark" viewBox="0 -1 40 44" aria-label="Single dandelion seed" role="img"><g fill="none" stroke="#fcebd6" stroke-linecap="round"><path d="M20 16 Q21 28 16.7 41" stroke-width=".95"/><path d="M20 16 Q11.00 10.86 2 10" stroke-width="0.85" stroke-opacity="0.94"/><path d="M20 16 Q11.50 7.32 3 4" stroke-width="0.56" stroke-opacity="0.72"/><path d="M20 16 Q14.00 6.14 8 2" stroke-width="0.56" stroke-opacity="0.94"/><path d="M20 16 Q16.50 5.55 13 1" stroke-width="0.85" stroke-opacity="0.72"/><path d="M20 16 Q19.50 5.31 19 0.6" stroke-width="0.56" stroke-opacity="0.94"/><path d="M20 16 Q22.50 5.73 25 1.3" stroke-width="0.56" stroke-opacity="0.72"/><path d="M20 16 Q25.50 6.14 31 2" stroke-width="0.85" stroke-opacity="0.94"/><path d="M20 16 Q28.50 7.91 37 5" stroke-width="0.56" stroke-opacity="0.72"/><path d="M20 16 Q29.50 10.86 39 10" stroke-width="0.56" stroke-opacity="0.94"/><path d="M20 16 Q26.50 9.68 33 8" stroke-width="0.85" stroke-opacity="0.72"/><path d="M20 16 Q24.00 8.50 28 6" stroke-width="0.56" stroke-opacity="0.94"/><path d="M20 16 Q16.00 9.09 12 7" stroke-width="0.56" stroke-opacity="0.72"/><path d="M20 16 Q13.50 10.86 7 10" stroke-width="0.85" stroke-opacity="0.94"/></g><circle cx="20" cy="16" r="3.9" fill="#fedbb2" opacity=".21"/><path d="M20 9.8 Q20.65 15.35 26.2 16 Q20.65 16.65 20 22.2 Q19.35 16.65 13.8 16 Q19.35 15.35 20 9.8Z" fill="#ffb775" opacity=".9"/><path d="M20 11.6 L20.7 15.3 L24.4 16 L20.7 16.7 L20 20.4 L19.3 16.7 L15.6 16 L19.3 15.3Z" fill="#fffdf3"/></svg></div>
 <div class="deck-grid">
-<article class="deck-card"><h3>The seed as a metaphor</h3><p>One seed becomes a mark of possibility. The full bloom suggests a collection of stories, while the scattering seeds make the idea of discovery tangible.</p></article>
-<article class="deck-card"><h3>A magical companion</h3><p>A fairy makes the interaction feel like a character-driven moment rather than a mechanical transition. Her size and silhouette keep the dandelion as the visual focal point.</p></article>
-<article class="deck-card"><h3>Twilight, not decoration</h3><p>Ultramarine, warm cream, orange and softly luminous particles evoke a dusk meadow. The dark indigo navigation creates a clear boundary so the hero can feel immersive without obscuring its controls.</p></article>
+<article class="deck-card"><h3>The Seed as a Metaphor</h3><p>One seed becomes a mark of possibility. The full bloom suggests a collection of stories, while the scattering seeds make the idea of discovery tangible.</p></article>
+<article class="deck-card"><h3>The Fairy</h3><p>The fairy introduces a character into the homepage. Her flight connects the main call to action to the dandelion, while her small silhouette keeps the bloom as the focal point.</p></article>
+<article class="deck-card"><h3>An Immersive Experience</h3><p>The animated dusk meadow, floating particles and luminous bloom immerse visitors in a storybook setting. A darker indigo header keeps the navigation visually distinct from the scene.</p></article>
 </div>
 <p><strong>Design intention</strong> · A sense of imagination that speaks to children, with a legible and purposeful interface that works for their grown-ups.</p>
 </section>
-<section class="slide" aria-label="Interactive type exploration">
-<div class="slide-rule"></div><span class="slide-label">Typography exploration</span><h2>Finding a storybook voice</h2>
-<p>I compared eight real typefaces in the actual homepage composition, not just as isolated letterforms. The earlier literary Newsreader direction was refined toward something more whimsical. Milonga became the final wordmark and headline; Alegreya Sans keeps body copy and buttons approachable and readable.</p>
+<section class="slide" aria-label="Typography exploration">
+<div class="slide-rule"></div><h2>Typography exploration</h2>
+<p>I explored eight typefaces directly on the homepage. I chose Milonga over Newsreader for its more whimsical letterforms, pairing it with Alegreya Sans for the body text, navigation and buttons.</p>
 <div class="font-controls"><label>Hero headline<select id="heading-font"></select></label><label>Wordmark<select id="logo-font"><option value="match">Match headline</option></select></label><button class="demo-action" type="button" id="reset-font">Reset to final design</button></div>
 <div class="font-note"><span id="font-note"></span><span id="font-load" role="status" aria-live="polite"></span></div>
 <div class="preview-stage" id="font-preview" data-demo="font"></div>
-<div class="preview-toolbar"><span>Compare the headline and wordmark independently against the same animated scene.</span></div>
+<div class="preview-toolbar"><span>Compare the headline and wordmark independently. The primary button and cart drawer remain interactive.</span><button class="demo-action" type="button" id="expand-hero">Open interactive preview</button></div>
 </section>
-<section class="slide" aria-label="Homepage design system">
-<div class="slide-rule"></div><span class="slide-label">Visual design system</span><h2>A little world, with consistent rules</h2>
+<section class="slide" aria-label="Visual design system">
+<div class="slide-rule"></div><h2>Visual design system</h2>
 <p>The identity uses a warm accent and a restrained, high-contrast palette. The decorative display type is reserved for the brand and emotional headline, while the functional typography and clear navigation support discovery.</p>
 <div class="palette"><div class="swatch" style="background:#10194d"><b>Midnight indigo</b><span>#10194D · Navigation</span></div><div class="swatch" style="background:#0b2290"><b>Ultramarine</b><span>#0B2290 · Sky</span></div><div class="swatch" style="background:#0a1660"><b>Dusk blue</b><span>#0A1660 · Depth</span></div><div class="swatch" style="background:#fcebd6;color:#111a43"><b>Storybook cream</b><span>#FCEBD6 · Type</span></div><div class="swatch" style="background:#fe7539;color:#111a43"><b>Ember orange</b><span>#FE7539 · Accent</span></div></div>
 <div class="system-board">
@@ -409,13 +400,13 @@ dialog header{height:48px}dialog iframe{height:calc(100% - 48px);width:100%;bord
 <div class="system-module"><h3>Functional typography &amp; actions</h3><div class="system-text">Imaginative children’s books that spark curiosity, nurture kindness, and make the world feel a little more magical.</div><div class="system-actions" style="margin-top:20px"><span class="system-button">Explore our latest books</span><span class="system-link">View our full catalogue</span></div><div class="system-nav"><span>Books</span><span>About ⌄</span><span>Little Readers</span><span class="system-signin">Sign in</span></div><div class="system-text" style="margin-top:16px">Alegreya Sans · body, navigation and buttons</div></div>
 </div>
 </section>
-<section class="slide" aria-label="Motion and implementation">
-<div class="slide-rule"></div><span class="slide-label">Interaction design &amp; engineering</span><h2>From invitation to discovery</h2>
-<p>The primary action starts a tiny story: the fairy flies toward the bloom, touches it, and releases a field of seeds. The movement introduces a sense of discovery, while the rest of the navigation stays direct. In the portfolio demo the experience resets in place so the interaction can be replayed.</p>
-<div class="motion-track"><div><span>Idle</span><b>Living scene</b>Slow wingbeats, independently animated wing pairs, gentle hovering and fireflies establish the setting.</div><div><span>0–2.85s</span><b>Flight</b>A curved path guides the fairy to the bloom. Particles sample her actual path, leaving a luminous dust trail.</div><div><span>Contact</span><b>Release</b>The touch triggers a burst of seeds, using the hand’s geometric position as the contact point.</div><div><span>Replay</span><b>Restore</b>Particles fade, the bloom regrows, and the fairy returns to her starting position without leaving the homepage.</div></div>
-<div class="deck-grid"><article class="deck-card"><h3>Visual refinement</h3><p>I explored multiple fairy treatments, discarded circular orbits and a distracting initial spiral, and refined wing hinges to make the folding motion more natural. A silver-blue rim separates the silhouette from the night sky even when the wings close.</p></article><article class="deck-card"><h3>AI-assisted iteration</h3><p>I used AI-assisted prototyping to test approaches, compare fonts and iterate animation details. I chose the visual direction and refined the outputs against the intended experience, preserving the original dandelion architecture.</p></article><article class="deck-card"><h3>Implementation</h3><p>HTML, CSS and JavaScript with Canvas 2D: procedural seed filaments, layered particles, articulated wing geometry and a cached body glow. The animation respects reduced-motion preferences and the portfolio preview avoids real commerce or account flows.</p></article></div>
+<section class="slide" aria-label="Interaction design and animation">
+<div class="slide-rule"></div><h2>Interaction design &amp; animation</h2>
+<p>Selecting the primary button sends the fairy across the hero toward the dandelion. Her touch releases its seeds. In the portfolio preview, the bloom regrows and the fairy returns to her starting position so the animation can be replayed.</p>
+<div class="motion-track"><div><img class="motion-frame" src="motion/idle.webp" alt="Fairy hovering above the headline before the flight" width="800" height="549"><span>Idle</span><b>Living scene</b>Slow wingbeats, independently animated wing pairs, gentle hovering and fireflies establish the setting.</div><div><img class="motion-frame" src="motion/flight.webp" alt="Fairy flying across the sky with a trail of dust" width="800" height="549"><span>0–2.85s</span><b>Flight</b>A curved path guides the fairy to the bloom. Particles sample her actual path, leaving a luminous dust trail.</div><div><img class="motion-frame" src="motion/release.webp" alt="Dandelion seeds scattering outward after contact" width="800" height="549"><span>Contact</span><b>Release</b>The touch triggers a burst of seeds, using the hand’s geometric position as the contact point.</div><div><img class="motion-frame" src="motion/restore.webp" alt="Dandelion regrown and fairy returned to her starting location" width="800" height="549"><span>Replay</span><b>Restore</b>Particles fade, the bloom regrows, and the fairy returns to her starting position without leaving the homepage.</div></div>
+<div class="deck-grid"><article class="deck-card"><h3>Visual refinement</h3><p>I explored multiple fairy treatments, discarded circular orbits and a distracting initial spiral, and refined wing hinges to make the folding motion more natural. A silver-blue rim separates the silhouette from the night sky even when the wings close.</p></article><article class="deck-card"><h3>AI-assisted iteration</h3><p>I used AI-assisted prototyping to test approaches, compare fonts and iterate animation details. I chose the visual direction and refined the outputs against the intended experience, preserving the original dandelion architecture.</p></article><article class="deck-card"><h3>Implementation</h3><p>HTML, CSS and JavaScript with Canvas 2D: procedural seed filaments, layered particles, articulated wing geometry and a cached body glow. The animation respects reduced-motion preferences. The cart drawer is interactive, but the prototype does not collect payments or submit orders.</p></article></div>
 <p><strong>Outcome</strong> · An implemented visual prototype and brand language. This is a self-directed design exploration; no customer research or conversion results are claimed.</p>
-<a class="case-cta" href="https://lindsey-brock.github.io/clvrbloom-dusk-/" target="_blank" rel="noopener noreferrer">Visit the publishing concept ↗</a>
+
 </section>
 </div></div>
 <button class="chevron chevron-left hidden" id="chevLeft" aria-label="Previous slide">
@@ -479,7 +470,7 @@ slides.forEach((s,i)=>{const d=document.createElement('button');d.className='pro
 left.onclick=()=>goTo(current-1);right.onclick=()=>goTo(current+1);
 document.addEventListener('keydown',e=>{if(dialog.open||e.target.matches('select,input,textarea')||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='ArrowRight')goTo(current+1);if(e.key==='ArrowLeft')goTo(current-1)});
 let touch=null;document.addEventListener('touchstart',e=>{if(!dialog.open)touch=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});document.addEventListener('touchend',e=>{if(!touch||dialog.open)return;const dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>65)goTo(current+(dx<0?1:-1))},{passive:true});
-document.getElementById('expand-hero').onclick=()=>{mountDemo(null);const f=document.createElement('iframe');f.title='Full-size homepage demo';f.src='/dandelion-hero-demo/';dialog.append(f);dialog.showModal();document.getElementById('close-demo').focus()};
+document.getElementById('expand-hero').onclick=()=>{mountDemo(null);const f=document.createElement('iframe');f.title='Full-size homepage demo';f.src='/dandelion-hero-demo/';f.addEventListener('load',()=>f.contentWindow?.postMessage({type:'dandelion-choose-font',...selected()},location.origin));dialog.append(f);dialog.showModal();document.getElementById('close-demo').focus()};
 document.getElementById('close-demo').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialog.querySelector('iframe')?.remove();mountDemo(slides[current].querySelector('[data-demo]'));document.getElementById('expand-hero').focus()});
 const hamburger=document.getElementById('hamburger');hamburger.onclick=()=>{const open=hamburger.classList.toggle('open');document.querySelector('.nav-links').classList.toggle('open',open);hamburger.setAttribute('aria-expanded',String(open))};
 goTo(0);

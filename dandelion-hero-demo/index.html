@@ -375,7 +375,7 @@ body{padding:0}
           </div>
           <a aria-disabled="true">Little Readers</a>
           <a class="cta account-link" aria-disabled="true"><span id="header-account-label">Sign in</span></a>
-          <a class="header-cart" aria-disabled="true" aria-label="Pre-order cart, 0 items"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h3l2 11h11l2-8H7"/><circle cx="10" cy="20" r="1.1"/><circle cx="19" cy="20" r="1.1"/></svg><span data-cart-count>(0)</span></a>
+          <a class="header-cart" href="#preorder-cart" aria-haspopup="dialog" aria-label="Pre-order cart, 0 items"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h3l2 11h11l2-8H7"/><circle cx="10" cy="20" r="1.1"/><circle cx="19" cy="20" r="1.1"/></svg><span data-cart-count>(0)</span></a>
         </div>
       </nav>
   </header>
@@ -1191,5 +1191,31 @@ addEventListener('message',e=>{
 if(parent!==window)parent.postMessage({type:'dandelion-demo-ready'},location.origin);
 </script>
 
+<dialog id="preorder-cart" class="cart-drawer" aria-labelledby="cart-title">
+  <header class="cart-drawer-head">
+    <h2 id="cart-title" tabindex="-1">Your pre-order cart</h2>
+    <button type="button" class="cart-drawer-close" id="cart-close" aria-label="Close cart" autofocus>
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </header>
+  <div class="cart-drawer-body">
+    <p class="cart-summary">This is a homepage preview. No books have been added to the cart.</p>
+    <ul class="cart-list" id="cart-list"><li class="cart-empty">Your cart is empty.</li></ul>
+    <p class="cart-notice" id="cart-status" role="status" aria-live="polite"></p>
+  </div>
+  <footer class="cart-drawer-footer"><button type="button" class="btn" id="cart-continue">Continue browsing</button></footer>
+</dialog>
+<script>
+(()=>{
+ const trigger=document.querySelector('.header-cart'), drawer=document.getElementById('preorder-cart');
+ const close=()=>drawer.close();
+ trigger.addEventListener('click',e=>{e.preventDefault();if(!drawer.open){drawer.showModal();document.documentElement.classList.add('cart-drawer-open');document.getElementById('cart-close').focus({preventScroll:true});}});
+ document.getElementById('cart-close').addEventListener('click',close);
+ document.getElementById('cart-continue').addEventListener('click',close);
+ drawer.addEventListener('cancel',e=>{e.preventDefault();close()});
+ drawer.addEventListener('close',()=>{document.documentElement.classList.remove('cart-drawer-open');trigger.focus({preventScroll:true})});
+ drawer.addEventListener('click',e=>{if(e.target!==drawer)return;const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});
+})();
+</script>
 </body>
 </html>

@@ -1114,6 +1114,12 @@
     // Called for the scroll/resize listeners it registers; its return value
     // existed only to hand to the Join Us modal, which is gone. (pinHeader
     // went with it -- it did nothing but hand that modal a hide/show pair.)
+    if (portfolioManifestoOnly) {
+      header.classList.remove('demcon-nav-yellow','demcon-nav-white');
+      header.classList.add('demcon-nav-black');
+      header.inert = true;
+      return;
+    }
     watchHeaderContrast(header, getHeaderHeight);
     // Hero-only previews hide the other page sections; their zero-sized
     // rectangles would make the scroll spy incorrectly select Contact.
@@ -1330,6 +1336,22 @@
   // animation's transition is set up, or reparenting mid-transition
   // silently cancels it in some browsers.
   var portfolioParams = new URLSearchParams(location.search);
+  var portfolioManifestoOnly = focusedAboutPreview() && !portfolioParams.has('sample');
+  var portfolioPrinciplesStart = document.body.classList.contains('demcon-about-page') && portfolioParams.get('sample') === 'principles';
+  function signalSampleReady() {
+    if (parent !== window) parent.postMessage({type:'demcon-sample-ready',sample:portfolioParams.get('sample') || 'manifesto'},location.origin);
+  }
+  if (portfolioManifestoOnly || portfolioPrinciplesStart) {
+    document.documentElement.classList.add(portfolioManifestoOnly ? 'portfolio-manifesto-only' : 'portfolio-principles-start');
+    var scopedAboutStyle = document.createElement('style');
+    scopedAboutStyle.textContent = [
+      '.portfolio-principles-start .framer-tuaoj3{display:none!important}',
+      'html.portfolio-manifesto-only,html.portfolio-manifesto-only body{overflow:hidden!important;overscroll-behavior:none;height:100%;margin:0;background:#030509!important}',
+      '.portfolio-manifesto-only .framer-L1F0F > :not(.framer-tuaoj3),.portfolio-manifesto-only .framer-BkS23 > :not(.framer-L1F0F):not(.ssr-variant):not(style){display:none!important}',
+      '.portfolio-manifesto-only .framer-tuaoj3{position:relative!important;top:0!important;height:100vh!important;height:100dvh!important;overflow:hidden!important;box-shadow:none!important}'
+    ].join('\n');
+    document.head.appendChild(scopedAboutStyle);
+  }
   var portfolioHeroOnly = document.body.classList.contains('demcon-home-page') && portfolioParams.get('sample') === 'heroMotion';
   var portfolioFitHero = document.body.classList.contains('demcon-home-page') && (portfolioHeroOnly || portfolioParams.get('poster') === '1');
   if (portfolioFitHero) {
@@ -2222,6 +2244,7 @@
       });
 
       section.style.display = prevDisplay;
+      section.dispatchEvent(new Event('demcon-marquee-rebuilt'));
     }
 
     rebuildTrack();
@@ -2277,7 +2300,7 @@
     // the top of the Principles section, and remove it again if scrolled
     // back above that point.
     function updatePinned() {
-      var reachedPrinciples = principlesSection.getBoundingClientRect().top <= 0;
+      var reachedPrinciples = portfolioPrinciplesStart || principlesSection.getBoundingClientRect().top <= 0;
       section.classList.toggle('demcon-subnav-pinned', reachedPrinciples);
       if (reachedPrinciples) setTop();
     }
@@ -2332,6 +2355,7 @@
       setActive(current);
     }
     updateActiveFromScroll();
+    section.addEventListener('demcon-marquee-rebuilt', updateActiveFromScroll);
     window.addEventListener('scroll', updateActiveFromScroll, { passive: true });
     window.addEventListener('resize', updateActiveFromScroll, { passive: true });
   }
@@ -2601,6 +2625,7 @@
     }
 
     document.addEventListener('scroll', onScroll, { passive: true });
+    if (portfolioPrinciplesStart) { started = true; playSequence(); }
   }
 
   // CTA buttons (Participate section's "Apply to Speak" / "Register to
@@ -2760,6 +2785,7 @@
     }
     if (demoSample === 'principles' || location.hash === '#principles') {
       setWords(1);
+      if (portfolioPrinciplesStart) return;
       window.addEventListener('load',function(){setTimeout(function(){var target=document.getElementById('principles');if(!target)return;if(focusedAboutPreview())window.scrollTo({top:aboutSectionStart(target),behavior:'instant'});else target.scrollIntoView();},100);});
       return;
     }
@@ -2782,6 +2808,7 @@
     // signal here; rect.top just confirms this section is the one
     // sitting flush at the top rather than one further down the page.
     var sectionEl = paragraph.closest('section');
+    if (portfolioManifestoOnly && sectionEl) { setupHeroScrollScrub(sectionEl, setWords, true); return; }
     var isHero = !!sectionEl && sectionEl.getBoundingClientRect().top < 100 && window.scrollY === 0;
 
     if (isHero) {
@@ -2822,7 +2849,7 @@
   // a fixed-duration timer (tried first) always "just happened" on the
   // first nudge rather than tracking the visitor's own scrolling. Same
   // bottom-right "Scroll" prompt as before, fading out once done.
-  function setupHeroScrollScrub(sectionEl, setWords) {
+  function setupHeroScrollScrub(sectionEl, setWords, isolated) {
     var REVEAL_DISTANCE = 700; // total consumed input needed to fully reveal
     var offset = 0;
     var done = false;
@@ -2856,7 +2883,7 @@
       setWords(progress);
       arrow.style.opacity = progress >= 1 ? '0' : '';
       arrow.style.pointerEvents = progress >= 1 ? 'none' : '';
-      if (progress >= 1 && !done) {
+      if (progress >= 1 && !done && !isolated) {
         done = true;
         document.documentElement.classList.remove('demcon-hero-scroll-lock');
         document.removeEventListener('wheel', onWheelOrTouch);
@@ -2867,6 +2894,13 @@
     }
 
     function consume(e, deltaY) {
+      if (isolated) {
+        if (!deltaY) return;
+        e.preventDefault();
+        offset = Math.max(0, Math.min(REVEAL_DISTANCE, offset + deltaY));
+        apply();
+        return;
+      }
       if (done) return;
       if (deltaY > 0 && offset < REVEAL_DISTANCE) {
         e.preventDefault();
@@ -2880,7 +2914,7 @@
     }
 
     function onWheelOrTouch(e) {
-      consume(e, e.deltaY);
+      consume(e, e.deltaY * (isolated && e.deltaMode === 1 ? 16 : isolated && e.deltaMode === 2 ? innerHeight : 1));
     }
 
     var lastTouchY = null;
@@ -2897,6 +2931,11 @@
     var SCROLL_KEYS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'End', 'Home'];
     function onKeydown(e) {
       if (SCROLL_KEYS.indexOf(e.key) === -1) return;
+      if (isolated) {
+        var backwards = ['ArrowUp','PageUp','Home'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+        consume(e, (backwards ? -1 : 1) * (e.key === 'Home' || e.key === 'End' ? REVEAL_DISTANCE : 100));
+        return;
+      }
       var forward = e.key !== 'ArrowUp' && e.key !== 'PageUp';
       consume(e, forward ? 100 : -100);
     }
@@ -3700,8 +3739,8 @@
       '.portfolio-sample-agendaAccordion .portfolio-component-scene > div{width:100%;max-width:900px}',
       '.portfolio-sample-agendaAccordion .demcon-agenda-row{padding:14px 0!important}',
       '.portfolio-sample-agendaAccordion .demcon-agenda-row:is(:hover,:focus-visible) .ux-title{padding-inline:16px!important;font-size:32px!important}',
-      '.portfolio-sample-principlesAccordion .portfolio-component-scene{background:#fff500}',
-      '.portfolio-sample-principlesAccordion .demcon-principles-container{box-sizing:border-box;width:100%;max-width:1100px;padding:40px 56px;backdrop-filter:none}',
+      '.portfolio-sample-principlesAccordion .portfolio-component-scene{background:#fff500;align-items:flex-start;padding:32px 48px}',
+      '.portfolio-sample-principlesAccordion .demcon-principles-container{box-sizing:border-box;width:100%;max-width:1100px;padding:32px 56px;backdrop-filter:none}',
       '.portfolio-sample-principlesAccordion .demcon-principles-container > :not(.demcon-principles-tabs):not(.demcon-principles-panels){display:none!important}',
       '.portfolio-sample-principlesAccordion .demcon-principles-panels{margin-bottom:0}',
       '.portfolio-component-scene :focus-visible{outline:2px solid #030509;outline-offset:3px}'
@@ -3734,10 +3773,20 @@
       setupPrinciplesToggle();
       setupPrinciplesTabs();
     }
+    signalSampleReady();
     return true;
   }
 
   if (setupPortfolioComponentSample()) return;
+  if (portfolioManifestoOnly) {
+    init();
+    setupTextScrollReveal();
+    document.addEventListener('keydown', function(e) {
+      if(e.key === 'Escape') parent.postMessage({type:'demcon-close-about-preview'},location.origin);
+    });
+    signalSampleReady();
+    return;
+  }
   init();
   addReadMoreLink();
   setupHeroSubscribeButton();
@@ -3768,7 +3817,7 @@
   setupPrinciplesToggle(adjustStackedSections);
   setupPrinciplesTabs(adjustStackedSections);
   setupUDHRSequence();
-  setupPrinciplesOneWayGate();
+  if (!portfolioPrinciplesStart) setupPrinciplesOneWayGate();
   initHostBioModal();
   initPitchModal('demcon-propose-modal', '[data-propose-modal-trigger]', '[data-propose-intro]', '[data-propose-form]', 'propose');
   initPitchModal('demcon-apply-modal', '[data-apply-modal-trigger]', '[data-apply-intro]', '[data-apply-form]', 'apply');
@@ -3813,5 +3862,6 @@
       }
     });
   }
+  if (portfolioPrinciplesStart || portfolioParams.get('sample') === 'aboutScrub') signalSampleReady();
 
 })();

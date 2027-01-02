@@ -1115,6 +1115,16 @@
     // existed only to hand to the Join Us modal, which is gone. (pinHeader
     // went with it -- it did nothing but hand that modal a hide/show pair.)
     watchHeaderContrast(header, getHeaderHeight);
+    // Hero-only previews hide the other page sections; their zero-sized
+    // rectangles would make the scroll spy incorrectly select Contact.
+    // Preserve the header's appearance without navigation or active states.
+    if (portfolioFitHero) {
+      header.querySelectorAll('.demcon-nav-active').forEach(function(link) {
+        link.classList.remove('demcon-nav-active');
+      });
+      header.inert = true;
+      return;
+    }
     initScrollSpy(header, getHeaderHeight);
     initMobileMenu(header);
   }
@@ -1330,6 +1340,8 @@
       '.portfolio-hero-only .demcon-home-page .framer-L1F0F > :not(.framer-10ecca0):not(.demcon-hero-intro-overlay){display:none!important}',
       '.portfolio-hero-only .demcon-home-page .framer-BkS23 > .framer-1ycdfl3,.portfolio-hero-only .demcon-home-page .framer-BkS23 > .framer-agcg5a-container{display:none!important}',
       '.portfolio-hero-only body{background:#fff500!important}',
+      '.portfolio-fit-hero .framer-1kfysrm-container a.framer-YmthU{border-bottom-color:transparent!important;text-decoration:none!important;cursor:default!important}',
+      '.portfolio-fit-hero .framer-1kfysrm-container a.framer-YmthU:hover p.framer-text{transform:none!important;color:inherit!important}',
       '.portfolio-hero-only .demcon-home-page [data-framer-name="Hero Section"]{min-height:160vh}',
       '.portfolio-hero-only,.portfolio-hero-only body{overscroll-behavior-y:contain}'
     ].join('\n');
